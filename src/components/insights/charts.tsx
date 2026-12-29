@@ -123,29 +123,33 @@ export function LevelShift() {
   );
 }
 
-const heat = (p: number, max: number) => ({ background: `color-mix(in oklab, var(--chart-2) ${Math.round(6 + (p / max) * 94)}%, var(--surface))` });
-/** Role by level: how many posts already mention agents. */
-export function RoleHeat() {
-  const t = useTranslations(), lv = trends.levels, cell = (f: number, l?: number) => { const m = trends.mix.filter((x) => x[1] === f && (l == null || x[2] === l)), n = m.reduce((a, x) => a + x[3], 0); return { n, p: n ? Math.round((m.reduce((a, x) => a + x[4], 0) / n) * 100) : 0 }; };
-  const order = trends.families.map((f, i) => ({ f, i, ...cell(i) })).sort((a, b) => b.p - a.p);
+/** One bar per role. The level is a filter, so only one question is on screen at a time and the rows never change places. */
+export function RoleShare() {
+  const t = useTranslations(), [level, setLevel] = useState("all"), at = trends.levels.indexOf(level);
+  const cell = (f: number, l: number) => { const m = trends.mix.filter((x) => x[1] === f && (l < 0 || x[2] === l)), n = m.reduce((a, x) => a + x[3], 0); return { n, p: n ? Math.round((m.reduce((a, x) => a + x[4], 0) / n) * 100) : 0 }; };
+  const order = trends.families.map((f, i) => ({ f, i, p: cell(i, -1).p })).sort((a, b) => b.p - a.p);
   return (
-    <div className="panel overflow-x-auto p-4 sm:p-6"><table className="w-full min-w-3xl table-fixed border-separate border-spacing-[5px] text-sm">
-      <colgroup><col className="w-44" /><col className="w-60" />{lv.map((l) => <col key={l} />)}</colgroup>
-      <thead><tr><th className="sr-only">{t("insights.role")}</th><th scope="col" className="pb-2 text-left text-xs font-normal text-muted">{t("insights.overall")}</th>{lv.map((l) => <th key={l} scope="col" className="px-1 pb-2 text-xs font-normal text-muted">{t(`insights.${l as "entry"}`)}</th>)}</tr></thead>
-      <tbody>{order.map(({ f, i, n, p }, k) => { const name = t(`families.${f as "ai"}`); return <tr key={f} className="group"><th scope="row" className="text-left font-medium"><span className="flex items-center gap-2.5"><span className="icon-tile size-8 text-chart-2"><Icon name={familyIcon[f]} weight="fill" className="size-5" /></span>{name}</span></th>
-        <td className="pr-5"><Tip tip={`${name}: ${p}% · ${t("insights.posts", { n })}`}><div className="flex h-10 items-center gap-3"><Pill share={p} delay={k * 0.04} /><strong className="w-10 text-right font-mono text-sm"><Num value={p} unit="%" /></strong></div></Tip></td>
-        {lv.map((l, j) => { const c = cell(i, j), few = c.n < 30; return <td key={l} className="p-0"><Tip tip={<><p className="font-medium">{name} · {t(`insights.${l as "entry"}`)}</p><p>{c.n ? `${c.p}% · ` : ""}{t("insights.posts", { n: c.n })}{few ? ` · ${t("insights.small")}` : ""}</p></>}><div className={cn("grid h-11 place-items-center rounded-2xl transition-transform duration-300 hover:scale-106 font-mono text-xs tabular-nums", few ? "bg-surface-secondary text-muted" : c.p > 70 && "text-white")} style={few ? undefined : heat(c.p, 100)}>{few ? "–" : `${c.p}%`}</div></Tip></td>; })}</tr>; })}</tbody>
-    </table></div>
+    <div className="panel p-4 sm:p-6">
+      <div className="quiet-scroll -mx-1 mb-5 overflow-x-auto px-1 py-1"><Pick label={t("insights.level")} value={level} onChange={setLevel} options={[{ id: "all", label: t("insights.allLevels") }, ...trends.levels.map((l) => ({ id: l, label: t(`insights.${l as "entry"}`) }))]} /></div>
+      <ul>{order.map(({ f, i }) => { const { n, p } = cell(i, at), few = n < 30, name = t(`families.${f as "ai"}`); return (
+        <li key={f}><Tip tip={`${name}: ${n ? `${p}% · ` : ""}${t("insights.posts", { n })}`}><div className="grid h-10 grid-cols-[8.5rem_1fr_2.75rem] items-center gap-3 text-sm sm:grid-cols-[13rem_1fr_3rem]">
+          <span className="flex min-w-0 items-center gap-2.5 text-left font-medium"><Icon name={familyIcon[f]} className="size-5 shrink-0 text-muted max-sm:hidden" /><span className="leading-tight">{name}</span></span>
+          {few ? <span className="col-span-2 text-left text-xs text-muted">{t("insights.small")}</span> : <><Pill className="h-3" track={false} share={p} /><strong className="text-right font-mono tabular-nums">{p}%</strong></>}
+        </div></Tip></li>); })}</ul>
+    </div>
   );
 }
-export type Matrix = { countries: { id: string; jobs: number; shares: number[] }[]; concepts: string[] };
-export function MarketMatrix({ data }: { data: Matrix }) {
+export type Markets = { countries: { id: string; jobs: number; shares: number[] }[]; concepts: string[] };
+/** The five skills each market mentions most, on one scale. The market's own page has the rest. */
+export function MarketTop({ data }: { data: Markets }) {
   const t = useTranslations(), max = Math.max(...data.countries.flatMap((x) => x.shares));
   return (
-    <div className="panel overflow-x-auto p-4 sm:p-6"><table className="w-full min-w-2xl table-fixed border-separate border-spacing-[5px] text-sm">
-      <colgroup><col className="w-48" />{data.countries.map((x) => <col key={x.id} />)}</colgroup><thead><tr><th className="sr-only">{t("insights.conceptsTitle")}</th>{data.countries.map((x) => <th key={x.id} scope="col" className="pb-2 font-normal"><Link href={`/insights/${x.id.toLowerCase()}`} className="flex flex-col items-center gap-1 text-xs hover:text-link"><Flag country={x.id} className="size-7" />{t(`countries.${x.id as "AU"}`)}</Link></th>)}</tr></thead>
-      <tbody>{data.concepts.map((k, i) => <tr key={k}><th scope="row" className="pr-3 text-left font-medium whitespace-nowrap"><span className="flex items-center gap-2"><span className="icon-tile size-8 text-chart-2"><Icon name={conceptIcons[k]} weight="fill" className="size-5" /></span>{t(`concepts.${k as "mcp"}`)}</span></th>{data.countries.map((x) => { const v = x.shares[i], best = v === Math.max(...data.countries.map((y) => y.shares[i])); return <td key={x.id} className="p-0"><Tip tip={`${t(`countries.${x.id as "AU"}`)}: ${v}% · ${t("insights.posts", { n: x.jobs })}`}><div className="flex h-11 items-center gap-3 px-3"><Pill className="h-3" share={(v / max) * 100} color={best ? "var(--chart-1)" : "var(--chart-2)"} delay={i * 0.03} /><span className={cn("w-9 text-right font-mono text-sm tabular-nums", best ? "font-semibold" : "text-muted")}>{v}%</span></div></Tip></td>; })}</tr>)}</tbody>
-    </table></div>
+    <ul className="grid gap-4 lg:grid-cols-3">{data.countries.map((x) => { const name = t(`countries.${x.id as "AU"}`), top = data.concepts.map((k, i) => ({ k, v: x.shares[i] })).sort((a, b) => b.v - a.v).slice(0, 5); return (
+      <li key={x.id} className="panel flex flex-col p-5 sm:p-6">
+        <div className="flex items-center gap-3"><Flag country={x.id} className="size-9" /><div><h3 className="text-lg leading-tight font-semibold">{name}</h3><p className="text-sm text-muted">{t("insights.posts", { n: x.jobs })}</p></div></div>
+        <ol className="mt-6 space-y-4">{top.map(({ k, v }, i) => <li key={k}><p className="mb-1.5 flex items-baseline justify-between gap-3 text-sm"><span className="font-medium">{t(`concepts.${k as "mcp"}`)}</span><span className="font-mono tabular-nums">{v}%</span></p><Pill className="h-2.5" share={(v / max) * 100} delay={i * 0.04} /></li>)}</ol>
+        <Link href={`/insights/${x.id.toLowerCase()}`} className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-link">{t("insights.openCountry", { country: name })}</Link>
+      </li>); })}</ul>
   );
 }
 /** Two markets back to back, one skill per row. */
