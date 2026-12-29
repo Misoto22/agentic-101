@@ -6,7 +6,9 @@ import { ThemeProvider as Provider, useTheme } from "next-themes";
 import { type ReactNode, useRef } from "react";
 import { smooth } from "@/lib/transition";
 
-export const ThemeProvider = ({ children }: { children: ReactNode }) => <Provider attribute={["class", "data-theme"]} defaultTheme="system" enableSystem disableTransitionOnChange>{children}</Provider>;
+/** The script that sets the theme before first paint only matters in the server's HTML. In the browser it is marked as data, or React reports it on pages it renders there, such as the 404. */
+const script = { type: typeof window === "undefined" ? "text/javascript" : "application/json" };
+export const ThemeProvider = ({ children }: { children: ReactNode }) => <Provider attribute={["class", "data-theme"]} defaultTheme="system" enableSystem disableTransitionOnChange scriptProps={script}>{children}</Provider>;
 
 /** Switches between light and dark. The new theme opens as a circle from `from`. The class is set here as well, so the new picture is ready at once. */
 export function useThemeSwitch() {

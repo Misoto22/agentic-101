@@ -69,15 +69,13 @@ export function CourseFrame({ parts, routes, children }: { parts: LocalPart[]; r
 export function CourseDrawer({ parts, routes }: { parts: LocalPart[]; routes: Route[] }) {
   const t = useTranslations(), [open, setOpen] = useState(false), memo = useMemo(() => parts, [parts]);
   return (
-    <>
-      <Button size="sm" variant="secondary" className="lg:hidden" onPress={() => setOpen(true)}><SidebarSimpleIcon aria-hidden className="size-4" />{t("learn.contents")}</Button>
-      <Drawer isOpen={open} onOpenChange={setOpen}>
-        <Drawer.Backdrop><Drawer.Content placement="left"><Drawer.Dialog aria-label={t("learn.contents")}>
-          <Drawer.CloseTrigger aria-label={t("nav.close")} />
-          <Drawer.Header><Drawer.Heading>{t("learn.contents")}</Drawer.Heading></Drawer.Header>
-          <Drawer.Body><Tree id="drawer" routes={routes} parts={memo} onPick={() => setOpen(false)} /></Drawer.Body>
-        </Drawer.Dialog></Drawer.Content></Drawer.Backdrop>
-      </Drawer>
-    </>
+    <Drawer isOpen={open} onOpenChange={setOpen}>
+      <Button size="sm" variant="secondary" className="lg:hidden"><SidebarSimpleIcon aria-hidden className="size-4" />{t("learn.contents")}</Button>
+      <Drawer.Backdrop><Drawer.Content placement="left"><Drawer.Dialog aria-label={t("learn.contents")}>
+        <Drawer.CloseTrigger aria-label={t("nav.close")} />
+        <Drawer.Header><Drawer.Heading>{t("learn.contents")}</Drawer.Heading></Drawer.Header>
+        <Drawer.Body><Tree id="drawer" routes={routes} parts={memo} onPick={() => setOpen(false)} /></Drawer.Body>
+      </Drawer.Dialog></Drawer.Content></Drawer.Backdrop>
+    </Drawer>
   );
 }
