@@ -137,7 +137,7 @@ export const memory: LessonBody | null = {
       ],
     },
     {
-      id: "memory-in-a-database",
+      id: "memory-in-a-database", advanced: true,
       kind: "example",
       title: { en: "Memory in a database", zh: "存在数据库里的记忆" },
       blocks: [
