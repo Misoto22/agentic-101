@@ -1,5 +1,6 @@
 "use client";
 import { ToggleButton, ToggleButtonGroup, Tooltip } from "@heroui/react";
+import { ArrowRightIcon } from "@phosphor-icons/react";
 import { motion } from "motion/react";
 import { useLocale, useTranslations } from "next-intl";
 import { type ReactNode, useState } from "react";
@@ -147,8 +148,8 @@ export function MarketTop({ data }: { data: Markets }) {
     <ul className="grid gap-4 lg:grid-cols-3">{data.countries.map((x) => { const name = t(`countries.${x.id as "AU"}`), top = data.concepts.map((k, i) => ({ k, v: x.shares[i] })).sort((a, b) => b.v - a.v).slice(0, 5); return (
       <li key={x.id} className="panel flex flex-col p-5 sm:p-6">
         <div className="flex items-center gap-3"><Flag country={x.id} className="size-9" /><div><h3 className="text-lg leading-tight font-semibold">{name}</h3><p className="text-sm text-muted">{t("insights.posts", { n: x.jobs })}</p></div></div>
-        <ol className="mt-6 space-y-4">{top.map(({ k, v }, i) => <li key={k} className="flex items-center gap-3"><span className="icon-tile size-9 shrink-0 text-chart-1"><Icon name={conceptIcons[k]} weight="fill" className="size-5" /></span><div className="min-w-0 flex-1"><p className="mb-1.5 flex items-baseline justify-between gap-3 text-sm"><span className="font-medium">{t(`concepts.${k as "mcp"}`)}</span><span className="font-mono tabular-nums">{v}%</span></p><Pill className="h-2" share={(v / max) * 100} delay={i * 0.04} /></div></li>)}</ol>
-        <Link href={`/insights/${x.id.toLowerCase()}`} className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-link">{t("insights.openCountry", { country: name })}</Link>
+        <ol className="mt-6 space-y-4">{top.map(({ k, v }, i) => <li key={k} className="flex items-center gap-3"><Icon name={conceptIcons[k]} className="size-6 shrink-0 text-foreground" /><div className="min-w-0 flex-1"><p className="mb-1.5 flex items-baseline justify-between gap-3 text-sm"><span className="font-medium">{t(`concepts.${k as "mcp"}`)}</span><span className="font-mono tabular-nums">{v}%</span></p><Pill className="h-2" track={false} share={(v / max) * 100} delay={i * 0.04} /></div></li>)}</ol>
+        <Link href={`/insights/${x.id.toLowerCase()}`} aria-label={`${name}: ${t("insights.openCountry")}`} className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-link">{t("insights.openCountry")}<ArrowRightIcon aria-hidden weight="bold" className="size-4" /></Link>
       </li>); })}</ul>
   );
 }

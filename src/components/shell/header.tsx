@@ -30,7 +30,7 @@ export const Mark = ({ className }: { className?: string }) => <img src="/icon.s
 
 function LocaleSelect({ className }: { className?: string }) {
   const t = useTranslations("nav"), locale = useLocale() as Locale, path = usePathname(), router = useRouter();
-  return <Select hideLabel label={t("language")} className={className} value={locale} onChange={(l) => { if (l !== locale) smooth(() => { router.replace(path, { locale: l as Locale, scroll: false }); return languageChanged(); }, "fade"); }} options={locales.map((l) => ({ id: l, label: localeNames[l] }))} lead={<TranslateIcon aria-hidden className="mr-2 size-4 shrink-0 text-muted" />} />;
+  return <Select bar hideLabel label={t("language")} className={className} value={locale} onChange={(l) => { if (l !== locale) smooth(() => { router.replace(path, { locale: l as Locale, scroll: false }); return languageChanged(); }, "fade"); }} options={locales.map((l) => ({ id: l, label: localeNames[l] }))} lead={<TranslateIcon aria-hidden className="mr-2 size-4 shrink-0" />} />;
 }
 
 /** What one group holds: a coloured icon, a name and one line on what is there. */
