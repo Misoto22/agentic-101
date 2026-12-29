@@ -4,7 +4,7 @@ import { CheckCircleIcon, SidebarSimpleIcon } from "@phosphor-icons/react/dist/s
 import { AnimatePresence, motion } from "motion/react";
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
-import type { LocalPart, Route } from "@/content";
+import type { LocalPart, Plan } from "@/content";
 import { Link, usePathname } from "@/i18n/navigation";
 import { partTone } from "@/components/art";
 import { Icon } from "@/components/icons";
@@ -26,12 +26,12 @@ function Sections({ items, id, onPick }: { items: { id: string; title: string }[
   );
 }
 /** With a route: only its lessons. Without one: every part, but only the open one is unfolded. */
-function Tree({ parts: every, routes, onPick, id }: { id: string; parts: LocalPart[]; routes: Route[]; onPick?: () => void }) {
-  const t = useTranslations("learn"), path = usePathname(), { done } = useProgress(), route = useRoute(routes), [folds, setFolds] = useState<Record<string, boolean>>({}), here = (slug: string) => path === `/learn/${slug}`,
+function Tree({ parts: every, plan, onPick, id }: { id: string; parts: LocalPart[]; plan: Plan; onPick?: () => void }) {
+  const t = useTranslations("learn"), path = usePathname(), { done } = useProgress(), route = useRoute(plan), [folds, setFolds] = useState<Record<string, boolean>>({}), here = (slug: string) => path === `/learn/${slug}`,
     parts = every.map((p, no) => ({ ...p, no, lessons: route ? p.lessons.filter((l) => here(l.slug) || route.lessons.some((x) => x.slug === l.slug)) : p.lessons })).filter((p) => p.lessons.length), all = parts.flatMap((p) => p.lessons), count = all.filter((l) => done.includes(l.slug)).length;
   return (
     <nav aria-label={t("contents")} className="space-y-4 text-sm">
-      <RouteSelect routes={routes} className="w-full" />
+      <RouteSelect plan={plan} />
       <ProgressBar aria-label={t("contents")} value={count} maxValue={all.length} size="sm" color="accent"><p className="mb-1.5 text-xs text-muted tabular-nums">{t("progress", { done: count, total: all.length })}</p><ProgressBar.Track><ProgressBar.Fill /></ProgressBar.Track></ProgressBar>
       {parts.map((p) => { const open = Boolean(route) || (folds[p.id] ?? p.lessons.some((l) => here(l.slug))), name = <><span className={cn("icon-tile size-6", partTone[p.no])}><Icon name={p.icon} weight="fill" className="size-4" /></span><span className="flex-1 text-left">{p.title}</span></>; return (
         <div key={p.id}>
@@ -57,16 +57,16 @@ function Tree({ parts: every, routes, onPick, id }: { id: string; parts: LocalPa
   );
 }
 /** The contents stay beside every lesson. The course page is itself the contents, so it gets the full width. */
-export function CourseFrame({ parts, routes, children }: { parts: LocalPart[]; routes: Route[]; children: React.ReactNode }) {
+export function CourseFrame({ parts, plan, children }: { parts: LocalPart[]; plan: Plan; children: React.ReactNode }) {
   if (usePathname() === "/learn") return <div className="mx-auto max-w-page px-4 sm:px-8">{children}</div>;
   return (
     <div className="mx-auto grid max-w-page px-4 sm:px-8 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-12">
-      <motion.aside layoutScroll className="quiet-scroll sticky top-header hidden h-[calc(100dvh-var(--header-height))] overflow-y-auto py-6 pr-2 lg:block"><Tree id="side" parts={parts} routes={routes} /></motion.aside>
+      <motion.aside layoutScroll className="quiet-scroll sticky top-header hidden h-[calc(100dvh-var(--header-height))] overflow-y-auto py-6 pr-2 lg:block"><Tree id="side" parts={parts} plan={plan} /></motion.aside>
       <div className="min-w-0">{children}</div>
     </div>
   );
 }
-export function CourseDrawer({ parts, routes }: { parts: LocalPart[]; routes: Route[] }) {
+export function CourseDrawer({ parts, plan }: { parts: LocalPart[]; plan: Plan }) {
   const t = useTranslations(), [open, setOpen] = useState(false), memo = useMemo(() => parts, [parts]);
   return (
     <Drawer isOpen={open} onOpenChange={setOpen}>
@@ -74,7 +74,7 @@ export function CourseDrawer({ parts, routes }: { parts: LocalPart[]; routes: Ro
       <Drawer.Backdrop><Drawer.Content placement="left"><Drawer.Dialog aria-label={t("learn.contents")}>
         <Drawer.CloseTrigger aria-label={t("nav.close")} />
         <Drawer.Header><Drawer.Heading>{t("learn.contents")}</Drawer.Heading></Drawer.Header>
-        <Drawer.Body><Tree id="drawer" routes={routes} parts={memo} onPick={() => setOpen(false)} /></Drawer.Body>
+        <Drawer.Body><Tree id="drawer" plan={plan} parts={memo} onPick={() => setOpen(false)} /></Drawer.Body>
       </Drawer.Dialog></Drawer.Content></Drawer.Backdrop>
     </Drawer>
   );

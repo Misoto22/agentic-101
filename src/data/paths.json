@@ -120,6 +120,182 @@
    }
   }
  },
+ "needs": {
+  "software": {
+   "posts": 685,
+   "top": [
+    {
+     "id": "rag",
+     "share": 50
+    },
+    {
+     "id": "tool-calling",
+     "share": 49
+    },
+    {
+     "id": "evals",
+     "share": 48
+    },
+    {
+     "id": "context",
+     "share": 44
+    },
+    {
+     "id": "orchestration",
+     "share": 39
+    },
+    {
+     "id": "observability",
+     "share": 37
+    }
+   ]
+  },
+  "data": {
+   "posts": 2588,
+   "top": [
+    {
+     "id": "rag",
+     "share": 35
+    },
+    {
+     "id": "evals",
+     "share": 30
+    },
+    {
+     "id": "observability",
+     "share": 26
+    },
+    {
+     "id": "fine-tuning",
+     "share": 26
+    },
+    {
+     "id": "prompting",
+     "share": 24
+    },
+    {
+     "id": "guardrails",
+     "share": 20
+    }
+   ]
+  },
+  "product": {
+   "posts": 482,
+   "top": [
+    {
+     "id": "evals",
+     "share": 34
+    },
+    {
+     "id": "rag",
+     "share": 21
+    },
+    {
+     "id": "observability",
+     "share": 17
+    },
+    {
+     "id": "prompting",
+     "share": 16
+    },
+    {
+     "id": "ai-coding",
+     "share": 14
+    },
+    {
+     "id": "tool-calling",
+     "share": 14
+    }
+   ]
+  },
+  "quality": {
+   "posts": 137,
+   "top": [
+    {
+     "id": "delivery",
+     "share": 34
+    },
+    {
+     "id": "evals",
+     "share": 34
+    },
+    {
+     "id": "observability",
+     "share": 26
+    },
+    {
+     "id": "ai-coding",
+     "share": 24
+    },
+    {
+     "id": "prompting",
+     "share": 20
+    },
+    {
+     "id": "rag",
+     "share": 18
+    }
+   ]
+  },
+  "platform": {
+   "posts": 200,
+   "top": [
+    {
+     "id": "observability",
+     "share": 80
+    },
+    {
+     "id": "delivery",
+     "share": 62
+    },
+    {
+     "id": "ai-coding",
+     "share": 30
+    },
+    {
+     "id": "cost-latency",
+     "share": 26
+    },
+    {
+     "id": "guardrails",
+     "share": 20
+    },
+    {
+     "id": "rag",
+     "share": 18
+    }
+   ]
+  },
+  "design": {
+   "posts": 29,
+   "top": [
+    {
+     "id": "ai-coding",
+     "share": 52
+    },
+    {
+     "id": "prompting",
+     "share": 17
+    },
+    {
+     "id": "tool-calling",
+     "share": 10
+    },
+    {
+     "id": "evals",
+     "share": 10
+    },
+    {
+     "id": "observability",
+     "share": 10
+    },
+    {
+     "id": "context",
+     "share": 7
+    }
+   ]
+  }
+ },
  "designEngineerTitles": {
   "AU": 11,
   "HK": 6

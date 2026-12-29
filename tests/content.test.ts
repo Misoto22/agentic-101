@@ -10,6 +10,7 @@ import { glidePath } from "../src/lib/camera.ts";
 import { glossary } from "../src/content/glossary.ts";
 import { markText } from "../src/lib/mark-terms.ts";
 import { type SearchItem, search } from "../src/lib/search.ts";
+import { compose, readChoice, writeChoice } from "../src/lib/route.ts";
 import { starts } from "../src/content/starts.ts";
 import { islands, outposts } from "../src/content/world.ts";
 import { toolMap } from "../src/content/tool-map.ts";
@@ -50,7 +51,7 @@ test("the map has one building for every lesson, and routes use real lessons", (
   assert.deepEqual(islands.map((i) => i.id), parts.map((p) => p.id));
   for (const i of islands) assert.deepEqual(i.spots.map((s) => s.slug), course.filter((l) => l.part === i.id).map((l) => l.slug), i.id);
   for (const m of [...slugs, ...[...islands, ...outposts].map((i) => i.model), "isle-small", "balloon", "cloud-a", "cloud-b"]) assert.ok(existsSync(`public/map/${m}.webp`) && json("map")[m], `${m}: no model`);
-  for (const s of starts) for (const l of s.lessons) assert.ok(slugs.includes(l), `${s.id}: ${l}`);
+  for (const s of starts) for (const l of [...s.lessons, ...s.basics, ...s.known]) assert.ok(slugs.includes(l), `${s.id}: ${l}`);
   for (const l of course) for (const n of l.needs ?? []) assert.ok(slugs.includes(n), `${l.slug}: ${n}`);
 });
 test("each period of the bug story moves at least one step", () => {
@@ -75,7 +76,7 @@ test("the map camera starts and ends exactly where it should", () => {
 });
 test("commands use pnpm, and a designer is not sent to retrieval first", () => {
   for (const s of slugs) assert.ok(!/(^|[^p])npm (run|test|i|install)|npx /.test(JSON.stringify(bodies[s])), s);
-  for (const p of paths) { assert.ok(p.learn.length >= 4 && p.learn.every((l) => slugs.includes(l)), p.id); }
+  for (const p of paths) assert.ok(p.learn.length >= 10 && [...p.learn, ...p.more].every((l) => slugs.includes(l)), p.id);
   assert.ok(!paths.find((p) => p.id === "design")!.learn.includes("rag"));
 });
 
@@ -89,4 +90,21 @@ test("glossary: every entry has a picture and an explanation, and hints point at
 test("search: names come before descriptions, and every word has to match", () => {
   const items: SearchItem[] = [{ kind: "lesson", id: "a", title: "2.1 Agent loop", text: "uses a token", href: "/a" }, { kind: "term", id: "t", title: "词元", also: "Token", text: "small piece", href: "/t" }];
   assert.deepEqual(search(items, "token").map((x) => x.id), ["t", "a"]); assert.deepEqual(search(items, "agent zebra"), []);
+});
+test("every direction covers what its posts ask for most, and an engineer can reach every lesson", () => {
+  const needs = json("paths").needs, basics = course.filter((l) => l.part === "basics").map((l) => l.slug);
+  for (const p of paths) {
+    const all = [...p.learn, ...p.more]; assert.equal(new Set(all).size, all.length, `${p.id}: a lesson is listed twice`);
+    assert.deepEqual(p.learn, slugs.filter((s) => p.learn.includes(s)), `${p.id}: not in course order`);
+    if (p.id === "software" || p.id === "data") assert.deepEqual([...all, ...basics].sort(), [...slugs].sort(), p.id);
+    for (const n of needs[p.id].top) assert.ok(course.some((l) => l.concept === n.id && all.includes(l.slug)), `${p.id}: nothing teaches ${n.id}`);
+  }
+});
+test("a route joins a background and a direction, and either may be left open", () => {
+  const plan = { now: starts, aims: paths, lessons: course.map((l) => ({ slug: l.slug, no: "", title: l.slug, minutes: l.minutes })) }, of = (now?: string, aim?: string) => compose(plan, { now, aim })?.lessons.map((l) => l.slug);
+  assert.equal(of(), undefined); assert.deepEqual(of("new"), starts[0].lessons);
+  const fresh = of("new", "software")!, coder = of("coder", "software")!;
+  assert.deepEqual(fresh.slice(0, 4), starts[0].basics); assert.deepEqual(fresh.slice(4), coder); assert.ok(!of("builder", "software")!.includes("model-vs-harness"));
+  assert.deepEqual(readChoice(plan, writeChoice({ now: "new", aim: "data" })), { now: "new", aim: "data" }); assert.deepEqual(readChoice(plan, "software"), { now: undefined, aim: "software" }); assert.deepEqual(readChoice(plan, "gone"), { now: undefined, aim: undefined });
+  assert.equal(new Set([...starts, ...paths].map((x) => x.id)).size, starts.length + paths.length);
 });

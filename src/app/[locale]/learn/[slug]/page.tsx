@@ -1,7 +1,7 @@
 import { FileMdIcon } from "@phosphor-icons/react/dist/ssr";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { getLesson, getParts, getRoutes, getReading, slugs } from "@/content";
+import { getLesson, getParts, getPlan, getReading, slugs } from "@/content";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { Flag, TechIcon } from "@/components/brand";
@@ -36,12 +36,12 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/learn/[s
 export default async function Page({ params }: PageProps<"/[locale]/learn/[slug]">) {
   const { locale: raw, slug } = await params, locale = raw as Locale; setRequestLocale(locale);
   const l = getLesson(slug, locale, true); if (!l) notFound();
-  const t = await getTranslations("learn"), tc = await getTranslations("countries"), routes = getRoutes(locale), body = l.body, read = getReading(locale, slug), md = `/${locale}/learn/${slug}.md`, side = hasArt(slug) ? quiet(slug) : l.n % 2 ? "left" as const : "right" as const;
+  const t = await getTranslations("learn"), tc = await getTranslations("countries"), plan = getPlan(locale), body = l.body, read = getReading(locale, slug), md = `/${locale}/learn/${slug}.md`, side = hasArt(slug) ? quiet(slug) : l.n % 2 ? "left" as const : "right" as const;
   const toc = body ? [...body.sections.map((s) => ({ id: s.id, title: s.title })), { id: "tools", title: t("tools") }, { id: "quiz", title: t("quiz") }, ...(read.length ? [{ id: "reading", title: t("reading") }] : []), { id: "sources", title: t("sources") }] : [];
   return (
     <article className="w-full min-w-0 py-4 lg:py-6">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <Breadcrumbs parts={[{ href: "/learn", label: t("title") }, { href: `/learn#${l.meta.part}`, label: l.part.title }]} /><CourseDrawer parts={getParts(locale)} routes={routes} />
+          <Breadcrumbs parts={[{ href: "/learn", label: t("title") }, { href: `/learn#${l.meta.part}`, label: l.part.title }]} /><CourseDrawer parts={getParts(locale)} plan={plan} />
         </div>
         <header><ArtHero art={slug} side={side} icon={l.meta.icon} plate={l.partIndex} className="flex flex-col-reverse md:flex-col md:justify-center">
           <div className={cn("p-6 sm:p-9 lg:p-11", side === "top" ? "text-center md:pb-1" : cn("md:w-[46%] md:content-center", hasArt(slug) ? "md:min-h-96" : "md:min-h-72", side === "right" && "md:ml-auto"))}>
@@ -68,7 +68,7 @@ export default async function Page({ params }: PageProps<"/[locale]/learn/[slug]
           </>
         ) : <p className="panel mt-10 p-6 text-muted">{t("writing")}</p>}
         <div className="mt-14 flex justify-center"><DoneButton slug={slug} /></div>
-        <NextLinks routes={routes} slug={slug} prev={l.prev} next={l.next} />
+        <NextLinks plan={plan} slug={slug} prev={l.prev} next={l.next} />
     </article>
   );
 }

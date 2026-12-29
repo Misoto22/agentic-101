@@ -4,7 +4,7 @@ import { buttonVariants } from "@heroui/styles";
 import { animate, motion, useMotionTemplate, useMotionValue, useReducedMotion, useTransform } from "motion/react";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { LocalPart, Route } from "@/content";
+import type { LocalPart, Plan } from "@/content";
 import { islands, outposts, worldSize } from "@/content/world";
 import sizes from "@/data/map.json";
 import { Link } from "@/i18n/navigation";
@@ -12,8 +12,9 @@ import { partTone } from "@/components/art";
 import { Icon, type IconName } from "@/components/icons";
 import { Steady } from "@/components/player";
 import { useProgress } from "@/components/lesson/progress";
-import { setRoute, useRoute } from "@/components/lesson/route";
+import { type Route, saveChoice, useChoice, useRoute } from "@/components/lesson/route";
 import { glidePath } from "@/lib/camera";
+import { type Choice, compose, readChoice } from "@/lib/route";
 import { cn } from "@/lib/utils";
 
 const size = sizes as unknown as Record<string, [number, number]>, ratio = (id: string) => (size[id] ? size[id][1] / size[id][0] : 0.8);
@@ -22,10 +23,10 @@ const ease = [0.45, 0, 0.15, 1] as const;
 const Model = ({ id, className }: { id: string; className?: string }) => <img src={`/map/${id}.webp`} alt="" width={size[id]?.[0]} height={size[id]?.[1]} draggable={false} className={cn("pointer-events-none block h-auto w-full select-none", className)} />;
 
 /** The course as a small game world: fly between islands, each building is a lesson, and finished ones get a flag. */
-export function CourseMap({ parts, routes, children }: { parts: LocalPart[]; routes: Route[]; children: React.ReactNode }) {
+export function CourseMap({ parts, plan, children }: { parts: LocalPart[]; plan: Plan; children: React.ReactNode }) {
   const t = useTranslations("map"), nav = useTranslations("nav"), tl = useTranslations("learn"), tr = useTranslations("route"), still = useReducedMotion() ?? false, { done } = useProgress();
   const view = useRef<HTMLDivElement>(null), [box, setBox] = useState({ w: 0, h: 0 }), tall = box.w > 0 && box.w < 720, [W, H] = tall ? worldSize.tall : worldSize.wide;
-  const start = useRoute(routes), who = start?.id, starts = routes.filter((r) => !r.role), roles = routes.filter((r) => r.role), [picked, setPicked] = useState<string | null>(null), [near, setNear] = useState(false), [over, setOver] = useState<string | null>(null);
+  const start = useRoute(plan), choice = useChoice(plan), [picked, setPicked] = useState<string | null>(null), [near, setNear] = useState(false), [over, setOver] = useState<string | null>(null);
   const lessons = useMemo(() => new Map(parts.flatMap((p, part) => p.lessons.map((l) => [l.slug, { ...l, part }] as const))), [parts]);
   const route = useMemo(() => (start ? start.lessons.map((l) => l.slug) : [...lessons.keys()]), [start, lessons]);
   const next = route.find((s) => !done.includes(s)) ?? route[0], at = picked ?? next, here = lessons.get(at)!, step = route.indexOf(at);
@@ -52,11 +53,11 @@ export function CourseMap({ parts, routes, children }: { parts: LocalPart[]; rou
   const farX = useTransform(cx, (v) => (W / 2 - v) * 0.12), farY = useTransform(cy, (v) => (H / 2 - v) * 0.12);
   useEffect(() => { const el = view.current!, ro = new ResizeObserver(() => setBox({ w: el.clientWidth, h: el.clientHeight })); ro.observe(el); return () => ro.disconnect(); }, []);
   useEffect(() => { if (box.w) fly(W / 2, H / 2, fit, true); }, [box, W, H, fit, fly]);
-  useEffect(() => { const id = new URLSearchParams(location.search).get("start"); if (routes.some((r) => r.id === id)) setRoute(id); }, [routes]);
+  useEffect(() => { const c = readChoice(plan, new URLSearchParams(location.search).get("start")); if (c.now || c.aim) saveChoice(c); }, [plan]);
 
   // On a phone the whole journey runs down the page, so the page scrolls instead of the camera.
   const pick = (slug: string) => { const s = spots.get(slug)!; setPicked(slug); if (tall) { const y = view.current!.getBoundingClientRect().top + s.Y * fit; if (y < innerHeight * 0.25 || y > innerHeight * 0.68) scrollBy({ top: y - innerHeight * 0.45, behavior: still ? "instant" : "smooth" }); return; } fly(s.X, s.Y - s.W * 0.3 + 40, Math.max(close, aim.current.z)); };
-  const choose = (id: string) => { setRoute(id === who ? null : id); setPicked(null); fly(W / 2, H / 2, fit); };
+  const choose = (part: Choice) => { choice.set(part); setPicked(null); fly(W / 2, H / 2, fit); };
   // Drag to move, pinch or ctrl + wheel to zoom. A plain wheel still scrolls the page.
   const hands = useRef(new Map<number, { x: number; y: number }>()), moved = useRef(0), gap = useRef(0);
   const spread = () => { const [a, b] = [...hands.current.values()]; return b ? Math.hypot(a.x - b.x, a.y - b.y) : 0; };
@@ -110,14 +111,33 @@ export function CourseMap({ parts, routes, children }: { parts: LocalPart[]; rou
           </div>
         </div>
       </div>
-      <div className="mt-14" id="start"><h2 className="text-2xl sm:text-3xl">{t("whoTitle")}</h2>
-        <div role="group" aria-label={t("whoTitle")} className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{starts.map((s) => <button key={s.id} type="button" aria-pressed={who === s.id} onClick={() => choose(s.id)} className={cn("flex cursor-pointer flex-col items-start gap-3 rounded-panel border p-5 text-left transition-colors", who === s.id ? "border-accent bg-accent/8" : "border-border hover:border-foreground/40")}><Icon name={s.icon} className={cn("size-8", who === s.id ? "text-accent" : "text-muted")} /><span><span className="block leading-snug font-semibold">{s.who}</span><span className="mt-1 block text-sm text-muted">{s.know}</span></span></button>)}</div>
-        <div className="mt-6 flex flex-wrap items-center gap-2"><p className="mr-2 text-muted">{tr("roles")}</p>{roles.map((r) => <button key={r.id} type="button" aria-pressed={who === r.id} onClick={() => choose(r.id)} className={cn("flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors", who === r.id ? "border-accent bg-accent/8 text-link" : "border-border hover:border-foreground/40")}><Icon name={r.icon} className="size-4.5" />{r.short}</button>)}</div>
-        <div aria-live="polite">{start ? <motion.div key={start.id} initial={still ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mt-8 grid gap-x-12 gap-y-6 lg:grid-cols-[1fr_1.6fr]">
-          <div><p className="text-lg">{start.advice}</p><Link href={`/learn/${start.lessons[0].slug}`} className={cn(buttonVariants({ variant: "primary", size: "lg" }), "mt-5")}>{t("begin", { title: start.lessons[0].title })}</Link></div>
-          <ol className="grid gap-x-8 sm:grid-cols-2">{start.lessons.map((l, i) => <li key={l.slug}><Link href={`/learn/${l.slug}`} className="flex items-baseline gap-3 border-t border-border py-2.5 hover:text-link"><span className="w-5 text-sm text-muted tabular-nums">{i + 1}</span><span className="flex-1 font-medium">{l.title}</span>{done.includes(l.slug) ? <Icon name="check" weight="fill" className="size-4.5 self-center text-tool" /> : <span className="text-sm text-muted">{tl("minutes", { n: l.minutes })}</span>}</Link></li>)}</ol>
-        </motion.div> : null}</div>
+      <div className="mt-14" id="start">
+        <h2 className="text-2xl sm:text-3xl">{t("whoTitle")}</h2>
+        <div role="group" aria-label={t("whoTitle")} className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{plan.now.map((s) => { const on = choice.now === s.id; return <button key={s.id} type="button" aria-pressed={on} onClick={() => choose({ now: on ? undefined : s.id })} className={cn(card, "flex-col items-start gap-3 p-5", on ? cardOn : cardOff)}><Icon name={s.icon} className={cn("size-8", on ? "text-accent" : "text-muted")} /><span><span className="block leading-snug font-semibold">{s.who}</span><span className="mt-1 block text-sm text-muted">{s.know}</span></span></button>; })}</div>
+        <h2 className="mt-12 text-2xl sm:text-3xl">{tr("aimTitle")}</h2>
+        <div role="group" aria-label={tr("aimTitle")} className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{plan.aims.map((r) => { const on = choice.aim === r.id; return <button key={r.id} type="button" aria-pressed={on} onClick={() => choose({ aim: on ? undefined : r.id })} className={cn(card, "items-center gap-4 px-5 py-4", on ? cardOn : cardOff)}><Icon name={r.icon} className={cn("size-7 shrink-0", on ? "text-accent" : "text-muted")} /><span className="min-w-0 flex-1 leading-snug font-semibold">{r.short}</span><span className="shrink-0 text-sm text-muted tabular-nums">{tr("count", { n: compose(plan, { now: choice.now, aim: r.id })!.lessons.length })}</span></button>; })}</div>
+        <div aria-live="polite">{start ? <motion.div key={start.id} initial={still ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}><RoutePlan route={start} done={done} /></motion.div> : null}</div>
       </div>
     </section>
+  );
+}
+
+const card = "flex cursor-pointer rounded-panel border text-left transition-colors", cardOn = "border-accent bg-accent/8 ring-1 ring-accent", cardOff = "border-border hover:border-foreground/40";
+/** The reader's own list: why these lessons, in which order, and what can wait. */
+function RoutePlan({ route, done }: { route: Route; done: string[] }) {
+  const t = useTranslations("map"), tl = useTranslations("learn"), tr = useTranslations("route"), first = route.lessons.find((l) => !done.includes(l.slug)) ?? route.lessons[0], hours = Math.max(1, Math.round(route.lessons.reduce((n, l) => n + l.minutes, 0) / 60));
+  return (
+    <div className="mt-10 grid gap-x-12 gap-y-6 lg:grid-cols-[1fr_1.6fr]">
+      <div>
+        <p className="text-sm font-medium text-muted tabular-nums">{tr("total", { n: route.lessons.length, h: hours })}</p>
+        <p className="mt-2 text-lg">{route.aim ? route.aim.focus : route.now!.advice}</p>
+        {route.aim?.code && route.now && !route.now.codes ? <p className="mt-4 rounded-2xl bg-surface-secondary p-4 text-sm">{tr("noCode")}</p> : null}
+        <Link href={`/learn/${first.slug}`} className={cn(buttonVariants({ variant: "primary", size: "lg" }), "mt-5 h-auto min-h-11 max-w-full py-2 text-left whitespace-normal")}>{t("begin", { title: first.title })}</Link>
+      </div>
+      <div>
+        <ol className="grid gap-x-8 sm:grid-cols-2">{route.lessons.map((l, i) => <li key={l.slug}><Link href={`/learn/${l.slug}`} className="flex items-baseline gap-3 border-t border-border py-2.5 hover:text-link"><span className="w-5 text-sm text-muted tabular-nums">{i + 1}</span><span className="flex-1 font-medium">{l.title}</span>{done.includes(l.slug) ? <Icon name="check" weight="fill" className="size-4.5 self-center text-tool" /> : <span className="text-sm text-muted">{tl("minutes", { n: l.minutes })}</span>}</Link></li>)}</ol>
+        {route.more.length ? <p className="mt-6 flex flex-wrap gap-x-4 gap-y-1.5 border-t border-border pt-4 text-sm text-muted"><span className="font-medium text-foreground">{tr("more")}</span>{route.more.map((l) => <Link key={l.slug} href={`/learn/${l.slug}`} className="hover:text-link">{l.title}</Link>)}</p> : null}
+      </div>
+    </div>
   );
 }

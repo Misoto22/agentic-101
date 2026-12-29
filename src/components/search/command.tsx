@@ -3,7 +3,7 @@ import { MagnifyingGlassIcon } from "@phosphor-icons/react/dist/ssr";
 import { useLocale, useTranslations } from "next-intl";
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "@/i18n/navigation";
-import type { Route } from "@/content";
+import type { Plan } from "@/content";
 import { type SearchItem, search } from "@/lib/search";
 import { Icon, type IconName } from "@/components/icons";
 import { Inline } from "@/components/lesson/inline";
@@ -15,10 +15,10 @@ const store = new Map<string, Promise<SearchItem[]>>();
 const load = (locale: string) => { let p = store.get(locale); if (!p) { p = fetch(`/api/search/${locale}`).then((r) => { if (!r.ok) throw new Error(`search ${r.status}`); return r.json(); }); p.catch(() => store.delete(locale)); store.set(locale, p); } return p; };
 
 /** Search over the whole site, opened with Command K, Control K or "/". A glossary word explains itself on the spot. */
-export function CommandSearch({ className, routes }: { className?: string; routes: Route[] }) {
+export function CommandSearch({ className, plan }: { className?: string; plan: Plan }) {
   const t = useTranslations("search"), locale = useLocale(), router = useRouter(), box = useRef<HTMLDialogElement>(null), list = useRef<HTMLUListElement>(null);
   const [open, setOpen] = useState(false), [items, setItems] = useState<SearchItem[] | null>(null), [failed, setFailed] = useState(false), [query, setQuery] = useState(""), [at, setAt] = useState(0), [mac, setMac] = useState(true), q = useDeferredValue(query.trim());
-  const actions = useActions(routes, items);
+  const actions = useActions(plan, items);
   const found = useMemo(() => {
     if (!items) return []; if (q) return [...search([...items, ...actions.fixed], q), ...actions.ask(q)];
     return [...actions.fixed.filter((x) => x.id !== "language" && !x.id.startsWith("route-") && !x.id.startsWith("lang-")), ...items.filter((x) => x.kind === "page"), ...items.filter((x) => x.kind === "term" && ["harness", "agent", "token", "orchestrator"].includes(x.id))];

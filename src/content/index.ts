@@ -42,16 +42,13 @@ export function getLesson(slug: string, locale: Locale, hints = false) {
 export const getReading = (locale: Locale, slug?: string) => localize(slug ? reading.filter((r) => r.lessons.includes(slug)) : reading, locale);
 export type Reading = ReturnType<typeof getReading>[number];
 
-/** Where each kind of reader should begin, with lesson titles filled in. */
-export const getStarts = (locale: Locale) => localize(starts, locale).map((s) => ({ ...s, lessons: s.lessons.map((slug) => { const l = localize(course.find((x) => x.slug === slug)!, locale); return { slug, no: no(slug), title: l.title, minutes: l.minutes }; }) }));
-export type Start = ReturnType<typeof getStarts>[number];
-/** Routes through the course: by what a reader knows already, or by the role they are aiming for. A role starts with two lessons everyone needs. */
-const core = ["model-vs-harness", "agent-loop"];
-export const getRoutes = (locale: Locale) => [
-  ...getStarts(locale).map((s) => ({ ...s, role: false })),
-  ...localize(paths, locale).map((p) => ({ id: p.id as string, icon: p.icon, who: p.to, short: p.to, know: p.from, advice: p.keep, role: true, lessons: [...new Set([...core, ...p.learn])].map((slug) => { const l = localize(course.find((x) => x.slug === slug)!, locale); return { slug, no: no(slug), title: l.title, minutes: l.minutes }; }) })),
-];
-export type Route = ReturnType<typeof getRoutes>[number];
+/** Everything a page needs to build a reader's route: what they know, what they aim for, and every lesson in course order. */
+export const getPlan = (locale: Locale) => ({
+  now: localize(starts, locale),
+  aims: localize(paths, locale).map((p) => ({ id: p.id as string, icon: p.icon, short: p.to, from: p.from, focus: p.focus, code: p.code, learn: p.learn, more: p.more })),
+  lessons: localize(course, locale).map((l) => ({ slug: l.slug, no: no(l.slug), title: l.title, minutes: l.minutes })),
+});
+export type Plan = ReturnType<typeof getPlan>;
 const idOf = (en: string) => en.replace(/\(.*?\)/g, "").split(":")[0].trim().toLowerCase().replace(/[^a-z0-9]+/g, "-");
 /** Every glossary entry, under the part of the course that explains it. `also` is the English word next to a Chinese one; `was` is its everyday origin. */
 export function getGlossary(locale: Locale) {

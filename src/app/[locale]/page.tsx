@@ -1,5 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { getParts, getRoutes, getRun } from "@/content";
+import { getParts, getPlan, getRun } from "@/content";
 import type { Locale } from "@/i18n/routing";
 import { AgentRun } from "@/components/home/agent-run";
 import { Icon, type IconName } from "@/components/icons";
@@ -14,7 +14,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
   const t = await getTranslations("home"), tm = await getTranslations("map");
   return (
     <div className="mx-auto max-w-page px-4 sm:px-8">
-      <CourseMap parts={getParts(locale)} routes={getRoutes(locale)}>
+      <CourseMap parts={getParts(locale)} plan={getPlan(locale)}>
         <div className="pt-6 text-center lg:pt-9"><h1 className="mx-auto max-w-4xl text-4xl leading-[1.15] sm:text-5xl lg:text-6xl">{t.rich("headline", { brain: () => <Sticker icon="brain" tone="var(--model)" />, road: () => <Sticker icon="compass" tone="var(--harness)" tilt="8deg" />, soft: (c) => <span className="inline-block text-muted">{c}</span>, br: () => " " })}</h1><p className="mx-auto mt-4 max-w-measure text-lg text-muted">{tm("text")}</p></div>
       </CourseMap>
       <section className="pt-24" aria-labelledby="run"><h2 id="run" className="mb-8 text-3xl sm:text-4xl">{t("runTitle")}</h2><AgentRun steps={getRun(locale)} /></section>
