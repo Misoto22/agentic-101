@@ -12,8 +12,8 @@ import { Select } from "@/components/select";
 import { CommandSearch } from "@/components/search/command";
 import { ThemeToggle } from "@/components/theme";
 import { AnimatePresence, motion } from "motion/react";
-import { snap } from "@/components/motion";
 import { languageChanged, smooth } from "@/lib/transition";
+import { Glide } from "@/components/glide";
 import { cn } from "@/lib/utils";
 
 /** Three groups. Every page of the site sits in exactly one of them. */
@@ -75,7 +75,7 @@ export function Header({ parts, plan }: { parts: NavPart[]; plan: Plan }) {
       <div className="relative mx-auto flex h-bar max-w-[calc(var(--container-page)-4rem)] items-center gap-2 md:rounded-full md:bg-surface-secondary/80 md:pr-3 md:pl-5 md:inset-ring md:inset-ring-border md:backdrop-blur-lg">
         <Link href="/" className="flex items-center gap-2.5 font-semibold whitespace-nowrap"><Mark /><span>{t("site.name")}</span></Link>
         <nav ref={bar} aria-label={t("nav.main")} className="mx-auto hidden lg:block" onPointerLeave={(e) => { if (e.pointerType === "mouse") later(null, 180); }} onKeyDown={(e) => { if (e.key === "Escape" && menu) { bar.current?.querySelector<HTMLElement>(`[data-group="${menu}"]`)?.focus(); close(); } }} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) close(); }}>
-          <ul className="isolate flex items-center gap-1">{groups.map((g) => <li key={g.id}><button type="button" data-group={g.id} aria-expanded={menu === g.id} aria-controls="nav-panel" onPointerEnter={(e) => { if (e.pointerType === "mouse") later(g.id, menu ? 0 : 90); }} onClick={() => { clearTimeout(timer.current); setMenu(g.id); }} className={cn("relative flex cursor-pointer items-center gap-1.5 rounded-full px-4 py-1.5 text-sm whitespace-nowrap text-muted transition-colors hover:text-foreground", (active(g) || menu === g.id) && "font-medium text-foreground")}>{active(g) ? <motion.span layoutId="nav" transition={snap} className="absolute inset-0 -z-10 rounded-full bg-surface-tertiary" /> : null}{t(`nav.groups.${g.id}`)}<Icon name="right" weight="bold" className={cn("size-3 rotate-90 transition-transform duration-200", menu === g.id && "-rotate-90")} /></button></li>)}</ul>
+          <ul className="relative isolate flex items-center gap-1">{groups.map((g) => <li key={g.id}><button type="button" data-group={g.id} data-on={active(g) || undefined} aria-expanded={menu === g.id} aria-controls="nav-panel" onPointerEnter={(e) => { if (e.pointerType === "mouse") later(g.id, menu ? 0 : 90); }} onClick={() => { clearTimeout(timer.current); setMenu(g.id); }} className={cn("relative flex cursor-pointer items-center gap-1.5 rounded-full px-4 py-1.5 text-sm whitespace-nowrap text-muted transition-colors hover:text-foreground", (active(g) || menu === g.id) && "font-medium text-foreground")}>{t(`nav.groups.${g.id}`)}<Icon name="right" weight="bold" className={cn("size-3 rotate-90 transition-transform duration-200", menu === g.id && "-rotate-90")} /></button></li>)}<Glide on={groups.find(active)?.id} className="-z-10 rounded-full bg-surface-tertiary" /></ul>
           <AnimatePresence>{shown ? (
             <motion.div id="nav-panel" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.16 }} className="absolute top-full left-1/2 -translate-x-1/2 pt-1" onPointerEnter={() => clearTimeout(timer.current)}>
               <div className={cn("rounded-3xl border border-border bg-background p-3 shadow-(--menu-shadow)", shown.id === "learn" ? "w-[46rem]" : "w-[25rem]")}><Entries group={shown} parts={parts} onPick={close} />{shown.id === "learn" ? <CourseLinks onPick={close} /> : null}</div>

@@ -18,7 +18,7 @@ export default async function Page({ params }: PageProps<"/[locale]/history">) {
   const t = await getTranslations("history"), items = getHistory(locale), eras = getEras(locale);
   return (
     <div className="mx-auto max-w-page px-4 py-4 sm:px-8 lg:py-6">
-      <Banner side="top" art={pick("page-history", "model-vs-harness")} title={t("title")} text={t("lead")} />
+      <Banner side="left" art={pick("page-history", "model-vs-harness")} title={t("title")} text={t("lead")} />
       <section className="mt-16" aria-labelledby="paper"><Attention data={getAttention(locale)} /></section>
       <section className="mt-20" aria-label={t("title")}><Timeline items={items} eras={eras} /></section>
       <section className="mt-20" aria-labelledby="who"><h2 id="who" className="text-3xl sm:text-4xl">{t("whoTitle")}</h2>

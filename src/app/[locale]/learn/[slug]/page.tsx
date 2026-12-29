@@ -44,8 +44,8 @@ export default async function Page({ params }: PageProps<"/[locale]/learn/[slug]
           <Breadcrumbs parts={[{ href: "/learn", label: t("title") }, { href: `/learn#${l.meta.part}`, label: l.part.title }]} /><CourseDrawer parts={getParts(locale)} plan={plan} />
         </div>
         <header><ArtHero art={slug} side={side} icon={l.meta.icon} plate={l.partIndex} className="flex flex-col-reverse md:flex-col md:justify-center">
-          <div className={cn("p-6 sm:p-9 lg:p-11", side === "top" ? "text-center md:pb-1" : cn("md:w-[46%] md:content-center", hasArt(slug) ? "md:min-h-96" : "md:min-h-72", side === "right" && "md:ml-auto"))}>
-            <p aria-hidden className="text-2xl font-semibold tabular-nums opacity-55">{l.no}</p><h1 className="mt-1 text-4xl sm:text-5xl"><Phrases text={l.meta.title} /></h1><p className="mt-4 text-xl text-balance">{l.meta.question}</p><p className={cn("mt-6 flex items-center gap-2 text-sm font-medium opacity-75", side === "top" && "justify-center")}><Icon name="timer" weight="bold" className="size-4.5" />{t("minutes", { n: l.meta.minutes })}</p></div>
+          <div className={cn("p-6 sm:p-9 md:min-h-72 md:w-[46%] md:content-center", side === "right" && "md:ml-auto")}>
+            <p aria-hidden className="text-2xl font-semibold tabular-nums opacity-55">{l.no}</p><h1 className="mt-1 text-3xl sm:text-4xl"><Phrases text={l.meta.title} /></h1><p className="mt-3 text-lg text-balance">{l.meta.question}</p><p className="mt-4 flex items-center gap-2 text-sm font-medium opacity-75"><Icon name="timer" weight="bold" className="size-4.5" />{t("minutes", { n: l.meta.minutes })}</p></div>
         </ArtHero></header>
         {body ? (
           <>

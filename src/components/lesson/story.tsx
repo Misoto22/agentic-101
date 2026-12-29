@@ -26,21 +26,27 @@ const front = [[396, 440], [412, 404], [452, 424], [520, 448], [582, 484], [584,
 const frontClip = `polygon(${front.map(([x, y]) => `${left(x)} ${top(y)}`).join(", ")})`;
 /** The brass pipe on the back wall. A message runs along it whenever work moves from one room to the next. */
 const pipes = { "hall-kitchen": "M326 52 L336 86 L548 192", "kitchen-store": "M548 192 L735 288 L826 334" };
+/** What the cook has made waits on the counter, in front of them. */
+const counterAt: [number, number] = [488, 446];
 const people = { waiter: 15, cook: 11, guest: 10 };
 const pop = { initial: { opacity: 0, scale: 0.8 }, animate: { opacity: 1, scale: 1 }, exit: { opacity: 0, scale: 0.8 } };
 const Pic = ({ id }: { id: string }) => <img src={`/map/${id}.webp`} alt="" width={size[id]?.[0]} height={size[id]?.[1]} draggable={false} className="block h-auto w-full" />;
 const Say = ({ children }: { children: React.ReactNode }) => <motion.span {...pop} transition={{ delay: 0.5 }} className="absolute bottom-full left-1/2 z-20 mb-1 w-max max-w-40 origin-bottom -translate-x-1/2 rounded-2xl bg-background px-3 py-1.5 text-center text-xs leading-snug font-medium text-foreground shadow-(--sticker-shadow)">{children}</motion.span>;
 
+/** Seconds for a walk of so many picture pixels, so a short step is not in slow motion. */
+const pace = (far: number) => Math.min(1.3, Math.max(0.45, far / 230));
+/** Where things are held, in the drawing itself: on the waiter's tray, and in front of the cook. */
+const hands = { waiter: { left: "1%", bottom: "68%", width: "40%" }, cook: { left: "-6%", bottom: "14%", width: "62%" } };
 /** Someone who walks: hops while moving, faces the way they go, and holds what they carry. */
 function Walker({ who, at, step, still }: { who: "waiter" | "cook"; at: StoryPlace; step: Step; still: boolean }) {
   const last = useRef(at), [from, setFrom] = useState(at), [face, setFace] = useState<number>(spots[at].look), { at: [x, y], look, behind } = spots[at], carry = step.carry?.by === who ? step.carry.model : null;
-  useEffect(() => { if (at === last.current) return; const old = last.current; last.current = at; setFrom(old); setFace(x > spots[old].at[0] ? 1 : -1); const id = setTimeout(() => setFace(look), 1700); return () => clearTimeout(id); }, [at, x, look]);
-  const crossing = from !== at && !!spots[from].behind !== !!behind, path = crossing ? [spots[from].at, arch, [x, y]] : [[x, y]], z = behind ? 5 : 15;
+  useEffect(() => { if (at === last.current) return; const old = last.current; last.current = at; setFrom(old); setFace(x > spots[old].at[0] ? 1 : -1); const id = setTimeout(() => setFace(look), pace(Math.hypot(x - spots[old].at[0], y - spots[old].at[1])) * 1000); return () => clearTimeout(id); }, [at, x, y, look]);
+  const crossing = from !== at && !!spots[from].behind !== !!behind, path = crossing ? [spots[from].at, arch, [x, y]] : [[x, y]], z = behind ? 5 : 15,
+    legs = crossing ? [spots[from].at, ...path.slice(1)] : [spots[from].at, [x, y]], lengths = legs.slice(1).map((q, i) => Math.hypot(q[0] - legs[i][0], q[1] - legs[i][1])), far = lengths.reduce((a, b) => a + b, 0), secs = pace(far), times = crossing ? [0, lengths[0] / far, 1] : undefined, hops = Math.max(1, Math.round(secs / 0.4));
   return (
-    <motion.div className="absolute" initial={false} animate={{ left: path.map((q) => left(q[0])), top: path.map((q) => top(q[1])), zIndex: crossing ? [spots[from].behind ? 5 : 15, z, z] : z }} transition={still ? { duration: 0 } : { duration: 1.7, ease: "easeInOut", zIndex: { duration: 1.7, times: [0, 0.5, 1], ease: (n: number) => (n < 1 ? 0 : 1) } }} style={{ x: "-50%", y: "-100%", width: `${people[who]}%` }}>
-      <AnimatePresence>{carry ? null : step.say?.by === who ? <Say key={step.say.text}>{step.say.text}</Say> : null}</AnimatePresence>
-      <AnimatePresence mode="popLayout">{carry ? <motion.span key={carry} {...pop} transition={{ delay: 0.2 }} className="absolute bottom-[92%] left-1/2 z-10 -ml-[30%] block w-[60%]"><Pic id={carry} /></motion.span> : null}</AnimatePresence>
-      <motion.span key={at} className="block origin-bottom" animate={still ? {} : { y: [0, -5, 0, -5, 0, -5, 0, -5, 0], rotate: [0, -3, 0, 3, 0, -3, 0, 3, 0] }} transition={{ duration: 1.7 }}><span className="block transition-transform duration-300" style={{ transform: `scaleX(${-face})` }}><Pic id={who} /></span></motion.span>
+    <motion.div className="absolute" initial={false} animate={{ left: path.map((q) => left(q[0])), top: path.map((q) => top(q[1])), zIndex: crossing ? [spots[from].behind ? 5 : 15, z, z] : z }} transition={still ? { duration: 0 } : { duration: secs, times, ease: "easeInOut", zIndex: { duration: secs, times: [0, 0.5, 1], ease: (n: number) => (n < 1 ? 0 : 1) } }} style={{ x: "-50%", y: "-100%", width: `${people[who]}%` }}>
+      <AnimatePresence>{step.say?.by === who ? <Say key={step.say.text}>{step.say.text}</Say> : null}</AnimatePresence>
+      <motion.span key={at} className="block origin-bottom" animate={still ? {} : { y: [0, ...Array.from({ length: hops }, () => [-5, 0]).flat()], rotate: [0, ...Array.from({ length: hops }, (_, i) => [i % 2 ? 3 : -3, 0]).flat()] }} transition={{ duration: secs }}><span className="relative block transition-transform duration-300" style={{ transform: `scaleX(${-face})` }}><Pic id={who} /><AnimatePresence>{carry && !behind ? <motion.span key={carry} {...pop} transition={{ delay: 0.2 }} className="absolute block" style={hands[who]}><Pic id={carry} /></motion.span> : null}</AnimatePresence></span></motion.span>
     </motion.div>
   );
 }
@@ -55,17 +61,18 @@ export function Story({ data }: { data: Data }) {
     <figure ref={ref} className="panel my-6 overflow-hidden">
       <figcaption className="px-5 pt-5 sm:px-6"><Caption p={p} steps={data.steps.map((x) => ({ title: x.title, text: <Inline text={x.text} /> }))} className="pb-5" /></figcaption>
       <div className="relative overflow-hidden bg-(image:--sky)" role="img" aria-label={t("alt")}>
-        <motion.div className="relative w-full py-[2.5%] max-sm:w-[200%]" animate={{ x: narrow ? `${rooms[s.room].camera * 100}%` : "0%" }} transition={{ duration: p.still ? 0 : 1.4, ease: [0.45, 0, 0.3, 1] }}>
+        <motion.div className="relative w-full py-[2.5%] max-sm:w-[200%]" animate={{ x: narrow ? `${rooms[s.room].camera * 100}%` : "0%" }} transition={{ duration: p.still ? 0 : 1, ease: [0.45, 0, 0.3, 1] }}>
           <div className="relative mx-auto w-[74%]" style={{ aspectRatio: `${W} / ${H}` }}>
             <Pic id="restaurant" />
             <svg viewBox={`0 0 ${W} ${H}`} aria-hidden className="absolute inset-0 z-[1] size-full overflow-visible">
               <defs><radialGradient id="room-light"><stop offset="0" stopColor="var(--room-light)" stopOpacity="0.5" /><stop offset="1" stopColor="var(--room-light)" stopOpacity="0" /></radialGradient></defs>
-              <motion.ellipse fill="url(#room-light)" initial={false} animate={{ cx: rooms[s.room].light[0], cy: rooms[s.room].light[1], rx: rooms[s.room].light[2], ry: rooms[s.room].light[3] }} transition={{ duration: p.still ? 0 : 1.2 }} />
-              {pipe && !p.still ? <motion.path key={p.step} d={pipe} fill="none" stroke="var(--room-light)" strokeWidth="9" strokeLinecap="round" pathLength={1} strokeDasharray="0.12 1.2" initial={{ strokeDashoffset: pipes[ahead] ? 0.12 : -1 }} animate={{ strokeDashoffset: pipes[ahead] ? -1 : 0.12 }} transition={{ duration: 1.3, repeat: 2, repeatDelay: 0.3, ease: "easeInOut" }} /> : null}
+              <motion.ellipse fill="url(#room-light)" initial={false} animate={{ cx: rooms[s.room].light[0], cy: rooms[s.room].light[1], rx: rooms[s.room].light[2], ry: rooms[s.room].light[3] }} transition={{ duration: p.still ? 0 : 0.8 }} />
+              {pipe && !p.still ? <motion.path key={p.step} d={pipe} fill="none" stroke="var(--room-light)" strokeWidth="9" strokeLinecap="round" pathLength={1} strokeDasharray="0.12 1.2" initial={{ strokeDashoffset: pipes[ahead] ? 0.12 : -1 }} animate={{ strokeDashoffset: pipes[ahead] ? -1 : 0.12 }} transition={{ duration: 0.9, repeat: 1, repeatDelay: 0.2, ease: "easeInOut" }} /> : null}
               {data.rooms.map((r) => { const { tag, pin } = rooms[r.id]; return <g key={r.id} className="stroke-foreground" opacity={s.room === r.id ? 0.9 : 0.35}><line x1={tag[0]} y1={tag[1]} x2={pin[0]} y2={pin[1]} strokeWidth="1.5" /><circle cx={pin[0]} cy={pin[1]} r="4" className="fill-background" strokeWidth="1.5" /></g>; })}
             </svg>
             <div className="absolute inset-0 z-10" style={{ clipPath: frontClip }}><Pic id="restaurant" /></div>
             <div className="absolute z-[16]" style={{ left: left(guestAt[0]), top: top(guestAt[1]), width: `${people.guest}%`, transform: "translate(-50%, -100%)" }}><AnimatePresence>{s.say?.by === "guest" ? <Say key={s.say.text}>{s.say.text}</Say> : null}</AnimatePresence><span className="block -scale-x-100"><Pic id="guest" /></span></div>
+            {s.carry && spots[s[s.carry.by]].behind ? <motion.span key={s.carry.model} {...pop} transition={{ delay: p.still ? 0 : 1 }} className="absolute z-[13] w-[8%] -translate-1/2" style={{ left: left(counterAt[0]), top: top(counterAt[1]) }}><Pic id={s.carry.model} /></motion.span> : null}
             {s.served ? <motion.span {...pop} transition={{ delay: 0.3 }} className="absolute z-[13] w-[7%] -translate-1/2" style={{ left: left(plateAt[0]), top: top(plateAt[1]) }}><Pic id="prop-dish" /></motion.span> : null}
             <Walker who="cook" at={s.cook} step={s} still={p.still} /><Walker who="waiter" at={s.waiter} step={s} still={p.still} />
             {data.rooms.map((r) => <p key={r.id} className={cn("absolute z-20 -translate-1/2 rounded-2xl px-3 py-1.5 text-center whitespace-nowrap shadow-(--sticker-shadow) transition-colors duration-500", s.room === r.id ? "bg-foreground text-background" : "bg-background")} style={{ left: left(rooms[r.id].tag[0]), top: top(rooms[r.id].tag[1]) }}><span className="block text-sm">{r.label} <b className="font-semibold">= {r.means}</b></span><span className="block text-xs opacity-70 max-sm:hidden">{t(r.id === "hall" ? "device" : "building")}</span></p>)}

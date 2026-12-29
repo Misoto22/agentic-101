@@ -1,7 +1,7 @@
 import art from "@/data/art.json";
 import { Icon, type IconName } from "@/components/icons";
 import { cn } from "@/lib/utils";
-type Side = "left" | "right" | "top";
+type Side = "left" | "right";
 const known = art as Record<string, Record<Side, { calm: number; color: string; dark: boolean }>>;
 export const plates = ["bg-plate-1", "bg-plate-2", "bg-plate-3", "bg-plate-4", "bg-plate-5"];
 /** `id` when it has been drawn, otherwise a picture that also fits. */
@@ -9,8 +9,8 @@ export const pick = (id: string, other: string) => (known[id] ? id : other);
 export const hasArt = (id?: string) => Boolean(id && known[id]);
 /** A picture and its title share a surface only where the picture is mostly one colour. */
 const calm = 0.5;
-/** The quietest side of a picture. That is where its title goes. */
-export const quiet = (id: string): Side => { const k = known[id]; return k ? (["left", "right", "top"] as const).reduce((a, b) => (k[b].calm > k[a].calm + (b === "top" ? 0.15 : 0) ? b : a)) : "left"; };
+/** The quieter side of a picture. That is where its title goes. */
+export const quiet = (id: string): Side => { const k = known[id]; return k ? (k.right.calm > k.left.calm ? "right" : "left") : "left"; };
 /** One of our own illustrations. `id` is a lesson slug or a page name. */
 export function Art({ id, className, eager }: { id: string; className?: string; eager?: boolean }) {
   return known[id] ? <img src={`/art/${id}.webp`} alt="" loading={eager ? "eager" : "lazy"} decoding={eager ? "sync" : "async"} className={cn("block size-full object-cover", className)} /> : <span aria-hidden className={cn("block size-full bg-plate-4", className)} />;
@@ -21,11 +21,11 @@ export function Art({ id, className, eager }: { id: string; className?: string; 
  */
 export function ArtHero({ art: id, side = "left", children, className, eager = true, icon = "map", plate = 3 }: { art: string; side?: Side; children: React.ReactNode; className?: string; eager?: boolean; icon?: IconName; plate?: number }) {
   // No picture yet: the same panel in the part's colour, with the lesson's own symbol cropped large.
-  if (!known[id]) return <div className={cn("relative isolate overflow-hidden rounded-panel text-plate-ink", plates[plate % plates.length], className)}><Icon name={icon} weight="fill" className={cn("absolute -z-10 opacity-15 max-md:-right-10 max-md:-bottom-10 max-md:size-56", side === "right" ? "md:-bottom-20 md:-left-16 md:size-112" : side === "left" ? "md:-right-16 md:-bottom-20 md:size-112" : "md:-bottom-28 md:left-1/2 md:size-112 md:-translate-x-1/2")} />{children}</div>;
-  const edge = known[id][side], split = side !== "top" && edge.calm < calm;
+  if (!known[id]) return <div className={cn("relative isolate overflow-hidden rounded-panel text-plate-ink", plates[plate % plates.length], className)}><Icon name={icon} weight="fill" className={cn("absolute -z-10 opacity-15 max-md:-right-10 max-md:-bottom-10 max-md:size-56", side === "right" ? "md:-bottom-20 md:-left-16 md:size-112" : "md:-right-16 md:-bottom-20 md:size-112")} />{children}</div>;
+  const edge = known[id][side], split = edge.calm < calm;
   return (
     <div style={{ background: edge.color }} className={cn("relative isolate overflow-hidden rounded-panel", edge.dark ? "text-white" : "text-plate-ink", className)}>
-      <div className={cn("-z-10 max-md:relative max-md:aspect-[3/2]", !split && "art-fade", side === "top" ? "relative order-last md:mt-[-3%] md:aspect-[2.3]" : cn("md:absolute md:inset-y-0", split ? "md:w-[53%]" : "md:w-[60%]", side === "left" ? "md:right-0" : "md:left-0"))} data-side={side}><Art id={id} eager={eager} /></div>
+      <div className={cn("-z-10 max-md:relative max-md:aspect-2/1 md:absolute md:inset-y-0", !split && "art-fade", split ? "md:w-[53%]" : "md:w-[60%]", side === "left" ? "md:right-0" : "md:left-0")} data-side={side}><Art id={id} eager={eager} /></div>
       {children}
     </div>
   );
@@ -36,7 +36,7 @@ export const partTone = ["text-data", "text-model", "text-harness", "text-tool",
 export function Banner({ art, title, text, side = "left", children }: { art: string; title: string; text: string; side?: Side; children?: React.ReactNode }) {
   return (
     <header><ArtHero art={art} side={side} className="flex flex-col-reverse md:flex-col md:justify-center">
-      <div className={cn("p-6 sm:p-10 lg:p-14", side === "top" ? "text-center md:pb-2" : cn("md:min-h-96 md:w-[45%] md:content-center lg:min-h-112", side === "right" && "md:ml-auto"))}><h1 className={cn("text-4xl sm:text-5xl", side === "top" && "lg:text-6xl")}>{title}</h1><p className={cn("mt-4 max-w-xl text-lg", side === "top" && "mx-auto")}>{text}</p>{children}</div>
+      <div className={cn("p-6 sm:p-9 md:min-h-72 md:w-[45%] md:content-center lg:min-h-80 lg:p-12", side === "right" && "md:ml-auto")}><h1 className="text-3xl sm:text-4xl lg:text-5xl">{title}</h1><p className="mt-4 max-w-xl text-lg">{text}</p>{children}</div>
     </ArtHero></header>
   );
 }
@@ -51,4 +51,4 @@ export function PartBanner({ id, title, text, no, side, plate, icon, eager }: { 
   );
 }
 /** A title that may break after a comma or a list mark, never inside a word such as 后端. */
-export const Phrases = ({ text }: { text: string }) => text.split(/(?<=[、，：,])|(?=（)/).map((x, i) => <span key={i} className="inline-block whitespace-pre-wrap">{x}</span>);
+export const Phrases = ({ text }: { text: string }) => text.split(/(?<=[、，：,] ?)(?=\S)|(?=（)/).map((x, i) => <span key={i} className="inline-block whitespace-pre-wrap">{x}</span>);
