@@ -1,6 +1,6 @@
 name: CI
 
-# Vercel deploys: every pull request gets a preview, every push to main goes to production.
+# infra/deploy.sh publishes the site from a local machine. Nothing is deployed from here.
 # This workflow is the gate: types, tests and a production build.
 on:
   pull_request:
