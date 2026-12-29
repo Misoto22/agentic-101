@@ -14,7 +14,7 @@ export function GlossaryList({ groups }: { groups: GlossaryGroup[] }) {
   const shown = groups.map((g, no) => ({ ...g, no, terms: g.terms.filter((x) => !q || `${x.term} ${x.also} ${x.text}`.toLowerCase().includes(q)) })).filter((g) => g.terms.length), count = shown.reduce((n, g) => n + g.terms.length, 0);
   return (
     <>
-      <div className="sticky top-header z-20 -mx-2 mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 bg-background/90 px-2 py-3 backdrop-blur-xl">
+      <div className="sticky top-header z-20 mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 bg-background py-3 md:pt-6">
         <label className="flex w-full max-w-sm items-center gap-2.5 rounded-full border border-border px-4 py-2.5 focus-within:border-accent"><Icon name="search" weight="bold" className="size-4.5 text-muted" /><span className="sr-only">{t("search")}</span><input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("search")} className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted" /></label>
         <p className="text-sm text-muted tabular-nums" aria-live="polite">{t("count", { n: count })}</p>
       </div>

@@ -14,7 +14,8 @@
     --map-parcel: #f6bd55;
     --tooltip-delay: 120ms;
     --tooltip-close-delay: 60ms;
-    --header-height: 4rem;
+    --bar-height: 3.5rem;
+    --header-height: var(--bar-height);
     --measure: 48rem;
     --flow: 900ms;
     /* Brand marks always sit on a light tile, so dark logos stay readable in dark mode. */
@@ -195,6 +196,7 @@
   --color-primary: var(--foreground);
   --radius-panel: var(--panel-radius);
   --spacing-header: var(--header-height);
+  --spacing-bar: var(--bar-height);
   --container-measure: var(--measure);
 }
 @theme {
