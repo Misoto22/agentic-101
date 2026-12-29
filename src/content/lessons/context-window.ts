@@ -69,7 +69,7 @@ export const contextWindow: LessonBody | null = {
     {
       id: "watch-it-fill",
       kind: "example",
-      title: { en: "Watch the window fill up", zh: "窗口怎样被填满" },
+      title: { en: "Why the window fills up", zh: "窗口为什么会满" },
       blocks: [
         { type: "p", text: { en: "Add turns and see which part grows fastest. The window here is set to 100,000 tokens so that it fills quickly. Many current models allow far more, and the pattern is the same. The sizes are examples.", zh: "逐轮增加对话，观察哪一部分增长最快。为了尽快看到效果，这里把窗口设成 10 万 token。现在很多模型的上限大得多，但规律一样。各部分的大小只是示例。" } },
         {
@@ -80,13 +80,13 @@ export const contextWindow: LessonBody | null = {
               { id: "system", label: { en: "Instructions", zh: "说明" }, tone: "harness", base: 3, perTurn: 0 },
               { id: "tools", label: { en: "Tool list", zh: "工具清单" }, tone: "neutral", base: 7, perTurn: 0 },
               { id: "memory", label: { en: "Saved notes", zh: "存下的笔记" }, tone: "data", base: 1, perTurn: 0 },
-              { id: "messages", label: { en: "Your messages", zh: "你的消息" }, tone: "human", base: 0.5, perTurn: 0.2, compactTo: 0.5 },
-              { id: "replies", label: { en: "Model replies", zh: "模型的回复" }, tone: "model", base: 0, perTurn: 0.8, compactTo: 1 },
-              { id: "results", label: { en: "Tool results", zh: "工具结果" }, tone: "tool", base: 0, perTurn: 5, compactTo: 3 },
+              { id: "messages", label: { en: "Your messages", zh: "你的消息" }, tone: "human", base: 0.5, perTurn: 0.2 },
+              { id: "replies", label: { en: "Model replies", zh: "模型的回复" }, tone: "model", base: 0, perTurn: 0.8 },
+              { id: "results", label: { en: "Tool results", zh: "工具结果" }, tone: "tool", base: 0, perTurn: 5 },
             ],
           },
         },
-        { type: "p", text: { en: "Tool results take most of the space: one search or one opened file can be longer than everything you typed. Compacting replaces old turns with a short summary. It frees space, and some details are lost, which is the subject of [Forgetting](/learn/forgetting).", zh: "占用空间最多的是工具结果：一次搜索或一个打开的文件，就可能比你输入的所有文字还长。压缩（compact）用一段简短的摘要替换旧的对话，可以释放空间，但会丢失一些细节。[遗忘](/learn/forgetting)一课专门讲这件事。" } },
+        { type: "p", text: { en: "Tool results take most of the space: one search or one opened file can be longer than everything you typed. How to make room again is the subject of [Forgetting](/learn/forgetting).", zh: "占用空间最多的是工具结果：一次搜索或一个打开的文件，就可能比你输入的所有文字还长。怎样重新腾出空间，见[遗忘](/learn/forgetting)一课。" } },
         { type: "p", text: { en: "Two different problems appear as the window fills:", zh: "随着窗口逐渐填满，会出现两个不同的问题：" } },
         {
           type: "table",

@@ -26,7 +26,7 @@ export function Sorter({ data }: { data: Localized<SorterData> }) {
   const choose = (i: number, bin: string) => { if (bin !== data.items[i].bin && !slips.includes(i)) setSlips([...slips, i]); setPicks({ ...picks, [i]: bin }); };
   return (
     <Frame>
-      <div className="mb-4 flex items-center justify-between gap-6"><p className="text-sm text-muted">{data.prompt}</p><p className="flex shrink-0 gap-1" role="img" aria-label={t("solved", { n: solved, total: data.items.length })}>{data.items.map((x, i) => <span key={i} className={cn("size-2.5 rounded-full transition-colors duration-300", picks[i] === x.bin ? "bg-tool" : "bg-surface-tertiary")} />)}</p></div>
+      <div className="mb-4 flex items-center justify-between gap-6"><div><p className="mb-1 flex items-center gap-1.5 text-sm font-medium text-model"><Icon name="checklist" weight="fill" className="size-4.5" />{t("practice")}</p><p className="text-sm text-muted">{data.prompt}</p></div><p className="flex shrink-0 gap-1" role="img" aria-label={t("solved", { n: solved, total: data.items.length })}>{data.items.map((x, i) => <span key={i} className={cn("size-2.5 rounded-full transition-colors duration-300", picks[i] === x.bin ? "bg-tool" : "bg-surface-tertiary")} />)}</p></div>
       <ul className="divide-y divide-border">
         {data.items.map((item, i) => {
           const pick = picks[i], ok = pick === item.bin;

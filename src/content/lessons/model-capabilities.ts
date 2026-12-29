@@ -95,16 +95,13 @@ export const modelCapabilities: LessonBody | null = {
       kind: "practice",
       title: { en: "Test on your own task", zh: "用自己的任务测试" },
       blocks: [
-        { type: "p", text: { en: "A public score helps you choose two or three candidates. Your own task decides between them. You can start small.", zh: "公开分数能帮你选出两三个候选，最终选择取决于它们在你的任务上的表现。开始时规模可以很小。" } },
+        { type: "p", text: { en: "A public score helps you choose two or three candidates. Your own task decides between them. Take a small set of real tasks, write down the correct result for each before you run anything, then compare fairly:", zh: "公开分数能帮你选出两三个候选，最终选择取决于它们在你的任务上的表现。准备一小批真实任务，运行之前先写明每个任务的正确结果，再公平地比较：" } },
         {
           type: "list",
-          ordered: true,
           items: [
-            { en: "Collect 20 to 50 real tasks, especially ones that went wrong before.", zh: "收集 20 到 50 个真实任务，优先选以前出过错的。" },
-            { en: "Write down what a correct result is before you run anything.", zh: "运行之前，先写明什么样的结果算正确。" },
             { en: "Keep the harness the same and change only the model.", zh: "harness 保持不变，只换模型。" },
             { en: "Run each task several times, because one success may be luck.", zh: "每个任务运行多次，因为一次成功可能只是运气。" },
-            { en: "Compare the success rate, the cost per solved task and the time. Then read some failures yourself.", zh: "比较成功率、每解决一个任务的花费和用时，再亲自读几个失败的案例。" },
+            { en: "Compare the success rate, the cost per solved task and the time.", zh: "比较成功率、每解决一个任务的花费和用时。" },
           ],
         },
         {
@@ -113,7 +110,7 @@ export const modelCapabilities: LessonBody | null = {
           title: { en: "A small comparison", zh: "一个小型对比" },
           code: 'models = ["claude-opus-5-6", "claude-sonnet-5-6", "claude-haiku-5-5"]\n\nfor model in models:\n    passed = cost = 0\n    for task in refund_tasks:           # your real cases\n        for _ in range(3):              # repeat: results vary\n            result = run_agent(model, task)   # same harness every time\n            passed += task.check(result)      # True counts as 1\n            cost += result.cost\n    runs = len(refund_tasks) * 3\n    print(model, passed / runs, cost / max(passed, 1))',
         },
-        { type: "p", text: { en: "Dividing the cost by the number of successes is deliberate. A cheap model that often fails can cost more per solved task. [Evals](/learn/evals) shows how to grow this into a proper test set.", zh: "这里特意用总花费除以成功次数：便宜的模型如果经常失败，解决一个任务的花费反而可能更高。[评测](/learn/evals)一课会介绍怎样把它扩展成完整的测试集。" } },
+        { type: "p", text: { en: "Dividing the cost by the number of successes is deliberate. A cheap model that often fails can cost more per solved task. [Evals](/learn/evals) explains how to collect the tasks and grade the results.", zh: "这里特意用总花费除以成功次数：便宜的模型如果经常失败，解决一个任务的花费反而可能更高。怎样收集任务、怎样评分，见[评测](/learn/evals)一课。" } },
       ],
     },
   ],

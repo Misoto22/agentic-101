@@ -24,9 +24,7 @@ import { siteUrl } from "@/lib/site";
 import { cardOf, courseId, crumbs, JsonLd, languageTag, maker, pageMeta, pageUrl } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
-const kind: Record<string, [IconName, string]> = { idea: ["idea", "text-data"], mechanism: ["loop", "text-model"], example: ["flask", "text-tool"], practice: ["hammer", "text-harness"], tools: ["tool", "text-human"], check: ["checklist", "text-model"] };
-/** A section built around a sorting exercise is practice for the reader, whatever it teaches. */
-const kindOf = (s: { kind: SectionKind; blocks: { type: string }[] }) => (s.blocks.some((b) => b.type === "sorter") ? "check" : s.kind);
+const kind: Record<SectionKind, [IconName, string]> = { idea: ["idea", "text-data"], mechanism: ["loop", "text-model"], example: ["flask", "text-tool"], practice: ["hammer", "text-harness"], tools: ["tool", "text-human"] };
 
 export const generateStaticParams = () => slugs.map((slug) => ({ slug }));
 export const dynamicParams = false;
@@ -57,7 +55,7 @@ export default async function Page({ params }: PageProps<"/[locale]/learn/[slug]
             {l.meta.needs?.length ? <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm"><span className="text-muted">{t("needs")}</span>{getParts(locale).flatMap((p) => p.lessons).filter((x) => l.meta.needs!.includes(x.slug)).map((x) => <Link key={x.slug} href={`/learn/${x.slug}`} className="flex items-center gap-1.5 rounded-full bg-surface-secondary px-3 py-1 hover:text-link"><Icon name={x.icon} className="size-4 text-data" />{x.no} {x.title}</Link>)}</p> : null}
             {l.origin ? <div className="mt-8"><OriginCard large origin={l.origin} /></div> : null}
             <div className="mt-6">            <TocInline items={toc} /></div>
-            {body.sections.map((s, n) => { const k = kindOf(s); return <section key={s.id} aria-labelledby={s.id} className="mt-16"><p className={cn("flex items-center gap-2.5 text-sm font-medium", kind[k][1])}><span className="icon-tile size-8"><Icon name={kind[k][0]} weight="fill" className="size-5" /></span>{l.no}.{n + 1} {t(`kinds.${k}`)}</p><h2 id={s.id} className="mt-3 mb-5 scroll-mt-12 text-3xl">{s.title}</h2><div className="space-y-5">{s.blocks.map((b, i) => <BlockView key={i} block={b} />)}</div></section>; })}
+            {body.sections.map((s, n) => { const k = s.kind; return <section key={s.id} aria-labelledby={s.id} className="mt-16"><p className={cn("flex items-center gap-2.5 text-sm font-medium", kind[k][1])}><span className="icon-tile size-8"><Icon name={kind[k][0]} weight="fill" className="size-5" /></span>{l.no}.{n + 1} {t(`kinds.${k}`)}</p><h2 id={s.id} className="mt-3 mb-5 scroll-mt-12 text-3xl">{s.title}</h2><div className="space-y-5">{s.blocks.map((b, i) => <BlockView key={i} block={b} />)}</div></section>; })}
             {l.meta.concept ? (
               <aside className="panel mt-14 p-5"><p className="font-medium">{t("demand", { skill: tk(l.meta.concept as "mcp") })}</p>
                 <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4">{countries.map((c) => ({ c, n: conceptShare(l.meta.concept!, c) })).sort((a, b) => b.n - a.n).map(({ c, n }) => <li key={c}><Link href={`/insights/${c.toLowerCase()}`} className="flex items-center gap-2.5 hover:text-link"><Flag country={c} className="size-6" /><span className="text-sm leading-tight"><span className="block font-mono font-medium tabular-nums">{n}%</span><span className="text-xs text-muted">{tc(c as "AU")}</span></span></Link></li>)}</ul>
@@ -65,7 +63,7 @@ export default async function Page({ params }: PageProps<"/[locale]/learn/[slug]
             ) : null}
             <section className="mt-14" aria-labelledby="tools"><h2 id="tools" className="text-3xl">{t("tools")}</h2><p className="mt-1 mb-5 text-muted">{t("toolsNote")}</p>
               <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{body.tools.map((x) => <li key={x.name}><a href={x.url} className="panel flex h-full gap-3.5 p-4 transition-colors hover:border-foreground/40"><TechIcon id={x.brand} label={x.name} className="size-10" /><span><span className="block font-medium">{x.name}</span><span className="block text-sm text-muted">{x.text}</span></span></a></li>)}</ul></section>
-            <section className="mt-14" aria-labelledby="quiz"><h2 id="quiz" className="mb-5 text-3xl">{t("quiz")}</h2><Quiz items={body.quiz} /></section>
+            <section className="mt-14" aria-labelledby="quiz"><h2 id="quiz" className="text-3xl">{t("quiz")}</h2><p className="mt-1 mb-5 text-muted">{t("quizNote", { n: body.quiz.length })}</p><Quiz items={body.quiz} /></section>
             {read.length ? <section className="mt-14" aria-labelledby="reading"><h2 id="reading" className="mb-5 text-3xl">{t("reading")}</h2><ReadingList items={read.slice(0, 3)} /></section> : null}
             <section className="mt-14" aria-labelledby="sources"><h2 id="sources" className="mb-4 text-3xl">{t("sources")}</h2><Sources items={body.sources} /></section>
           </>

@@ -19,6 +19,7 @@ export const modelVsHarness: LessonBody | null = {
             { term: { en: "Harness", zh: "Harness" }, icon: "harness", text: { en: "The program around the model, such as Claude Code. It sends text to the model, reads the answer, does what it asks, and sends back the result.", zh: "包在模型外面的程序，例如 Claude Code。它把文字发给模型，读取回答，按要求执行，再把结果发回去。" } },
           ],
         },
+        { type: "p", text: { en: "Together they make an **agent**: a model working in a loop inside a harness. You give it a goal. It takes a step, looks at the result and decides on the next one, until the job is done or it needs you.", zh: "两者合在一起，就是一个 **agent**：模型在 harness 里循环工作。你给出目标，它每走一步就查看结果，再决定下一步，直到任务完成，或者需要你来决定。" } },
         { type: "p", text: { en: "The word comes from horses. A harness is the set of straps that turns a strong animal into something that can pull a cart. The strength was there already. The harness gives it a direction and a load.", zh: "harness 原意是马具。马本来就有力气，套上马具，力气才有了方向，才能拉车。模型和 harness 的关系也是这样。" } },
       ],
     },

@@ -43,7 +43,7 @@
 <img src="pictures/art/part-words.webp" alt="" width="100%">
 <h3>1. Core concepts</h3>
 <p>What is the model, what is the harness, and what each one can do.</p>
-<p><a href="https://agentic101.org/en/learn/model-vs-harness">Model and harness</a> · <a href="https://agentic101.org/en/learn/how-a-model-works">What a model does</a> · <a href="https://agentic101.org/en/learn/model-capabilities">What a model can do</a> · <a href="https://agentic101.org/en/learn/cloud-and-local">Cloud and local models</a></p>
+<p><a href="https://agentic101.org/en/learn/model-vs-harness">Model and harness</a> · <a href="https://agentic101.org/en/learn/how-a-model-works">What a model does</a> · <a href="https://agentic101.org/en/learn/model-capabilities">What a model can do</a></p>
 </td>
 </tr>
 <tr>
@@ -57,21 +57,21 @@
 <img src="pictures/art/part-extend.webp" alt="" width="100%">
 <h3>3. Extend the harness</h3>
 <p>Ways to give an agent more reach without rewriting it.</p>
-<p><a href="https://agentic101.org/en/learn/mcp">MCP</a> · <a href="https://agentic101.org/en/learn/skills">Skills</a> · <a href="https://agentic101.org/en/learn/rag">Retrieval (RAG)</a> · <a href="https://agentic101.org/en/learn/subagents">Subagents</a> · <a href="https://agentic101.org/en/learn/fine-tuning">Fine-tuning</a></p>
+<p><a href="https://agentic101.org/en/learn/mcp">MCP</a> · <a href="https://agentic101.org/en/learn/skills">Skills</a> · <a href="https://agentic101.org/en/learn/rag">Retrieval (RAG)</a> · <a href="https://agentic101.org/en/learn/subagents">Subagents</a></p>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 <img src="pictures/art/part-trust.webp" alt="" width="100%">
-<h3>4. Reliability and cost</h3>
-<p>Measure results, trace each step and control cost, so that an agent runs steadily.</p>
-<p><a href="https://agentic101.org/en/learn/evals">Evals</a> · <a href="https://agentic101.org/en/learn/observability">Observability</a> · <a href="https://agentic101.org/en/learn/cost-and-latency">Cost and latency</a> · <a href="https://agentic101.org/en/learn/long-running">Long jobs in production</a></p>
+<h3>4. Evaluate, improve, release</h3>
+<p>Measure results, trace each step, improve what falls short and control cost, so that an agent runs steadily.</p>
+<p><a href="https://agentic101.org/en/learn/evals">Evals</a> · <a href="https://agentic101.org/en/learn/observability">Observability</a> · <a href="https://agentic101.org/en/learn/fine-tuning">Fine-tuning</a> · <a href="https://agentic101.org/en/learn/cost-and-latency">Cost and latency</a> · <a href="https://agentic101.org/en/learn/long-running">Long jobs in production</a></p>
 </td>
 <td width="50%" valign="top">
 <img src="pictures/art/part-real.webp" alt="" width="100%">
 <h3>5. Real tools and projects</h3>
-<p>Take a real product apart, choose tools, then build your own.</p>
-<p><a href="https://agentic101.org/en/learn/claude-code-dissected">Claude Code, taken apart</a> · <a href="https://agentic101.org/en/learn/choosing-tools">Choosing tools</a> · <a href="https://agentic101.org/en/learn/build-your-own">Build your own harness</a></p>
+<p>Take a real product apart, choose a model and tools, then build your own.</p>
+<p><a href="https://agentic101.org/en/learn/claude-code-dissected">Claude Code, taken apart</a> · <a href="https://agentic101.org/en/learn/cloud-and-local">Cloud and local models</a> · <a href="https://agentic101.org/en/learn/choosing-tools">Choosing tools</a> · <a href="https://agentic101.org/en/learn/build-your-own">Build your own harness</a></p>
 </td>
 </tr>
 </table>

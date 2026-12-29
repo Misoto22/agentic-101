@@ -72,9 +72,9 @@ export const forgetting: LessonBody | null = {
     {
       id: "watch-it-fill",
       kind: "example",
-      title: { en: "Watch the window fill", zh: "观察窗口怎样被填满" },
+      title: { en: "Watch compaction make room", zh: "观察压缩怎样腾出空间" },
       blocks: [
-        { type: "p", text: { en: "Move the slider to add steps to the trip conversation, then switch compaction on. It runs when the window is nearly full. Tool results grow fastest and shrink the most. The instructions do not shrink at all. The sizes are made up for this example.", zh: "拖动滑块，给这个旅行对话增加步数，再打开压缩开关；窗口快满时，它就会自动压缩。工具结果增长最快，也缩减得最多；系统说明则完全不变。这里的数字是为举例而设的。" } },
+        { type: "p", text: { en: "Switch compaction on, then move the slider to add steps to the trip conversation. When the window is nearly full, compaction runs and the bar drops. Tool results shrink the most. The instructions do not shrink at all. The sizes are made up for this example.", zh: "先打开压缩开关，再拖动滑块，给这个旅行对话增加步数。窗口快满时会自动压缩，占用随之下降。工具结果缩减得最多，系统说明则完全不变。这里的数字是为举例而设的。" } },
         {
           type: "context",
           data: {
