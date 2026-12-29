@@ -1,4 +1,4 @@
-# Agentic Atlas
+# Agentic 101
 
 A visual course on agentic programming: what a model is, what a harness adds around it, and how people move into this work. English, Simplified and Traditional Chinese.
 
