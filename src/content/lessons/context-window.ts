@@ -29,37 +29,23 @@ export const contextWindow: LessonBody | null = {
       blocks: [
         { type: "p", text: { en: "The model [keeps nothing between calls](/learn/how-a-model-works). So the harness holds the conversation, adds the newest part, and gives the model the whole thing again.", zh: "模型[两次调用之间什么都不留](/learn/how-a-model-works)。所以由 harness 保存对话，加上最新的内容，再把整份交给模型。" } },
         {
-          type: "scene",
-          scene: {
-            title: { en: "Two turns of planning a trip", zh: "安排旅行的前两轮" },
-            cols: 3,
-            rows: 2,
-            nodes: [
-              { id: "you", label: { en: "You", zh: "你" }, icon: "user", tone: "human", col: 1, row: 1 },
-              { id: "harness", label: { en: "Harness", zh: "Harness" }, icon: "harness", tone: "harness", col: 2, row: 1 },
-              { id: "model", label: { en: "Model", zh: "模型" }, icon: "brain", tone: "model", col: 3, row: 1 },
-              { id: "history", label: { en: "History", zh: "对话记录" }, icon: "chats", tone: "data", col: 1, row: 2 },
-              { id: "hotels", label: { en: "Hotel search", zh: "酒店搜索" }, icon: "search", tone: "tool", col: 2, row: 2 },
+          type: "reread",
+          data: {
+            title: { en: "Planning three days in Kyoto", zh: "安排京都三日游" },
+            pieces: [
+              { label: { en: "Tool list", zh: "工具清单" }, k: 1.2, tone: "neutral", call: 1 },
+              { label: { en: "Instructions", zh: "说明" }, k: 0.6, tone: "harness", call: 1 },
+              { label: { en: "You: 3 days, $900, vegetarian", zh: "你：玩三天，900 美元，吃素" }, k: 0.03, tone: "human", call: 1, mine: true },
+              { label: { en: "Search result: 40 hotels", zh: "搜索结果：40 家酒店" }, k: 8, tone: "tool", call: 2 },
+              { label: { en: "60 restaurant reviews", zh: "60 条餐厅评价" }, k: 12, tone: "tool", call: 3 },
+              { label: { en: "Train times", zh: "列车时刻" }, k: 5, tone: "tool", call: 4 },
             ],
-            edges: [["you", "harness"], ["harness", "model"], ["harness", "history"], ["harness", "hotels"]],
             steps: [
-              { title: { en: "You ask", zh: "你提出要求" }, text: { en: "The harness stores your message in the history.", zh: "harness 把这句话存进对话记录。" }, on: ["you", "harness", "history"], flow: [{ from: "you", to: "harness", label: { en: "“3 days, Kyoto”", zh: "“京都三天”" } }, { from: "harness", to: "history", label: { en: "save", zh: "保存" } }] },
-              {
-                title: { en: "Call 1", zh: "第 1 次调用" },
-                text: { en: "The model gets the instructions, the tool list and your message.", zh: "模型收到说明、工具清单和你的消息。" },
-                on: ["harness", "model"],
-                flow: [{ from: "harness", to: "model", label: { en: "3 parts", zh: "3 部分" } }],
-                panel: { title: { en: "Context of call 1", zh: "第 1 次的上下文" }, code: { en: "[tools]     search_hotels, search_trains\n[system]    You plan trips. Respect the budget.\n[user]      3 days in Kyoto in April, $900,\n            I am vegetarian", zh: "[工具]   search_hotels, search_trains\n[说明]   你负责安排旅行，注意预算。\n[用户]   四月去京都三天，900 美元，我吃素" } },
-              },
-              { title: { en: "The model asks for a search", zh: "模型请求搜索" }, text: { en: "The harness runs it. Forty hotels come back as one long text.", zh: "harness 执行搜索，返回四十家酒店，是很长的一段文字。" }, on: ["model", "harness", "hotels"], flow: [{ from: "model", to: "harness", label: { en: "search hotels", zh: "搜酒店" } }, { from: "hotels", to: "harness", label: { en: "40 hotels", zh: "40 家酒店" } }] },
-              {
-                title: { en: "Call 2 contains call 1", zh: "第 2 次包含第 1 次" },
-                text: { en: "The earlier parts are there again, followed by the model’s own request and the result. The search result now takes most of the space.", zh: "前面的内容原样重复，后面加上模型自己的请求和搜索结果。此时占用空间最多的是搜索结果。" },
-                on: ["harness", "model", "history"],
-                flow: [{ from: "history", to: "harness", label: { en: "full history", zh: "完整记录" } }, { from: "harness", to: "model", label: { en: "5 parts", zh: "5 部分" } }],
-                panel: { title: { en: "Context of call 2", zh: "第 2 次的上下文" }, code: { en: "[tools]     (same)\n[system]    (same)\n[user]      (same) ... I am vegetarian\n[assistant] search_hotels(city=\"Kyoto\")   NEW\n[result]    1. Hotel Kamo ... 40. ...     NEW", zh: "[工具]   （同上）\n[说明]   （同上）\n[用户]   （同上）……我吃素\n[模型]   search_hotels(city=\"Kyoto\")   新增\n[结果]   1. Hotel Kamo …… 40. ……      新增" } },
-              },
-              { title: { en: "And so on", zh: "此后每轮如此" }, text: { en: "Every turn adds a request and a result. Your three wishes stay the same size while the pile around them grows.", zh: "每一轮都会增加一个请求和一份结果。你最初的三个要求长度不变，周围的内容却越来越多。" }, on: ["harness", "model", "history"] },
+              { title: { en: "Call 1", zh: "第 1 次调用" }, text: { en: "The model reads from top to bottom: the tool list, the instructions and your message. It asks for a hotel search.", zh: "模型从头读到尾：工具清单、说明和你的消息。读完后，它请求搜索酒店。" }, call: 1 },
+              { title: { en: "Call 2 contains call 1", zh: "第 2 次包含第 1 次" }, text: { en: "Forty hotels join the pile. The model starts at the top again, because it kept nothing from call 1.", zh: "这一摞里多了 40 家酒店。模型又从第一行读起，因为第 1 次读过的内容它一点都没留下。" }, call: 2 },
+              { title: { en: "Reviews come in", zh: "加入餐厅评价" }, text: { en: "Now 60 restaurant reviews are added. Everything before them is read a third time.", zh: "这次加入 60 条餐厅评价，前面的内容被读了第三遍。" }, call: 3 },
+              { title: { en: "The reading adds up", zh: "阅读量越积越多" }, text: { en: "The pile holds about 27k tokens. Over four calls the model has read more than twice that.", zh: "这一摞大约有 27k token，而四次调用加起来，模型读过的是它的两倍多。" }, call: 4 },
+              { title: { en: "Where is “vegetarian”?", zh: "“吃素”在哪里？" }, text: { en: "It never left the pile. Your request stayed the same size while everything around it grew, so it is now easy to overlook.", zh: "它一直都在。你的要求长度没变，周围的内容却越来越多，所以现在很容易被忽略。" }, call: 4, find: true },
             ],
           },
         },

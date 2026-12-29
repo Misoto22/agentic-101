@@ -10,7 +10,9 @@ import { CopyButton } from "@/components/copy-button";
 import { cn } from "@/lib/utils";
 import { Inline } from "./inline";
 import { ScenePlayer } from "./scene";
+import { Reread } from "./reread";
 import { Story } from "./story";
+import { Trials } from "./trials";
 import { Benchmarks, ContextMeter, PartsMap, Sorter, TokenPicker, VectorMap } from "./widgets";
 
 function CodeFrame({ title, code, html }: { title: string; code: string; html: string }) {
@@ -34,6 +36,9 @@ export async function BlockView({ block: b }: { block: Localized<Block> }) {
     case "parts": return <PartsMap data={b.data} />;
     case "story": return <Story data={b.data} />;
     case "vectors": return <VectorMap data={b.data} />;
+    case "reread": return <Reread data={b.data} />;
+    case "trials": return <Trials data={b.data} />;
+    case "fold": return <details className="group panel overflow-hidden"><summary className="flex cursor-pointer list-none items-center gap-2.5 px-5 py-4 font-medium [&::-webkit-details-marker]:hidden"><Icon name="right" weight="bold" className="size-4 text-muted transition-transform group-open:rotate-90" />{b.title}</summary><div className="space-y-5 border-t border-border p-4 sm:p-5">{b.blocks.map((x, i) => <BlockView key={i} block={x} />)}</div></details>;
     case "benchmarks": return <Benchmarks data={localize(benchmarks, (await getLocale()) as Locale)} />;
   }
 }

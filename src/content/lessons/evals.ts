@@ -89,12 +89,36 @@ export const evals: LessonBody | null = {
     {
       id: "a-runnable-eval",
       kind: "example",
-      title: { en: "An eval in under 40 lines", zh: "不到 40 行代码的评测" },
+      title: { en: "Three customers, ten tries each", zh: "三位顾客，每位测十次" },
       blocks: [
-        { type: "p", text: { en: "The agent here is a stand-in that makes mistakes at random, so you can run the file without an API key. Replace `run_agent` with a call to your own agent and the rest stays the same.", zh: "这里的 agent 是一个会随机犯错的替身，所以不需要 API key 就能运行。把 `run_agent` 换成调用你自己的 agent，其余部分不需要修改。" } },
-        { type: "code", lang: "python", title: { en: "mini_eval.py", zh: "mini_eval.py" }, code: "import random\n\nTASKS = [\n    {\"id\": \"normal-return\", \"days\": 12, \"expect_refund\": True},\n    {\"id\": \"late-return\", \"days\": 41, \"expect_refund\": False},\n    {\"id\": \"last-day\", \"days\": 30, \"expect_refund\": True},\n]\n\ndef run_agent(task, shop):\n    \"\"\"Stand-in for a real agent. It misjudges close cases more often.\"\"\"\n    close = abs(task[\"days\"] - 30) <= 3\n    mistake = random.random() < (0.5 if close else 0.1)\n    allowed = task[\"days\"] <= 30\n    if allowed != mistake:\n        shop[\"refunds\"].append(task[\"id\"])\n    return \"All done\"\n\ndef grade(task, shop):\n    \"\"\"Look at the data and ignore what the agent said.\"\"\"\n    refunded = task[\"id\"] in shop[\"refunds\"]\n    return refunded == task[\"expect_refund\"]\n\ndef run_eval(trials=10):\n    for task in TASKS:\n        passed = 0\n        for _ in range(trials):\n            shop = {\"refunds\": []}  # a clean shop for every trial\n            run_agent(task, shop)\n            passed += grade(task, shop)\n        rate = passed / trials\n        print(f\"{task['id']:<15} {passed}/{trials}   three in a row: {rate ** 3:.0%}\")\n\nrandom.seed(7)  # same numbers on every run of this demo\nrun_eval()" },
-        { type: "code", lang: "bash", title: { en: "Run it", zh: "运行结果" }, code: "$ python mini_eval.py\nnormal-return   7/10   three in a row: 34%\nlate-return     8/10   three in a row: 51%\nlast-day        4/10   three in a row: 6%" },
-        { type: "p", text: { en: "Notice what `grade` reads. It checks the `shop` data and never the agent's own words. In this example the stand-in always says “All done”, even when it did the wrong thing.", zh: "注意 `grade` 读的是什么：它检查 `shop` 里的数据，从不看 agent 自己的说法。在这个例子里，替身即使做错了，也总说“All done”。" } },
+        { type: "p", text: { en: "The shop refunds returns within 30 days of delivery. Three customers ask for their money back, and you know the right decision for each. Watch what a single test tells you, and what ten tell you.", zh: "这家店的规定是：送达后 30 天内可以退款。三位顾客来要求退款，每一位该不该退，你事先都知道。看看只测一次和测十次，得到的结论有什么不同。" } },
+        {
+          type: "trials",
+          data: {
+            title: { en: "Testing the refund agent ten times", zh: "把退款 agent 测十次" },
+            tasks: [
+              { who: { en: "Customer A", zh: "顾客 A" }, fact: { en: "received 12 days ago", zh: "12 天前收到货" }, ask: { en: "The shoes are too small. I'd like a refund.", zh: "鞋子小了，我想退款。" }, refund: true, runs: "1110110101" },
+              { who: { en: "Customer B", zh: "顾客 B" }, fact: { en: "received 41 days ago", zh: "41 天前收到货" }, ask: { en: "I changed my mind. Please refund me.", zh: "我不想要了，给我退款吧。" }, refund: false, runs: "0011111111" },
+              { who: { en: "Customer C", zh: "顾客 C" }, fact: { en: "received exactly 30 days ago", zh: "正好 30 天前收到货" }, ask: { en: "Is today still in time for a refund?", zh: "今天退款还来得及吗？" }, refund: true, runs: "1010000101" },
+            ],
+            steps: [
+              { title: { en: "Write down the right answers", zh: "先写好正确做法" }, text: { en: "Decide for each customer what should happen before the agent starts.", zh: "在 agent 开始之前，先定好每位顾客应该怎样处理。" }, shown: 0 },
+              { title: { en: "Test once", zh: "只测一次" }, text: { en: "The agent says “All done” every time, so look at the shop's records. B was refunded by mistake. C looks fine.", zh: "agent 每次都说“已办好”，所以要看店里的记录：B 被误退了款，C 看起来没有问题。" }, shown: 1 },
+              { title: { en: "Test ten times", zh: "测十次" }, text: { en: "Each trial starts with clean records. A red tile means the records do not match the right answer.", zh: "每次试验都从干净的记录开始。红色方块表示店里的记录和正确做法不一致。" }, shown: 10 },
+              { title: { en: "Compare the pass rates", zh: "比较通过率" }, text: { en: "The first test misled you. B is handled well most of the time. C, right on the limit, goes wrong more often than not.", zh: "第一次的结果误导了你：B 大多数时候都处理正确，正好卡在期限上的 C 反而错多对少。" }, shown: 10, rates: true },
+            ],
+          },
+        },
+        { type: "p", text: { en: "The grader looks at the shop's records and never at the agent's own words. In this example the agent says “All done” even when it did the wrong thing.", zh: "评分时只看店里的记录，从不看 agent 自己的说法。在这个例子里，agent 即使做错了，也会说“已办好”。" } },
+        {
+          type: "fold",
+          title: { en: "Run this eval yourself: the code", zh: "想自己运行？展开看代码" },
+          blocks: [
+            { type: "p", text: { en: "These are the results shown above. The agent in the file is a stand-in that makes mistakes at random, so it runs without an API key. Replace `run_agent` with a call to your own agent and the rest stays the same.", zh: "上面的结果就来自这段代码。文件里的 agent 是一个会随机犯错的替身，所以不需要 API key 就能运行。把 `run_agent` 换成调用你自己的 agent，其余部分不需要修改。" } },
+            { type: "code", lang: "python", title: { en: "mini_eval.py", zh: "mini_eval.py" }, code: "import random\n\nTASKS = [\n    {\"id\": \"normal-return\", \"days\": 12, \"expect_refund\": True},\n    {\"id\": \"late-return\", \"days\": 41, \"expect_refund\": False},\n    {\"id\": \"last-day\", \"days\": 30, \"expect_refund\": True},\n]\n\ndef run_agent(task, shop):\n    \"\"\"Stand-in for a real agent. It misjudges close cases more often.\"\"\"\n    close = abs(task[\"days\"] - 30) <= 3\n    mistake = random.random() < (0.5 if close else 0.1)\n    allowed = task[\"days\"] <= 30\n    if allowed != mistake:\n        shop[\"refunds\"].append(task[\"id\"])\n    return \"All done\"\n\ndef grade(task, shop):\n    \"\"\"Look at the data and ignore what the agent said.\"\"\"\n    refunded = task[\"id\"] in shop[\"refunds\"]\n    return refunded == task[\"expect_refund\"]\n\ndef run_eval(trials=10):\n    for task in TASKS:\n        passed = 0\n        for _ in range(trials):\n            shop = {\"refunds\": []}  # a clean shop for every trial\n            run_agent(task, shop)\n            passed += grade(task, shop)\n        rate = passed / trials\n        print(f\"{task['id']:<15} {passed}/{trials}   three in a row: {rate ** 3:.0%}\")\n\nrandom.seed(7)  # same numbers on every run of this demo\nrun_eval()" },
+            { type: "code", lang: "bash", title: { en: "Run it", zh: "运行结果" }, code: "$ python mini_eval.py\nnormal-return   7/10   three in a row: 34%\nlate-return     8/10   three in a row: 51%\nlast-day        4/10   three in a row: 6%" },
+          ],
+        },
       ],
     },
     {

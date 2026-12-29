@@ -91,7 +91,7 @@ export const fineTuning: LessonBody | null = {
                 title: { en: "Compare on the test set", zh: "用测试集比较" },
                 text: { en: "Run the old and the new model on the same locked messages.", zh: "让新旧两个模型处理同一批留出来的留言。" },
                 on: ["test", "tuned", "score"],
-                flow: [{ from: "test", to: "score", label: { en: "right answers", zh: "标准答案" } }, { from: "tuned", to: "score", label: { en: "its answers", zh: "模型的回答" } }],
+                flow: [{ from: "test", to: "score", label: { en: "right answers", zh: "标准答案" } }, { from: "tuned", to: "score", label: { en: "its answers", zh: "模型的回答" }, together: true }],
                 panel: { title: { en: "Score sheet (invented numbers)", zh: "成绩单（数字为虚构示例）" }, code: { en: "100 test messages       correct format   correct topic\nsmall model, prompt          71               88\nsmall model, tuned           98               90\nbig model, prompt            99               96", zh: "100 条测试留言          格式正确   主题正确\n小模型，只写指令          71         88\n小模型，微调后            98         90\n大模型，只写指令          99         96" } },
               },
             ],

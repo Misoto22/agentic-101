@@ -54,6 +54,14 @@ export const ui = {
     context: { en: "Context: what the model sees", zh: "上下文：模型能看到的全部内容" }, tokens: { en: "about <n></n> tokens", zh: "约 <n></n> token" }, reads: { en: "The model reads the whole pile", zh: "模型从头读取全部内容" },
     pile: { en: "A pile of slabs, one for each piece of text in the context. It grows with every step.", zh: "一摞薄板，每块代表上下文里的一段内容。每走一步，这一摞就更高一些。" }, note: { en: "Token counts are examples. Drag the pile to turn it.", zh: "token 数量仅为示意。可以拖动旋转查看。" },
   },
+  reread: {
+    pile: { en: "What the model reads in this call", zh: "这次调用，模型要读的内容" }, chart: { en: "Read in each call", zh: "每次调用读了多少" }, call: { en: "Call {n}", zh: "第 {n} 次" }, fresh: { en: "new", zh: "新增" }, again: { en: "read again", zh: "再读一遍" }, now: { en: "The pile now", zh: "这一摞现在有" }, total: { en: "Read in total", zh: "累计读了" },
+    share: { en: "Your request is {n}% of the pile", zh: "你的要求只占这一摞的 {n}%" }, note: { en: "Token counts are examples.", zh: "token 数量仅为示意。" }, bar: { en: "Call {n}: {all}k tokens, {fresh}k of them new", zh: "第 {n} 次调用：{all}k token，其中新增 {fresh}k" },
+  },
+  trials: {
+    should: { en: "Should happen", zh: "正确做法" }, refund: { en: "refund", zh: "退款" }, refuse: { en: "no refund", zh: "不退款" }, says: { en: "The agent says", zh: "Agent 说" }, done: { en: "“All done”", zh: "“已办好”" }, books: { en: "The shop's records", zh: "店里的记录" }, paid: { en: "refunded", zh: "已退款" }, unpaid: { en: "not refunded", zh: "没有退款" },
+    right: { en: "right", zh: "做对" }, wrong: { en: "wrong", zh: "做错" }, trial: { en: "Trial {n}: {what}, {ok}", zh: "第 {n} 次：{what}，{ok}" }, rate: { en: "{n} of {total} right", zh: "{total} 次对 {n} 次" }, row: { en: "Three such customers in a row: {n}%", zh: "连续三位都办对：{n}%" },
+  },
   widget: {
     practice: { en: "Quick practice", zh: "练一练" }, drag: { en: "Drag to turn the space", zh: "左右拖动可以旋转" },
     sortDone: { en: "All sorted. {right} of {total} right the first time.", zh: "全部完成，首次选对 {right} / {total} 个。" }, solved: { en: "{n} of {total} sorted", zh: "已答对 {n} / {total}" }, again: { en: "Not this one. Pick again.", zh: "不正确，请重新选择。" }, reset: { en: "Start again", zh: "重新开始" }, temperature: { en: "Temperature", zh: "温度（temperature）" }, sample: { en: "Pick the next token", zh: "抽取下一个 token" }, picked: { en: "Picked", zh: "抽中" }, prompt: { en: "Prompt", zh: "提示" },

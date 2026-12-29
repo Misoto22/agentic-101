@@ -60,7 +60,7 @@ export const costAndLatency: LessonBody | null = {
                 title: { en: "Call 2: the beginning matches", zh: "第 2 次：开头一致" },
                 text: { en: "The first 10,000 tokens are the same, so they come from the cache. Only 2,000 are new.", zh: "前 10,000 个 token 完全相同，从缓存里读，新的只有 2,000 个。" },
                 on: ["harness", "model", "cache"],
-                flow: [{ from: "harness", to: "model", label: { en: "12,000 tokens", zh: "1.2 万" } }, { from: "cache", to: "model", label: { en: "10,000 reused", zh: "复用 1 万" } }],
+                flow: [{ from: "harness", to: "model", label: { en: "12,000 tokens", zh: "1.2 万" } }, { from: "cache", to: "model", label: { en: "10,000 reused", zh: "复用 1 万" }, together: true }],
                 panel: { title: { en: "Usage of call 2", zh: "第 2 次的用量" }, code: '{\n  "cache_creation_input_tokens": 2000,\n  "cache_read_input_tokens": 10000,\n  "output_tokens": 500\n}' },
               },
               {

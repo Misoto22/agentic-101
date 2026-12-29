@@ -1,9 +1,10 @@
 import { asChoices, letter } from "@/lib/quiz";
-import type { Block, LessonBody } from "./types";
+import type { Block, LessonBody, Scene } from "./types";
 import type { Localized } from "@/lib/localize";
 import type { getLesson } from "./index";
 
 const cell = (s: string) => s.replaceAll("|", "\\|").replaceAll("\n", " ");
+const card = (c: NonNullable<Localized<Scene>["steps"][number]["card"]>) => [`   ${c.title}`, ...(c.chat ?? []).map((x) => `   > ${x.text}`), ...(c.rows ?? []).map((x) => `   - ${x.name}: ${x.value}`), ...(c.verdict ? [`   - ${c.verdict.text}`] : [])].join("\n");
 /** The same content without pictures: animations become numbered steps with their data. */
 export function block(b: Localized<Block>): string {
   switch (b.type) {
@@ -13,12 +14,15 @@ export function block(b: Localized<Block>): string {
     case "note": return `> **${b.title}** ${b.text}`;
     case "table": return [`| ${b.head.map(cell).join(" | ")} |`, `|${b.head.map(() => " --- |").join("")}`, ...b.rows.map((r) => `| ${r.map(cell).join(" | ")} |`)].join("\n");
     case "terms": return b.items.map((x) => `- **${x.term}**: ${x.text}`).join("\n");
-    case "scene": return `**${b.scene.title}**\n\n${b.scene.steps.map((s, i) => `${i + 1}. **${s.title}** ${s.text}${s.panel ? `\n\n   ${s.panel.title}\n\n   \`\`\`\n${s.panel.code.split("\n").map((l) => `   ${l}`).join("\n")}\n   \`\`\`` : ""}`).join("\n")}`;
+    case "scene": return `**${b.scene.title}**\n\n${b.scene.steps.map((s, i) => `${i + 1}. **${s.title}** ${s.text}${s.panel ? `\n\n   ${s.panel.title}\n\n   \`\`\`\n${s.panel.code.split("\n").map((l) => `   ${l}`).join("\n")}\n   \`\`\`` : ""}${s.card ? `\n\n${card(s.card)}` : ""}`).join("\n")}`;
     case "sorter": return `${b.data.prompt}\n\n${b.data.items.map((x) => `- ${x.label} → **${b.data.bins.find((y) => y.id === x.bin)?.label}**. ${x.why}`).join("\n")}`;
     case "parts": return b.data.parts.map((x) => `- **${x.label}**: ${x.does} / ${x.without}`).join("\n");
     case "tokens": return b.data.prompts.map((x) => `- "${x.text}" → ${x.options.map((o) => o.token).join(", ")}`).join("\n");
     case "context": return b.data.segments.map((x) => `- ${x.label}: ${x.base}k + ${x.perTurn}k / turn`).join("\n");
     case "story": return b.data.steps.map((x, i) => `${i + 1}. **${x.title}** ${x.text}${x.log ? ` (\`${x.log}\`)` : ""}`).join("\n");
+    case "reread": return `**${b.data.title}**\n\n${b.data.steps.map((s, i) => `${i + 1}. **${s.title}** ${s.text}`).join("\n")}\n\n${b.data.pieces.map((x) => `- ${x.label}: ${x.k}k`).join("\n")}`;
+    case "trials": return `**${b.data.title}**\n\n${b.data.steps.map((s, i) => `${i + 1}. **${s.title}** ${s.text}`).join("\n")}\n\n${b.data.tasks.map((x) => `- ${x.who} (${x.fact}): ${x.ask} ${[...x.runs].filter((r) => r === "1").length}/${x.runs.length}`).join("\n")}`;
+    case "fold": return `**${b.title}**\n\n${b.blocks.map(block).join("\n\n")}`;
     case "vectors": return b.data.docs.map((x) => `- ${x.label}`).join("\n");
     case "benchmarks": return "Data: /api/benchmarks.json";
   }
