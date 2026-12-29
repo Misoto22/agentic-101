@@ -6,6 +6,8 @@ import { course, parts } from "./course";
 import { bodies } from "./lessons";
 import type { SearchItem } from "@/lib/search";
 import { ui } from "@/messages/ui";
+import { block } from "./markdown";
+import { toolMap } from "./tool-map";
 import { glossary } from "./glossary";
 import { markLesson } from "@/lib/mark-terms";
 import { origins } from "./origins";
@@ -13,6 +15,7 @@ import { orbs, recipes } from "./orbs";
 import { paths } from "./paths";
 import { eras, history } from "./history";
 import { starts } from "./starts";
+import type { LocalLesson } from "./types";
 import { attention, run } from "./run";
 
 export const slugs = course.map((l) => l.slug);
@@ -61,10 +64,13 @@ export function getGlossary(locale: Locale) {
   });
   return localize(parts, locale).map((p) => ({ id: p.id, icon: p.icon, title: p.title, terms: entries.filter((e) => e.part === p.id) })).filter((g) => g.terms.length);
 }
-/** Everything Command K can find: pages, lessons, their sections and the glossary. */
+/** The words of one section, without marks or code, so that a search reaches what a lesson says and not only what it is called. */
+const plain = (blocks: LocalLesson["sections"][number]["blocks"]) => blocks.filter((b) => b.type !== "code").map(block).join(" ").replace(/```[\s\S]*?```/g, " ").replace(/\]\([^)]*\)/g, " ").replace(/[*`#>|[\]]|---/g, "").replace(/\s+/g, " ").trim();
+/** Everything Command K can find: pages, lessons with their text and tools, and the glossary. */
 export function getSearch(locale: Locale): SearchItem[] {
-  const pages = (["learn", "glossary", "paths", "insights", "history", "tools", "reading", "agents"] as const).map((k) => ({ kind: "page" as const, id: k, title: localize(k === "learn" ? ui.nav.wholeMap : ui.nav[k], locale), text: localize(k === "learn" ? ui.nav.about.learn : ui.nav.about[k], locale), href: `/${k}` }));
-  const lessons = getParts(locale).flatMap((p) => p.lessons.flatMap((l) => [{ kind: "lesson" as const, id: l.slug, title: `${l.no} ${l.title}`, text: l.question, href: `/learn/${l.slug}`, icon: l.icon }, ...l.sections.map((s) => ({ kind: "section" as const, id: `${l.slug}-${s.id}`, title: s.title, text: `${l.no} ${l.title}`, href: `/learn/${l.slug}#${s.id}` }))]));
+  const words = (slug: string) => { const b = bodies[slug]; return b ? localize({ essence: b.essence, tools: b.tools, sections: b.sections }, locale) : null; };
+  const pages = (["learn", "glossary", "paths", "insights", "history", "tools", "reading", "agents"] as const).map((k) => ({ kind: "page" as const, id: k, title: localize(k === "learn" ? ui.nav.wholeMap : ui.nav[k], locale), text: localize(k === "learn" ? ui.nav.about.learn : ui.nav.about[k], locale), href: `/${k}`, ...(k === "tools" ? { find: toolMap.flatMap((x) => x.tools).map((x) => x.name).join(" ") } : {}) }));
+  const lessons = getParts(locale).flatMap((p) => p.lessons.flatMap((l) => { const w = words(l.slug); return [{ kind: "lesson" as const, id: l.slug, title: `${l.no} ${l.title}`, text: l.question, href: `/learn/${l.slug}`, icon: l.icon, find: w ? `${w.essence} ${w.tools.map((x) => x.name).join(" ")}` : "" }, ...l.sections.map((s) => ({ kind: "section" as const, id: `${l.slug}-${s.id}`, title: s.title, text: `${l.no} ${l.title}`, href: `/learn/${l.slug}#${s.id}`, find: plain(w?.sections.find((x) => x.id === s.id)?.blocks ?? []) }))]; }));
   return [...pages, ...lessons, ...getGlossary(locale).flatMap((g) => g.terms).map((x) => ({ kind: "term" as const, id: x.id, title: x.term, ...(x.also ? { also: x.also } : {}), text: x.text, href: `/glossary#${x.id}`, ...(x.was ? { was: x.was } : {}) }))];
 }
 export type GlossaryEntry = GlossaryGroup["terms"][number];

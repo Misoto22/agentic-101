@@ -8,6 +8,10 @@ export const countries = roles.countries;
 export const conceptIds = roles.concepts.map((c) => c.id);
 export const data = { ...roles, trends };
 export const rowsOf = (country?: string) => (country ? rows.filter((r) => countries[r[0]] === country) : rows);
+/** Days count from `origin`. Some posts were published long before this site began to collect, most of them in mainland China. */
+const dayOf = (date: string) => (Date.parse(date) - Date.parse(roles.origin)) / 864e5;
+export const olderPosts = (country: string) => rowsOf(country).filter((r) => r[1] < dayOf("2026-10-01")).length;
+export const firstPost = (country: string) => new Date(Date.parse(roles.origin) + Math.min(...rowsOf(country).map((r) => r[1])) * 864e5).toISOString().slice(0, 10);
 export const pct = (n: number, of: number) => (of ? Math.round((n / of) * 100) : 0);
 export const shares = (rs: Row[], field: 5 | 6, size: number) => { const n = new Array<number>(size).fill(0); for (const r of rs) for (const i of r[field]) n[i]++; return n.map((x) => pct(x, rs.length)); };
 export const conceptShare = (id: string, country?: string) => { const rs = rowsOf(country), i = conceptIds.indexOf(id); return pct(rs.filter((r) => r[5].includes(i)).length, rs.length); };

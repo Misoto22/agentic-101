@@ -9,7 +9,7 @@ import { pack, rank } from "../src/lib/orbs.ts";
 import { glidePath } from "../src/lib/camera.ts";
 import { glossary } from "../src/content/glossary.ts";
 import { markText } from "../src/lib/mark-terms.ts";
-import { type SearchItem, search } from "../src/lib/search.ts";
+import { find, rank as nearest, type SearchItem, search } from "../src/lib/search.ts";
 import { compose, readChoice, writeChoice } from "../src/lib/route.ts";
 import { preferred } from "../worker/language.ts";
 import { starts } from "../src/content/starts.ts";
@@ -34,6 +34,7 @@ test("every lesson is complete and in both languages", () => {
       if (!("options" in q)) { assert.equal(typeof q.answer, "boolean", `${s}: options are missing`); continue; }
       const right = Array.isArray(q.answer) ? q.answer : [q.answer as number];
       assert.ok(right.every((i) => q.options[i]) && new Set(right).size === right.length, `${s}: quiz answer out of range`);
+      assert.deepEqual(Object.keys(q.miss ?? {}).map(Number).sort(), q.options.map((_, i) => i).filter((i) => !right.includes(i)), `${s}: every wrong option, and no right one, says why it does not hold`);
       if (Array.isArray(q.answer)) assert.ok(right.length >= 2 && right.length < q.options.length && q.options.length === 4, `${s}: several answers means 2 or 3 of 4`);
     }
   }
@@ -98,6 +99,9 @@ test("glossary: every entry has a picture and an explanation, and hints point at
 test("search: names come before descriptions, and every word has to match", () => {
   const items: SearchItem[] = [{ kind: "lesson", id: "a", title: "2.1 Agent loop", text: "uses a token", href: "/a" }, { kind: "term", id: "t", title: "词元", also: "Token", text: "small piece", href: "/t" }];
   assert.deepEqual(search(items, "token").map((x) => x.id), ["t", "a"]); assert.deepEqual(search(items, "agent zebra"), []);
+  const body: SearchItem[] = [...items, { kind: "section", id: "s", title: "网页里的指令", text: "2.8 权限与护栏", find: "提示词注入，就是把指令藏在网页里", href: "/s" }];
+  assert.deepEqual(find(body, "提示词注入").map((x) => x.id), ["s"]); assert.deepEqual(find(body, "什么是提示词注入").map((x) => x.id), ["s"]); assert.deepEqual(find(body, "zebra"), []);
+  assert.equal(nearest([{ name: "记忆", body: "保存笔记" }, { name: "权限", body: "阻止 agent 删除文件" }], "怎么阻止agent删除文件")[0], 1);
 });
 test("every direction covers what its posts ask for most, and an engineer can reach every lesson", () => {
   const needs = json("paths").needs, basics = course.filter((l) => l.part === "basics").map((l) => l.slug);

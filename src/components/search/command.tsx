@@ -4,7 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "@/i18n/navigation";
 import type { Plan } from "@/content";
-import { type SearchItem, search } from "@/lib/search";
+import { find, type SearchItem } from "@/lib/search";
 import { Icon, type IconName } from "@/components/icons";
 import { Inline } from "@/components/lesson/inline";
 import { cn } from "@/lib/utils";
@@ -21,7 +21,7 @@ export function CommandSearch({ className, plan }: { className?: string; plan: P
   const [open, setOpen] = useState(false), [items, setItems] = useState<SearchItem[] | null>(null), [failed, setFailed] = useState(false), [query, setQuery] = useState(""), [at, setAt] = useState(0), [mac, setMac] = useState(true), q = useDeferredValue(query.trim());
   const actions = useActions(plan, items);
   const found = useMemo(() => {
-    if (!items) return []; if (q) return [...search([...items, ...actions.fixed], q), ...actions.ask(q)];
+    if (!items) return []; if (q) return [...find([...items, ...actions.fixed], q), ...actions.ask(q)];
     return [...actions.fixed.filter((x) => x.id !== "language" && !x.id.startsWith("route-") && !x.id.startsWith("lang-")), ...items.filter((x) => x.kind === "page"), ...items.filter((x) => x.kind === "term" && ["harness", "agent", "token", "orchestrator"].includes(x.id))];
   }, [items, q, actions]);
   // Matches stay in order of relevance, but one kind is never split in two.

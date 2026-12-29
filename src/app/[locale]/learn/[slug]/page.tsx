@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/learn/[s
 export default async function Page({ params }: PageProps<"/[locale]/learn/[slug]">) {
   const { locale: raw, slug } = await params, locale = raw as Locale; setRequestLocale(locale);
   const l = getLesson(slug, locale, true); if (!l) notFound();
-  const t = await getTranslations("learn"), tc = await getTranslations("countries"), plan = getPlan(locale), body = l.body, read = getReading(locale, slug), md = `/${locale}/learn/${slug}.md`, side = hasArt(slug) ? quiet(slug) : l.n % 2 ? "left" as const : "right" as const;
+  const t = await getTranslations("learn"), tc = await getTranslations("countries"), tk = await getTranslations("concepts"), plan = getPlan(locale), body = l.body, read = getReading(locale, slug), md = `/${locale}/learn/${slug}.md`, side = hasArt(slug) ? quiet(slug) : l.n % 2 ? "left" as const : "right" as const;
   const toc = body ? [...body.sections.map((s) => ({ id: s.id, title: s.title })), { id: "tools", title: t("tools") }, { id: "quiz", title: t("quiz") }, ...(read.length ? [{ id: "reading", title: t("reading") }] : []), { id: "sources", title: t("sources") }] : [];
   return (
     <article className="w-full min-w-0 pb-4 lg:pb-6">
@@ -59,7 +59,7 @@ export default async function Page({ params }: PageProps<"/[locale]/learn/[slug]
             <div className="mt-6">            <TocInline items={toc} /></div>
             {body.sections.map((s, n) => { const k = kindOf(s); return <section key={s.id} aria-labelledby={s.id} className="mt-16"><p className={cn("flex items-center gap-2.5 text-sm font-medium", kind[k][1])}><span className="icon-tile size-8"><Icon name={kind[k][0]} weight="fill" className="size-5" /></span>{l.no}.{n + 1} {t(`kinds.${k}`)}</p><h2 id={s.id} className="mt-3 mb-5 scroll-mt-12 text-3xl">{s.title}</h2><div className="space-y-5">{s.blocks.map((b, i) => <BlockView key={i} block={b} />)}</div></section>; })}
             {l.meta.concept ? (
-              <aside className="panel mt-14 p-5"><p className="font-medium">{t("demand")}</p>
+              <aside className="panel mt-14 p-5"><p className="font-medium">{t("demand", { skill: tk(l.meta.concept as "mcp") })}</p>
                 <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4">{countries.map((c) => ({ c, n: conceptShare(l.meta.concept!, c) })).sort((a, b) => b.n - a.n).map(({ c, n }) => <li key={c}><Link href={`/insights/${c.toLowerCase()}`} className="flex items-center gap-2.5 hover:text-link"><Flag country={c} className="size-6" /><span className="text-sm leading-tight"><span className="block font-mono font-medium tabular-nums">{n}%</span><span className="text-xs text-muted">{tc(c as "AU")}</span></span></Link></li>)}</ul>
                 <p className="mt-4 text-xs text-muted">{t("demandNote")}</p></aside>
             ) : null}

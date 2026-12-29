@@ -56,7 +56,8 @@ export type Block =
 export type SectionKind = "idea" | "mechanism" | "example" | "practice" | "tools";
 export type Section = { id: string; kind: SectionKind; title: Text; blocks: Block[] };
 /** `answer` decides the kind of question: an index is one choice, a list of indexes is several, and a boolean is true or false (no options). */
-export type QuizItem = { q: Text; options: Text[]; answer: number | number[]; why: Text } | { q: Text; answer: boolean; why: Text };
+/** `miss` tells a reader why the wrong option they picked does not hold, without giving the answer away. Every wrong option has one. */
+export type QuizItem = { q: Text; options: Text[]; answer: number | number[]; miss: Record<number, Text>; why: Text } | { q: Text; answer: boolean; why: Text };
 export type LessonBody = {
   /** The one sentence to remember. */
   essence: Text;

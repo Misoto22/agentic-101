@@ -13,6 +13,6 @@ Read `types.ts`, `course.ts` and the finished sample `lessons/model-vs-harness.t
 - The text of a `terms` item is also shown alone in the glossary and in hints. It must make sense without the lesson around it: no “the window itself”, no metaphor that only the lesson explains.
 - Facts about products, limits and prices need a source you opened today. Prefer official Claude pages, linked in `sources` (2 to 4). Do not quote text; explain in your own words. Avoid numbers that go stale unless they are needed.
 - Current Claude models: Fable 5.2, Opus 5.6, Sonnet 5.6, Haiku 5.5. Model ids: claude-opus-5-6, claude-sonnet-5-6, claude-haiku-5-5.
-- `quiz`: 2 to 3 questions that test understanding, not memory. Vary the position of the right answer.
+- `quiz`: 2 to 3 questions that test understanding, not memory. Vary the position of the right answer. Give each wrong option a line in `miss`: say why it does not hold, and do not name the right answer.
 - `brand` must be an id in `src/data/icon-ids.json`. `icon` must be a key of `icons` in `src/components/icons.tsx`.
 - Check with `pnpm exec tsc --noEmit` and fix errors in your own files only.
