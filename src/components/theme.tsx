@@ -8,12 +8,15 @@ import { smooth } from "@/lib/transition";
 
 export const ThemeProvider = ({ children }: { children: ReactNode }) => <Provider attribute={["class", "data-theme"]} defaultTheme="system" enableSystem disableTransitionOnChange>{children}</Provider>;
 
+/** Switches between light and dark. The new theme opens as a circle from `from`. The class is set here as well, so the new picture is ready at once. */
+export function useThemeSwitch() {
+  const { resolvedTheme, setTheme } = useTheme();
+  return (from?: DOMRect) => { const to = resolvedTheme === "dark" ? "light" : "dark"; smooth(() => { const root = document.documentElement; root.classList.remove("light", "dark"); root.classList.add(to); root.dataset.theme = to; root.style.colorScheme = to; setTheme(to); }, "theme", from); };
+}
 export function ThemeToggle() {
-  const t = useTranslations("nav"), { resolvedTheme, setTheme } = useTheme(), box = useRef<HTMLSpanElement>(null);
-  // The new theme opens as a circle from the button. The class is set here as well, so the new picture is ready at once.
-  const change = () => { const to = resolvedTheme === "dark" ? "light" : "dark"; smooth(() => { const root = document.documentElement; root.classList.remove("light", "dark"); root.classList.add(to); root.dataset.theme = to; root.style.colorScheme = to; setTheme(to); }, "theme", box.current?.getBoundingClientRect()); };
+  const t = useTranslations("nav"), change = useThemeSwitch(), box = useRef<HTMLSpanElement>(null);
   return (
-    <Button isIconOnly size="sm" variant="ghost" aria-label={t("theme")} onPress={change}><span ref={box} className="grid">
+    <Button isIconOnly size="sm" variant="ghost" aria-label={t("theme")} onPress={() => change(box.current?.getBoundingClientRect())}><span ref={box} className="grid">
       <SunIcon aria-hidden weight="duotone" className="size-5 dark:hidden" />
       <MoonIcon aria-hidden weight="duotone" className="hidden size-5 dark:block" /></span>
     </Button>

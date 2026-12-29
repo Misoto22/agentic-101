@@ -3,27 +3,30 @@ import { MagnifyingGlassIcon } from "@phosphor-icons/react/dist/ssr";
 import { useLocale, useTranslations } from "next-intl";
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "@/i18n/navigation";
+import type { Route } from "@/content";
 import { type SearchItem, search } from "@/lib/search";
 import { Icon, type IconName } from "@/components/icons";
 import { Inline } from "@/components/lesson/inline";
 import { cn } from "@/lib/utils";
+import { useActions } from "./actions";
 
-const kinds = ["page", "lesson", "section", "term"] as const, badge = { page: ["compass", "text-harness"], lesson: ["books", "text-model"], section: ["text", "text-muted"], term: ["idea", "text-data"] } as const satisfies Record<SearchItem["kind"], readonly [IconName, string]>;
+const badge = { page: ["compass", "text-harness"], lesson: ["books", "text-model"], section: ["text", "text-muted"], term: ["idea", "text-data"], action: ["sparkle", "text-human"] } as const satisfies Record<SearchItem["kind"], readonly [IconName, string]>;
 const store = new Map<string, Promise<SearchItem[]>>();
 const load = (locale: string) => { let p = store.get(locale); if (!p) { p = fetch(`/api/search/${locale}`).then((r) => { if (!r.ok) throw new Error(`search ${r.status}`); return r.json(); }); p.catch(() => store.delete(locale)); store.set(locale, p); } return p; };
 
 /** Search over the whole site, opened with Command K, Control K or "/". A glossary word explains itself on the spot. */
-export function CommandSearch({ className }: { className?: string }) {
+export function CommandSearch({ className, routes }: { className?: string; routes: Route[] }) {
   const t = useTranslations("search"), locale = useLocale(), router = useRouter(), box = useRef<HTMLDialogElement>(null), list = useRef<HTMLUListElement>(null);
   const [open, setOpen] = useState(false), [items, setItems] = useState<SearchItem[] | null>(null), [failed, setFailed] = useState(false), [query, setQuery] = useState(""), [at, setAt] = useState(0), [mac, setMac] = useState(true), q = useDeferredValue(query.trim());
+  const actions = useActions(routes, items);
   const found = useMemo(() => {
-    if (!items) return []; if (q) return search(items, q);
-    return [...items.filter((x) => x.kind === "page"), ...items.filter((x) => x.kind === "term" && ["harness", "agent", "token", "orchestrator"].includes(x.id))];
-  }, [items, q]);
+    if (!items) return []; if (q) return [...search([...items, ...actions.fixed], q), ...actions.ask(q)];
+    return [...actions.fixed.filter((x) => x.id !== "language" && !x.id.startsWith("route-") && !x.id.startsWith("lang-")), ...items.filter((x) => x.kind === "page"), ...items.filter((x) => x.kind === "term" && ["harness", "agent", "token", "orchestrator"].includes(x.id))];
+  }, [items, q, actions]);
   // Matches stay in order of relevance, but one kind is never split in two.
   const groups = useMemo(() => [...new Set(found.map((x) => x.kind))].map((k) => ({ kind: k, rows: found.filter((x) => x.kind === k) })), [found]), rows = groups.flatMap((g) => g.rows), now = rows[Math.min(at, rows.length - 1)];
   const show = () => { setOpen(true); setFailed(false); setQuery(""); setAt(0); load(locale).then(setItems, () => setFailed(true)); };
-  const go = (x: SearchItem) => { setOpen(false); router.push(x.href); };
+  const go = (x: SearchItem) => { setOpen(false); if (x.run) x.run(); else router.push(x.href); };
   useEffect(() => { setMac(/Mac|iPhone|iPad/.test(navigator.platform)); }, []);
   useEffect(() => { setItems(null); }, [locale]);
   useEffect(() => { const d = box.current; if (!d) return; if (open && !d.open) d.showModal(); if (!open && d.open) d.close(); }, [open]);
@@ -33,8 +36,8 @@ export function CommandSearch({ className }: { className?: string }) {
   return (
     <>
       <button type="button" onClick={show} onPointerEnter={() => void load(locale).catch(() => {})} aria-label={t("open")} aria-haspopup="dialog" className={cn("flex h-9 cursor-pointer items-center gap-2 rounded-full px-2.5 text-sm text-muted transition-colors hover:text-foreground xl:border xl:border-border xl:pr-2 xl:pl-3 xl:hover:bg-surface-secondary", className)}><MagnifyingGlassIcon aria-hidden weight="bold" className="size-4.5" /><span className="max-xl:hidden">{t("label")}</span><kbd className="rounded-md bg-surface-tertiary px-1.5 py-0.5 font-sans text-xs max-xl:hidden">{mac ? "⌘K" : "Ctrl K"}</kbd></button>
-      <dialog ref={box} aria-label={t("open")} onClose={() => setOpen(false)} onClick={(e) => { if (e.target === e.currentTarget) setOpen(false); }} className="command m-auto mt-[min(12dvh,7rem)] w-[min(52rem,calc(100vw-1.5rem))] overflow-hidden rounded-3xl border border-border bg-background p-0 text-foreground shadow-(--menu-shadow)">
-        {open ? <div className="flex max-h-[min(36rem,76dvh)] flex-col">
+      <dialog ref={box} aria-label={t("open")} onClose={() => setOpen(false)} onClick={(e) => { if (e.target === e.currentTarget) setOpen(false); }} className="command m-auto mt-[18dvh] w-[min(52rem,calc(100vw-1.5rem))] overflow-hidden rounded-3xl border border-border bg-background p-0 text-foreground shadow-(--menu-shadow)">
+        {open ? <div className="flex max-h-[min(36rem,68dvh)] flex-col">
           <label className="flex shrink-0 items-center gap-3 border-b border-border px-5"><MagnifyingGlassIcon aria-hidden weight="bold" className="size-5 text-muted" /><input autoFocus value={query} onChange={(e) => { setQuery(e.target.value); setAt(0); }} role="combobox" aria-expanded aria-controls="command-list" aria-activedescendant={now ? `cmd-${now.kind}-${now.id}` : undefined} aria-label={t("open")} placeholder={t("placeholder")} autoComplete="off" spellCheck={false} className="h-14 min-w-0 flex-1 bg-transparent text-lg outline-none placeholder:text-muted"
             onKeyDown={(e) => { if (e.nativeEvent.isComposing) return; if (e.key === "ArrowDown") { e.preventDefault(); move(1); } else if (e.key === "ArrowUp") { e.preventDefault(); move(-1); } else if (e.key === "Enter" && now) { e.preventDefault(); go(now); } }} /><button type="button" onClick={() => setOpen(false)} className="cursor-pointer rounded-md bg-surface-tertiary px-2 py-1 text-xs text-muted">{t("close")}</button></label>
           <div className="grid min-h-0 flex-1 md:grid-cols-[1fr_19rem]">
@@ -47,6 +50,7 @@ export function CommandSearch({ className }: { className?: string }) {
           <p className="flex shrink-0 gap-5 border-t border-border px-5 py-2.5 text-xs text-muted max-md:hidden"><span>↑ ↓ {t("move")}</span><span>↵ {t("enter")}</span><span>esc {t("close")}</span></p>
         </div> : null}
       </dialog>
+      <p role="status" className={cn("pointer-events-none fixed bottom-8 left-1/2 z-50 -translate-x-1/2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background shadow-(--menu-shadow) transition-[opacity,transform] duration-300", !actions.said && "translate-y-2 opacity-0")}>{actions.said}</p>
     </>
   );
 }

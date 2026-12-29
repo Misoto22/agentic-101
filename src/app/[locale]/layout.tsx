@@ -5,7 +5,7 @@ import { Figtree, Geist_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import { type Locale, routing } from "@/i18n/routing";
 import { Footer } from "@/components/shell/footer";
-import { getParts } from "@/content";
+import { getParts, getRoutes } from "@/content";
 import { Header } from "@/components/shell/header";
 import { MotionRoot } from "@/components/motion";
 import { ThemeProvider } from "@/components/theme";
@@ -30,7 +30,7 @@ export default async function Layout({ children, params }: LayoutProps<"/[locale
       <body>
         <NextIntlClientProvider><ThemeProvider><MotionRoot>
           <a href="#main" className="sr-only z-50 rounded bg-accent px-3 py-2 text-accent-foreground focus:not-sr-only focus:fixed focus:top-2 focus:left-2">{t("skip")}</a>
-          <Header parts={getParts(locale as Locale).map(({ id, icon, title, text }) => ({ id, icon, title, text }))} /><main id="main">{children}</main><Footer />
+          <Header routes={getRoutes(locale as Locale)} parts={getParts(locale as Locale).map(({ id, icon, title, text }) => ({ id, icon, title, text }))} /><main id="main">{children}</main><Footer />
         </MotionRoot></ThemeProvider></NextIntlClientProvider>
       </body>
     </html>
