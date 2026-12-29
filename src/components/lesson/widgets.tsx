@@ -13,17 +13,20 @@ import { tint, toneVar } from "@/lib/tones";
 import { Steady } from "@/components/player";
 import { soft } from "@/components/motion";
 import { cn } from "@/lib/utils";
+import { Burst, pop, shake } from "@/components/burst";
 import { Inline } from "./inline";
 import { Space } from "./space";
 
 const Frame = ({ children, className }: { children: React.ReactNode; className?: string }) => <div className={cn("panel p-4 sm:p-5", className)}>{children}</div>;
 
+/** Practice at the end of an idea. A wrong pick can be changed at any time; only the right one opens the reason. */
 export function Sorter({ data }: { data: Localized<SorterData> }) {
-  const t = useTranslations("widget"), [picks, setPicks] = useState<Record<number, string>>({});
-  const right = data.items.filter((x, i) => picks[i] === x.bin).length, all = Object.keys(picks).length === data.items.length;
+  const t = useTranslations("widget"), [picks, setPicks] = useState<Record<number, string>>({}), [slips, setSlips] = useState<number[]>([]), [round, setRound] = useState(0);
+  const solved = data.items.filter((x, i) => picks[i] === x.bin).length, all = solved === data.items.length, first = data.items.length - slips.length;
+  const choose = (i: number, bin: string) => { if (bin !== data.items[i].bin && !slips.includes(i)) setSlips([...slips, i]); setPicks({ ...picks, [i]: bin }); };
   return (
     <Frame>
-      <p className="mb-4 text-sm text-muted">{data.prompt}</p>
+      <div className="mb-4 flex items-center justify-between gap-6"><p className="text-sm text-muted">{data.prompt}</p><p className="flex shrink-0 gap-1" role="img" aria-label={t("solved", { n: solved, total: data.items.length })}>{data.items.map((x, i) => <span key={i} className={cn("size-2.5 rounded-full transition-colors duration-300", picks[i] === x.bin ? "bg-tool" : "bg-surface-tertiary")} />)}</p></div>
       <ul className="divide-y divide-border">
         {data.items.map((item, i) => {
           const pick = picks[i], ok = pick === item.bin;
@@ -32,16 +35,16 @@ export function Sorter({ data }: { data: Localized<SorterData> }) {
               <span className="flex items-center gap-3 font-medium">{item.brand ? <TechIcon id={item.brand} label={item.label} className="size-8" /> : item.icon ? <Icon name={item.icon} className="size-6 text-muted" /> : null}{item.label}</span>
               <span className="flex flex-wrap gap-1.5">
                 {data.bins.map((b) => {
-                  const show = pick && b.id === item.bin, bad = pick === b.id && !ok;
-                  return <button key={b.id} type="button" disabled={!!pick} onClick={() => setPicks({ ...picks, [i]: b.id })} className={cn("rounded-full border border-border px-3 py-1.5 text-sm transition-colors", !pick && "cursor-pointer hover:border-foreground", pick && !show && !bad && "opacity-40", bad && "border-danger line-through")} style={show ? { background: tint(b.tone, 20), borderColor: toneVar[b.tone] } : undefined}>{b.label}</button>;
+                  const on = pick === b.id;
+                  return <motion.button key={b.id} type="button" aria-pressed={on} whileTap={{ scale: 0.94 }} animate={on ? (ok ? pop : shake) : {}} onClick={() => choose(i, b.id)} className={cn("relative cursor-pointer rounded-full border border-border px-3 py-1.5 text-sm transition-colors hover:border-foreground", on && !ok && "border-danger bg-danger/8 text-danger")} style={on && ok ? { background: tint(b.tone, 20), borderColor: toneVar[b.tone] } : undefined}>{b.label}{on && ok ? <Burst key={round} /> : null}</motion.button>;
                 })}
               </span>
-              <p aria-hidden={!pick} className={cn("text-sm text-muted transition-opacity duration-300 sm:col-span-2", !pick && "invisible opacity-0")}><Icon name={ok ? "check" : "wrong"} className={cn("mr-1.5 inline size-4.5 align-[-0.2em]", ok ? "text-tool" : "text-danger")} /><Inline text={item.why} /></p>
+              <Steady className="text-sm text-muted sm:col-span-2" all={[<><Icon name="check" className="mr-1.5 inline size-4.5" /><Inline text={item.why} /></>]}><p aria-live="polite">{!pick ? null : ok ? <><Icon name="check" className="mr-1.5 inline size-4.5 align-[-0.2em] text-tool" /><Inline text={item.why} /></> : <><Icon name="wrong" className="mr-1.5 inline size-4.5 align-[-0.2em] text-danger" />{t("again")}</>}</p></Steady>
             </li>
           );
         })}
       </ul>
-      <div className={cn("mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4 text-sm", !all && "invisible")}><span>{t("sortDone", { right, total: data.items.length })}</span><Button size="sm" variant="secondary" onPress={() => setPicks({})}>{t("reset")}</Button></div>
+      <div className="relative mt-3 flex min-h-9 flex-wrap items-center justify-between gap-3 border-t border-border pt-4 text-sm"><span aria-live="polite" className={cn(all && "text-base font-semibold")}>{all ? t("sortDone", { right: first, total: data.items.length }) : t("solved", { n: solved, total: data.items.length })}</span><Button size="sm" variant="secondary" isDisabled={!Object.keys(picks).length} onPress={() => { setPicks({}); setSlips([]); setRound(round + 1); }}>{t("reset")}</Button>{all ? <Burst size={2.4} /> : null}</div>
     </Frame>
   );
 }

@@ -7,6 +7,9 @@ import { orbs, type OrbId, recipes } from "../src/content/orbs.ts";
 import { paths } from "../src/content/paths.ts";
 import { pack, rank } from "../src/lib/orbs.ts";
 import { glidePath } from "../src/lib/camera.ts";
+import { glossary } from "../src/content/glossary.ts";
+import { markText } from "../src/lib/mark-terms.ts";
+import { type SearchItem, search } from "../src/lib/search.ts";
 import { starts } from "../src/content/starts.ts";
 import { islands, outposts } from "../src/content/world.ts";
 import { toolMap } from "../src/content/tool-map.ts";
@@ -74,4 +77,16 @@ test("commands use pnpm, and a designer is not sent to retrieval first", () => {
   for (const s of slugs) assert.ok(!/(^|[^p])npm (run|test|i|install)|npx /.test(JSON.stringify(bodies[s])), s);
   for (const p of paths) { assert.ok(p.learn.length >= 4 && p.learn.every((l) => slugs.includes(l)), p.id); }
   assert.ok(!paths.find((p) => p.id === "design")!.learn.includes("rag"));
+});
+
+test("glossary: every entry has a picture and an explanation, and hints point at real entries", () => {
+  const ids = new Set(glossary.map((g) => g.id)); assert.equal(ids.size, glossary.length);
+  for (const g of glossary) assert.ok(existsSync(`public/terms/${g.id}.webp`), `${g.id}: no picture`);
+  const seen = new Set<string>(), common = new Set<string>();
+  assert.equal(markText("A context window holds tokens, `token` and [tokens](/x).", "en", seen, common), "A [[context-window|context window]] holds [[token|tokens]], `token` and [tokens](/x).");
+  assert.equal(markText("模型的上下文窗口", "zh", new Set(), new Set()), "[[model|模型]]的[[context-window|上下文窗口]]");
+});
+test("search: names come before descriptions, and every word has to match", () => {
+  const items: SearchItem[] = [{ kind: "lesson", id: "a", title: "2.1 Agent loop", text: "uses a token", href: "/a" }, { kind: "term", id: "t", title: "词元", also: "Token", text: "small piece", href: "/t" }];
+  assert.deepEqual(search(items, "token").map((x) => x.id), ["t", "a"]); assert.deepEqual(search(items, "agent zebra"), []);
 });

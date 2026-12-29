@@ -90,3 +90,9 @@
 /* A glossary word in running text. It wraps like the words around it. */
 .term { display: inline; cursor: pointer; text-align: inherit; text-decoration: underline dotted; text-decoration-color: color-mix(in oklab, var(--accent) 70%, transparent); text-decoration-thickness: 2px; text-underline-offset: 0.3em; border-radius: 0.25em; transition: background-color 200ms, color 200ms; }
 .term:hover, .term[aria-expanded="true"] { background-color: color-mix(in oklab, var(--accent) 12%, transparent); color: var(--link); }
+
+/* Command K. */
+.command::backdrop { background: oklch(0 0 0 / 0.35); }
+.command[open] { animation: command-in 180ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes command-in { from { opacity: 0; transform: translateY(-8px) scale(0.985); } }
+@media (prefers-reduced-motion: reduce) { .command[open] { animation: none; } }

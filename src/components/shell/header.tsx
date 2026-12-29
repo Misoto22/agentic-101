@@ -5,9 +5,11 @@ import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { type Locale, localeNames, locales } from "@/i18n/routing";
+import type { Route } from "@/content";
 import { partTone } from "@/components/art";
 import { Icon, type IconName } from "@/components/icons";
 import { Select } from "@/components/select";
+import { CommandSearch } from "@/components/search/command";
 import { ThemeToggle } from "@/components/theme";
 import { AnimatePresence, motion } from "motion/react";
 import { snap } from "@/components/motion";
@@ -60,7 +62,7 @@ function MobileMenu({ parts, onClose }: { parts: NavPart[]; onClose: () => void 
     </div>
   );
 }
-export function Header({ parts }: { parts: NavPart[] }) {
+export function Header({ parts, routes }: { parts: NavPart[]; routes: Route[] }) {
   const t = useTranslations(), path = usePathname(), [open, setOpen] = useState(false), [menu, setMenu] = useState<Group["id"] | null>(null), timer = useRef<ReturnType<typeof setTimeout>>(undefined), bar = useRef<HTMLElement>(null);
   const active = (g: Group) => (g.id === "learn" ? path.startsWith("/learn") : g.items.some(([k]) => path.startsWith(`/${k}`)));
   // A short wait on the way out, so the pointer can cross the gap to the panel.
@@ -78,6 +80,7 @@ export function Header({ parts }: { parts: NavPart[] }) {
             </motion.div>) : null}</AnimatePresence>
         </nav>
         <div className="ml-auto flex items-center gap-1.5 lg:ml-0">
+          <CommandSearch routes={routes} />
           <LocaleSelect className="hidden w-38 shrink-0 sm:block" />
           <ThemeToggle />
           <Button isIconOnly size="sm" variant="ghost" className="lg:hidden" aria-label={t(open ? "nav.close" : "nav.menu")} aria-expanded={open} aria-controls="mobile-menu" onPress={() => setOpen(!open)}>{open ? <XIcon aria-hidden className="size-5" weight="bold" /> : <ListIcon aria-hidden className="size-5" weight="bold" />}</Button>

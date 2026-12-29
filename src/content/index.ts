@@ -4,6 +4,8 @@ import { type Localized, localize, type Text } from "@/lib/localize";
 import type { Locale } from "@/i18n/routing";
 import { course, parts } from "./course";
 import { bodies } from "./lessons";
+import type { SearchItem } from "@/lib/search";
+import { ui } from "@/messages/ui";
 import { glossary } from "./glossary";
 import { markLesson } from "@/lib/mark-terms";
 import { origins } from "./origins";
@@ -62,6 +64,12 @@ export function getGlossary(locale: Locale) {
     return { id: g.id, term, also: locale === "en" || term.toLowerCase().includes(en.toLowerCase()) ? "" : en, text: localize(text, locale), was: o ? localize(o.was, locale) : "", part: l.part, lesson: { slug, no: no(slug), title: localize(l.title, locale) } };
   });
   return localize(parts, locale).map((p) => ({ id: p.id, icon: p.icon, title: p.title, terms: entries.filter((e) => e.part === p.id) })).filter((g) => g.terms.length);
+}
+/** Everything Command K can find: pages, lessons, their sections and the glossary. */
+export function getSearch(locale: Locale): SearchItem[] {
+  const pages = (["learn", "glossary", "paths", "insights", "history", "tools", "reading", "agents"] as const).map((k) => ({ kind: "page" as const, id: k, title: localize(k === "learn" ? ui.nav.wholeMap : ui.nav[k], locale), text: localize(k === "learn" ? ui.nav.about.learn : ui.nav.about[k], locale), href: `/${k}` }));
+  const lessons = getParts(locale).flatMap((p) => p.lessons.flatMap((l) => [{ kind: "lesson" as const, id: l.slug, title: `${l.no} ${l.title}`, text: l.question, href: `/learn/${l.slug}`, icon: l.icon }, ...l.sections.map((s) => ({ kind: "section" as const, id: `${l.slug}-${s.id}`, title: s.title, text: `${l.no} ${l.title}`, href: `/learn/${l.slug}#${s.id}` }))]));
+  return [...pages, ...lessons, ...getGlossary(locale).flatMap((g) => g.terms).map((x) => ({ kind: "term" as const, id: x.id, title: x.term, ...(x.also ? { also: x.also } : {}), text: x.text, href: `/glossary#${x.id}`, ...(x.was ? { was: x.was } : {}) }))];
 }
 export type GlossaryEntry = GlossaryGroup["terms"][number];
 export type GlossaryGroup = ReturnType<typeof getGlossary>[number];
