@@ -54,7 +54,7 @@ export type Block =
 
 /** Section kinds fix the reading order: idea, how it works, example, practice, tools. */
 export type SectionKind = "idea" | "mechanism" | "example" | "practice" | "tools";
-export type Section = { id: string; kind: SectionKind; title: Text; blocks: Block[] };
+export type Section = { id: string; kind: SectionKind; title: Text; blocks: Block[]; /** A first-time reader may skip it. */ advanced?: true };
 /** `answer` decides the kind of question: an index is one choice, a list of indexes is several, and a boolean is true or false (no options). */
 /** `miss` tells a reader why the wrong option they picked does not hold, without giving the answer away. Every wrong option has one. */
 export type QuizItem = { q: Text; options: Text[]; answer: number | number[]; miss: Record<number, Text>; why: Text } | { q: Text; answer: boolean; why: Text };
@@ -67,5 +67,5 @@ export type LessonBody = {
   quiz: QuizItem[];
   sources: { label: string; url: string }[];
 };
-export type LessonMeta = { slug: string; part: string; icon: IconName; minutes: number; title: Text; question: Text; concept?: string; /** Basics lessons this one leans on. */ needs?: string[] };
+export type LessonMeta = { slug: string; part: string; icon: IconName; minutes: number; title: Text; question: Text; concept?: string; /** Basics lessons this one leans on. */ needs?: string[]; /** A first-time reader may skip the whole lesson. */ advanced?: true };
 export type LocalLesson = Localized<LessonMeta & LessonBody>;

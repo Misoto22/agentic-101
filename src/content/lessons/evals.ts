@@ -119,7 +119,7 @@ export const evals: LessonBody | null = {
       ],
     },
     {
-      id: "one-change-at-a-time",
+      id: "one-change-at-a-time", advanced: true,
       kind: "practice",
       title: { en: "Raise the score one change at a time", zh: "每次改一处，逐步提高分数" },
       blocks: [

@@ -43,7 +43,7 @@ function Tree({ parts: every, plan, onPick }: { parts: LocalPart[]; plan: Plan; 
               return (
                 <li key={l.slug}>
                   <Link href={`/learn/${l.slug}`} onClick={onPick} aria-current={now ? "page" : undefined} className={cn("flex items-center gap-2 rounded-xl py-1.5 pr-2.5 pl-2 text-muted transition-colors duration-300 hover:text-foreground", now && "bg-surface-tertiary font-medium text-foreground")}>
-                    <span className="w-7 shrink-0 text-xs tabular-nums">{l.no}</span><span className="min-w-0 flex-1">{l.title}</span>
+                    <span className="w-7 shrink-0 text-xs tabular-nums">{l.no}</span><span className="min-w-0 flex-1">{l.title}</span>{l.advanced ? <span className="shrink-0 text-xs">{t("advanced")}</span> : null}
                     {done.includes(l.slug) ? <CheckCircleIcon aria-label={t("isDone")} weight="fill" className="size-4 shrink-0 text-tool" /> : null}
                   </Link>
                   {now ? <Sections items={l.sections} onPick={onPick} /> : null}
