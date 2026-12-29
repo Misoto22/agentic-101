@@ -26,15 +26,7 @@ export const memory: LessonBody | null = {
           ],
         },
         { type: "note", tone: "key", title: { en: "A database does not make it long-term", zh: "存进数据库，不等于长期记忆" }, text: { en: "Chat apps often save every message in a database so that you can reopen an old chat. That is still short-term memory: the messages serve only that one chat. A memory is long-term when a different conversation can load it.", zh: "聊天应用常把每条消息都存进数据库，方便你重新打开旧对话。这仍然是短期记忆，因为这些消息只供那一个对话使用。能被另一个对话载入的，才是长期记忆。" } },
-        { type: "p", text: { en: "Long-term memory can hold three kinds of content. The names in brackets are the ones you will meet in other articles.", zh: "长期记忆可以存放三类内容。括号里是其他文章中常见的名称。" } },
-        {
-          type: "terms",
-          items: [
-            { term: { en: "Facts (semantic)", zh: "事实（semantic）" }, icon: "file", text: { en: "What is true about a user or a project, such as “vegetarian”.", zh: "关于用户或项目的事实，例如“吃素”。" } },
-            { term: { en: "Past events (episodic)", zh: "经历（episodic）" }, icon: "hourglass", text: { en: "What happened and how it ended, such as “the 07:00 flight was booked, then changed”.", zh: "发生过什么、结果如何，例如“订过早上 7 点的航班，后来改签了”。" } },
-            { term: { en: "Ways of working (procedural)", zh: "做法（procedural）" }, icon: "checklist", text: { en: "How a task should be done, such as “show three options before booking”.", zh: "一件事应该怎样做，例如“预订之前先给出三个选项”。" } },
-          ],
-        },
+        { type: "p", text: { en: "Long-term memory can hold facts (“vegetarian”), past events (“the 07:00 flight was changed”) and ways of working (“show three options before booking”). Other articles call these semantic, episodic and procedural memory.", zh: "长期记忆可以存放事实（“吃素”）、经历（“早上 7 点的航班后来改签了”）和做法（“预订之前先给出三个选项”）。其他文章分别称为 semantic、episodic 和 procedural memory。" } },
       ],
     },
     {
@@ -108,6 +100,40 @@ export const memory: LessonBody | null = {
 - Prices are stored in cents, never as decimals
 - API handlers live in \`src/api/\`` },
         { type: "note", tone: "warn", title: { en: "Memory is advice", zh: "记忆只是参考" }, text: { en: "A loaded memory is text the model reads, so it can still be missed or misread. A rule that must never be broken belongs in a permission check in code.", zh: "载入的记忆只是模型读到的文字，仍可能被漏看或误解。绝对不能违反的规则，要写进代码里的权限检查。" } },
+      ],
+    },
+    {
+      id: "what-to-save",
+      kind: "practice",
+      title: { en: "What deserves to be saved", zh: "什么值得保存" },
+      blocks: [
+        { type: "p", text: { en: "Saving everything makes the useful parts hard to find. Ask three questions: will it matter in another chat, will it still be true, and is it hard to look up again?", zh: "如果什么都保存，有用的内容反而难找。可以问三个问题：在另一个对话中还有用吗？到时候仍然正确吗？重新查找是否困难？" } },
+        {
+          type: "sorter",
+          data: {
+            prompt: { en: "The travel agent hears each of these. Where should it go?", zh: "旅行助手收到下面这些信息，分别应该如何处理？" },
+            bins: [
+              { id: "save", label: { en: "Save for later", zh: "存入长期记忆" }, tone: "data" },
+              { id: "chat", label: { en: "This chat only", zh: "只留在本次对话" }, tone: "neutral" },
+              { id: "never", label: { en: "Do not store", zh: "不要保存" }, tone: "human" },
+            ],
+            items: [
+              { label: { en: "“I am allergic to peanuts.”", zh: "“我对花生过敏。”" }, bin: "save", icon: "warning", why: { en: "It matters for every trip and rarely changes. It is also health information, so ask first and let the user see and delete it.", zh: "每次出行都有关，也很少改变。不过这是健康信息，要先征得同意，并让用户能查看和删除。" } },
+              { label: { en: "“Show me the second flight again.”", zh: "“再给我看看第二个航班。”" }, bin: "chat", icon: "message", why: { en: "It has no meaning outside this conversation.", zh: "离开这个对话，这句话就没有意义了。" } },
+              { label: { en: "“My airline password is...”", zh: "“我的航空公司密码是……”" }, bin: "never", icon: "key", why: { en: "Secrets belong in a password manager. Anything in memory may be loaded into a later prompt.", zh: "密码应该放在密码管理器里。记忆中的内容，以后都可能被载入提示词。" } },
+              { label: { en: "“Use my work address for invoices from now on.”", zh: "“以后发票都寄到公司地址。”" }, bin: "save", icon: "file", why: { en: "“From now on” is a standing decision.", zh: "“以后都”说明这是长期有效的决定。" } },
+              { label: { en: "Today's ticket price: $412", zh: "今天的票价：412 美元" }, bin: "chat", icon: "money", why: { en: "It will be wrong soon. Look it up again next time.", zh: "这个价格很快就会过时，下次应该重新查询。" } },
+            ],
+          },
+        },
+        {
+          type: "list",
+          items: [
+            { en: "Update an existing entry before adding a new one. [Forgetting](/learn/forgetting#when-memories-conflict) shows what to do when old and new disagree.", zh: "先更新已有的条目，再考虑新增。新旧内容互相矛盾时如何处理，见[遗忘](/learn/forgetting#when-memories-conflict)一课。" },
+            { en: "Keep each user's memories apart, and check in code that a path stays inside the memory folder.", zh: "不同用户的记忆要分开存放，并用代码检查路径没有超出记忆文件夹。" },
+            { en: "Be careful with text from web pages and emails. If a false instruction is saved, it comes back in every later chat.", zh: "对来自网页和邮件的内容要小心。一条假指令如果被存下来，以后每个对话都会再次出现。" },
+          ],
+        },
       ],
     },
     {
@@ -207,92 +233,8 @@ remember(42, "meals", "vegetarian", "user said so")
 remember(77, "seat", "aisle", "user said so")
 remember(42, "meals", "eats fish, no meat", "user said so")
 print(recall(42))` },
-        { type: "p", text: { en: "`recall` loads everything a user has, up to 20 rows. When there are too many rows for that, choose a way to search:", zh: "`recall` 会载入一位用户的全部记忆，最多 20 行。内容再多，就要选择一种查找方式：" } },
-        {
-          type: "table",
-          head: [{ en: "Way to search", zh: "查找方式" }, { en: "Good for", zh: "适合" }, { en: "Example", zh: "例子" }],
-          rows: [
-            [{ en: "Exact field", zh: "按字段精确查询" }, { en: "Settings and preferences with a known topic", zh: "主题明确的设置和偏好" }, { en: "topic = seat", zh: "主题 = 座位" }],
-            [{ en: "Keyword", zh: "关键词搜索" }, { en: "Names, codes, exact words", zh: "名称、编号和原词" }, { en: "Every note that says “Osaka”", zh: "所有提到“大阪”的记录" }],
-            [{ en: "Meaning (embeddings)", zh: "按含义搜索（向量）" }, { en: "Many free-text notes, worded differently each time", zh: "大量自由书写、说法不一的记录" }, { en: "“Hates early mornings” is found for “07:00 flight”", zh: "查“早上 7 点的航班”，能找到“不喜欢早起”" }],
-          ],
-        },
-        { type: "p", text: { en: "Start with exact fields. A vector database is only needed for the last row of the table, and it works in the same way as in [Retrieval (RAG)](/learn/rag). RAG usually searches documents that people wrote. Memory searches what the agent saved about its own users and work.", zh: "先从按字段查询开始。只有表格最后一行的情况才需要向量搜索，原理与[检索增强（RAG）](/learn/rag)一课相同。RAG 通常搜索人写好的文档，记忆搜索的则是 agent 自己保存的、关于用户和工作的内容。" } },
+        { type: "p", text: { en: "`recall` loads everything a user has, up to 20 rows. When a user has far more, search first and load only what fits the question. [Retrieval (RAG)](/learn/rag) explains keyword search and search by meaning. And when a user asks you to delete a memory, remove every copy, including any search index built from it.", zh: "`recall` 会载入一位用户的全部记忆，最多 20 行。内容多得多时，就要先搜索，只载入与当前问题有关的部分，关键词搜索和按含义搜索见[检索增强（RAG）](/learn/rag)一课。另外，用户要求删除记忆时，每一份副本都要删掉，包括由它生成的搜索索引。" } },
         { type: "note", tone: "warn", title: { en: "Never let the model choose the user", zh: "不要让模型决定查询哪个用户" }, text: { en: "The user number comes from the sign-in, and code adds it to every query. If the model could fill it in, one wrong or tricked request would show another customer's memories. PostgreSQL can add a second check with row security, which limits the rows each database role may read or change.", zh: "用户编号来自登录信息，由代码加进每一次查询。如果让模型来填，一次出错或受骗的请求就可能泄露其他客户的记忆。PostgreSQL 还可以用行级安全（row security）再加一道检查，限制每个数据库角色能读写哪些行。" } },
-      ],
-    },
-    {
-      id: "what-to-save",
-      kind: "practice",
-      title: { en: "What deserves to be saved", zh: "什么值得保存" },
-      blocks: [
-        { type: "p", text: { en: "Saving everything makes the useful parts hard to find. Ask three questions: will it matter in another chat, will it still be true, and is it hard to look up again?", zh: "如果什么都保存，有用的内容反而难找。可以问三个问题：在另一个对话中还有用吗？到时候仍然正确吗？重新查找是否困难？" } },
-        {
-          type: "sorter",
-          data: {
-            prompt: { en: "The travel agent hears each of these. Where should it go?", zh: "旅行助手收到下面这些信息，分别应该如何处理？" },
-            bins: [
-              { id: "save", label: { en: "Save for later", zh: "存入长期记忆" }, tone: "data" },
-              { id: "chat", label: { en: "This chat only", zh: "只留在本次对话" }, tone: "neutral" },
-              { id: "never", label: { en: "Do not store", zh: "不要保存" }, tone: "human" },
-            ],
-            items: [
-              { label: { en: "“I am allergic to peanuts.”", zh: "“我对花生过敏。”" }, bin: "save", icon: "warning", why: { en: "It matters for every trip and rarely changes. It is also health information, so ask first and let the user see and delete it.", zh: "每次出行都有关，也很少改变。不过这是健康信息，要先征得同意，并让用户能查看和删除。" } },
-              { label: { en: "“Show me the second flight again.”", zh: "“再给我看看第二个航班。”" }, bin: "chat", icon: "message", why: { en: "It has no meaning outside this conversation.", zh: "离开这个对话，这句话就没有意义了。" } },
-              { label: { en: "“My airline password is...”", zh: "“我的航空公司密码是……”" }, bin: "never", icon: "key", why: { en: "Secrets belong in a password manager. Anything in memory may be loaded into a later prompt.", zh: "密码应该放在密码管理器里。记忆中的内容，以后都可能被载入提示词。" } },
-              { label: { en: "“Use my work address for invoices from now on.”", zh: "“以后发票都寄到公司地址。”" }, bin: "save", icon: "file", why: { en: "“From now on” is a standing decision.", zh: "“以后都”说明这是长期有效的决定。" } },
-              { label: { en: "Today's ticket price: $412", zh: "今天的票价：412 美元" }, bin: "chat", icon: "money", why: { en: "It will be wrong soon. Look it up again next time.", zh: "这个价格很快就会过时，下次应该重新查询。" } },
-            ],
-          },
-        },
-        {
-          type: "list",
-          items: [
-            { en: "Keep each user's memories apart, and check it in code: a path stays inside the memory folder, a query always names the user.", zh: "不同用户的记忆要分开存放，并用代码检查：路径不能超出记忆文件夹，查询必须限定用户。" },
-            { en: "Decide when to write. Saving during the chat works at once but adds a step. A separate job after the chat adds no waiting, but the memory arrives later.", zh: "确定何时写入。在对话中保存，立刻生效，但多一个步骤；对话结束后由单独的任务整理，不用等待，但记忆会晚一些才能用。" },
-            { en: "When a user asks you to delete a memory, delete every copy: the row, its embedding, and any summary that repeats it.", zh: "用户要求删除记忆时，要删掉每一份副本：数据行、对应的向量，以及重复了这项内容的摘要。" },
-            { en: "Be careful with text from web pages and emails. If a false instruction is saved, it comes back in every later chat.", zh: "对来自网页和邮件的内容要小心。一条假指令如果被存下来，以后每个对话都会再次出现。" },
-          ],
-        },
-      ],
-    },
-    {
-      id: "when-memories-conflict",
-      kind: "practice",
-      title: { en: "When new information contradicts old", zh: "新信息与旧记忆冲突时" },
-      blocks: [
-        { type: "p", text: { en: "You were vegetarian, and now you eat fish. If both notes stay in memory, the agent may load the wrong one. So before it writes, the harness finds the entries on the same topic and shows them to the model. The model decides how the new information relates to them, and the harness carries out the change.", zh: "你以前吃素，现在开始吃鱼了。如果两条记录都留着，agent 可能会载入错的那条。所以写入之前，harness 要先找出同一主题的旧条目，交给模型看。由模型判断新旧信息的关系，再由 harness 执行修改。" } },
-        {
-          type: "table",
-          head: [{ en: "How they relate", zh: "新旧信息的关系" }, { en: "Example", zh: "例子" }, { en: "What to do", zh: "怎么处理" }],
-          rows: [
-            [{ en: "The same fact again", zh: "重复" }, { en: "“As I said, a window seat”", zh: "“我说过，要靠窗”" }, { en: "Add nothing", zh: "不新增" }],
-            [{ en: "The fact has changed", zh: "事实变了" }, { en: "“I eat fish now”", zh: "“我现在吃鱼了”" }, { en: "Replace the old entry", zh: "替换旧条目" }],
-            [{ en: "Both are true in different cases", zh: "两者都对，适用情况不同" }, { en: "“An aisle seat on night flights”", zh: "“夜间航班要过道座位”" }, { en: "Keep both, and write down when each applies", zh: "都保留，并写明各自适用的情况" }],
-            [{ en: "An exception for today", zh: "只是这次例外" }, { en: "“Any seat is fine this time”", zh: "“这次坐哪里都行”" }, { en: "Follow it in this chat, leave the memory alone", zh: "在本次对话中照办，不改记忆" }],
-            [{ en: "No longer true, nothing replaces it", zh: "不再成立，也没有新内容" }, { en: "“I cancelled my airline card”", zh: "“我的航空会员卡已经注销了”" }, { en: "Delete the entry", zh: "删除这一条" }],
-            [{ en: "Not clear", zh: "无法判断" }, { en: "You order a steak once", zh: "你点了一次牛排" }, { en: "Ask, or keep the old entry for now", zh: "询问用户，或暂时保留旧条目" }],
-          ],
-        },
-        { type: "note", tone: "key", title: { en: "Newer does not always win", zh: "新的不一定对" }, text: { en: "Look at the source as well as the date. What the user said directly outranks what the agent guessed, even if the guess is newer. Text from a web page or an email should never overwrite what the user said. This is why each entry keeps its source.", zh: "除了日期，还要看来源。用户亲口说的，优先于 agent 猜测的，即使猜测更新。网页或邮件里的文字，不应该覆盖用户说过的话。这就是每条记忆都要保存来源的原因。" } },
-        { type: "p", text: { en: "**Replace, or keep the history?** Replacing is simplest and suits preferences. Sometimes the past matters too: “Which address did we use in March?” Then keep the old row, give it an end date, and load only rows without one. Zep, a memory service, works in this way: a new fact that contradicts an old one marks the old one as no longer valid.", zh: "**直接替换，还是保留历史？** 直接替换最简单，适合偏好类信息。有时过去的情况也有用，例如“三月份用的是哪个地址？”这时可以保留旧的行，写上失效日期，平时只载入没有失效日期的行。记忆服务 Zep 就采用这种做法：新事实与旧事实矛盾时，把旧事实标记为已失效。" } },
-        {
-          type: "sorter",
-          data: {
-            prompt: { en: "Memory says: “Seat: window (user said so)”. What should happen after each of these?", zh: "记忆里写着：“座位：靠窗（用户说的）”。遇到下面的情况，应该如何处理？" },
-            bins: [
-              { id: "replace", label: { en: "Replace it", zh: "替换旧条目" }, tone: "data" },
-              { id: "both", label: { en: "Keep both", zh: "两条都保留" }, tone: "harness" },
-              { id: "leave", label: { en: "Leave it as it is", zh: "记忆不变" }, tone: "neutral" },
-            ],
-            items: [
-              { label: { en: "“I prefer the aisle from now on.”", zh: "“以后我都要过道座位。”" }, bin: "replace", icon: "message", why: { en: "The user states a lasting change, so the old entry is no longer true.", zh: "用户明确表示了长期的改变，旧条目不再成立。" } },
-              { label: { en: "“On flights over ten hours, I want the aisle.”", zh: "“超过十小时的航班，我要过道座位。”" }, bin: "both", icon: "timer", why: { en: "The window seat still applies to shorter flights. Write the condition into both entries.", zh: "较短的航班仍然要靠窗。两条都要写明适用条件。" } },
-              { label: { en: "“The window seats are gone? Aisle is fine today.”", zh: "“靠窗的没有了？今天坐过道也行。”" }, bin: "leave", icon: "chats", why: { en: "This is an exception for one booking.", zh: "这只是这一次预订的例外。" } },
-              { label: { en: "An airline email: “Our travellers prefer the aisle.”", zh: "航空公司的邮件：“旅客更喜欢过道座位。”" }, bin: "leave", icon: "globe", why: { en: "It is newer, but it does not come from the user and says nothing about them.", zh: "它虽然更新，但不是用户说的，也与这位用户无关。" } },
-            ],
-          },
-        },
       ],
     },
   ],
@@ -313,7 +255,6 @@ print(recall(42))` },
     { label: "Claude docs: Memory tool", url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool" },
     { label: "Claude Code: How Claude remembers your project", url: "https://code.claude.com/docs/en/memory" },
     { label: "LangChain docs: Memory overview", url: "https://docs.langchain.com/oss/python/concepts/memory" },
-    { label: "Zep: A Temporal Knowledge Graph Architecture for Agent Memory", url: "https://arxiv.org/html/2501.13956" },
     { label: "PostgreSQL docs: Row security policies", url: "https://www.postgresql.org/docs/18/ddl-rowsecurity.html" },
     { label: "Anthropic: Effective context engineering for AI agents", url: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" },
   ],
