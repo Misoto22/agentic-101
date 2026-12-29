@@ -5,7 +5,7 @@ import type { getLesson } from "./index";
 
 const cell = (s: string) => s.replaceAll("|", "\\|").replaceAll("\n", " ");
 /** The same content without pictures: animations become numbered steps with their data. */
-function block(b: Localized<Block>): string {
+export function block(b: Localized<Block>): string {
   switch (b.type) {
     case "p": return b.text;
     case "list": return b.items.map((x, i) => `${b.ordered ? `${i + 1}.` : "-"} ${x}`).join("\n");

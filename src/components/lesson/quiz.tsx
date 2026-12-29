@@ -15,7 +15,9 @@ import { useProgress } from "./progress";
 type Item = LocalLesson["quiz"][number];
 function Question({ item, n }: { item: Item; n: number }) {
   const t = useTranslations("learn"), { kind, options, right } = asChoices(item, [t("yes"), t("no")]), many = kind === "kindMany", [picks, setPicks] = useState<number[]>([]), [checked, setChecked] = useState(false);
-  const ok = checked && picks.length === right.length && picks.every((i) => right.includes(i)), miss = t(many ? "wrongMany" : "wrong");
+  const ok = checked && picks.length === right.length && picks.every((i) => right.includes(i)), miss = t(many ? "wrongMany" : kind === "kindTrue" ? "wrongTrue" : "wrong");
+  // Why each wrong pick does not hold. True or false has only one other answer, so its reason is the explanation itself.
+  const notes = kind === "kindTrue" ? [item.why] : picks.filter((i) => !right.includes(i)).sort().map((i) => ("miss" in item ? item.miss[i] : "")), longest = "miss" in item ? Object.values(item.miss) : [item.why];
   // One choice is judged at once. With several, the reader says when they are done.
   const pick = (i: number) => { if (ok) return; if (many) { setChecked(false); setPicks((p) => (p.includes(i) ? p.filter((x) => x !== i) : [...p, i])); } else { setPicks([i]); setChecked(true); } };
   return (
@@ -28,7 +30,7 @@ function Question({ item, n }: { item: Item; n: number }) {
           <span className="min-w-0 flex-1 pt-0.5"><Inline text={o} /></span>{good && ok ? <Burst size={1.6} /> : null}
         </motion.button>); })}</div>
       {many ? <Button size="sm" variant="secondary" className="mt-3" isDisabled={!picks.length || checked} onPress={() => setChecked(true)}>{t("checkAnswer")}</Button> : null}
-      <Steady className="mt-3 text-sm" all={[<><strong>{t("correct")}</strong> <Inline text={item.why} /></>, miss]}><p aria-live="polite">{!checked ? null : ok ? <><Icon name="check" className="mr-1.5 inline size-5 align-[-0.25em] text-tool" /><strong>{t("correct")}</strong> <Inline text={item.why} /></> : <><Icon name="wrong" className="mr-1.5 inline size-5 align-[-0.25em] text-danger" />{miss}</>}</p></Steady>
+      <Steady className="mt-3 text-sm" all={[<><strong>{t("correct")}</strong> <Inline text={item.why} /></>, ...(many ? [<><strong>{miss}</strong>{longest.map((x, i) => <span key={i} className="mt-1 block"><Inline text={x} /></span>)}</>] : longest.map((x) => <><strong>{miss}</strong> <Inline text={x} /></>))]}><div aria-live="polite">{!checked ? null : ok ? <><Icon name="check" className="mr-1.5 inline size-5 align-[-0.25em] text-tool" /><strong>{t("correct")}</strong> <Inline text={item.why} /></> : <><Icon name="wrong" className="mr-1.5 inline size-5 align-[-0.25em] text-danger" /><strong>{miss}</strong>{many ? notes.map((x, i) => <span key={i} className="mt-1 block"><Inline text={x} /></span>) : <> <Inline text={notes[0] ?? ""} /></>}</>}</div></Steady>
     </div>
   );
 }

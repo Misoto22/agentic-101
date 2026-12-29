@@ -5,14 +5,14 @@ import { localize } from "@/lib/localize";
 import { AiShareChart, LevelShift, MarketTop, Movers, RoleShare, TrendChart } from "@/components/insights/charts";
 import { Banner, pick, plates } from "@/components/art";
 import { Icon, type IconName } from "@/components/icons";
-import { conceptIds, countries, data, rows, rowsOf, shares } from "@/lib/jobs";
+import { conceptIds, countries, data, olderPosts, rows, rowsOf, shares } from "@/lib/jobs";
 import { pageMeta } from "@/lib/seo";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/insights">) { const locale = (await params).locale as Locale, t = await getTranslations({ locale, namespace: "insights" }); return pageMeta(locale, "/insights", { title: t("title"), description: t("lead", { count: rows.length }) }); }
 const Source = ({ label, links }: { label: string; links: [string, string][] }) => <p className="mt-3 text-xs text-muted">{label}: {links.map(([n, u], i) => <span key={u}>{i ? ", " : ""}<a className="prose-link" href={u}>{n}</a></span>)}</p>;
 export default async function Page({ params }: PageProps<"/[locale]/insights">) {
   const locale = (await params).locale as Locale; setRequestLocale(locale);
-  const t = await getTranslations("insights"), total = shares(rows, 5, conceptIds.length), order = conceptIds.map((_, i) => i).sort((a, b) => total[b] - total[a]);
+  const t = await getTranslations("insights"), tc = await getTranslations("countries"), total = shares(rows, 5, conceptIds.length), order = conceptIds.map((_, i) => i).sort((a, b) => total[b] - total[a]);
   const matrix = { concepts: order.map((i) => conceptIds[i]), countries: countries.map((id) => { const rs = rowsOf(id), s = shares(rs, 5, conceptIds.length); return { id, jobs: rs.length, shares: order.map((i) => s[i]) }; }) };
   const names = locale === "en" ? {} : localize(Object.fromEntries(Object.entries(sectorZh).map(([k, zh]) => [k, { en: k, zh }])), locale);
   const HL = "https://github.com/hiring-lab/job_postings_tracker";
@@ -22,7 +22,7 @@ export default async function Page({ params }: PageProps<"/[locale]/insights">) 
     { id: "levels", icon: "stairs", title: t("levelTitle"), body: <LevelShift />, links: [["Burning Glass Institute, Girls Who Code (Fortune)", "https://fortune.com/2026/12/08/young-workers-ai-entry-level-software-jobs-bar-going-up-burning-glass-girls-who-code/"], ["Indeed Hiring Lab", "https://hiringlab.indeed.com/2026/07/23/the-labor-market-is-tilting-toward-seniority/"]] },
     { id: "ai", icon: "sparkle", title: t("aiTitle"), text: t("aiText"), body: <AiShareChart />, links: [["Indeed Hiring Lab AI Tracker", "https://github.com/hiring-lab/ai-tracker"]] },
     { id: "roles", icon: "robot", title: t("spreadTitle"), text: t("spreadText"), body: <RoleShare />, note: t("partial") },
-    { id: "markets", icon: "globe", title: t("compareTitle"), text: t("compareText"), body: <MarketTop data={matrix} />, note: t("partial") },
+    { id: "markets", icon: "globe", title: t("compareTitle"), text: t("compareText"), body: <MarketTop data={matrix} />, note: `${t("period", { list: countries.map((c) => `${tc(c as "AU")} ${olderPosts(c)}/${rowsOf(c).length}`).join(locale === "en" ? ", " : "、") })} ${t("partial")}` },
   ];
   return (
     <>

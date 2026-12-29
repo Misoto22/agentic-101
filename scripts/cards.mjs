@@ -17,7 +17,7 @@ const urls = [...(await (await fetch(`${base}/sitemap.xml`)).text()).matchAll(/<
 /** The illustration a page opens with, or the course map. */
 function picture(path) {
   const [, a, b] = path.split("/"), id = b && art[b] ? b : `page-${a}`;
-  return art[id] ? { src: `public/art/${id}.webp`, ...art[id].left, side: "left" } : { src: "public/og.jpg", color: "#bfdaf4", dark: false };
+  return art[id] ? { src: `pictures/art/${id}.webp`, ...art[id].left, side: "left" } : { src: "public/og.jpg", color: "#bfdaf4", dark: false };
 }
 const html = ({ lang, title, text, name, pic }) => `<!doctype html><html lang="${lang}"><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=block"><style>
 *{margin:0;box-sizing:border-box}body{width:1200px;height:630px;overflow:hidden;position:relative;background:${pic.color};color:${pic.dark ? "#fff" : "#17171c"};font-family:Figtree,${lang === "zh-Hant" ? '"PingFang HK","Noto Sans CJK HK"' : '"PingFang SC","Noto Sans CJK SC"'},sans-serif}
