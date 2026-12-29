@@ -11,6 +11,10 @@ This repository holds two kinds of work, and some material that belongs to other
 
 The Traditional Chinese text is converted from the Simplified Chinese and has the same terms.
 
+## How the illustrations were made
+
+The illustrations were generated with AI, most of them with [Krea 2 Turbo](https://huggingface.co/krea/Krea-2-Turbo) on a local machine. Under the [Krea 2 Community License](https://www.krea.ai/krea-2-licensing), whoever generates a picture owns it. Where the law gives a generated picture no copyright, CC BY-SA 4.0 asks nothing of you for that picture.
+
 ## How to credit the course
 
 > "Agentic 101" by Henry Chen, https://agentic101.org, licensed under CC BY-SA 4.0.
