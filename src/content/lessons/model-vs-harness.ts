@@ -15,7 +15,7 @@ export const modelVsHarness: LessonBody | null = {
         {
           type: "terms",
           items: [
-            { term: { en: "Model", zh: "模型" }, icon: "brain", text: { en: "Opus 5.6. It receives text and returns text. It cannot open a file, run a test, or remember your last message by itself.", zh: "Opus 5.6。它收到文字，返回文字。单靠它自己，打不开文件，跑不了测试，也记不住你的上一句话。" } },
+            { term: { en: "Model", zh: "模型" }, icon: "brain", text: { en: "The part that thinks, such as Opus 5.6. It receives text and returns text. It cannot open a file, run a test, or remember your last message by itself.", zh: "负责思考的部分，例如 Opus 5.6。它收到文字，返回文字。单靠它自己，打不开文件，跑不了测试，也记不住你的上一句话。" } },
             { term: { en: "Harness", zh: "Harness" }, icon: "harness", text: { en: "Claude Code. An ordinary program that sends text to the model, reads the answer, does what it asks, and sends back the result.", zh: "Claude Code。它是一个普通程序：把文字发给模型，读取回答，照着去做，再把结果发回去。" } },
           ],
         },
