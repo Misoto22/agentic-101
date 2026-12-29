@@ -39,9 +39,9 @@ export default async function Page({ params }: PageProps<"/[locale]/learn/[slug]
   const t = await getTranslations("learn"), tc = await getTranslations("countries"), plan = getPlan(locale), body = l.body, read = getReading(locale, slug), md = `/${locale}/learn/${slug}.md`, side = hasArt(slug) ? quiet(slug) : l.n % 2 ? "left" as const : "right" as const;
   const toc = body ? [...body.sections.map((s) => ({ id: s.id, title: s.title })), { id: "tools", title: t("tools") }, { id: "quiz", title: t("quiz") }, ...(read.length ? [{ id: "reading", title: t("reading") }] : []), { id: "sources", title: t("sources") }] : [];
   return (
-    <article className="w-full min-w-0 py-4 lg:py-6">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <Breadcrumbs parts={[{ href: "/learn", label: t("title") }, { href: `/learn#${l.meta.part}`, label: l.part.title }]} /><CourseDrawer parts={getParts(locale)} plan={plan} />
+    <article className="w-full min-w-0 pb-4 lg:pb-6">
+        <div className="crumb-bar sticky top-header z-20 md:before:absolute md:before:inset-x-0 md:before:-top-6 md:before:h-6 md:before:bg-background -mx-4 mb-2 flex h-crumbs items-center justify-between gap-3 bg-background px-4 sm:-mx-1 sm:px-1">
+          <Breadcrumbs parts={[{ href: "/learn", label: t("title") }, { href: `/learn#${l.meta.part}`, label: l.part.title }, { label: `${l.no} ${l.meta.title}` }]} /><CourseDrawer parts={getParts(locale)} plan={plan} />
         </div>
         <header><ArtHero art={slug} side={side} icon={l.meta.icon} plate={l.partIndex} className="flex flex-col-reverse md:flex-col md:justify-center">
           <div className={cn("p-6 sm:p-9 md:min-h-72 md:w-[46%] md:content-center", side === "right" && "md:ml-auto")}>

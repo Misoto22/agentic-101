@@ -3,7 +3,7 @@ import type { LessonBody } from "../types";
 export const claudeCodeDissected: LessonBody | null = {
   essence: {
     en: "Claude Code is a harness. Every part you studied is in it under a product name, and the Claude model inside can be switched.",
-    zh: "Claude Code 是一个 harness。前面学过的每个部件它都有，只是换了产品里的名字，而里面的 Claude 模型可以切换。",
+    zh: "Claude Code 是一个 harness。前面学过的每个部件它都有，只是使用了产品自己的名称，里面的 Claude 模型也可以切换。",
   },
   sections: [
     {
@@ -11,7 +11,7 @@ export const claudeCodeDissected: LessonBody | null = {
       kind: "idea",
       title: { en: "A harness with a socket for the model", zh: "一个给模型留了插槽的 harness" },
       blocks: [
-        { type: "p", text: { en: "You now know the parts of a harness: a loop, tools, context, memory, forgetting, permissions, and ways to extend them. This lesson finds each one in a product you can install today.", zh: "你已经认识了 harness 的部件：循环、工具、上下文、记忆、遗忘、权限，以及扩展它们的方法。这一课，我们在一个今天就能装上的产品里，把它们一个个找出来。" } },
+        { type: "p", text: { en: "You now know the parts of a harness: a loop, tools, context, memory, forgetting, permissions, and ways to extend them. This lesson finds each one in a product you can install today.", zh: "你已经认识了 harness 的部件：循环、工具、上下文、记忆、遗忘、权限，以及扩展它们的方法。这一课会在一个现在就能安装的产品里，逐一找到这些部件。" } },
         { type: "p", text: { en: "Claude Code runs on your computer. The model runs on a server. Type `/model` during a session and you can move from Opus to Sonnet, Haiku or Fable. Your files, tools, rules and conversation stay where they are.", zh: "Claude Code 运行在你的电脑上，模型运行在服务器上。在会话里输入 `/model`，就可以从 Opus 切换到 Sonnet、Haiku 或 Fable。文件、工具、规则和对话都留在原处。" } },
         {
           type: "code",
@@ -19,7 +19,7 @@ export const claudeCodeDissected: LessonBody | null = {
           title: { en: "Same harness, two different models", zh: "同一个 harness，两个不同的模型" },
           code: 'claude --model opus     # start with an Opus model\nclaude --model sonnet   # same program, a different model inside',
         },
-        { type: "note", tone: "key", title: { en: "Two questions to keep apart", zh: "分开问两个问题" }, text: { en: "“Which model should I use?” is about how well it decides. “How should I set up Claude Code?” is about what it can see and do. This lesson is about the second question.", zh: "“该用哪个模型”问的是它判断得好不好，“Claude Code 该怎么配置”问的是它能看到什么、能做什么。这一课讲的是后一个问题。" } },
+        { type: "note", tone: "key", title: { en: "Two questions to keep apart", zh: "区分两个问题" }, text: { en: "“Which model should I use?” is about how well it decides. “How should I set up Claude Code?” is about what it can see and do. This lesson is about the second question.", zh: "“该用哪个模型”问的是它的判断能力，“Claude Code 该怎么配置”问的是它能看到什么、能做什么。这一课讲的是后一个问题。" } },
       ],
     },
     {
@@ -27,33 +27,33 @@ export const claudeCodeDissected: LessonBody | null = {
       kind: "mechanism",
       title: { en: "Find each part in the product", zh: "在产品里找到每个部件" },
       blocks: [
-        { type: "p", text: { en: "Choose a part to see what Claude Code calls it, and what you would lose without it.", zh: "点开一个部件，看看它在 Claude Code 里叫什么，少了它又会怎样。" } },
+        { type: "p", text: { en: "Choose a part to see what Claude Code calls it, and what you would lose without it.", zh: "选择一个部件，查看它在 Claude Code 里的名称，以及缺少它的后果。" } },
         {
           type: "parts",
           data: {
             center: { en: "Claude Code", zh: "Claude Code" },
             parts: [
-              { id: "loop", icon: "loop", label: { en: "Loop", zh: "循环" }, does: { en: "The agentic loop: gather context, act, check the result, repeat. Press `Esc` to stop it at any moment.", zh: "agentic loop：收集信息、动手、检查结果，然后重复。随时可以按 `Esc` 停下。" }, without: { en: "You get one answer and have to carry out every step yourself.", zh: "你只会得到一次回答，剩下的每一步都要自己做。" } },
-              { id: "tools", icon: "tool", label: { en: "Tools", zh: "工具" }, does: { en: "Built-in tools such as `Read`, `Edit`, `Write`, `Bash`, `WebSearch` and `WebFetch`.", zh: "内置工具，例如 `Read`、`Edit`、`Write`、`Bash`、`WebSearch` 和 `WebFetch`。" }, without: { en: "The model can describe a fix but cannot make it.", zh: "模型能说出怎么修，却没法真的去修。" } },
-              { id: "context", icon: "stack", label: { en: "Context", zh: "上下文" }, does: { en: "Collects your message, instructions, file contents and command output for each call. `/context` shows what takes up the space.", zh: "每次调用前，把你的消息、说明、文件内容和命令输出放到一起。`/context` 可以查看空间都被什么占了。" }, without: { en: "The model answers without having seen your project.", zh: "模型没见过你的项目，只能凭空回答。" } },
-              { id: "memory", icon: "memory", label: { en: "Memory", zh: "记忆" }, does: { en: "`CLAUDE.md` holds rules you write. Auto memory holds notes Claude writes. Both are plain files, read when a session starts.", zh: "`CLAUDE.md` 放你写的规则，auto memory 放 Claude 自己记的笔记。两者都是普通文件，会话开始时读入。" }, without: { en: "Every session starts from zero and you repeat yourself.", zh: "每次会话都从零开始，同样的话要反复说。" } },
-              { id: "forgetting", icon: "scissors", label: { en: "Forgetting", zh: "遗忘" }, does: { en: "Compaction replaces a long conversation with a summary. It runs by itself near the limit, or when you type `/compact`.", zh: "compaction 用一段摘要替换很长的对话。快到上限时自动进行，也可以输入 `/compact` 手动触发。" }, without: { en: "A long task stops when the context window is full.", zh: "上下文窗口一满，长任务就进行不下去了。" } },
-              { id: "permissions", icon: "shield", label: { en: "Permissions", zh: "权限" }, does: { en: "Allow, ask and deny rules, plus permission modes. Manual mode asks you before edits. Auto mode lets a classifier review actions and block risky ones.", zh: "允许、询问、拒绝三类规则，再加上权限模式。Manual 模式在改文件前先问你；auto 模式由一个分类器审查动作，拦下有风险的。" }, without: { en: "Any request the model writes would run at once.", zh: "模型写下的任何请求都会立刻执行。" } },
-              { id: "sandbox", icon: "lock", label: { en: "Sandbox", zh: "沙箱" }, does: { en: "The operating system limits where shell commands may write and connect. It is off until you turn it on.", zh: "由操作系统限制 shell 命令能写到哪里、能连到哪里。默认关闭，需要你自己打开。" }, without: { en: "An approved command can reach everything your account can reach.", zh: "命令一旦获准，你的账号能碰到的东西它都能碰到。" } },
-              { id: "hooks", icon: "hook", label: { en: "Hooks", zh: "Hooks" }, does: { en: "Your own scripts, run at fixed moments such as `PreToolUse` and `PostToolUse`.", zh: "你自己的脚本，在固定时刻运行，例如 `PreToolUse` 和 `PostToolUse`。" }, without: { en: "“Always run the linter” is a request the model may forget.", zh: "“每次都要跑 linter”只是一句叮嘱，模型可能会忘。" } },
-              { id: "skills", icon: "notebook", label: { en: "Skills", zh: "Skills" }, does: { en: "A folder with a `SKILL.md`. Claude sees the short description first and loads the full text only when it is used.", zh: "一个带 `SKILL.md` 的文件夹。Claude 先看到简短描述，用到时才载入全文。" }, without: { en: "You paste the same checklist into every chat.", zh: "同一份清单，每次对话都要再贴一遍。" } },
+              { id: "loop", icon: "loop", label: { en: "Loop", zh: "循环" }, does: { en: "The agentic loop: gather context, act, check the result, repeat. Press `Esc` to stop it at any moment.", zh: "agentic loop：收集信息、执行动作、检查结果，然后重复。随时可以按 `Esc` 停止。" }, without: { en: "You get one answer and have to carry out every step yourself.", zh: "你只会得到一次回答，每一步都要自己执行。" } },
+              { id: "tools", icon: "tool", label: { en: "Tools", zh: "工具" }, does: { en: "Built-in tools such as `Read`, `Edit`, `Write`, `Bash`, `WebSearch` and `WebFetch`.", zh: "内置工具，例如 `Read`、`Edit`、`Write`、`Bash`、`WebSearch` 和 `WebFetch`。" }, without: { en: "The model can describe a fix but cannot make it.", zh: "模型能说明如何修复，但无法实际修改。" } },
+              { id: "context", icon: "stack", label: { en: "Context", zh: "上下文" }, does: { en: "Collects your message, instructions, file contents and command output for each call. `/context` shows what takes up the space.", zh: "每次调用前，把你的消息、说明、文件内容和命令输出放到一起。`/context` 可以查看空间被哪些内容占用。" }, without: { en: "The model answers without having seen your project.", zh: "模型没见过你的项目，只能凭空回答。" } },
+              { id: "memory", icon: "memory", label: { en: "Memory", zh: "记忆" }, does: { en: "`CLAUDE.md` holds rules you write. Auto memory holds notes Claude writes. Both are plain files, read when a session starts.", zh: "`CLAUDE.md` 放你写的规则，auto memory 放 Claude 自己记的笔记。两者都是普通文件，会话开始时读入。" }, without: { en: "Every session starts from zero and you repeat yourself.", zh: "每次会话都从零开始，同样的内容要反复说明。" } },
+              { id: "forgetting", icon: "scissors", label: { en: "Forgetting", zh: "遗忘" }, does: { en: "Compaction replaces a long conversation with a summary. It runs by itself near the limit, or when you type `/compact`.", zh: "compaction 用一段摘要替换很长的对话。快到上限时自动进行，也可以输入 `/compact` 手动触发。" }, without: { en: "A long task stops when the context window is full.", zh: "上下文窗口填满后，长任务就无法继续。" } },
+              { id: "permissions", icon: "shield", label: { en: "Permissions", zh: "权限" }, does: { en: "Allow, ask and deny rules, plus permission modes. Manual mode asks you before edits. Auto mode lets a classifier review actions and block risky ones.", zh: "允许、询问、拒绝三类规则，再加上权限模式。Manual 模式在改文件前先问你；auto 模式由一个分类器审查动作，拦截有风险的动作。" }, without: { en: "Any request the model writes would run at once.", zh: "模型写下的任何请求都会立刻执行。" } },
+              { id: "sandbox", icon: "lock", label: { en: "Sandbox", zh: "沙箱" }, does: { en: "The operating system limits where shell commands may write and connect. It is off until you turn it on.", zh: "由操作系统限制 shell 命令能写到哪里、能连到哪里。默认关闭，需要你自己打开。" }, without: { en: "An approved command can reach everything your account can reach.", zh: "命令一旦获准，就能访问你的账号可以访问的一切。" } },
+              { id: "hooks", icon: "hook", label: { en: "Hooks", zh: "Hooks" }, does: { en: "Your own scripts, run at fixed moments such as `PreToolUse` and `PostToolUse`.", zh: "你自己的脚本，在固定时刻运行，例如 `PreToolUse` 和 `PostToolUse`。" }, without: { en: "“Always run the linter” is a request the model may forget.", zh: "“每次都要运行 linter”只是一项请求，模型可能会忘记。" } },
+              { id: "skills", icon: "notebook", label: { en: "Skills", zh: "Skills" }, does: { en: "A folder with a `SKILL.md`. Claude sees the short description first and loads the full text only when it is used.", zh: "一个带 `SKILL.md` 的文件夹。Claude 先看到简短描述，用到时才载入全文。" }, without: { en: "You paste the same checklist into every chat.", zh: "同一份清单，每次对话都要重新粘贴。" } },
               { id: "mcp", icon: "plug", label: { en: "MCP", zh: "MCP" }, does: { en: "Connects outside tools such as an issue tracker or a database. By default, full tool definitions load only when needed.", zh: "接入外部工具，例如工单系统或数据库。默认情况下，完整的工具定义用到时才加载。" }, without: { en: "You copy data by hand from other systems.", zh: "只能手动从别的系统里复制数据。" } },
               { id: "subagents", icon: "tree", label: { en: "Subagents", zh: "子 agent" }, does: { en: "The `Agent` tool gives a side task its own context window. Only the result comes back.", zh: "`Agent` 工具让支线任务拥有自己的上下文窗口，只把结果带回来。" }, without: { en: "Search results fill up the main conversation.", zh: "搜索结果会塞满主对话。" } },
             ],
           },
         },
-        { type: "note", tone: "warn", title: { en: "Rules and limits are different things", zh: "规则和限制是两回事" }, text: { en: "`CLAUDE.md` is text the model reads, so it guides. Permission rules and hooks are carried out by the program, so they hold even when the model forgets. The sandbox adds a second layer, but the docs say it is no full security boundary. For code you do not trust, use a container or a virtual machine.", zh: "`CLAUDE.md` 是给模型读的文字，作用是引导。权限规则和 hooks 由程序执行，模型忘了也照样生效。沙箱又加了一层，但官方文档说明它算不上完整的安全边界。处理不信任的代码时，请用容器或虚拟机。" } },
+        { type: "note", tone: "warn", title: { en: "Rules and limits are different things", zh: "规则与限制不同" }, text: { en: "`CLAUDE.md` is text the model reads, so it guides. Permission rules and hooks are carried out by the program, so they hold even when the model forgets. The sandbox adds a second layer, but the docs say it is no full security boundary. For code you do not trust, use a container or a virtual machine.", zh: "`CLAUDE.md` 是给模型读的文字，作用是引导。权限规则和 hooks 由程序执行，即使模型忘记也仍然生效。沙箱提供了第二层保护，但官方文档说明它算不上完整的安全边界。处理不信任的代码时，请用容器或虚拟机。" } },
       ],
     },
     {
       id: "one-session",
       kind: "example",
-      title: { en: "One session, step by step", zh: "一次会话，一步一步看" },
+      title: { en: "One session, step by step", zh: "逐步了解一次会话" },
       blocks: [
         { type: "p", text: { en: "A shop has a bug: a cart with a discount shows a total that is one cent too high. You open Claude Code in Manual mode and ask for a fix. The panels are shortened examples.", zh: "某商店有个 bug：购物车用了折扣后，总价多出一分钱。你用 Manual 模式打开 Claude Code，让它修复。面板里是简化过的示例。" } },
         {
@@ -82,7 +82,7 @@ export const claudeCodeDissected: LessonBody | null = {
               },
               {
                 title: { en: "You ask, the model decides", zh: "你提问，模型做决定" },
-                text: { en: "The harness sends your sentence together with the rules and the tool list. The model wants to find the code first.", zh: "harness 把你的话连同规则和工具清单一起发出去。模型决定先找到相关代码。" },
+                text: { en: "The harness sends your sentence together with the rules and the tool list. The model wants to find the code first.", zh: "harness 把你的描述连同规则和工具清单一起发送。模型决定先找到相关代码。" },
                 on: ["you", "cc", "model"],
                 flow: [{ from: "you", to: "cc", label: { en: "bug report", zh: "问题描述" } }, { from: "cc", to: "model", label: { en: "full context", zh: "完整上下文" } }],
               },
@@ -95,7 +95,7 @@ export const claudeCodeDissected: LessonBody | null = {
               },
               {
                 title: { en: "Permission, then the edit", zh: "先过权限，再改文件" },
-                text: { en: "The model asks for a change. In Manual mode the harness shows it to you and waits. You say yes, and the file is changed.", zh: "模型请求修改。Manual 模式下，harness 把改动给你看，然后等着。你同意之后，文件才被改动。" },
+                text: { en: "The model asks for a change. In Manual mode the harness shows it to you and waits. You say yes, and the file is changed.", zh: "模型请求修改。Manual 模式下，harness 向你展示改动，并等待答复。你同意之后，文件才被改动。" },
                 on: ["model", "cc", "you", "project"],
                 flow: [{ from: "model", to: "cc", label: { en: "edit request", zh: "修改请求" } }, { from: "you", to: "cc", label: { en: "yes", zh: "同意" } }, { from: "cc", to: "project", label: { en: "change file", zh: "改文件" } }],
                 panel: { title: { en: "The edit you approved", zh: "你批准的改动" }, code: '{\n  "name": "Edit",\n  "input": {\n    "file_path": "/shop/src/cart.ts",\n    "old_string": "Math.ceil(total * rate)",\n    "new_string": "Math.round(total * rate)"\n  }\n}' },
@@ -108,7 +108,7 @@ export const claudeCodeDissected: LessonBody | null = {
               },
               {
                 title: { en: "Check the work", zh: "验证结果" },
-                text: { en: "The rule in `CLAUDE.md` told the model which command runs the tests. An allow rule for this command lets it run without a question.", zh: "`CLAUDE.md` 里的规则告诉了模型该用哪条命令跑测试。这条命令已在允许规则里，所以不再询问。" },
+                text: { en: "The rule in `CLAUDE.md` told the model which command runs the tests. An allow rule for this command lets it run without a question.", zh: "`CLAUDE.md` 里的规则告诉了模型该用哪条命令运行测试。这条命令已在允许规则里，所以不再询问。" },
                 on: ["cc", "project", "model"],
                 flow: [{ from: "cc", to: "project", label: { en: "pnpm test", zh: "pnpm test" } }, { from: "cc", to: "model", label: { en: "test output", zh: "测试输出" } }],
                 panel: { title: { en: "What the Bash tool returned", zh: "Bash 工具返回的内容" }, code: "$ pnpm test\n\n PASS  cart total with discount\n PASS  cart total without discount\n\n 2 passed" },
@@ -128,16 +128,16 @@ export const claudeCodeDissected: LessonBody | null = {
     {
       id: "set-it-up",
       kind: "practice",
-      title: { en: "Put each need in the right part", zh: "把每个需求放进对的部件" },
+      title: { en: "Put each need in the right part", zh: "为每个需求选择合适的部件" },
       blocks: [
-        { type: "p", text: { en: "Most setup mistakes come from using the wrong part. Start from the need.", zh: "配置出问题，多半是用错了部件。先从需求想起。" } },
+        { type: "p", text: { en: "Most setup mistakes come from using the wrong part. Start from the need.", zh: "配置问题大多源于用错了部件。应从需求出发。" } },
         {
           type: "table",
           head: [{ en: "You want", zh: "你想要" }, { en: "Use", zh: "用什么" }, { en: "Because", zh: "原因" }],
           rows: [
             [{ en: "Claude to know a fact about the project every time", zh: "让 Claude 每次都知道项目里的某个事实" }, { en: "`CLAUDE.md`", zh: "`CLAUDE.md`" }, { en: "It is read at every start. Keep it short, since it always takes up space.", zh: "每次启动都会读。它一直占空间，所以要写短。" }],
             [{ en: "A long procedure for releases", zh: "一套较长的发布流程" }, { en: "A skill", zh: "一个 skill" }, { en: "The full text loads only when used.", zh: "全文用到时才载入。" }],
-            [{ en: "Something to happen after every edit", zh: "每次修改后都要做某件事" }, { en: "A hook", zh: "一个 hook" }, { en: "The program does it, whether or not the model remembers.", zh: "由程序来做，与模型记不记得无关。" }],
+            [{ en: "Something to happen after every edit", zh: "每次修改后都要做某件事" }, { en: "A hook", zh: "一个 hook" }, { en: "The program does it, whether or not the model remembers.", zh: "由程序执行，与模型是否记得无关。" }],
             [{ en: "A command that must never run", zh: "某个命令绝不能执行" }, { en: "A deny rule", zh: "一条拒绝规则" }, { en: "Deny is checked before ask and allow, in every mode. It matches command text, so add a sandbox for strong limits.", zh: "在任何模式下，拒绝都先于询问和允许检查。它匹配的是命令文字，要更强的限制请再加沙箱。" }],
             [{ en: "Tickets from another system", zh: "读取另一个系统里的工单" }, { en: "An MCP server", zh: "一个 MCP 服务器" }, { en: "It connects tools that live outside your project.", zh: "它负责接入项目之外的工具。" }],
           ],
@@ -164,7 +164,7 @@ export const claudeCodeDissected: LessonBody | null = {
   }
 }`,
         },
-        { type: "p", text: { en: "Try this today: run `/context` in a project of your own. Find the largest item, then decide whether it needs to be there from the start.", zh: "今天就试一下：在自己的项目里运行 `/context`，找出占用最多的一项，再想想它是不是一开始就必须在那里。" } },
+        { type: "p", text: { en: "As an exercise, run `/context` in a project of your own. Find the largest item, then decide whether it needs to be there from the start.", zh: "作为练习，可以在自己的项目里运行 `/context`，找出占用最多的一项，再判断它是否需要在会话开始时就载入。" } },
       ],
     },
     {
@@ -172,10 +172,10 @@ export const claudeCodeDissected: LessonBody | null = {
       kind: "tools",
       title: { en: "The same parts in other coding harnesses", zh: "其他编程 harness 里的相同部件" },
       blocks: [
-        { type: "p", text: { en: "Learn the parts once and you can read any of these products. The names below come from each product's own documentation, checked in December 2026.", zh: "部件学会一次，这些产品就都看得懂了。下表的名称来自各产品自己的官方文档，核对于 2026 年 12 月。" } },
+        { type: "p", text: { en: "Learn the parts once and you can read any of these products. The names below come from each product's own documentation, checked in December 2026.", zh: "了解这些部件之后，就能看懂下面的任何一个产品。下表的名称来自各产品自己的官方文档，核对于 2026 年 12 月。" } },
         {
           type: "table",
-          head: [{ en: "Harness", zh: "Harness" }, { en: "Rules it reads", zh: "读取的规则" }, { en: "Forgetting", zh: "遗忘" }, { en: "Who may act", zh: "谁能放行" }, { en: "Extend it", zh: "扩展方式" }],
+          head: [{ en: "Harness", zh: "Harness" }, { en: "Rules it reads", zh: "读取的规则" }, { en: "Forgetting", zh: "遗忘" }, { en: "Who may act", zh: "如何授权" }, { en: "Extend it", zh: "扩展方式" }],
           rows: [
             [{ en: "Claude Code", zh: "Claude Code" }, { en: "`CLAUDE.md`, or `AGENTS.md` when there is none", zh: "`CLAUDE.md`；没有时读 `AGENTS.md`" }, { en: "Automatic, `/compact`", zh: "自动，或 `/compact`" }, { en: "Rules, modes, optional sandbox", zh: "规则、模式、可选沙箱" }, { en: "Skills, MCP, hooks, subagents", zh: "Skills、MCP、hooks、子 agent" }],
             [{ en: "Codex", zh: "Codex" }, { en: "`AGENTS.md`", zh: "`AGENTS.md`" }, { en: "Automatic, `/compact`", zh: "自动，或 `/compact`" }, { en: "Approvals plus a system sandbox, network off by default", zh: "审批加系统沙箱，默认断网" }, { en: "Skills, MCP, hooks, subagents", zh: "Skills、MCP、hooks、子 agent" }],
@@ -184,20 +184,21 @@ export const claudeCodeDissected: LessonBody | null = {
             [{ en: "OpenCode", zh: "OpenCode" }, { en: "`AGENTS.md`, or `CLAUDE.md` when there is none", zh: "`AGENTS.md`；没有时读 `CLAUDE.md`" }, { en: "Automatic summary that keeps recent messages", zh: "自动摘要，并保留最近的消息" }, { en: "Allow, ask and deny rules", zh: "允许、询问、拒绝规则" }, { en: "Skills, MCP, plugins with hooks, subagents", zh: "Skills、MCP、带 hook 的插件、子 agent" }],
           ],
         },
-        { type: "note", tone: "warn", title: { en: "Names move quickly", zh: "名字变得很快" }, text: { en: "SpaceX bought Cursor in August 2026 and renamed it Grok Build on 30 November. Gemini CLI is now meant for company licences and paid API keys; Google points individual users to Antigravity CLI. The parts stayed the same.", zh: "SpaceX 在 2026 年 8 月收购了 Cursor，11 月 30 日把它改名为 Grok Build。Gemini CLI 如今面向企业许可和付费 API key，个人用户被 Google 引导到 Antigravity CLI。名字变了，部件还是那些。" } },
+        { type: "note", tone: "warn", title: { en: "Names move quickly", zh: "名称变化很快" }, text: { en: "SpaceX bought Cursor in August 2026 and renamed it Grok Build on 30 November. Gemini CLI is now meant for company licences and paid API keys; Google points individual users to Antigravity CLI. The parts stayed the same.", zh: "SpaceX 在 2026 年 8 月收购了 Cursor，11 月 30 日把它改名为 Grok Build。Gemini CLI 如今面向企业许可和付费 API key，个人用户被 Google 引导到 Antigravity CLI。各个部件没有变化。" } },
       ],
     },
   ],
   tools: [
     { name: "Claude Code", brand: "claude-code", url: "https://code.claude.com/docs/en/how-claude-code-works", text: { en: "The harness in this lesson. It runs Claude models in the terminal, a desktop app, editors and the cloud.", zh: "这一课拆解的 harness，可在终端、桌面应用、编辑器和云端运行 Claude 模型。" } },
     { name: "Codex", brand: "codex", url: "https://learn.chatgpt.com/docs/codex/cli", text: { en: "OpenAI's coding harness, with a system sandbox on by default.", zh: "OpenAI 的编程 harness，默认启用系统沙箱。" } },
-    { name: "Grok Build (was Cursor)", brand: "cursor", url: "https://cursor.com/docs", text: { en: "A coding harness built around an editor. You choose the model for each task.", zh: "围绕编辑器打造的编程 harness，每个任务可以自选模型。" } },
-    { name: "OpenCode", brand: "opencode", url: "https://opencode.ai/docs/", text: { en: "An open source coding harness. You connect the model provider you want, and you can read the code of every part.", zh: "开源的编程 harness。模型服务商由你接入，每个部件的代码都能读到。" } },
+    { name: "Grok Build (was Cursor)", brand: "cursor", url: "https://cursor.com/docs", text: { en: "A coding harness built around an editor. You choose the model for each task.", zh: "围绕编辑器构建的编程 harness，每个任务都可以选择模型。" } },
+    { name: "OpenCode", brand: "opencode", url: "https://opencode.ai/docs/", text: { en: "An open source coding harness. You connect the model provider you want, and you can read the code of every part.", zh: "开源的编程 harness。可以接入你选择的模型服务商，每个部件的代码都可以阅读。" } },
   ],
   quiz: [
-    { q: { en: "Your formatter must run after every edit, without exception. Where do you put that?", zh: "每次修改后都必须运行格式化工具，一次也不能漏。该放在哪里？" }, options: [{ en: "In `CLAUDE.md`", zh: "写进 `CLAUDE.md`" }, { en: "In a skill", zh: "做成 skill" }, { en: "In a `PostToolUse` hook", zh: "写成 `PostToolUse` hook" }], answer: 2, why: { en: "A hook is run by the program. The other two are text that the model reads and may not follow.", zh: "hook 由程序运行。另外两个都是给模型读的文字，它有可能没照做。" } },
-    { q: { en: "After a long session, Claude no longer follows a rule you typed in your first message. What most likely happened?", zh: "会话很长之后，Claude 不再遵守你第一条消息里说的规则。最可能的原因是什么？" }, options: [{ en: "Compaction summarised the early messages", zh: "compaction 把早期消息压成了摘要" }, { en: "The model was retrained", zh: "模型被重新训练了" }, { en: "The sandbox blocked the rule", zh: "沙箱拦下了这条规则" }], answer: 0, why: { en: "A summary can drop details. A rule that must last belongs in `CLAUDE.md`, which is read from disk again.", zh: "摘要可能会丢掉细节。要长期生效的规则应写进 `CLAUDE.md`，它会从磁盘重新读入。" } },
-    { q: { en: "You approve a shell command, and the sandbox is on. What does the sandbox still do?", zh: "你批准了一条 shell 命令，沙箱也开着。沙箱这时还起什么作用？" }, options: [{ en: "Nothing, because you already approved", zh: "没有作用，因为你已经批准了" }, { en: "It limits what the command can write and connect to while it runs", zh: "命令运行时，限制它能写到哪里、连到哪里" }, { en: "It asks the model for a second opinion", zh: "再问一次模型的意见" }], answer: 1, why: { en: "Permission decides whether a command starts. The sandbox limits it while it runs.", zh: "权限决定命令能不能开始，沙箱限制它运行时能做什么。" } },
+    { q: { en: "Your team has a long release checklist that is needed once a month. Where does it fit best?", zh: "你的团队有一份很长的发布清单，每月用一次。放在哪里最合适？" }, options: [{ en: "In `CLAUDE.md`, so that it is always read", zh: "写进 `CLAUDE.md`，每次都会读到" }, { en: "In a skill, so that it loads when used", zh: "做成 skill，用到时才载入" }, { en: "In a deny rule, so that nothing is skipped", zh: "写成拒绝规则，避免漏掉步骤" }], answer: 1, why: { en: "A skill loads its full text only when it is used. In `CLAUDE.md` the list would take up space in every session.", zh: "skill 用到时才载入全文。写进 `CLAUDE.md` 的话，这份清单会在每次会话里占用空间。" } },
+    { q: { en: "After you approve a shell command, an active sandbox still limits what the command can do.", zh: "你批准一条 shell 命令之后，已开启的沙箱仍会限制它能做什么。" }, answer: true, why: { en: "Permission decides whether a command starts. The sandbox limits where it can write and connect while it runs.", zh: "权限决定命令能否开始执行，沙箱则在运行时限制它能写到哪里、连到哪里。" } },
+    { q: { en: "After a long session, Claude no longer follows a rule you typed in your first message. What most likely happened?", zh: "会话持续很久之后，Claude 不再遵守你在第一条消息里写的规则。最可能的原因是什么？" }, options: [{ en: "Compaction summarised the early messages", zh: "compaction 把早期消息压缩成了摘要" }, { en: "The model was retrained during the session", zh: "模型在会话期间被重新训练" }, { en: "The sandbox blocked the rule from being read", zh: "沙箱阻止了这条规则被读取" }], answer: 0, why: { en: "A summary can drop details. A rule that must last belongs in `CLAUDE.md`, which is read from disk again.", zh: "摘要可能会丢掉细节。要长期生效的规则应写进 `CLAUDE.md`，它会从磁盘重新读入。" } },
+    { q: { en: "Which of these take effect even when the model forgets about them? Choose all that apply.", zh: "哪些设置在模型忘记时仍然生效？" }, options: [{ en: "A rule in `CLAUDE.md` to run the formatter", zh: "`CLAUDE.md` 里要求运行格式化工具的规则" }, { en: "A `PostToolUse` hook that runs the formatter", zh: "运行格式化工具的 `PostToolUse` hook" }, { en: "A skill that describes how to format code", zh: "说明如何格式化代码的 skill" }, { en: "A deny rule for `git push`", zh: "针对 `git push` 的拒绝规则" }], answer: [1, 3], why: { en: "The program carries out hooks and permission rules. `CLAUDE.md` is read at every start, but like a skill it is text that the model may not follow.", zh: "hook 和权限规则由程序执行。`CLAUDE.md` 虽然每次启动都会读入，但和 skill 一样是给模型读的文字，模型有可能不遵守。" } },
   ],
   sources: [
     { label: "Claude Code: How Claude Code works", url: "https://code.claude.com/docs/en/how-claude-code-works" },

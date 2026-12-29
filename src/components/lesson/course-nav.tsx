@@ -70,7 +70,7 @@ export function CourseDrawer({ parts, plan }: { parts: LocalPart[]; plan: Plan }
   const t = useTranslations(), [open, setOpen] = useState(false), memo = useMemo(() => parts, [parts]);
   return (
     <Drawer isOpen={open} onOpenChange={setOpen}>
-      <Button size="sm" variant="secondary" className="lg:hidden"><SidebarSimpleIcon aria-hidden className="size-4" />{t("learn.contents")}</Button>
+      <Button size="sm" variant="secondary" className="shrink-0 lg:hidden"><SidebarSimpleIcon aria-hidden className="size-4" /><span className="max-sm:sr-only">{t("learn.contents")}</span></Button>
       <Drawer.Backdrop><Drawer.Content placement="left"><Drawer.Dialog aria-label={t("learn.contents")}>
         <Drawer.CloseTrigger aria-label={t("nav.close")} />
         <Drawer.Header><Drawer.Heading>{t("learn.contents")}</Drawer.Heading></Drawer.Header>

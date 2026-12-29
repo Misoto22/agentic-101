@@ -3,7 +3,7 @@ import type { LessonBody } from "../types";
 export const skills: LessonBody | null = {
   essence: {
     en: "A skill is a folder of instructions. The agent always sees its short description, and opens the rest only when the task needs it.",
-    zh: "Skill 是一个装着做事方法的文件夹。Agent 平时只看到简短的说明，任务需要时才打开其余内容。",
+    zh: "Skill 是一个存放工作方法的文件夹。Agent 平时只看到简短的说明，任务需要时才打开其余内容。",
   },
   sections: [
     {
@@ -11,18 +11,18 @@ export const skills: LessonBody | null = {
       kind: "idea",
       title: { en: "A handbook for one kind of job", zh: "一类工作的操作手册" },
       blocks: [
-        { type: "p", text: { en: "A support agent can already read orders and write emails. It still does not know how **your** shop answers a refund request: which rule applies, what to check first, how the reply should sound. You could paste that explanation into every chat. A skill lets you write it once.", zh: "一个客服 agent 已经会查订单、会写邮件，但它不知道**你的店**怎么处理退款：适用哪条规则，先查什么，回信用什么语气。你可以每次聊天都粘贴一遍说明，也可以写成 skill，只写一次。" } },
+        { type: "p", text: { en: "A support agent can already read orders and write emails. It still does not know how **your** shop answers a refund request: which rule applies, what to check first, how the reply should sound. You could paste that explanation into every chat. A skill lets you write it once.", zh: "一个客服 agent 已经能查询订单、撰写邮件，但它不知道**你的店**怎么处理退款：适用哪条规则，先核对什么，回信用什么语气。你可以每次聊天都粘贴一遍说明，也可以写成 skill，只写一次。" } },
         { type: "p", text: { en: "A skill is an ordinary folder. The only file it must have is `SKILL.md`. That file begins with a name and a description, followed by the instructions.", zh: "Skill 就是一个普通文件夹，唯一必需的文件是 `SKILL.md`。文件开头是名字和说明，后面是具体做法。" } },
         { type: "code", lang: "bash", title: { en: "A skill on disk", zh: "磁盘上的一个 skill" }, code: "refund-reply/\n├── SKILL.md            # name, description, steps\n├── policy.md           # the full refund rules\n└── scripts/\n    └── days_since.py   # counts days exactly" },
-        { type: "p", text: { en: "Why not put everything in the system prompt? The system prompt is sent on every model call. Fifty handbooks there would fill the context window and distract the model, although today's task needs only one of them.", zh: "为什么不全写进系统提示词？因为系统提示词每次调用模型都要发送。放五十本手册进去，上下文窗口会被塞满，模型也会分心，而今天的任务只用得上其中一本。" } },
+        { type: "p", text: { en: "The system prompt is not the place for all of this, because it is sent on every model call. Fifty handbooks there would fill the context window and distract the model, although today's task needs only one of them.", zh: "这些内容不适合全部写进系统提示词，因为每次调用模型都要发送它。放进五十本手册，上下文窗口会被占满，模型也会分心，而今天的任务只需要其中一本。" } },
       ],
     },
     {
       id: "load-in-stages",
       kind: "mechanism",
-      title: { en: "Open the book only when needed", zh: "需要时才翻开" },
+      title: { en: "Open the book only when needed", zh: "需要时才打开" },
       blocks: [
-        { type: "p", text: { en: "Loading in stages is called **progressive disclosure**. Watch the panel: it shows what is in the model's context at each moment.", zh: "这种分阶段加载叫作**渐进式披露**（progressive disclosure）。请看面板，它显示每一刻模型的上下文里有什么。" } },
+        { type: "p", text: { en: "Loading in stages is called **progressive disclosure**. Watch the panel: it shows what is in the model's context at each moment.", zh: "这种分阶段加载叫作**渐进式披露**（progressive disclosure）。请留意面板，它显示每个时刻模型的上下文里有什么。" } },
         {
           type: "scene",
           scene: {
@@ -40,13 +40,13 @@ export const skills: LessonBody | null = {
             edges: [["you", "harness"], ["harness", "model"], ["harness", "skill"], ["harness", "policy"], ["harness", "script"]],
             steps: [
               {
-                title: { en: "Start: only the labels", zh: "启动：只看标签" },
+                title: { en: "Start: only the labels", zh: "启动：只读名字和说明" },
                 text: { en: "The harness reads the name and description of every skill. The instructions stay on disk.", zh: "harness 读取每个 skill 的名字和说明，具体做法仍留在磁盘上。" },
                 on: ["harness", "skill"],
                 flow: [{ from: "skill", to: "harness", label: { en: "name + summary", zh: "名字和说明" } }],
                 panel: { title: { en: "In context now", zh: "此刻的上下文" }, code: "[system] Available skills:\n- refund-reply: Decide and answer refund requests.\n  Use when a customer wants money back.\n- size-advice: Recommend a shoe size...\n- weekly-report: Build the sales report..." },
               },
-              { title: { en: "A request arrives", zh: "请求来了" }, text: { en: "The model compares the request with the descriptions. One of them fits.", zh: "模型拿请求和这些说明对照，发现有一个合适。" }, on: ["you", "harness", "model"], flow: [{ from: "you", to: "harness", label: { en: "request", zh: "请求" } }, { from: "harness", to: "model", label: { en: "request + list", zh: "请求和清单" } }] },
+              { title: { en: "A request arrives", zh: "收到请求" }, text: { en: "The model compares the request with the descriptions. One of them fits.", zh: "模型把请求和这些说明对照，发现其中一个合适。" }, on: ["you", "harness", "model"], flow: [{ from: "you", to: "harness", label: { en: "request", zh: "请求" } }, { from: "harness", to: "model", label: { en: "request + list", zh: "请求和清单" } }] },
               {
                 title: { en: "Open the skill", zh: "打开 skill" },
                 text: { en: "The model asks for `refund-reply`. Now the body of `SKILL.md` enters the context.", zh: "模型要求使用 `refund-reply`，这时 `SKILL.md` 的正文才进入上下文。" },
@@ -70,7 +70,7 @@ export const skills: LessonBody | null = {
           type: "table",
           head: [{ en: "Part", zh: "部分" }, { en: "When it loads", zh: "何时加载" }, { en: "So write it", zh: "所以要这样写" }],
           rows: [
-            [{ en: "Name and description", zh: "名字和说明" }, { en: "Always, at the start", zh: "启动时就加载，一直都在" }, { en: "Short and exact", zh: "简短、准确" }],
+            [{ en: "Name and description", zh: "名字和说明" }, { en: "Always, at the start", zh: "启动时加载，始终保留" }, { en: "Short and exact", zh: "简短、准确" }],
             [{ en: "Body of SKILL.md", zh: "SKILL.md 正文" }, { en: "When the skill is used", zh: "使用这个 skill 时" }, { en: "Only the steps every use needs", zh: "只写每次都要用的步骤" }],
             [{ en: "Other files", zh: "其他文件" }, { en: "When the task calls for them", zh: "任务用到时" }, { en: "As detailed as you like", zh: "可以写得很细" }],
             [{ en: "Scripts", zh: "脚本" }, { en: "Run, with only the output loaded", zh: "直接运行，只加载输出" }, { en: "For work that must be exact", zh: "用于必须精确的工作" }],
@@ -87,7 +87,7 @@ export const skills: LessonBody | null = {
         { type: "code", lang: "markdown", title: { en: "refund-reply/SKILL.md", zh: "refund-reply/SKILL.md" }, code: "---\nname: refund-reply\ndescription: Decide and answer refund requests for shop orders. Use when a customer asks to return an item, wants money back, or disputes a charge.\n---\n\n# Refund reply\n\n1. Look up the order. If there is no order number, ask for it and stop.\n2. Count the days since delivery with the script in this folder:\n   `python scripts/days_since.py <delivery-date>`\n3. If the item was on sale or arrived damaged, read [policy.md](policy.md)\n   and follow the rule there.\n4. Otherwise: 30 days or fewer, the refund is allowed. More than 30, it is not.\n5. Write a reply of at most five sentences. Give the decision in the first one.\n\nNever promise a payment date. Never send the refund yourself: a person does that.\n\n## Example\n\nYes, you can return the shoes from order A1042. They arrived 12 days ago,\nand our limit is 30 days. Please use the label in the box." },
         { type: "code", lang: "markdown", title: { en: "refund-reply/policy.md", zh: "refund-reply/policy.md" }, code: "# Special cases\n\n- Sale items: exchange only, within 30 days.\n- Arrived damaged: full refund within 90 days. Ask for a photo." },
         { type: "code", lang: "python", title: { en: "refund-reply/scripts/days_since.py", zh: "refund-reply/scripts/days_since.py" }, code: 'import sys\nfrom datetime import date\n\n# Usage: python days_since.py 2026-12-02 [2026-12-14]\nstart = date.fromisoformat(sys.argv[1])\nend = date.fromisoformat(sys.argv[2]) if len(sys.argv) > 2 else date.today()\nprint((end - start).days)' },
-        { type: "p", text: { en: "Counting days is a job for code, because code gives the same answer every time. Choosing friendly words is a job for the model.", zh: "数天数交给代码，因为代码每次结果都一样。斟酌语气交给模型。" } },
+        { type: "p", text: { en: "Counting days is a job for code, because code gives the same answer every time. Choosing friendly words is a job for the model.", zh: "计算天数交给代码，因为代码每次的结果都一样。斟酌语气交给模型。" } },
       ],
     },
     {
@@ -108,8 +108,8 @@ export const skills: LessonBody | null = {
             items: [
               { label: { en: "Teach the team's steps for a monthly report", zh: "教会 agent 团队做月报的步骤" }, bin: "skill", icon: "notebook", why: { en: "It is a way of working that you reuse, and only for some tasks.", zh: "这是一套会反复使用的做法，而且只有部分任务用得上。" } },
               { label: { en: "Let your own agent read one table in your app", zh: "让自己的 agent 读取自家应用里的一张表" }, bin: "tool", icon: "database", why: { en: "It needs a new action. One function in your harness is enough.", zh: "它需要一个新动作，在 harness 里写一个函数就够了。" } },
-              { label: { en: "Offer your ticket system to many AI apps", zh: "让很多 AI 应用都能用你的工单系统" }, bin: "mcp", icon: "plug", why: { en: "Different apps need the same tools, so a shared protocol pays off.", zh: "不同应用要用同一批工具，统一的协议就值得了。" } },
-              { label: { en: "“Make this email shorter”", zh: "“把这封邮件写短一点”" }, bin: "prompt", icon: "message", why: { en: "You need it once. Just say it.", zh: "只用一次，直接说就行。" } },
+              { label: { en: "Offer your ticket system to many AI apps", zh: "让很多 AI 应用都能用你的工单系统" }, bin: "mcp", icon: "plug", why: { en: "Different apps need the same tools, so a shared protocol pays off.", zh: "不同应用要用同一批工具，适合采用统一的协议。" } },
+              { label: { en: "“Make this email shorter”", zh: "“把这封邮件写短一点”" }, bin: "prompt", icon: "message", why: { en: "You need it once, so a direct request is enough.", zh: "只需要一次，直接提出即可。" } },
               { label: { en: "Your brand's writing rules, with examples", zh: "品牌写作规范，附带范例" }, bin: "skill", icon: "file", why: { en: "It is reference material that only writing tasks need.", zh: "这是参考资料，只有写作任务才需要。" } },
               { label: { en: "“For this chat, answer in French”", zh: "“这次聊天请用法语回答”" }, bin: "prompt", icon: "globe", why: { en: "It applies to one conversation only.", zh: "它只对这一次对话有效。" } },
             ],
@@ -120,8 +120,8 @@ export const skills: LessonBody | null = {
           type: "table",
           head: [{ en: "Description", zh: "说明的写法" }, { en: "What happens", zh: "结果" }],
           rows: [
-            [{ en: "“Helps with refunds”", zh: "“帮助处理退款”" }, { en: "Too vague. The model may miss a message that says “I want my money back”.", zh: "太笼统。客户说“把钱还给我”时，模型可能想不到它。" }],
-            [{ en: "“Decide and answer refund requests. Use when a customer asks to return an item, wants money back, or disputes a charge.”", zh: "“判断并回复退款请求。客户要退货、要求退钱或对扣款有疑问时使用。”" }, { en: "Says what it does and when to use it, in the words customers use.", zh: "说清了做什么、何时用，用的也是客户会说的话。" }],
+            [{ en: "“Helps with refunds”", zh: "“帮助处理退款”" }, { en: "Too vague. The model may miss a message that says “I want my money back”.", zh: "太笼统。客户说“把钱还给我”时，模型可能不会想到使用它。" }],
+            [{ en: "“Decide and answer refund requests. Use when a customer asks to return an item, wants money back, or disputes a charge.”", zh: "“判断并回复退款请求。客户要退货、要求退钱或对扣款有疑问时使用。”" }, { en: "Says what it does and when to use it, in the words customers use.", zh: "说明了用途和使用时机，措辞也是客户会用的。" }],
           ],
         },
         {
@@ -142,9 +142,11 @@ export const skills: LessonBody | null = {
     { name: "anthropics/skills", brand: "github", url: "https://github.com/anthropics/skills", text: { en: "Open-source skills to read and learn from.", zh: "开源的 skill 合集，适合拿来阅读和学习。" } },
   ],
   quiz: [
-    { q: { en: "You install 40 skills and ask a question that needs none of them. What is in the context?", zh: "你装了 40 个 skill，然后问了一个都用不上的问题。上下文里会有什么？" }, options: [{ en: "All 40 complete skills", zh: "40 个 skill 的全部内容" }, { en: "The 40 names and descriptions", zh: "40 个名字和说明" }, { en: "Nothing about skills", zh: "没有任何 skill 的内容" }], answer: 1, why: { en: "The model needs the short list to know what exists. The bodies stay on disk.", zh: "模型要靠这份短清单知道有哪些 skill，正文仍留在磁盘上。" } },
-    { q: { en: "Your skill is well written, but the agent never uses it by itself. What do you fix first?", zh: "你的 skill 写得很好，可 agent 从来不主动用它。先改哪里？" }, options: [{ en: "The description", zh: "说明（description）" }, { en: "The length of the examples", zh: "范例的长度" }, { en: "The script", zh: "脚本" }], answer: 0, why: { en: "Before the skill opens, the description is what the model has to judge it by.", zh: "skill 打开之前，模型主要靠说明来判断要不要用它。" } },
-    { q: { en: "An agent must never pay a refund above 500 without a person. Where does this rule belong?", zh: "规定：超过 500 的退款，没有人确认就不能付。这条规则应该放在哪里？" }, options: [{ en: "Only in SKILL.md, in capital letters", zh: "只写在 SKILL.md 里，用醒目的大字" }, { en: "In the skill's description", zh: "写在 skill 的说明里" }, { en: "In a permission check or in the refund tool's code", zh: "写进权限检查或退款工具的代码里" }], answer: 2, why: { en: "The model can misread or skip text. Code runs the check every time.", zh: "文字可能被模型误读或漏掉，代码则每次都会检查。" } },
+    { q: { en: "You install 40 skills and ask a question that needs none of them. What is in the context?", zh: "你安装了 40 个 skill，然后问了一个都用不上的问题。上下文里会有什么？" }, options: [{ en: "All 40 complete skills", zh: "40 个 skill 的全部内容" }, { en: "The 40 names and descriptions", zh: "40 个 skill 的名字和说明" }, { en: "Nothing about the skills", zh: "没有任何 skill 的内容" }], answer: 1, why: { en: "The model needs the short list to know what exists. The bodies stay on disk.", zh: "模型要靠这份简短的清单知道有哪些 skill，正文仍留在磁盘上。" } },
+    { q: { en: "When a skill runs a script, the script's output enters the context but its code does not.", zh: "Skill 运行脚本时，进入上下文的是脚本的输出，不包括脚本的代码。" }, answer: true, why: { en: "The harness runs the program and passes on only the output, so the code costs no tokens.", zh: "harness 运行程序后只传回输出，所以代码不占用 token。" } },
+    { q: { en: "Your skill is well written, but the agent never uses it by itself. What do you fix first?", zh: "你的 skill 写得很好，但 agent 从不主动使用它。应该先改哪里？" }, options: [{ en: "The description", zh: "说明（description）" }, { en: "The examples", zh: "正文里的范例" }, { en: "The script", zh: "文件夹里的脚本" }], answer: 0, why: { en: "Before the skill opens, the description is what the model has to judge it by.", zh: "在 skill 打开之前，模型主要靠说明来判断要不要使用它。" } },
+    { q: { en: "A travel agency uses an agent. Which needs are a good fit for a skill?", zh: "一家旅行社在使用 agent。哪些需求适合写成 skill？" }, options: [{ en: "Block every payment above 1,000, without exception", zh: "拦截每一笔超过 1000 的付款，没有例外" }, { en: "The agency's steps for planning a group tour", zh: "旅行社规划团队游的步骤" }, { en: "Its writing rules for brochures, with examples", zh: "宣传册的写作规范，附带范例" }, { en: "Translate this one email into French", zh: "把这一封邮件翻译成法语" }], answer: [1, 2], why: { en: "Both are ways of working that are reused for some tasks. A limit without exceptions belongs in permissions or code, because a skill is only advice to the model.", zh: "这两项都是部分任务会反复用到的做法。没有例外的限制要放在权限设置或代码里，因为 skill 只是给模型的建议。" } },
+    { q: { en: "An agent must never pay a refund above 500 without a person. Where does this rule belong?", zh: "规定：超过 500 的退款，必须有人确认才能支付。这条规则应该放在哪里？" }, options: [{ en: "Only in SKILL.md, in capital letters", zh: "只写在 SKILL.md 里，并用醒目的格式" }, { en: "In the skill's description, so it is always loaded", zh: "写在 skill 的说明里，让它始终被加载" }, { en: "In a permission check or in the refund tool's code", zh: "写进权限检查或退款工具的代码里" }], answer: 2, why: { en: "The model can misread or skip text. Code runs the check every time.", zh: "模型可能误读或漏掉文字，代码则每次都会检查。" } },
   ],
   sources: [
     { label: "Claude Docs: Agent Skills", url: "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview" },

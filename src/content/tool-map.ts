@@ -6,7 +6,7 @@ export const toolMap: { id: string; icon: IconName; title: Text; idea: Text; les
   {
     id: "models", icon: "brain", lesson: "model-capabilities",
     title: { en: "Models", zh: "模型" },
-    idea: { en: "A model turns text into text and decides the next step. Compare models on your own tasks, and keep them easy to swap.", zh: "模型把文字变成文字，并决定下一步。用自己的任务来比较模型，并让它随时可以替换。" },
+    idea: { en: "A model turns text into text and decides the next step. Compare models on your own tasks, and keep them easy to swap.", zh: "模型把文字变成文字，并决定下一步。用自己的任务比较模型，并保证模型可以随时替换。" },
     tools: [
       { name: "Claude", brand: "claude", url: "https://platform.claude.com/docs/en/models/overview", text: { en: "Anthropic's model family, from fast Haiku to Opus and Fable for hard, long tasks.", zh: "Anthropic 的模型家族，从快速的 Haiku，到适合复杂长任务的 Opus 和 Fable。" } },
       { name: "GPT", brand: "openai", url: "https://developers.openai.com/api/docs/models", text: { en: "OpenAI's models, listed with the features each one supports.", zh: "OpenAI 的模型，页面列出了每个模型支持的功能。" } },
@@ -19,7 +19,7 @@ export const toolMap: { id: string; icon: IconName; title: Text; idea: Text; les
   {
     id: "harness-products", icon: "harness", lesson: "claude-code-dissected",
     title: { en: "Harness products", zh: "Harness 产品" },
-    idea: { en: "A finished harness gives you the loop, tools and permissions at once. Your work is to set the rules and check the results.", zh: "成品 harness 把循环、工具和权限一次给齐，你要做的是定规则、查结果。" },
+    idea: { en: "A finished harness gives you the loop, tools and permissions at once. Your work is to set the rules and check the results.", zh: "成品 harness 已包含循环、工具和权限，你负责制定规则和检查结果。" },
     tools: [
       { name: "Claude Code", brand: "claude-code", url: "https://code.claude.com/docs/en/overview", text: { en: "Coding and file work with Claude models, in the terminal, a desktop app or an editor.", zh: "用 Claude 模型写代码、处理文件，可在终端、桌面应用或编辑器里使用。" } },
       { name: "Codex", brand: "codex", url: "https://learn.chatgpt.com/docs/codex/cli", text: { en: "OpenAI's coding agent, for work in a local repository or in scripts.", zh: "OpenAI 的编程 agent，可在本地代码仓库或脚本里使用。" } },
@@ -68,7 +68,7 @@ export const toolMap: { id: string; icon: IconName; title: Text; idea: Text; les
   {
     id: "memory-state", icon: "memory", lesson: "memory",
     title: { en: "Memory and state", zh: "记忆与状态" },
-    idea: { en: "The model keeps nothing between calls, so anything worth keeping must be stored outside it. Decide what to save, when to load it, and when to delete it.", zh: "模型在两次调用之间什么都不记得，值得留下的东西必须存在外面。要想好存什么、何时读、何时删。" },
+    idea: { en: "The model keeps nothing between calls, so anything worth keeping must be stored outside it. Decide what to save, when to load it, and when to delete it.", zh: "模型在两次调用之间不保留记忆，需要留存的内容必须保存在外部。设计时要确定保存什么、何时读取、何时删除。" },
     tools: [
       { name: "Claude memory tool", brand: "claude", url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool", text: { en: "Lets Claude read and write memory files that your application stores.", zh: "让 Claude 读写由你的应用保存的记忆文件。" } },
       { name: "LangGraph persistence", brand: "langgraph", url: "https://docs.langchain.com/oss/python/langgraph/persistence", text: { en: "Saves the state of one conversation, and shared facts across conversations.", zh: "既能保存单个对话的状态，也能保存跨对话共享的事实。" } },
@@ -80,7 +80,7 @@ export const toolMap: { id: string; icon: IconName; title: Text; idea: Text; les
   {
     id: "sandbox-permissions", icon: "shield", lesson: "permissions",
     title: { en: "Sandbox and permissions", zh: "沙箱与权限" },
-    idea: { en: "Assume the model will sometimes ask for the wrong thing. Code outside the model must decide what may run, and a wall must limit the damage.", zh: "要假设模型有时会提出错误的请求。能不能执行由模型之外的代码决定，还要有一道墙来限制损失。" },
+    idea: { en: "Assume the model will sometimes ask for the wrong thing. Code outside the model must decide what may run, and a wall must limit the damage.", zh: "应当假设模型有时会提出错误的请求。能否执行由模型之外的代码决定，同时还要用隔离环境限制可能的损失。" },
     tools: [
       { name: "Docker Sandboxes", brand: "docker", url: "https://docs.docker.com/sandboxes/", text: { en: "Runs coding agents in small virtual machines, with control over files, credentials and network.", zh: "在小型虚拟机里运行编程 agent，可以控制文件、凭据和网络。" } },
       { name: "E2B", url: "https://docs.e2b.dev/", text: { en: "Isolated cloud sandboxes that your agent starts through an SDK.", zh: "隔离的云端沙箱，agent 通过 SDK 启动。" } },

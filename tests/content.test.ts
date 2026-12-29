@@ -27,7 +27,14 @@ test("every lesson is complete and in both languages", () => {
     walk(l, (t) => assert.ok(String(t.en).trim() && String(t.zh).trim(), `${s}: empty text`));
     const ids = l.sections.map((x) => x.id); assert.equal(new Set(ids).size, ids.length, `${s}: repeated section id`);
     for (const id of ["tools", "quiz", "reading", "sources"]) assert.ok(!ids.includes(id), `${s}: section id ${id} is taken by the page`);
-    for (const q of l.quiz) assert.ok(q.options[q.answer], `${s}: quiz answer out of range`);
+    const kinds = l.quiz.map((q) => (typeof q.answer === "boolean" ? "true" : Array.isArray(q.answer) ? "many" : "one"));
+    assert.ok(l.quiz.length >= 4 && l.quiz.length <= 5 && new Set(kinds).size === 3, `${s}: a quiz mixes all three kinds in 4 or 5 questions`);
+    for (const q of l.quiz) {
+      if (!("options" in q)) { assert.equal(typeof q.answer, "boolean", `${s}: options are missing`); continue; }
+      const right = Array.isArray(q.answer) ? q.answer : [q.answer as number];
+      assert.ok(right.every((i) => q.options[i]) && new Set(right).size === right.length, `${s}: quiz answer out of range`);
+      if (Array.isArray(q.answer)) assert.ok(right.length >= 2 && right.length < q.options.length && q.options.length === 4, `${s}: several answers means 2 or 3 of 4`);
+    }
   }
 });
 test("scenes stay on their grid and move only along drawn links", () => {

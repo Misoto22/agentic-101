@@ -3,39 +3,39 @@ import type { Text, Tone } from "./types";
 /** One request, step by step. `add` are the pieces that join the context; token counts are illustrative. */
 export const run: { chip: Text; title: Text; text: Text; add?: { label: Text; tokens: number; tone: Tone }[]; show: { kind: "ask" | "list" | "call" | "result" | "answer"; label: Text; body: Text } }[] = [
   {
-    chip: { en: "Ask", zh: "提要求" }, title: { en: "You ask for one thing", zh: "你提了一个要求" },
-    text: { en: "It starts with an ordinary sentence. At this point nothing has been read and nothing has been done.", zh: "开头只是一句普通的话。这时候还什么都没读，什么都没做。" },
-    show: { kind: "ask", label: { en: "You", zh: "你" }, body: { en: "The login test is failing. Please fix it.", zh: "登录的测试没过，帮我修好。" } },
+    chip: { en: "Ask", zh: "提要求" }, title: { en: "You ask for one thing", zh: "你提出一个要求" },
+    text: { en: "It starts with an ordinary sentence. At this point nothing has been read and nothing has been done.", zh: "任务从一句普通的话开始。此时，模型还没有读取任何文件，也没有执行任何操作。" },
+    show: { kind: "ask", label: { en: "You", zh: "你" }, body: { en: "The login test is failing. Please fix it.", zh: "登录测试没有通过，请修复。" } },
   },
   {
-    chip: { en: "Pack", zh: "打包" }, title: { en: "The harness packs everything the model will see", zh: "harness 把模型要看的东西打成一包" },
-    text: { en: "The model remembers nothing between calls. So the harness sends its instructions, the list of tools and your sentence together. This pack is the context.", zh: "模型在两次调用之间什么都不记得，所以 harness 每次都要把说明、工具清单和你的话一起交过去。这一包就叫上下文（context）。" },
+    chip: { en: "Pack", zh: "打包" }, title: { en: "The harness packs everything the model will see", zh: "Harness 组装模型所需的内容" },
+    text: { en: "The model remembers nothing between calls. So the harness sends its instructions, the list of tools and your sentence together. This pack is the context.", zh: "模型在两次调用之间不保留记忆，因此 harness 每次都要提供说明、工具清单和你的要求。这些内容合称上下文（context）。" },
     add: [{ label: { en: "Instructions", zh: "说明" }, tokens: 2100, tone: "harness" }, { label: { en: "Tool list", zh: "工具清单" }, tokens: 1400, tone: "tool" }, { label: { en: "Your request", zh: "你的要求" }, tokens: 20, tone: "human" }],
     show: { kind: "list", label: { en: "Tools it may ask for", zh: "它可以请求的工具" }, body: { en: "read_file\nedit_file\nrun_tests", zh: "read_file\nedit_file\nrun_tests" } },
   },
   {
-    chip: { en: "Decide", zh: "决定" }, title: { en: "The model writes only the next step", zh: "模型只写出下一步" },
-    text: { en: "It cannot run anything. It writes a request in a fixed format, naming the tool and the details. That is tool calling.", zh: "它自己运行不了任何东西，只会按固定格式写一张“申请单”：用哪个工具，参数是什么。这就是 tool calling。" },
+    chip: { en: "Decide", zh: "决定" }, title: { en: "The model writes only the next step", zh: "模型提出下一步" },
+    text: { en: "It cannot run anything. It writes a request in a fixed format, naming the tool and the details. That is tool calling.", zh: "模型本身无法执行操作，只会按固定格式写出请求，说明使用哪个工具、参数是什么。这就是工具调用（tool calling）。" },
     add: [{ label: { en: "Tool request", zh: "工具申请" }, tokens: 60, tone: "model" }],
     show: { kind: "call", label: { en: "Model", zh: "模型" }, body: { en: '{\n  "tool": "run_tests",\n  "input": { "path": "tests/login" }\n}', zh: '{\n  "tool": "run_tests",\n  "input": { "path": "tests/login" }\n}' } },
   },
   {
-    chip: { en: "Act", zh: "动手" }, title: { en: "The harness does the work and brings back the result", zh: "harness 去执行，再把结果带回来" },
-    text: { en: "It checks permission, runs the tests, and puts the output on top of the pile. Now the model has a fact to work with.", zh: "先检查有没有权限，再跑测试，然后把输出放到那一摞的最上面。模型这才有了事实依据。" },
+    chip: { en: "Act", zh: "动手" }, title: { en: "The harness does the work and brings back the result", zh: "Harness 执行请求并返回结果" },
+    text: { en: "It checks permission, runs the tests, and puts the output on top of the pile. Now the model has a fact to work with.", zh: "Harness 先检查权限，再运行测试，然后把输出加入上下文。模型由此获得判断的依据。" },
     add: [{ label: { en: "Test output", zh: "测试输出" }, tokens: 900, tone: "tool" }],
     show: { kind: "result", label: { en: "run_tests", zh: "run_tests" }, body: { en: "FAIL  tests/login\n  expected 401, got 500\n  at session.ts:42", zh: "FAIL  tests/login\n  expected 401, got 500\n  at session.ts:42" } },
   },
   {
-    chip: { en: "Go round", zh: "再转几圈" }, title: { en: "The same loop runs again, with a taller pile", zh: "同一个循环再转几圈，那一摞越来越高" },
-    text: { en: "Read the file, change a line, run the tests again. Every turn the model reads the whole pile from the start, which is why long tasks cost more.", zh: "读文件、改一行、再跑测试。每转一圈，模型都要从头读完整摞内容，所以任务越长越贵。" },
+    chip: { en: "Go round", zh: "再来几轮" }, title: { en: "The same loop runs again, with a taller pile", zh: "循环继续，上下文不断增长" },
+    text: { en: "Read the file, change a line, run the tests again. Every turn the model reads the whole pile from the start, which is why long tasks cost more.", zh: "读取文件、修改代码、再次运行测试。每一轮，模型都要从头读取全部内容，因此任务越长，费用越高。" },
     add: [{ label: { en: "File contents", zh: "文件内容" }, tokens: 1800, tone: "tool" }, { label: { en: "The edit", zh: "改动" }, tokens: 240, tone: "model" }, { label: { en: "Tests pass", zh: "测试通过" }, tokens: 300, tone: "tool" }],
-    show: { kind: "result", label: { en: "Three more turns", zh: "又转了三圈" }, body: { en: "read_file   session.ts\nedit_file   session.ts:42\nrun_tests   PASS  12 of 12", zh: "read_file   session.ts\nedit_file   session.ts:42\nrun_tests   PASS  12 of 12" } },
+    show: { kind: "result", label: { en: "Three more turns", zh: "又执行了三轮" }, body: { en: "read_file   session.ts\nedit_file   session.ts:42\nrun_tests   PASS  12 of 12", zh: "read_file   session.ts\nedit_file   session.ts:42\nrun_tests   PASS  12 of 12" } },
   },
   {
-    chip: { en: "Stop", zh: "停下" }, title: { en: "No more tool requests, so the loop ends", zh: "不再申请工具，循环就结束" },
-    text: { en: "The model answers in plain words. The model did the thinking and the harness did everything else. Together they are an agent.", zh: "模型用一段普通的话回答你。动脑的是模型，其余都是 harness 做的，合起来才是 agent。" },
+    chip: { en: "Stop", zh: "停下" }, title: { en: "No more tool requests, so the loop ends", zh: "不再请求工具时，循环结束" },
+    text: { en: "The model answers in plain words. The model did the thinking and the harness did everything else. Together they are an agent.", zh: "模型用一段文字给出最终回答。模型负责推理，harness 负责其余工作，两者合起来就是 agent。" },
     add: [{ label: { en: "Answer", zh: "回答" }, tokens: 80, tone: "model" }],
-    show: { kind: "answer", label: { en: "Answer", zh: "回答" }, body: { en: "Fixed. An expired session was read as if it still existed, so the server crashed. It now returns 401, and all 12 tests pass.", zh: "修好了。原因是会话过期后，代码还当它存在，服务器因此报错。现在会返回 401，12 个测试全部通过。" } },
+    show: { kind: "answer", label: { en: "Answer", zh: "回答" }, body: { en: "Fixed. An expired session was read as if it still existed, so the server crashed. It now returns 401, and all 12 tests pass.", zh: "已修复。会话过期后，代码仍将其视为有效，导致服务器报错。现在会正确返回 401，12 个测试全部通过。" } },
   },
 ];
 /** The example sentence for the attention demo. Each row says how much a word looks at the others. */

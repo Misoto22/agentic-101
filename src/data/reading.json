@@ -13,7 +13,7 @@
   ],
   "why": {
    "en": "Anyone unsure where the model ends and the product begins should start here.",
-   "zh": "分不清模型和产品边界的人，先读这一篇。"
+   "zh": "适合希望分清模型与产品边界的读者首先阅读。"
   },
   "takeaway": {
    "en": "The model does the reasoning, tools do the acting, and Claude Code is the harness around the model that supplies tools and manages what it sees.",
@@ -36,7 +36,7 @@
   ],
   "why": {
    "en": "Beginners who want a plain picture of tokens, weights and next-token prediction.",
-   "zh": "想用大白话弄懂 token、权重和逐个预测 token 的初学者。"
+   "zh": "希望通过通俗解释理解 token、权重和逐个预测 token 的初学者。"
   },
   "takeaway": {
    "en": "Choosing a model picks a set of frozen weights, while effort decides how much work, and so how many tokens, that model spends on the task.",
@@ -56,7 +56,7 @@
   ],
   "why": {
    "en": "Curious readers who want evidence of what happens inside a model, beyond the next-word story.",
-   "zh": "好奇模型内部到底发生了什么、不满足于“预测下一个词”这种说法的读者。"
+   "zh": "对模型内部的运作感兴趣、希望了解“预测下一个词”之外更多细节的读者。"
   },
   "takeaway": {
    "en": "Interpretability work shows a model can plan ahead and share concepts across languages, and that its explanation of its own reasoning is not always the real one.",
@@ -171,7 +171,7 @@
   },
   "takeaway": {
    "en": "Start with the simplest thing that works: workflows follow paths fixed in code, agents choose their own steps, and extra complexity has to earn its place.",
-   "zh": "从最简单可行的方案开始：工作流走代码写死的路径，agent 自己决定步骤，只有确实更好时才增加复杂度。"
+   "zh": "从最简单可行的方案开始：工作流走代码写死的路径，agent 自己决定步骤，仅在效果确实更好时才增加复杂度。"
   },
   "image": "https://assets.claude.com/62ee69f140ef8421d0390ef6f39e411d785b0be1.jpg"
  },
@@ -384,7 +384,7 @@
   ],
   "why": {
    "en": "Claude Code users tired of repeating the same instructions.",
-   "zh": "厌倦了反复交代同样要求的 Claude Code 用户。"
+   "zh": "不想反复说明相同要求的 Claude Code 用户。"
   },
   "takeaway": {
    "en": "Each session starts empty, so knowledge carries over only through files: instructions you write and notes Claude keeps for itself.",
@@ -446,7 +446,7 @@
   ],
   "why": {
    "en": "Anyone who needs MCP explained by its parts rather than by slogans.",
-   "zh": "想从组成部分而不是口号来理解 MCP 的人。"
+   "zh": "希望从组成部分理解 MCP 的读者。"
   },
   "takeaway": {
    "en": "A host opens one client per server, and servers offer tools, resources and prompts over a shared JSON-RPC protocol.",
@@ -638,7 +638,7 @@
   ],
   "why": {
    "en": "Anyone who changes an agent and cannot tell whether it got better.",
-   "zh": "改了 agent 却说不清有没有变好的人。"
+   "zh": "修改了 agent、但无法判断效果是否提升的开发者。"
   },
   "takeaway": {
    "en": "Run realistic tasks several times and grade the final state of the environment as well as the transcript, with a mix of code, model and human graders.",

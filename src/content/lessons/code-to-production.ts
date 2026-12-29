@@ -3,61 +3,61 @@ import type { LessonBody } from "../types";
 export const codeToProduction: LessonBody = {
   essence: {
     en: "A change passes through a branch, tests and a review before users see it. Each stop is a chance to catch a mistake early.",
-    zh: "一处改动要经过分支、测试和审查，才会到用户面前。每一站都是提早发现错误的机会。",
+    zh: "一处改动要经过分支、测试和审查，才会到达用户。每一站都是及早发现错误的机会。",
   },
   sections: [
     {
       id: "a-folder-with-a-history",
       kind: "idea",
-      title: { en: "A folder that remembers everything", zh: "一个记得住历史的文件夹" },
+      title: { en: "A folder that remembers everything", zh: "一个保存完整历史的文件夹" },
       blocks: [
-        { type: "p", text: { en: "You have probably seen a folder with `poster_final.pdf`, `poster_final2.pdf` and `poster_REALLY_final.pdf`. Nobody knows what changed, who changed it, or which one was printed. Software has thousands of files and many authors, so it needs something better.", zh: "你大概见过这样的文件夹：`海报_终稿.pdf`、`海报_终稿2.pdf`、`海报_真的终稿.pdf`。改了什么、谁改的、最后印的是哪一版，没人说得清。软件动辄几千个文件，又有许多人一起改，得有更好的办法。" } },
-        { type: "p", text: { en: "That is a **repository**, or repo: the project's folder together with the full history of every file in it. The history is kept by a program called **Git**. When a coding agent works on your product, it works inside a repository.", zh: "这个办法就是**代码仓库**（repository，常简称 repo）：项目文件夹，加上里面每个文件的完整历史。历史由一个叫 **Git** 的程序来记录。编程 agent 改你的产品时，就是在仓库里干活。" } },
+        { type: "p", text: { en: "You have probably seen a folder with `poster_final.pdf`, `poster_final2.pdf` and `poster_REALLY_final.pdf`. Nobody knows what changed, who changed it, or which one was printed. Software has thousands of files and many authors, so it needs something better.", zh: "你大概见过这样的文件夹：`海报_终稿.pdf`、`海报_终稿2.pdf`、`海报_真的终稿.pdf`。改了什么、谁改的、最后印的是哪一版，没有人说得清楚。软件有几千个文件，又由许多人共同修改，需要更好的办法。" } },
+        { type: "p", text: { en: "That is a **repository**, or repo: the project's folder together with the full history of every file in it. The history is kept by a program called **Git**. When a coding agent works on your product, it works inside a repository.", zh: "这个办法就是**代码仓库**（repository，常简称 repo）：项目文件夹，加上里面每个文件的完整历史。历史由一个叫 **Git** 的程序来记录。编程 agent 改你的产品时，就是在仓库里工作。" } },
         {
           type: "terms",
           items: [
-            { term: { en: "Commit", zh: "提交（commit）" }, icon: "flag", text: { en: "One saved point in the history: the state of the files, who saved it, when, and a short note. You can go back to any of them.", zh: "历史上的一个存档点：当时文件的样子、谁存的、什么时候存的，再加一句说明。任何一个存档点都回得去。" } },
-            { term: { en: "Branch", zh: "分支（branch）" }, icon: "branch", text: { en: "A separate line of work. Changes made there do not touch the main version, which is often called `main`.", zh: "单独开出来的一条线。在上面怎么改，都不影响主版本。主版本一般叫 `main`。" } },
+            { term: { en: "Commit", zh: "提交（commit）" }, icon: "flag", text: { en: "One saved point in the history: the state of the files, who saved it, when, and a short note. You can go back to any of them.", zh: "历史上的一个存档点：当时文件的样子、谁存的、什么时候存的，再加一句说明。你可以回到任何一个存档点。" } },
+            { term: { en: "Branch", zh: "分支（branch）" }, icon: "branch", text: { en: "A separate line of work. Changes made there do not touch the main version, which is often called `main`.", zh: "一条独立的工作线。在上面做的改动不影响主版本。主版本一般叫 `main`。" } },
             { term: { en: "Pull request (PR)", zh: "拉取请求（pull request，PR）" }, icon: "message", text: { en: "A proposal: “please take the changes from my branch into `main`”. People discuss it and see every changed line there.", zh: "一份提议：“请把我分支上的改动收进 `main`。”大家在这里讨论，也能看到改动的每一行。" } },
             { term: { en: "Merge", zh: "合并（merge）" }, icon: "merge", text: { en: "Accepting the proposal. The changes become part of the main version.", zh: "接受提议。改动从此成为主版本的一部分。" } },
           ],
         },
-        { type: "note", tone: "key", title: { en: "Git and GitHub are two things", zh: "Git 和 GitHub 是两回事" }, text: { en: "Git is the program that records history, and it works on your own computer without internet. GitHub is a website that stores Git repositories online and adds teamwork on top, including pull requests. GitLab and others do a similar job.", zh: "Git 是记录历史的程序，装在自己的电脑上，不联网也能用。GitHub 是一个网站，把 Git 仓库存到网上，再加上协作功能，拉取请求就是其中之一。GitLab 等网站做的也是类似的事。" } },
+        { type: "note", tone: "key", title: { en: "Git and GitHub are two things", zh: "Git 和 GitHub 的区别" }, text: { en: "Git is the program that records history, and it works on your own computer without internet. GitHub is a website that stores Git repositories online and adds teamwork on top, including pull requests. GitLab and others do a similar job.", zh: "Git 是记录历史的程序，在你自己的电脑上运行，不联网也能使用。GitHub 是一个网站，把 Git 仓库存到网上，再加上协作功能，拉取请求就是其中之一。GitLab 等网站做的也是类似的事。" } },
       ],
     },
     {
       id: "checks-that-run-themselves",
       kind: "mechanism",
-      title: { en: "Tests: checks that run themselves", zh: "测试：会自己跑的检查" },
+      title: { en: "Tests: checks that run themselves", zh: "测试：自动运行的检查" },
       blocks: [
-        { type: "p", text: { en: "A shop promises free shipping from $50. You could check that by hand after every change: fill the cart, look at the total. An **automated test** is a small piece of code that does this for you and says pass or fail.", zh: "一家网店承诺满 50 元包邮。每次改完代码，你都可以手动检查：往购物车里放东西，看看总价。**自动化测试**就是替你做这件事的一小段代码，最后告诉你通过还是失败。" } },
+        { type: "p", text: { en: "A shop promises free shipping from $50. You could check that by hand after every change: fill the cart, look at the total. An **automated test** is a small piece of code that does this for you and says pass or fail.", zh: "一家网店承诺满 50 元包邮。每次改完代码，你都可以手动检查：往购物车里放东西，核对总价。**自动化测试**就是替你做这件事的一小段代码，最后告诉你通过还是失败。" } },
         { type: "code", lang: "python", title: { en: "Two tests for the shipping rule", zh: "包邮规则的两个测试" }, code: `def test_order_of_50_ships_free():
     assert shipping_cost(order_total=50) == 0
 
 def test_order_of_49_pays_shipping():
     assert shipping_cost(order_total=49) == 6` },
-        { type: "p", text: { en: "Read `assert` as “this must be true”. The first test says: for an order of 50, shipping must cost 0. If someone breaks the rule next year, the test fails and names the rule.", zh: "`assert` 可以读作“这句话必须成立”。第一个测试说的是：订单金额为 50 时，运费必须是 0。哪怕明年有人把规则改坏了，测试也会失败，并指出是哪一条。" } },
-        { type: "p", text: { en: "Tests only help if they run. **CI**, short for continuous integration, is the habit of joining small changes often and checking each one automatically. In practice, a server watches the repository. When someone adds commits, it runs the checks and shows a green tick or a red cross on the pull request.", zh: "测试要跑起来才有用。**CI** 全称 continuous integration，持续集成，指的是频繁地合入小改动，每次都自动检查。实际用起来，是有一台服务器盯着仓库，一有新的提交就把检查跑一遍，再在拉取请求上打一个绿勾或红叉。" } },
-        { type: "note", tone: "warn", title: { en: "Green does not mean correct", zh: "绿勾不等于没问题" }, text: { en: "Tests check what somebody thought of. If no test covers an order of exactly $50, a mistake there stays green. An agent can also write a test that agrees with its own mistake.", zh: "测试只能检查有人想到过的情况。如果没有测试覆盖正好 50 元的订单，那里出了错，照样是绿的。Agent 写的测试，也可能和它自己的错误对得上。" } },
+        { type: "p", text: { en: "Read `assert` as “this must be true”. The first test says: for an order of 50, shipping must cost 0. If someone breaks the rule next year, the test fails and names the rule.", zh: "`assert` 可以读作“这句话必须成立”。第一个测试说的是：订单金额为 50 时，运费必须是 0。如果明年有人改错了规则，测试就会失败，并指出是哪一条。" } },
+        { type: "p", text: { en: "Tests only help if they run. **CI**, short for continuous integration, is the habit of joining small changes often and checking each one automatically. In practice, a server watches the repository. When someone adds commits, it runs the checks and shows a green tick or a red cross on the pull request.", zh: "测试只有运行了才有用。**CI** 全称 continuous integration，持续集成，指的是频繁地合入小改动，并且每次都自动检查。实际做法是由一台服务器监视仓库，有新的提交就运行检查，再在拉取请求上标出绿勾或红叉。" } },
+        { type: "note", tone: "warn", title: { en: "Green does not mean correct", zh: "绿勾不代表没有问题" }, text: { en: "Tests check what somebody thought of. If no test covers an order of exactly $50, a mistake there stays green. An agent can also write a test that agrees with its own mistake.", zh: "测试只能检查有人想到过的情况。如果没有测试覆盖正好 50 元的订单，那里出了错，结果仍然是绿勾。Agent 写的测试，也可能与它自己的错误一致。" } },
       ],
     },
     {
       id: "three-places",
       kind: "mechanism",
-      title: { en: "The same app in three places", zh: "同一个应用，跑在三个地方" },
+      title: { en: "The same app in three places", zh: "同一个应用，运行在三个地方" },
       blocks: [
-        { type: "p", text: { en: "A change in the repository is still only text. Two more steps turn it into something people can use. **Build** prepares the code to run: it combines files, checks them and makes them smaller. **Deploy** puts the result on a server and starts it there.", zh: "仓库里的改动还只是文字，要让人用上，还差两步。**构建**（build）把代码整理成可以运行的样子：合并文件、检查、压缩。**部署**（deploy）把结果放到服务器上运行起来。" } },
-        { type: "p", text: { en: "Teams run the app in more than one place, called **environments**, so that a mistake meets a colleague before it meets a customer.", zh: "团队会让应用在几个不同的地方运行，这些地方叫**环境**。这样，出了错，先碰上的是同事，轮不到顾客。" } },
+        { type: "p", text: { en: "A change in the repository is still only text. Two more steps turn it into something people can use. **Build** prepares the code to run: it combines files, checks them and makes them smaller. **Deploy** puts the result on a server and starts it there.", zh: "仓库里的改动还只是文字，还需要两步才能供人使用。**构建**（build）把代码整理成可以运行的样子：合并文件、检查、压缩。**部署**（deploy）把结果放到服务器上运行起来。" } },
+        { type: "p", text: { en: "Teams run the app in more than one place, called **environments**, so that a mistake meets a colleague before it meets a customer.", zh: "团队会让应用在几个不同的地方运行，这些地方叫**环境**。这样，错误会先被同事发现，而不会先影响顾客。" } },
         {
           type: "table",
-          head: [{ en: "Environment", zh: "环境" }, { en: "Where it runs", zh: "在哪里运行" }, { en: "Who sees it", zh: "谁看得到" }, { en: "If it breaks", zh: "坏了会怎样" }],
+          head: [{ en: "Environment", zh: "环境" }, { en: "Where it runs", zh: "在哪里运行" }, { en: "Who sees it", zh: "谁看得到" }, { en: "If it breaks", zh: "出错的后果" }],
           rows: [
-            [{ en: "Local", zh: "本地（local）" }, { en: "On one computer, yours or the agent's", zh: "某一台电脑上，你的或 agent 的" }, { en: "Whoever is working there", zh: "正在用这台电脑的人" }, { en: "Nothing. Try again", zh: "没关系，重来就行" }],
-            [{ en: "Staging, or preview", zh: "预发（staging），也叫预览" }, { en: "On a server, set up much like the real one", zh: "服务器上，配置尽量接近正式环境" }, { en: "The team", zh: "团队成员" }, { en: "You found it in time", zh: "发现得正是时候" }],
+            [{ en: "Local", zh: "本地（local）" }, { en: "On one computer, yours or the agent's", zh: "某一台电脑上，你的或 agent 的" }, { en: "Whoever is working there", zh: "正在用这台电脑的人" }, { en: "Nothing. Try again", zh: "没有影响，重试即可" }],
+            [{ en: "Staging, or preview", zh: "预发（staging），也叫预览" }, { en: "On a server, set up much like the real one", zh: "服务器上，配置尽量接近正式环境" }, { en: "The team", zh: "团队成员" }, { en: "You found it in time", zh: "及时发现了问题" }],
             [{ en: "Production", zh: "生产（production），也叫线上" }, { en: "On the real servers, with real data", zh: "正式的服务器上，用的是真实数据" }, { en: "Everyone", zh: "所有用户" }, { en: "Customers notice", zh: "顾客会受影响" }],
           ],
         },
-        { type: "p", text: { en: "Always know which one an agent is touching. “Delete the test orders” is a small job on staging and a disaster if the agent is connected to production. Before a risky step, ask it: “Which environment is this, and how do you know?”", zh: "要随时清楚 agent 动的是哪个环境。“把测试订单删掉”，在预发环境是件小事，万一连的是生产环境，就是事故。有风险的操作之前，先问它一句：“这是哪个环境？你怎么确认的？”" } },
+        { type: "p", text: { en: "Always know which one an agent is touching. “Delete the test orders” is a small job on staging and a disaster if the agent is connected to production. Before a risky step, ask it: “Which environment is this, and how do you know?”", zh: "要始终清楚 agent 操作的是哪个环境。“删除测试订单”在预发环境是小事，如果连接的是生产环境，就是严重事故。执行有风险的操作之前，先问它：“这是哪个环境？你是怎么确认的？”" } },
       ],
     },
     {
@@ -65,7 +65,7 @@ def test_order_of_49_pays_shipping():
       kind: "example",
       title: { en: "One change, from the agent to the user", zh: "一处改动，从 agent 到用户" },
       blocks: [
-        { type: "p", text: { en: "You ask: “Show free shipping for orders of $50 or more.” Follow the change through one team's setup. Other teams arrange the stops a little differently.", zh: "你提了个要求：“满 50 元显示包邮。”跟着这处改动走一遍。这是其中一种流程，别的团队各站的安排会稍有不同。" } },
+        { type: "p", text: { en: "You ask: “Show free shipping for orders of $50 or more.” Follow the change through one team's setup. Other teams arrange the stops a little differently.", zh: "你提出要求：“满 50 元显示包邮。”下面跟随这处改动，走完一个团队的流程。其他团队各站的安排会稍有不同。" } },
         {
           type: "scene",
           scene: {
@@ -86,20 +86,20 @@ def test_order_of_49_pays_shipping():
             steps: [
               {
                 title: { en: "Edit on a branch", zh: "在分支上改" },
-                text: { en: "The agent changes one line, adds the two tests from above, and saves this as a commit on its own branch. Then it opens a pull request. Users notice nothing.", zh: "Agent 改了一行，加上前面那两个测试，作为一次提交存到自己的分支上，然后开了拉取请求。用户那边毫无变化。" },
+                text: { en: "The agent changes one line, adds the two tests from above, and saves this as a commit on its own branch. Then it opens a pull request. Users notice nothing.", zh: "Agent 改了一行，加上前面那两个测试，作为一次提交存到自己的分支上，然后创建拉取请求。用户看不到任何变化。" },
                 on: ["agent", "branch"],
                 flow: [{ from: "agent", to: "branch", label: { en: "commit", zh: "提交" } }],
                 panel: { title: { en: "What changed (- old, + new)", zh: "改动（- 旧，+ 新）" }, code: "- if total > 100:\n+ if total > 50:\n      shipping = 0" },
               },
               {
                 title: { en: "CI finds a mistake", zh: "CI 发现错误" },
-                text: { en: "The checks run by themselves. An order of exactly 50 still pays for shipping, so one test fails and the result goes back.", zh: "检查自动开始。正好 50 元的订单仍然收了运费，有一个测试没过，结果被送回去。" },
+                text: { en: "The checks run by themselves. An order of exactly 50 still pays for shipping, so one test fails and the result goes back.", zh: "检查自动开始。正好 50 元的订单仍然收了运费，所以有一个测试失败，结果返回给 agent。" },
                 on: ["branch", "ci", "agent"],
                 flow: [{ from: "branch", to: "ci", label: { en: "check this", zh: "请检查" } }, { from: "ci", to: "branch", label: { en: "1 failed", zh: "1 项失败" } }, { from: "branch", to: "agent", label: { en: "red cross", zh: "红叉" } }],
                 panel: { title: { en: "CI result", zh: "CI 结果" }, code: { en: "FAIL  test_order_of_50_ships_free\n      expected 0, got 6\nPASS  test_order_of_49_pays_shipping", zh: "失败  test_order_of_50_ships_free\n      应为 0，实际为 6\n通过  test_order_of_49_pays_shipping" } },
               },
               {
-                title: { en: "The agent repairs it", zh: "Agent 改对了" },
+                title: { en: "The agent repairs it", zh: "Agent 修正错误" },
                 text: { en: "“50 or more” needs `>=`, not `>`. The agent adds a second commit, and every check passes.", zh: "“满 50”要写成 `>=`，只写 `>` 就漏掉了正好 50 的情况。Agent 又提交一次，检查全部通过。" },
                 on: ["agent", "branch", "ci"],
                 flow: [{ from: "agent", to: "branch", label: { en: "2nd commit", zh: "第二次提交" } }, { from: "branch", to: "ci", label: { en: "check again", zh: "再查一次" } }],
@@ -113,7 +113,7 @@ def test_order_of_49_pays_shipping():
               },
               {
                 title: { en: "You approve the merge", zh: "你批准合并" },
-                text: { en: "You read the description, look at the list of changed files and press merge. The change joins `main`.", zh: "你读了说明，看过改动的文件清单，按下合并。改动进入 `main`。" },
+                text: { en: "You read the description, look at the list of changed files and press merge. The change joins `main`.", zh: "你读了说明，看过改动的文件清单，点击合并。改动进入 `main`。" },
                 on: ["you", "main"],
                 flow: [{ from: "you", to: "main", label: { en: "merge", zh: "合并" } }],
                 panel: { title: { en: "Pull request", zh: "拉取请求" }, code: { en: "Free shipping from $50\n\nChecks    all passed\nFiles     2 changed\nCommits   2\nApproved  by you", zh: "满 50 元包邮\n\n检查    全部通过\n文件    改动 2 个\n提交    2 次\n批准人  你" } },
@@ -125,15 +125,15 @@ def test_order_of_49_pays_shipping():
                 flow: [{ from: "main", to: "production", label: { en: "build, deploy", zh: "构建、部署" } }, { from: "production", to: "users", label: { en: "new version", zh: "新版本" } }],
               },
               {
-                title: { en: "Roll back if needed", zh: "出错就回滚" },
-                text: { en: "Suppose payments start failing. The team puts the previous version back first, then looks for the cause.", zh: "假如付款开始出错，团队会先换回上一个版本，再慢慢找原因。" },
+                title: { en: "Roll back if needed", zh: "必要时回滚" },
+                text: { en: "Suppose payments start failing. The team puts the previous version back first, then looks for the cause.", zh: "假如付款开始出错，团队会先换回上一个版本，再查找原因。" },
                 on: ["production", "users"],
                 flow: [{ from: "production", to: "users", label: { en: "previous version", zh: "上一个版本" } }],
               },
             ],
           },
         },
-        { type: "p", text: { en: "**Rollback** means returning production to an earlier version that worked. It brings the old code back. It does not undo what happened to the data in the meantime: emails stay sent, and deleted records stay deleted.", zh: "**回滚**（rollback）就是让生产环境回到之前能用的版本。它换回的是旧代码，期间已经发生在数据上的事不会跟着撤销：发出去的邮件收不回来，删掉的记录也不会复原。" } },
+        { type: "p", text: { en: "**Rollback** means returning production to an earlier version that worked. It brings the old code back. It does not undo what happened to the data in the meantime: emails stay sent, and deleted records stay deleted.", zh: "**回滚**（rollback）是指让生产环境回到之前能用的版本。它换回的是旧代码，不会撤销这段时间里数据发生的变化：已经发出的邮件无法收回，已经删除的记录也不会恢复。" } },
       ],
     },
     {
@@ -141,17 +141,17 @@ def test_order_of_49_pays_shipping():
       kind: "practice",
       title: { en: "Before you merge an agent's work", zh: "合并 agent 的改动之前" },
       blocks: [
-        { type: "p", text: { en: "You do not need to read code to ask good questions. You know what the change was for, and that is what these checks use.", zh: "看不懂代码，也能问出好问题。这处改动是为了什么，你最清楚，下面的检查靠的就是这一点。" } },
+        { type: "p", text: { en: "You do not need to read code to ask good questions. You know what the change was for, and that is what these checks use.", zh: "即使看不懂代码，你也能提出好问题。你知道这处改动的目的，下面的检查依据的就是这一点。" } },
         {
           type: "list",
           ordered: true,
           items: [
-            { en: "**Read the description.** Does it say in plain words what changed and why? If not, ask the agent to rewrite it for someone who does not code.", zh: "**读说明。** 有没有用大白话讲清楚改了什么、为什么改？没有就让 agent 重写一份，写给不懂代码的人看。" },
-            { en: "**Count the files.** A text change that touches one or two files sounds right. Thirty files need an explanation.", zh: "**数文件。** 改一句文案，动一两个文件很正常；动了三十个，就得问问原因。" },
+            { en: "**Read the description.** Does it say in plain words what changed and why? If not, ask the agent to rewrite it for someone who does not code.", zh: "**读说明。** 有没有用通俗的语言说明改了什么、为什么改？如果没有，就让 agent 为不懂代码的人重写一份。" },
+            { en: "**Count the files.** A text change that touches one or two files sounds right. Thirty files need an explanation.", zh: "**数文件。** 改一句文案，动一两个文件很正常；改动三十个文件，就需要说明原因。" },
             { en: "**Look at the checks.** All green? Did the agent remove or change a test to get there? Ask directly.", zh: "**看检查结果。** 是不是全绿？为了变绿，agent 有没有删掉或改动测试？直接问它。" },
-            { en: "**Try it on staging.** Use the normal case, then an odd one: an empty form, a very long name, a phone screen.", zh: "**在预发环境试一遍。** 先走正常流程，再试些特别的：空表单、很长的名字、手机屏幕。" },
-            { en: "**Ask how to undo it.** The answer should be short. If it changes stored data, a rollback will not be enough.", zh: "**问怎么撤回。** 答案应该很简短。如果它会改动已存的数据，光靠回滚就不够了。" },
-            { en: "**Know when to stop.** Payments, sign-in, passwords, personal data and deleting things need someone who can read the code.", zh: "**知道什么时候该停。** 涉及付款、登录、密码、个人信息或删除数据，要找看得懂代码的人来把关。" },
+            { en: "**Try it on staging.** Use the normal case, then an odd one: an empty form, a very long name, a phone screen.", zh: "**在预发环境试一遍。** 先走正常流程，再试一些特殊情况：空表单、很长的名字、手机屏幕。" },
+            { en: "**Ask how to undo it.** The answer should be short. If it changes stored data, a rollback will not be enough.", zh: "**问怎么撤回。** 答案应该很简短。如果它会改动已存的数据，只靠回滚就不够了。" },
+            { en: "**Know when to stop.** Payments, sign-in, passwords, personal data and deleting things need someone who can read the code.", zh: "**知道什么时候该停。** 涉及付款、登录、密码、个人信息或删除数据，需要由看得懂代码的人审查。" },
           ],
         },
         {
@@ -159,14 +159,14 @@ def test_order_of_49_pays_shipping():
           data: {
             prompt: { en: "An agent opened these pull requests. What do you do?", zh: "Agent 开了下面这些拉取请求，你会怎么处理？" },
             bins: [
-              { id: "merge", label: { en: "Try it, then merge", zh: "试过就合并" }, tone: "tool" },
+              { id: "merge", label: { en: "Try it, then merge", zh: "试用后合并" }, tone: "tool" },
               { id: "ask", label: { en: "Ask the agent first", zh: "先问 agent" }, tone: "harness" },
               { id: "person", label: { en: "Get a developer", zh: "找开发者看" }, tone: "human" },
             ],
             items: [
-              { label: { en: "Fixes a spelling mistake on the About page. One file, checks green.", zh: "改正“关于我们”页面的一个错别字，1 个文件，检查全绿。" }, bin: "merge", icon: "text", why: { en: "Small, visible and easy to undo. Look at the page on staging and go.", zh: "改动小，看得见，也容易撤回。到预发环境看一眼页面就行。" } },
-              { label: { en: "Changes a button colour. 27 files changed.", zh: "换一个按钮的颜色，改了 27 个文件。" }, bin: "ask", icon: "folder", why: { en: "The size does not match the task. There may be a reason, but you should hear it.", zh: "改动的规模和任务对不上。也许有道理，但得先听它讲清楚。" } },
-              { label: { en: "“All tests pass now. I removed two that were failing.”", zh: "“测试全部通过了。我删掉了两个失败的测试。”" }, bin: "ask", icon: "checklist", why: { en: "Removing the alarm does not put out the fire. Ask what those tests protected.", zh: "拆了警报器，火还在烧。先问清楚那两个测试是用来防什么的。" } },
+              { label: { en: "Fixes a spelling mistake on the About page. One file, checks green.", zh: "改正“关于我们”页面的一个错别字，1 个文件，检查全绿。" }, bin: "merge", icon: "text", why: { en: "Small, visible and easy to undo. Look at the page on staging and go.", zh: "改动小，看得见，也容易撤回。在预发环境查看页面后，就可以合并。" } },
+              { label: { en: "Changes a button colour. 27 files changed.", zh: "换一个按钮的颜色，改了 27 个文件。" }, bin: "ask", icon: "folder", why: { en: "The size does not match the task. There may be a reason, but you should hear it.", zh: "改动的规模与任务不符。也许有合理的原因，但要先听它说明。" } },
+              { label: { en: "“All tests pass now. I removed two that were failing.”", zh: "“测试全部通过了。我删掉了两个失败的测试。”" }, bin: "ask", icon: "checklist", why: { en: "Removing a failing test does not fix the problem it found. Ask what those tests protected.", zh: "删掉失败的测试，并没有解决它发现的问题。先问明那两个测试是用来防止什么的。" } },
               { label: { en: "Changes how passwords are checked at sign-in.", zh: "修改登录时检查密码的方式。" }, bin: "person", icon: "lock", why: { en: "It can look fine on screen and still be unsafe. Someone has to read the code.", zh: "表面上一切正常，也可能并不安全，必须有人读代码。" } },
               { label: { en: "Deletes customer records older than two years.", zh: "删除两年以前的客户记录。" }, bin: "person", icon: "trash", why: { en: "A rollback brings back the code, not the records. Check backups and rules first.", zh: "回滚只能换回代码，换不回记录。先确认备份和相关规定。" } },
             ],
@@ -177,16 +177,16 @@ def test_order_of_49_pays_shipping():
     {
       id: "rules-for-the-agent",
       kind: "tools",
-      title: { en: "Set the route once", zh: "把流程一次定好" },
+      title: { en: "Set the route once", zh: "一次设定好流程" },
       blocks: [
-        { type: "p", text: { en: "You can ask an agent to follow this route by writing it into the project's instructions. Many coding agents read such a file at the start of each session.", zh: "想让 agent 照这条路走，可以把它写进项目说明文件。很多编程 agent 每次开工时都会先读这个文件。" } },
+        { type: "p", text: { en: "You can ask an agent to follow this route by writing it into the project's instructions. Many coding agents read such a file at the start of each session.", zh: "要让 agent 遵循这个流程，可以把它写进项目说明文件。很多编程 agent 每次开始工作时都会先读取这类文件。" } },
         { type: "code", lang: "markdown", title: { en: "Rules for the project file", zh: "写进项目说明的规则" }, code: `- Work on a new branch. Never commit to main.
 - Add or update a test for every change in behaviour.
 - Never delete or skip a test to make the checks pass.
 - Open a pull request. Describe the change in plain words,
   how you tested it, and how to undo it.
 - Do not merge and do not deploy. A person does that.` },
-        { type: "p", text: { en: "Written rules guide the agent, but they do not stop it. For the important ones, use a real barrier. On GitHub, a **protected branch** can refuse changes to `main` until a person has approved them and the checks are green. Then a forgotten rule cannot reach your users.", zh: "写下来的规则能引导 agent，却拦不住它。要紧的几条，得有真正的关卡。在 GitHub 上可以设置**受保护分支**：没有人批准，或者检查没通过，改动就进不了 `main`。这样，就算 agent 忘了规则，也影响不到用户。" } },
+        { type: "p", text: { en: "Written rules guide the agent, but they do not stop it. For the important ones, use a real barrier. On GitHub, a **protected branch** can refuse changes to `main` until a person has approved them and the checks are green. Then a forgotten rule cannot reach your users.", zh: "写下来的规则能引导 agent，但不能阻止它。对于重要的规则，要设置实际的限制。在 GitHub 上可以设置**受保护分支**：没有人批准，或者检查没通过，改动就进不了 `main`。这样，即使 agent 忘了规则，也不会影响用户。" } },
       ],
     },
   ],
@@ -197,9 +197,11 @@ def test_order_of_49_pays_shipping():
     { name: "Playwright", url: "https://playwright.dev/docs/intro", text: { en: "Tests a website by driving a real browser: open, click, type, check.", zh: "操控真实的浏览器来测试网站：打开、点击、输入、检查。" } },
   ],
   quiz: [
-    { q: { en: "An agent says: “I committed the change on my branch.” What do your users see?", zh: "Agent 说：“改动已经提交到我的分支了。”这时用户看到的是什么？" }, options: [{ en: "The new version", zh: "新版本" }, { en: "Nothing new yet", zh: "还没有任何变化" }, { en: "An error page", zh: "报错页面" }], answer: 1, why: { en: "A commit saves the change in the history of a branch. Users see it after it is merged into the main version and deployed to production.", zh: "提交只是把改动存进分支的历史。要合并到主版本，再部署到生产环境，用户才看得到。" } },
-    { q: { en: "All checks on a pull request are green. What does that tell you?", zh: "拉取请求上的检查全绿，这说明什么？" }, options: [{ en: "The change passed the checks someone wrote", zh: "改动通过了已经写好的那些检查" }, { en: "The change does what you asked for", zh: "改动做到了你的要求" }, { en: "Nobody needs to try it", zh: "不用再有人试用了" }], answer: 0, why: { en: "Tests cover what somebody thought of. Whether it is the change you wanted is something you see by trying it.", zh: "测试只覆盖有人想到过的情况。是不是你要的效果，还得自己试过才知道。" } },
-    { q: { en: "A new version went live and sent the wrong email to 300 customers. The team rolls back. What is fixed?", zh: "新版本上线后，给 300 位顾客发错了邮件。团队做了回滚。解决了什么？" }, options: [{ en: "Everything, including the emails", zh: "全都解决了，邮件也一样" }, { en: "Nothing, because a rollback only affects staging", zh: "什么都没解决，回滚只影响预发环境" }, { en: "The old code runs again, but the emails were already sent", zh: "旧代码重新运行，但邮件已经发出去了" }], answer: 2, why: { en: "A rollback stops further damage by bringing back the earlier version. Things already done to people or data need their own repair.", zh: "回滚换回之前的版本，不让损失继续扩大。已经对人或数据造成的影响，要另外补救。" } },
+    { q: { en: "An agent says: “I committed the change on my branch.” What do your users see?", zh: "Agent 说：“改动已经提交到我的分支了。”这时用户看到的是什么？" }, options: [{ en: "The new version", zh: "新版本" }, { en: "Nothing new yet", zh: "还没有任何变化" }, { en: "A preview of the change", zh: "这处改动的预览" }], answer: 1, why: { en: "A commit saves the change in the history of a branch. Users see it after it is merged into the main version and deployed to production.", zh: "提交只是把改动存进分支的历史。合并到主版本，再部署到生产环境之后，用户才能看到。" } },
+    { q: { en: "If every check on a pull request is green, the change does what you asked for.", zh: "只要拉取请求上的检查全绿，就说明改动符合你的要求。" }, answer: false, why: { en: "Tests cover only what somebody thought of. Whether it is the change you wanted is something you see by trying it.", zh: "测试只覆盖有人想到过的情况。改动是不是你想要的效果，还需要亲自试用才知道。" } },
+    { q: { en: "The project file says “never commit to main”. You want to be sure that no unapproved change gets in, even if the agent forgets. What do you do?", zh: "项目说明里写着“不要提交到 main”。你希望即使 agent 忘了这条规则，未经批准的改动也进不去。应该怎么做？" }, options: [{ en: "Make `main` a protected branch", zh: "把 `main` 设为受保护分支" }, { en: "Write the rule again in capital letters", zh: "把这条规则写得更醒目" }, { en: "Ask the agent to confirm that it read the rule", zh: "让 agent 确认已经读过规则" }], answer: 0, why: { en: "A protected branch refuses changes until a person approves them. Written rules guide the agent but do not stop it.", zh: "受保护分支会拒绝未经批准的改动。写下来的规则只能引导 agent，不能阻止它。" } },
+    { q: { en: "An agent has opened several pull requests. Which of them need a question or a developer before you merge? Choose all that apply.", zh: "Agent 创建了几个拉取请求。哪些在合并之前需要先询问原因，或者请开发者审查？" }, options: [{ en: "It changes one sentence, but touches 30 files", zh: "只改一句文案，却动了 30 个文件" }, { en: "It changes one sentence in one file, and you tried it on staging", zh: "只改一个文件里的一句文案，你已在预发环境试过" }, { en: "It removes a failing test, and the checks are now green", zh: "删掉了一个失败的测试，检查变为全绿" }, { en: "It changes how payments are calculated, and the checks are green", zh: "修改了付款金额的计算方式，检查全绿" }], answer: [0, 2, 3], why: { en: "A size that does not fit the task, a removed test and payment code all need a closer look, even with green checks. The small text change is visible and easy to undo.", zh: "改动规模与任务不符、测试被删除、涉及付款，这三种情况即使检查全绿也要进一步确认。小的文案改动看得见，也容易撤回，试用后就可以合并。" } },
+    { q: { en: "A new version went live and sent the wrong email to 300 customers. The team rolls back. What is fixed?", zh: "新版本上线后，给 300 位顾客发错了邮件。团队做了回滚。这解决了什么？" }, options: [{ en: "Everything: the old code runs and the emails are withdrawn", zh: "全部问题：旧代码恢复运行，邮件也已收回" }, { en: "Nothing: a rollback only affects staging", zh: "没有解决问题：回滚只影响预发环境" }, { en: "Only the code: the old version runs, but the emails stay sent", zh: "只有代码：旧版本恢复运行，但邮件已经发出" }], answer: 2, why: { en: "A rollback stops further damage by bringing back the earlier version. Things already done to people or data need their own repair.", zh: "回滚换回之前的版本，避免损失继续扩大。已经对人或数据造成的影响，需要另外补救。" } },
   ],
   sources: [
     { label: "Pro Git: What is Git?", url: "https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F" },

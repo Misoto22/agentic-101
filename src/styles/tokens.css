@@ -16,6 +16,7 @@
     --tooltip-close-delay: 60ms;
     --bar-height: 3.5rem;
     --header-height: var(--bar-height);
+    --crumbs-height: 3rem;
     --measure: 48rem;
     --flow: 900ms;
     /* Brand marks always sit on a light tile, so dark logos stay readable in dark mode. */
@@ -197,6 +198,7 @@
   --radius-panel: var(--panel-radius);
   --spacing-header: var(--header-height);
   --spacing-bar: var(--bar-height);
+  --spacing-crumbs: var(--crumbs-height);
   --container-measure: var(--measure);
 }
 @theme {
