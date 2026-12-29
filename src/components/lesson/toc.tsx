@@ -24,7 +24,7 @@ export function TocInline({ items }: { items: TocItem[] }) {
   const t = useTranslations("learn");
   return (
     <Disclosure className="panel px-2 py-1 lg:hidden">
-      <Disclosure.Heading><Button slot="trigger" variant="ghost" fullWidth className="justify-between">{t("onPage")}<Disclosure.Indicator /></Button></Disclosure.Heading>
+      <Disclosure.Heading level={2}><Button slot="trigger" variant="ghost" fullWidth className="justify-between">{t("onPage")}<Disclosure.Indicator /></Button></Disclosure.Heading>
       <Disclosure.Content><Disclosure.Body className="px-3 pb-3"><List items={items} /></Disclosure.Body></Disclosure.Content>
     </Disclosure>
   );

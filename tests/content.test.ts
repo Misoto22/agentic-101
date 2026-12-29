@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, globSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { course, parts } from "../src/content/course.ts";
 import { division } from "../src/content/division.ts";
@@ -11,6 +11,7 @@ import { glossary } from "../src/content/glossary.ts";
 import { markText } from "../src/lib/mark-terms.ts";
 import { type SearchItem, search } from "../src/lib/search.ts";
 import { compose, readChoice, writeChoice } from "../src/lib/route.ts";
+import { preferred } from "../worker/language.ts";
 import { starts } from "../src/content/starts.ts";
 import { islands, outposts } from "../src/content/world.ts";
 import { toolMap } from "../src/content/tool-map.ts";
@@ -48,8 +49,8 @@ test("scenes stay on their grid and move only along drawn links", () => {
   }
 });
 test("brands, art and lesson links exist", () => {
-  for (const s of slugs) { for (const t of bodies[s].tools) assert.ok(!t.brand || iconIds.includes(t.brand), `${s}: no icon ${t.brand}`); assert.ok(existsSync(`public/art/${s}.webp`), `${s}: no illustration`); }
-  for (const p of ["page-insights", "page-tools", "page-reading", "page-agents", "page-paths", "page-history", ...parts.map((x) => `part-${x.id}`)]) assert.ok(existsSync(`public/art/${p}.webp`), p);
+  for (const s of slugs) { for (const t of bodies[s].tools) assert.ok(!t.brand || iconIds.includes(t.brand), `${s}: no icon ${t.brand}`); assert.ok(existsSync(`public/pictures/art/${s}.avif`), `${s}: no illustration`); }
+  for (const p of ["page-insights", "page-tools", "page-reading", "page-agents", "page-paths", "page-history", ...parts.map((x) => `part-${x.id}`)]) assert.ok(existsSync(`public/pictures/art/${p}.avif`), p);
   for (const l of toolMap) { assert.ok(slugs.includes(l.lesson), l.lesson); for (const t of l.tools) assert.ok(!t.brand || iconIds.includes(t.brand), `${t.name}: no icon ${t.brand}`); }
   for (const r of reading) for (const s of r.lessons) assert.ok(slugs.includes(s), `${r.id}: ${s}`);
   for (const l of course) assert.ok(parts.some((p) => p.id === l.part));
@@ -57,7 +58,7 @@ test("brands, art and lesson links exist", () => {
 test("the map has one building for every lesson, and routes use real lessons", () => {
   assert.deepEqual(islands.map((i) => i.id), parts.map((p) => p.id));
   for (const i of islands) assert.deepEqual(i.spots.map((s) => s.slug), course.filter((l) => l.part === i.id).map((l) => l.slug), i.id);
-  for (const m of [...slugs, ...[...islands, ...outposts].map((i) => i.model), "isle-small", "balloon", "cloud-a", "cloud-b"]) assert.ok(existsSync(`public/map/${m}.webp`) && json("map")[m], `${m}: no model`);
+  for (const m of [...slugs, ...[...islands, ...outposts].map((i) => i.model), "isle-small", "balloon", "cloud-a", "cloud-b"]) assert.ok(existsSync(`public/pictures/map/${m}.avif`) && json("map")[m], `${m}: no model`);
   for (const s of starts) for (const l of [...s.lessons, ...s.basics, ...s.known]) assert.ok(slugs.includes(l), `${s.id}: ${l}`);
   for (const l of course) for (const n of l.needs ?? []) assert.ok(slugs.includes(n), `${l.slug}: ${n}`);
 });
@@ -72,7 +73,7 @@ test("every path has a recipe that leads back to it, and every orb is used", () 
   assert.deepEqual(recipes.map((r) => r.id).sort(), paths.map((p) => p.id).sort());
   const css = readFileSync("src/styles/tokens.css", "utf8");
   for (const r of recipes) { assert.equal(new Set(r.made).size, 4, r.id); assert.equal(rank(r.made)[0].id, r.id); }
-  for (const o of orbs) { assert.ok(recipes.some((r) => (r.made as OrbId[]).includes(o.id)), o.id); assert.ok(existsSync(`public/orbs/${o.id}.webp`), `${o.id}: no globe`); assert.ok(css.includes(`--orb-${o.id}:`), `${o.id}: no colour`); assert.ok(rank([o.id])[0].score > 0); }
+  for (const o of orbs) { assert.ok(recipes.some((r) => (r.made as OrbId[]).includes(o.id)), o.id); assert.ok(existsSync(`public/pictures/orbs/${o.id}.avif`), `${o.id}: no globe`); assert.ok(css.includes(`--orb-${o.id}:`), `${o.id}: no colour`); assert.ok(rank([o.id])[0].score > 0); }
 });
 test("orbs touch without piling up", () => {
   for (let n = 1; n <= 4; n++) { const c = pack([10, 8.6, 7.6, 6.8].slice(0, n)); assert.equal(c.length, n); for (let i = 1; i < n; i++) { const near = c.slice(0, i).map((o) => Math.hypot(o.x - c[i].x, o.y - c[i].y) / (o.r + c[i].r)); assert.ok(Math.min(...near) > 0.92 && Math.min(...near) < 0.94, `${n}: ${near}`); } }
@@ -89,7 +90,7 @@ test("commands use pnpm, and a designer is not sent to retrieval first", () => {
 
 test("glossary: every entry has a picture and an explanation, and hints point at real entries", () => {
   const ids = new Set(glossary.map((g) => g.id)); assert.equal(ids.size, glossary.length);
-  for (const g of glossary) assert.ok(existsSync(`public/terms/${g.id}.webp`), `${g.id}: no picture`);
+  for (const g of glossary) assert.ok(existsSync(`public/pictures/terms/${g.id}.avif`), `${g.id}: no picture`);
   const seen = new Set<string>(), common = new Set<string>();
   assert.equal(markText("A context window holds tokens, `token` and [tokens](/x).", "en", seen, common), "A [[context-window|context window]] holds [[token|tokens]], `token` and [tokens](/x).");
   assert.equal(markText("模型的上下文窗口", "zh", new Set(), new Set()), "[[model|模型]]的[[context-window|上下文窗口]]");
@@ -114,4 +115,21 @@ test("a route joins a background and a direction, and either may be left open", 
   assert.deepEqual(fresh.slice(0, 4), starts[0].basics); assert.deepEqual(fresh.slice(4), coder); assert.ok(!of("builder", "software")!.includes("model-vs-harness"));
   assert.deepEqual(readChoice(plan, writeChoice({ now: "new", aim: "data" })), { now: "new", aim: "data" }); assert.deepEqual(readChoice(plan, "software"), { now: undefined, aim: "software" }); assert.deepEqual(readChoice(plan, "gone"), { now: undefined, aim: undefined });
   assert.equal(new Set([...starts, ...paths].map((x) => x.id)).size, starts.length + paths.length);
+});
+
+test("every HeroUI component in use has its styles", () => {
+  const css = readFileSync("src/styles/heroui.css", "utf8"), used = new Set(globSync("src/**/*.tsx").flatMap((f) => [...readFileSync(f, "utf8").matchAll(/import \{([^}]*)\} from "@heroui\/react"/g)].flatMap((m) => m[1].split(",").map((x) => x.trim().split(" as ")[0]).filter(Boolean))));
+  for (const name of used) { const file = name.replace(/(?<!^)([A-Z])/g, "-$1").toLowerCase(); assert.ok(css.includes(`components/${file}.css`), `${name}: add ${file}.css to src/styles/heroui.css`); }
+});
+
+test("every picture has its small copy and every page its share cards", () => {
+  for (const f of globSync("pictures/*/*.webp")) for (const to of [f, f.replace(/([^/]+)$/, "half/$1")]) assert.ok(existsSync(`public/${to.replace("webp", "avif")}`), `${f}: run node scripts/images.mjs`);
+  const pages = ["home", "learn", "paths", "history", "insights", "tools", "reading", "glossary", "agents", "insights-au", "insights-cn", "insights-hk", ...course.map((l) => `learn-${l.slug}`)];
+  for (const l of ["en", "zh", "zh-Hant"]) for (const p of pages) assert.ok(existsSync(`public/og/${l}/${p}.jpg`), `${l}/${p}: run node scripts/cards.mjs`);
+});
+
+test("the Worker picks the reader's language", () => {
+  const ask = (language: string, cookie = "") => preferred(new Request("https://example.org/", { headers: { "accept-language": language, cookie } }));
+  assert.equal(ask("zh-CN,zh;q=0.9,en;q=0.8"), "zh"); assert.equal(ask("zh-TW,zh;q=0.9"), "zh-Hant"); assert.equal(ask("zh-Hant-HK"), "zh-Hant"); assert.equal(ask("zh-Hans-HK"), "zh");
+  assert.equal(ask("fr-FR,fr;q=0.9,zh;q=0.5,en;q=0.7"), "en"); assert.equal(ask("de"), "en"); assert.equal(ask(""), "en"); assert.equal(ask("en", "a=1; NEXT_LOCALE=zh"), "zh"); assert.equal(ask("en", "NEXT_LOCALE=xx"), "en");
 });

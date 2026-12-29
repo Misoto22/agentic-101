@@ -20,7 +20,7 @@ function block(b: Localized<Block>): string {
     case "context": return b.data.segments.map((x) => `- ${x.label}: ${x.base}k + ${x.perTurn}k / turn`).join("\n");
     case "story": return b.data.steps.map((x, i) => `${i + 1}. **${x.title}** ${x.text}${x.log ? ` (\`${x.log}\`)` : ""}`).join("\n");
     case "vectors": return b.data.docs.map((x) => `- ${x.label}`).join("\n");
-    case "benchmarks": return "Data: /api/benchmarks";
+    case "benchmarks": return "Data: /api/benchmarks.json";
   }
 }
 export function lessonMarkdown(l: NonNullable<ReturnType<typeof getLesson>>): string {

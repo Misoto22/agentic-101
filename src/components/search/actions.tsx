@@ -16,7 +16,7 @@ export function useActions(plan: Plan, items: SearchItem[] | null) {
   const theme = useRef(switchTheme); theme.current = switchTheme;
   const slug = path.match(/^\/learn\/([^/]+)/)?.[1], finished = done.join(" ");
   const copy = useCallback(async (get: () => string | Promise<string>) => { let word = t("copied"); try { await navigator.clipboard.writeText(await get()); } catch { word = t("blocked"); } clearTimeout(timer.current); setSaid(word); timer.current = setTimeout(() => setSaid(""), 1800); }, [t]);
-  const lesson = useCallback(async () => { const r = await fetch(`/api/lesson/${locale}/${slug}`); if (!r.ok) throw new Error(`lesson ${r.status}`); return r.text(); }, [locale, slug]);
+  const lesson = useCallback(async () => { const r = await fetch(`/${locale}/learn/${slug}.md`); if (!r.ok) throw new Error(`lesson ${r.status}`); return r.text(); }, [locale, slug]);
   const act = (id: string, icon: string, title: string, text: string, run: () => void, find = ""): SearchItem => ({ kind: "action", id, icon, title, text, href: "", run, find });
   const fixed = useMemo(() => {
     const lessons = route ? route.lessons.map((l) => ({ slug: l.slug, title: l.title })) : (items ?? []).filter((x) => x.kind === "lesson").map((x) => ({ slug: x.id, title: x.title })), have = new Set(finished.split(" ")), next = lessons.find((l) => !have.has(l.slug) && l.slug !== slug), terms = (items ?? []).filter((x) => x.kind === "term");

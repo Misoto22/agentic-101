@@ -62,6 +62,7 @@ export const ui = {
   },
   insights: {
     title: { en: "Where the work is going", zh: "就业市场的变化" }, lead: { en: "Long-term trends from public data, and what {count} agent job posts in Australia, mainland China and Hong Kong ask for.", zh: "长期趋势来自公开数据；能力要求来自澳大利亚、中国大陆和中国香港的 {count} 个 AI 岗位。" },
+    countryLead: { en: "What {count} AI job posts in {country} ask for most: {skills}. Filter by level, direction and date.", zh: "{country} {count} 个 AI 岗位最常要求的能力：{skills}。可按级别、方向和日期筛选。" },
     nav: { en: "Insights", zh: "行业洞察" }, overview: { en: "Overview", zh: "总览" }, countries: { en: "Countries", zh: "国家和地区" },
     trendTitle: { en: "Software jobs are falling in Australia while the US recovers", zh: "软件岗位在澳大利亚下降，在美国回升" }, trendText: { en: "Indeed job postings index, 1 February 2020 = 100. Three-month average.", zh: "Indeed 职位发布指数，2020 年 2 月 1 日 = 100，取三个月平均。" },
     moversTitle: { en: "Rising and shrinking fields", zh: "各领域职位的增减" }, moversText: { en: "Change in postings over the past year, Australia next to the US. The same field can rise in one country and shrink in the other.", zh: "过去一年澳大利亚与美国各领域职位数量的变化。同一领域在两国的走势可能相反。" }, techOnly: { en: "Tech only", zh: "只看技术类" }, allFields: { en: "All fields", zh: "全部领域" },

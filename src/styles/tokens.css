@@ -42,7 +42,7 @@
     --focus: oklch(0.55 0.19 257);
     /* Meaning colours: the same thing has the same colour in every diagram and chart. */
     --model: oklch(0.55 0.19 257);
-    --harness: oklch(0.59 0.2 32);
+    --harness: oklch(0.55 0.19 32);
     --tool: oklch(0.53 0.13 156);
     --human: oklch(0.57 0.2 358);
     --data: oklch(0.57 0.13 68);

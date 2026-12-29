@@ -8,11 +8,11 @@ import { Division } from "@/components/history/division";
 import { EventTable } from "@/components/history/event-table";
 import { Timeline } from "@/components/history/timeline";
 import { Icon, type IconName } from "@/components/icons";
-import { languageLinks } from "@/lib/site";
+import { pageMeta } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 const reasons = [["brain", "brain", "text-model", "/learn/how-a-model-works"], ["hands", "hand", "text-harness", "/learn/anatomy-of-a-harness"], ["person", "user", "text-human", "/learn/permissions"]] as const satisfies readonly (readonly [string, IconName, string, string])[];
-export async function generateMetadata({ params }: PageProps<"/[locale]/history">) { const t = await getTranslations({ locale: (await params).locale as Locale, namespace: "history" }); return { title: t("title"), description: t("lead"), alternates: languageLinks("/history") }; }
+export async function generateMetadata({ params }: PageProps<"/[locale]/history">) { const locale = (await params).locale as Locale, t = await getTranslations({ locale, namespace: "history" }); return pageMeta(locale, "/history", { title: t("title"), description: t("lead") }); }
 export default async function Page({ params }: PageProps<"/[locale]/history">) {
   const locale = (await params).locale as Locale; setRequestLocale(locale);
   const t = await getTranslations("history"), items = getHistory(locale), eras = getEras(locale);

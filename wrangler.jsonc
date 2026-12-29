@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // The account comes from CLOUDFLARE_ACCOUNT_ID. Addresses, DNS and analytics are in infra/.
+  "name": "agentic-101",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "out",
+    "binding": "ASSETS",
+    "html_handling": "drop-trailing-slash",
+    // The Worker answers with a 404 page in the reader's language.
+    "not_found_handling": "none"
+  },
+  "observability": { "enabled": true }
+}

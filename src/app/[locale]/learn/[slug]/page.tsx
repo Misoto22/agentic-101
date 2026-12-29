@@ -20,7 +20,8 @@ import { DoneButton, Quiz } from "@/components/lesson/quiz";
 import { TocInline } from "@/components/lesson/toc";
 import { ReadingList } from "@/components/reading-list";
 import { conceptShare, countries } from "@/lib/jobs";
-import { languageLinks } from "@/lib/site";
+import { siteUrl } from "@/lib/site";
+import { cardOf, courseId, crumbs, JsonLd, languageTag, maker, pageMeta, pageUrl } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 const kind: Record<string, [IconName, string]> = { idea: ["idea", "text-data"], mechanism: ["loop", "text-model"], example: ["flask", "text-tool"], practice: ["hammer", "text-harness"], tools: ["tool", "text-human"], check: ["checklist", "text-model"] };
@@ -30,8 +31,9 @@ const kindOf = (s: { kind: SectionKind; blocks: { type: string }[] }) => (s.bloc
 export const generateStaticParams = () => slugs.map((slug) => ({ slug }));
 export const dynamicParams = false;
 export async function generateMetadata({ params }: PageProps<"/[locale]/learn/[slug]">) {
-  const { locale, slug } = await params, l = getLesson(slug, locale as Locale);
-  return l ? { title: l.meta.title, description: l.body?.essence ?? l.meta.question, alternates: { ...languageLinks(`/learn/${slug}`), types: { "text/markdown": `/${locale}/learn/${slug}.md` } } } : {};
+  const { locale: raw, slug } = await params, locale = raw as Locale, l = getLesson(slug, locale); if (!l) return {};
+  const meta = await pageMeta(locale, `/learn/${slug}`, { title: l.meta.title, description: `${l.meta.question} ${l.body?.essence ?? ""}`.trim(), article: true });
+  return { ...meta, alternates: { ...meta.alternates, types: { "text/markdown": `/${locale}/learn/${slug}.md` } } };
 }
 export default async function Page({ params }: PageProps<"/[locale]/learn/[slug]">) {
   const { locale: raw, slug } = await params, locale = raw as Locale; setRequestLocale(locale);
@@ -40,12 +42,13 @@ export default async function Page({ params }: PageProps<"/[locale]/learn/[slug]
   const toc = body ? [...body.sections.map((s) => ({ id: s.id, title: s.title })), { id: "tools", title: t("tools") }, { id: "quiz", title: t("quiz") }, ...(read.length ? [{ id: "reading", title: t("reading") }] : []), { id: "sources", title: t("sources") }] : [];
   return (
     <article className="w-full min-w-0 pb-4 lg:pb-6">
+        <JsonLd data={[{ "@type": ["Article", "LearningResource"], headline: l.meta.title, description: body?.essence ?? l.meta.question, url: pageUrl(locale, `/learn/${slug}`), image: siteUrl + cardOf(locale, `/learn/${slug}`), inLanguage: languageTag[locale], learningResourceType: "Lesson", educationalLevel: "Beginner", isAccessibleForFree: true, timeRequired: `PT${l.meta.minutes}M`, isPartOf: { "@id": courseId(locale) }, author: maker, citation: body?.sources.map((s) => s.url) }, crumbs(locale, [[t("title"), "/learn"], [l.part.title, `/learn#${l.meta.part}`], [l.meta.title, `/learn/${slug}`]])]} />
         <div className="crumb-bar sticky top-header z-20 md:before:absolute md:before:inset-x-0 md:before:-top-6 md:before:h-6 md:before:bg-background -mx-4 mb-2 flex h-crumbs items-center justify-between gap-3 bg-background px-4 sm:-mx-1 sm:px-1">
           <Breadcrumbs parts={[{ href: "/learn", label: t("title") }, { href: `/learn#${l.meta.part}`, label: l.part.title }, { label: `${l.no} ${l.meta.title}` }]} /><CourseDrawer parts={getParts(locale)} plan={plan} />
         </div>
         <header><ArtHero art={slug} side={side} icon={l.meta.icon} plate={l.partIndex} className="flex flex-col-reverse md:flex-col md:justify-center">
           <div className={cn("p-6 sm:p-9 md:min-h-72 md:w-[46%] md:content-center", side === "right" && "md:ml-auto")}>
-            <p aria-hidden className="text-2xl font-semibold tabular-nums opacity-55">{l.no}</p><h1 className="mt-1 text-3xl sm:text-4xl"><Phrases text={l.meta.title} /></h1><p className="mt-3 text-lg text-balance">{l.meta.question}</p><p className="mt-4 flex items-center gap-2 text-sm font-medium opacity-75"><Icon name="timer" weight="bold" className="size-4.5" />{t("minutes", { n: l.meta.minutes })}</p></div>
+            <p aria-hidden className="text-2xl font-semibold tabular-nums opacity-85">{l.no}</p><h1 className="mt-1 text-3xl sm:text-4xl"><Phrases text={l.meta.title} /></h1><p className="mt-3 text-lg text-balance">{l.meta.question}</p><p className="mt-4 flex items-center gap-2 text-sm font-medium"><Icon name="timer" weight="bold" className="size-4.5" />{t("minutes", { n: l.meta.minutes })}</p></div>
         </ArtHero></header>
         {body ? (
           <>

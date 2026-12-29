@@ -6,9 +6,9 @@ import { AiShareChart, LevelShift, MarketTop, Movers, RoleShare, TrendChart } fr
 import { Banner, pick, plates } from "@/components/art";
 import { Icon, type IconName } from "@/components/icons";
 import { conceptIds, countries, data, rows, rowsOf, shares } from "@/lib/jobs";
-import { languageLinks } from "@/lib/site";
+import { pageMeta } from "@/lib/seo";
 
-export async function generateMetadata({ params }: PageProps<"/[locale]/insights">) { const t = await getTranslations({ locale: (await params).locale as Locale, namespace: "insights" }); return { title: t("title"), description: t("lead", { count: rows.length }), alternates: languageLinks("/insights") }; }
+export async function generateMetadata({ params }: PageProps<"/[locale]/insights">) { const locale = (await params).locale as Locale, t = await getTranslations({ locale, namespace: "insights" }); return pageMeta(locale, "/insights", { title: t("title"), description: t("lead", { count: rows.length }) }); }
 const Source = ({ label, links }: { label: string; links: [string, string][] }) => <p className="mt-3 text-xs text-muted">{label}: {links.map(([n, u], i) => <span key={u}>{i ? ", " : ""}<a className="prose-link" href={u}>{n}</a></span>)}</p>;
 export default async function Page({ params }: PageProps<"/[locale]/insights">) {
   const locale = (await params).locale as Locale; setRequestLocale(locale);

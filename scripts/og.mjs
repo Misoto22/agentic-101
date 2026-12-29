@@ -1,5 +1,7 @@
-// Draws the share picture (public/og.jpg) from the same islands and buildings as the course map.
+// Draws public/og.jpg, the whole course map in one picture, and the PNG sizes of the site icon.
+// The share card of each page comes from scripts/cards.mjs, which uses public/og.jpg.
 // usage: node scripts/og.mjs
+import { readFileSync } from "node:fs";
 import sharp from "sharp";
 import { islands, outposts, worldSize } from "../src/content/world.ts";
 
@@ -11,3 +13,8 @@ const sky = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W * k}
 const world = await sharp(sky).composite(layers).png().toBuffer();
 await sharp(world).resize(1200, 630, { fit: "cover" }).jpeg({ quality: 86 }).toFile("public/og.jpg");
 console.log("public/og.jpg", Object.keys(size).length || layers.length, "layers");
+
+const icon = readFileSync("public/icon.svg"), draw = (n) => sharp(icon, { density: (72 * n) / 64 }).resize(n, n);
+for (const n of [96, 192, 512]) await draw(n).png().toFile(`public/icon-${n}.png`);
+// iOS rounds the corners itself and shows transparency as black.
+await draw(180).flatten({ background: "#2f6fe4" }).png().toFile("public/apple-icon.png");

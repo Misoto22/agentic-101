@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import type { StoryData, StoryPlace } from "@/content/types";
 import sizes from "@/data/map.json";
 import type { Localized } from "@/lib/localize";
+import { mapImage } from "@/lib/picture";
 import { cn } from "@/lib/utils";
 import { Inline } from "./inline";
 import { Caption, Controls, usePlayer } from "../player";
@@ -30,7 +31,7 @@ const pipes = { "hall-kitchen": "M326 52 L336 86 L548 192", "kitchen-store": "M5
 const counterAt: [number, number] = [488, 446];
 const people = { waiter: 15, cook: 11, guest: 10 };
 const pop = { initial: { opacity: 0, scale: 0.8 }, animate: { opacity: 1, scale: 1 }, exit: { opacity: 0, scale: 0.8 } };
-const Pic = ({ id }: { id: string }) => <img src={`/map/${id}.webp`} alt="" width={size[id]?.[0]} height={size[id]?.[1]} draggable={false} className="block h-auto w-full" />;
+const Pic = ({ id }: { id: string }) => <img {...mapImage(id, 220)} alt="" draggable={false} className="block h-auto w-full" />;
 const Say = ({ children }: { children: React.ReactNode }) => <motion.span {...pop} transition={{ delay: 0.5 }} className="absolute bottom-full left-1/2 z-20 mb-1 w-max max-w-40 origin-bottom -translate-x-1/2 rounded-2xl bg-background px-3 py-1.5 text-center text-xs leading-snug font-medium text-foreground shadow-(--sticker-shadow)">{children}</motion.span>;
 
 /** Seconds for a walk of so many picture pixels, so a short step is not in slow motion. */

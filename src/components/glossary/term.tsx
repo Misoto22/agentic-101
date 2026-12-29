@@ -5,10 +5,11 @@ import { useEffect, useRef, useState } from "react";
 import type { GlossaryEntry } from "@/content";
 import { Link } from "@/i18n/navigation";
 import { Inline } from "@/components/lesson/inline";
+import { termImage } from "@/lib/picture";
 
 const store = new Map<string, Promise<Record<string, GlossaryEntry>>>();
 /** The explanations are fetched once, the first time a reader shows interest in a word. */
-const load = (locale: string) => { let p = store.get(locale); if (!p) { p = fetch(`/api/glossary/${locale}`).then((r) => { if (!r.ok) throw new Error(`glossary ${r.status}`); return r.json(); }); p.catch(() => store.delete(locale)); store.set(locale, p); } return p; };
+const load = (locale: string) => { let p = store.get(locale); if (!p) { p = fetch(`/api/glossary/${locale}.json`).then((r) => { if (!r.ok) throw new Error(`glossary ${r.status}`); return r.json(); }); p.catch(() => store.delete(locale)); store.set(locale, p); } return p; };
 
 /** A word in running text that explains itself: a picture, the plain meaning, and the way to its lesson. */
 export function Term({ id, children }: { id: string; children: string }) {
@@ -26,7 +27,7 @@ export function Term({ id, children }: { id: string; children: string }) {
 function TermCard({ entry: e, onLeave }: { entry: GlossaryEntry; onLeave: () => void }) {
   const t = useTranslations("glossary");
   return (
-    <div><img src={`/terms/${e.id}.webp`} alt="" className="aspect-[16/10] w-full object-cover" />
+    <div><img {...termImage(e.id, "20rem")} alt="" className="aspect-[16/10] w-full object-cover" />
       <div className="p-5"><p className="text-xl font-semibold">{e.term}{e.also ? <span lang="en" className="ml-2 text-sm font-normal text-muted">{e.also}</span> : null}</p><p className="mt-1.5 leading-relaxed"><Inline text={e.text} /></p>
         {e.was ? <p className="mt-3 border-l-2 border-harness/60 pl-3 text-sm text-muted"><span className="font-medium text-harness">{t("was")}</span> {e.was}</p> : null}
         <p className="mt-4 text-sm"><Link href={`/learn/${e.lesson.slug}`} onClick={onLeave} className="prose-link">{t("lesson", { no: e.lesson.no, title: e.lesson.title })}</Link></p></div>

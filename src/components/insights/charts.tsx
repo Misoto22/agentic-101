@@ -1,10 +1,10 @@
 "use client";
 import { ToggleButton, ToggleButtonGroup, Tooltip } from "@heroui/react";
 import { ArrowRightIcon } from "@phosphor-icons/react";
-import { motion } from "motion/react";
+import { motion, useInView } from "motion/react";
 import { useLocale, useTranslations } from "next-intl";
-import { type ReactNode, useState } from "react";
-import { Area, CartesianGrid, ComposedChart, Line, ReferenceLine, ResponsiveContainer, Tooltip as ChartTip, XAxis, YAxis } from "recharts";
+import { type ComponentProps, type ReactNode, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import trends from "@/data/trends.json";
 import { Flag } from "@/components/brand";
 import { conceptIcons, Icon, type IconName } from "@/components/icons";
@@ -19,8 +19,8 @@ function Pick({ value, onChange, options, label }: { value: string; onChange: (v
   return <ToggleButtonGroup aria-label={label} size="sm" selectionMode="single" disallowEmptySelection selectedKeys={[value]} onSelectionChange={(k) => { const v = [...k][0]; if (v) onChange(String(v)); }}>{options.map((o, i) => <ToggleButton key={o.id} id={o.id}>{i ? <ToggleButtonGroup.Separator /> : null}{o.label}</ToggleButton>)}</ToggleButtonGroup>;
 }
 /** A hover and focus tooltip whose trigger fills its box, so it can wrap cells and rows. */
-export function Tip({ children, tip, className }: { children: ReactNode; tip: ReactNode; className?: string }) {
-  return <Tooltip><Tooltip.Trigger className={cn("block w-full rounded-2xl", className)}>{children}</Tooltip.Trigger><Tooltip.Content className="max-w-72">{tip}</Tooltip.Content></Tooltip>;
+export function Tip({ children, tip, label, className }: { children: ReactNode; tip: ReactNode; /** What the trigger says to a screen reader when it holds only a drawing. */ label?: string; className?: string }) {
+  return <Tooltip><Tooltip.Trigger aria-label={label} className={cn("block w-full rounded-2xl", className)}>{children}</Tooltip.Trigger><Tooltip.Content className="max-w-72">{tip}</Tooltip.Content></Tooltip>;
 }
 
 /** Monthly averages, then a centred three-month mean. The window narrows at both ends, so the last point is the real last month. */
@@ -31,33 +31,11 @@ function smooth<T extends Record<string, number | string>>(rows: T[]): Record<st
   return flat.map((r, i) => { const w = Math.min(1, i, flat.length - 1 - i), part = flat.slice(i - w, i + w + 1); return Object.fromEntries([["date", r.date], ...keys.map((k, j) => [k, Math.round(mean(part.map((x) => x.v[j])) * 100) / 100])]); });
 }
 
-type Series = { key: string; label: string; color: string; flag?: string; main?: boolean };
-/** Lines named at their right end, so nobody has to match colours to a legend. */
-function Trend({ data, series, domain, ticks, unit = "", height = 340, base }: { data: Record<string, number | string>[]; series: Series[]; domain: [number, number]; ticks: number[]; unit?: string; height?: number; base?: { y: number; label: string } }) {
-  const locale = useLocale(), top = 14, bottom = 30, [lo, hi] = domain, last = data.at(-1)!, year = (d: string) => d.slice(0, 4);
-  const month = (d: string) => new Intl.DateTimeFormat(locale, { month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(d));
-  const starts = data.filter((d, i) => i === 0 || year(String(d.date)) !== year(String(data[i - 1].date))).map((d) => String(d.date));
-  const ends = series.map((s) => ({ ...s, v: Number(last[s.key]), y: top + (1 - (Number(last[s.key]) - lo) / (hi - lo)) * (height - top - bottom) })).sort((a, b) => a.y - b.y);
-  for (let i = 1; i < ends.length; i++) ends[i].y = Math.max(ends[i].y, ends[i - 1].y + 24);
-  const over = ends.length ? ends[ends.length - 1].y - (height - bottom) : 0; if (over > 0) for (const e of ends) e.y -= over;
-  const main = series.find((s) => s.main);
-  return (
-    <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-2">
-      <ResponsiveContainer width="100%" height={height}>
-        <ComposedChart data={data} margin={{ top, right: 6, bottom: 0, left: 0 }}>
-          <defs><linearGradient id={`fill-${main?.key}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={main?.color} stopOpacity="0.28" /><stop offset="1" stopColor={main?.color} stopOpacity="0" /></linearGradient></defs>
-          <CartesianGrid vertical={false} stroke="var(--border)" strokeOpacity={0.7} strokeDasharray="1 7" strokeLinecap="round" />
-          <XAxis dataKey="date" ticks={starts} tickFormatter={year} height={bottom} tickLine={false} axisLine={{ stroke: "var(--border)" }} tick={{ fill: "var(--muted)", fontSize: 12 }} />
-          <YAxis domain={domain} ticks={ticks} width={38} unit={unit} tickLine={false} axisLine={false} tick={{ fill: "var(--muted)", fontSize: 12 }} />
-          {base ? <ReferenceLine y={base.y} stroke="var(--muted)" strokeDasharray="3 4" label={{ value: base.label, position: "insideBottomLeft", fill: "var(--muted)", fontSize: 12 }} /> : null}
-          <ChartTip cursor={{ stroke: "var(--muted)" }} content={({ active, label, payload }) => active && payload?.length ? <div className="rounded-2xl border border-(--panel-line) bg-overlay p-3.5 text-xs shadow-(--panel-shadow)"><p className="mb-1.5 text-muted">{month(String(label))}</p><ul className="space-y-1">{[...series].sort((a, b) => Number(payload[0].payload[b.key]) - Number(payload[0].payload[a.key])).map((s) => <li key={s.key} className="flex items-center gap-2"><span className="size-2.5 rounded-full" style={{ background: s.color }} />{s.label}<strong className="ml-auto pl-5 font-mono tabular-nums">{Number(payload[0].payload[s.key]).toFixed(1)}{unit}</strong></li>)}</ul></div> : null} />
-          {main ? <Area dataKey={main.key} type="monotone" stroke="none" fill={`url(#fill-${main.key})`} activeDot={false} baseValue={lo} animationDuration={1500} /> : null}
-          {[...series].sort((a, b) => Number(!!a.main) - Number(!!b.main)).map((s) => <Line key={s.key} dataKey={s.key} type="monotone" stroke={s.color} strokeWidth={s.main ? 2.5 : 1.75} strokeLinecap="round" strokeLinejoin="round" dot={false} activeDot={{ r: 6, stroke: "var(--surface)", strokeWidth: 3 }} animationDuration={1500} animationEasing="ease-in-out" />)}
-        </ComposedChart>
-      </ResponsiveContainer>
-      <ul className="relative w-14 sm:w-32" style={{ height }}>{ends.map((e) => <li key={e.key} className="absolute left-0 flex -translate-y-1/2 items-center gap-1.5 text-xs whitespace-nowrap" style={{ top: e.y }}>{e.flag ? <Flag country={e.flag} className="size-5" /> : null}<span className="size-2.5 shrink-0 rounded-full" style={{ background: e.color }} /><strong className="font-mono tabular-nums">{e.v.toFixed(e.flag ? 1 : 0)}{unit}</strong><span className={"truncate text-muted max-sm:hidden"}>{e.label}</span></li>)}</ul>
-    </div>
-  );
+const Lines = dynamic(() => import("./trend"), { ssr: false });
+/** The chart library is large, so it loads when a chart is about to come into view. The box keeps its place. */
+function Trend(props: ComponentProps<typeof Lines>) {
+  const ref = useRef<HTMLDivElement>(null), near = useInView(ref, { once: true, margin: "300px" });
+  return <div ref={ref} style={{ height: props.height ?? 340 }}>{near ? <Lines {...props} /> : null}</div>;
 }
 
 export function TrendChart() {
@@ -93,7 +71,7 @@ export function Movers({ names }: { names: Record<string, string> }) {
         <span /><div className="relative h-6 text-2xs text-muted">{ticks.map((v) => <span key={v} className="absolute -translate-x-1/2 font-mono" style={{ left: `${x(v)}%` }}>{v ? signed(v) : "0"}</span>)}</div>
         {rows.map((r) => { const strong = r.name === "Software Development", a = Math.min(r.us, r.au), b = Math.max(r.us, r.au), name = names[r.name] ?? r.name; return (
           <div key={r.name} className={cn("col-span-2 grid grid-cols-subgrid items-center rounded-full", strong && "bg-chart-1/9 font-semibold")}><span className="py-1 pl-4 text-sm leading-tight">{name}</span>
-            <Tip key={scope} tip={<><p className="font-medium">{name}</p><p>{t("countries.US")} {signed(r.us)}</p><p>{t("countries.AU")} {signed(r.au)}</p></>}><div className="relative h-11">
+            <Tip key={scope} label={`${name}: ${t("countries.US")} ${signed(r.us)}, ${t("countries.AU")} ${signed(r.au)}`} tip={<><p className="font-medium">{name}</p><p>{t("countries.US")} {signed(r.us)}</p><p>{t("countries.AU")} {signed(r.au)}</p></>}><div className="relative h-11">
               {ticks.map((v) => <span key={v} className={cn("absolute inset-y-0 w-px", v ? "bg-border/50" : "bg-muted")} style={{ left: `${x(v)}%` }} />)}
               <motion.span initial={{ left: `${x(0)}%`, width: 0 }} whileInView={{ left: `${x(a)}%`, width: `${x(b) - x(a)}%` }} viewport={{ once: true }} transition={soft} className={cn("absolute top-1/2 h-3 -translate-y-1/2 rounded-full", strong ? "bg-chart-1" : "bg-chart-empty")} />
               {([["AU", r.au], ["US", r.us]] as const).map(([k, v]) => <motion.span key={k} initial={{ left: `${x(0)}%` }} whileInView={{ left: `${x(v)}%` }} viewport={{ once: true }} transition={soft} className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full ring-3 ring-surface"><Flag country={k} className="block size-7" /></motion.span>)}
@@ -109,7 +87,7 @@ function Waffle({ year, junior, senior }: { year: string; junior: number; senior
   return (
     <figure><figcaption className="mb-3 font-mono text-lg font-semibold">{year}</figcaption>
       <div role="img" aria-label={`${year}: ${t("juniorAsk")} ${junior}%, ${t("seniorAsk")} ${senior}%`} className="grid grid-cols-10 gap-1 sm:gap-1.5">{Array.from({ length: 100 }, (_, i) => <motion.span key={i} initial={{ opacity: 0, scale: 0 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ type: "spring", stiffness: 260, damping: 18, delay: (Math.floor(i / 10) + (i % 10)) * 0.035 }} className={cn("aspect-square rounded-full", i < j ? "bg-chart-1" : i >= 100 - s ? "bg-chart-2" : "bg-chart-empty")} />)}</div>
-      <dl className="mt-4 space-y-1 text-sm">{([["juniorAsk", junior, "bg-chart-1"], ["seniorAsk", senior, "bg-chart-2"]] as const).map(([k, v, c]) => <div key={k} className="flex items-center gap-2"><span className={cn("size-3 rounded-full", c)} /><dt>{t(k)}</dt><dd className="ml-auto text-lg font-semibold tabular-nums">{v}%</dd></div>)}</dl>
+      <dl className="mt-4 space-y-1 text-sm">{([["juniorAsk", junior, "bg-chart-1"], ["seniorAsk", senior, "bg-chart-2"]] as const).map(([k, v, c]) => <div key={k} className="flex items-center gap-2"><dt className="flex items-center gap-2"><span className={cn("size-3 rounded-full", c)} />{t(k)}</dt><dd className="ml-auto text-lg font-semibold tabular-nums">{v}%</dd></div>)}</dl>
     </figure>
   );
 }

@@ -11,11 +11,11 @@ import { Icon } from "@/components/icons";
 import { FollowRoute } from "@/components/lesson/route";
 import { OrbMix } from "@/components/paths/orb-mix";
 import { countries, pct } from "@/lib/jobs";
-import { languageLinks } from "@/lib/site";
+import { pageMeta } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 const tones = ["text-model", "text-harness", "text-tool", "text-data", "text-human", "text-neutral"];
-export async function generateMetadata({ params }: PageProps<"/[locale]/paths">) { const t = await getTranslations({ locale: (await params).locale as Locale, namespace: "paths" }); return { title: t("title"), description: t("lead"), alternates: languageLinks("/paths") }; }
+export async function generateMetadata({ params }: PageProps<"/[locale]/paths">) { const locale = (await params).locale as Locale, t = await getTranslations({ locale, namespace: "paths" }); return pageMeta(locale, "/paths", { title: t("title"), description: t("lead") }); }
 export default async function Page({ params }: PageProps<"/[locale]/paths">) {
   const locale = (await params).locale as Locale; setRequestLocale(locale);
   const t = await getTranslations("paths"), tc = await getTranslations("countries"), lessons = new Map(getParts(locale).flatMap((p) => p.lessons).map((l) => [l.slug, l])), plan = getPlan(locale), tcon = await getTranslations("concepts"), tr = await getTranslations("route"), orbs = getOrbs(locale), recipes = getRecipes(locale), titles = Object.values(data.designEngineerTitles).reduce((a, b) => a + b, 0);

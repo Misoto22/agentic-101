@@ -1,5 +1,6 @@
 import art from "@/data/art.json";
 import { Icon, type IconName } from "@/components/icons";
+import { artImage } from "@/lib/picture";
 import { cn } from "@/lib/utils";
 type Side = "left" | "right";
 const known = art as Record<string, Record<Side, { calm: number; color: string; dark: boolean }>>;
@@ -13,7 +14,7 @@ const calm = 0.5;
 export const quiet = (id: string): Side => { const k = known[id]; return k ? (k.right.calm > k.left.calm ? "right" : "left") : "left"; };
 /** One of our own illustrations. `id` is a lesson slug or a page name. */
 export function Art({ id, className, eager }: { id: string; className?: string; eager?: boolean }) {
-  return known[id] ? <img src={`/art/${id}.webp`} alt="" loading={eager ? "eager" : "lazy"} decoding={eager ? "sync" : "async"} className={cn("block size-full object-cover", className)} /> : <span aria-hidden className={cn("block size-full bg-plate-4", className)} />;
+  return known[id] ? <img {...artImage(id)} alt="" fetchPriority={eager ? "high" : undefined} loading={eager ? "eager" : "lazy"} decoding={eager ? "sync" : "async"} className={cn("block size-full object-cover", className)} /> : <span aria-hidden className={cn("block size-full bg-plate-4", className)} />;
 }
 /**
  * A title that lives inside its illustration. The panel takes the colour found along one edge of the
@@ -45,7 +46,7 @@ export function PartBanner({ id, title, text, no, side, plate, icon, eager }: { 
   const art = `part-${id}`, edge = known[art]?.[side];
   return (
     <div style={edge && { background: edge.color }} className={cn("relative isolate overflow-hidden rounded-panel text-plate-ink", edge ? edge.dark && "text-white" : plates[plate % plates.length])}>
-      {edge ? <img src={`/art/${art}.webp`} alt="" loading={eager ? "eager" : "lazy"} className={cn("-z-10 block w-full object-cover max-md:aspect-[8/5] md:aspect-[3/1]", side === "left" ? "object-right" : "object-left")} /> : <Icon name={icon} weight="fill" className={cn("absolute -bottom-16 -z-10 size-80 opacity-15", side === "left" ? "-right-6" : "-left-6")} />}
+      {edge ? <img {...artImage(art, "(min-width: 80rem) 76rem, 100vw")} alt="" loading={eager ? "eager" : "lazy"} className={cn("-z-10 block w-full object-cover max-md:aspect-[8/5] md:aspect-[3/1]", side === "left" ? "object-right" : "object-left")} /> : <Icon name={icon} weight="fill" className={cn("absolute -bottom-16 -z-10 size-80 opacity-15", side === "left" ? "-right-6" : "-left-6")} />}
       <div className={cn("p-6 sm:p-8 md:flex md:w-1/2 md:flex-col md:justify-center lg:p-12", edge ? "md:absolute md:inset-y-0" : "md:min-h-72", side === "left" ? "md:left-0" : "md:right-0", side === "right" && !edge && "md:ml-auto")}><h2 id={`h-${id}`} className="flex items-baseline gap-4 text-3xl sm:text-4xl"><span className="tabular-nums opacity-60">{no}</span>{title}</h2><p className="mt-3 max-w-md text-lg">{text}</p></div>
     </div>
   );

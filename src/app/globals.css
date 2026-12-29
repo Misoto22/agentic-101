@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "@heroui/styles";
+@import "../styles/heroui.css";
 @import "../styles/tokens.css";
 @custom-variant dark (&:is(.dark *));
 

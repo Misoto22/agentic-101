@@ -10,6 +10,7 @@ import type { Orb, Recipe } from "@/content";
 import type { OrbId } from "@/content/orbs";
 import { maxPicks, pack, rank, sizes } from "@/lib/orbs";
 import { cn } from "@/lib/utils";
+import { orbImage } from "@/lib/picture";
 
 /** Everything on the stage is measured in hundredths of its width: once for wide screens, once for phones. */
 const wide = { middle: [50, 21], big: 8.6, small: 5.4 }, phone = { middle: [50, 73], big: 19.5, small: 15 };
@@ -40,7 +41,7 @@ export function OrbMix({ orbs, recipes }: { orbs: Orb[]; recipes: Recipe[] }) {
             <span key={`${o.id}-home`} aria-hidden className="at aspect-square rounded-full border border-dashed border-muted/50" style={at(home.wide, home.phone, [wide.small, phone.small])} />,
             <span key={`${o.id}-name`} aria-hidden onClick={() => toggle(o.id)} className={cn("at flex cursor-pointer justify-center text-xs font-medium whitespace-nowrap transition-colors md:text-sm", o.side === "can" ? "md:justify-start" : "md:justify-end", (on || full) && "text-muted")} style={at([o.side === "can" ? 14 : 86, home.wide[1]], [home.phone[0], home.phone[1] + 9.5], [12, 20])}>{o.label}</span>,
             <button key={o.id} type="button" aria-label={o.label} aria-pressed={on} disabled={full && !on} onClick={() => toggle(o.id)} className={cn("at orb cursor-pointer outline-offset-4 disabled:cursor-not-allowed disabled:opacity-40", on && "z-10")} style={{ ...place,} as CSSProperties}>
-              <img src={`/orbs/${o.id}.webp`} alt="" draggable={false} className="size-full" />{on ? <motion.span initial={still ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45, duration: 0.4 }} className="absolute bottom-[7%] left-1/2 -translate-x-1/2 rounded-full bg-background/92 px-3 py-1 text-sm leading-tight font-semibold whitespace-nowrap text-foreground shadow-(--sticker-shadow)">{o.label}</motion.span> : null}
+              <img {...orbImage(o.id, "10rem")} alt="" draggable={false} className="size-full" />{on ? <motion.span initial={still ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45, duration: 0.4 }} className="absolute bottom-[7%] left-1/2 -translate-x-1/2 rounded-full bg-background/92 px-3 py-1 text-sm leading-tight font-semibold whitespace-nowrap text-foreground shadow-(--sticker-shadow)">{o.label}</motion.span> : null}
             </button>,
           ]; })}
       </div>

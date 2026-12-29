@@ -61,7 +61,7 @@ export function CourseFrame({ parts, plan, children }: { parts: LocalPart[]; pla
   if (usePathname() === "/learn") return <div className="mx-auto max-w-page px-4 sm:px-8">{children}</div>;
   return (
     <div className="mx-auto grid max-w-page px-4 sm:px-8 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-12">
-      <aside className="quiet-scroll sticky top-header hidden h-[calc(100dvh-var(--header-height))] overflow-y-auto py-6 pr-2 lg:block"><Tree parts={parts} plan={plan} /></aside>
+      <aside className="quiet-scroll sticky top-header hidden h-[calc(100dvh-var(--header-height))] overflow-y-auto -ml-3 py-6 pr-2 pl-3 lg:block"><Tree parts={parts} plan={plan} /></aside>
       <div className="min-w-0">{children}</div>
     </div>
   );

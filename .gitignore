@@ -5,3 +5,14 @@ node_modules
 *.tsbuildinfo
 next-env.d.ts
 .DS_Store
+
+# OpenTofu: state and plans hold ids, private.env names where the credentials are.
+infra/.terraform/
+infra/private.env
+*.tfstate*
+*.tfplan
+*.tfvars
+
+# The exported site and local Worker state
+out
+.wrangler
