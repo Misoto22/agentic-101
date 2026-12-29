@@ -28,7 +28,6 @@ It stays under its owners' terms. Nothing here gives you rights to it.
 | Material | Where | Source and terms |
 |---|---|---|
 | Hiring trends and AI share of job posts | `src/data/trends.json`, except `mix` | [Indeed Hiring Lab](https://github.com/hiring-lab), CC BY 4.0. Selected and rounded. |
-| Benchmark scores | `src/data/benchmarks.json` | [Artificial Analysis](https://artificialanalysis.ai). Its terms apply to the scores. |
 | Product and company logos | `public/pictures/icons`, `public/pictures/sites`, `scripts/brand` | Trademarks of their owners, shown only to identify the product or site |
 | Drawings of many of those logos | `public/pictures/icons` | [Logos](https://github.com/gilbarbara/logos) (CC0), [Simple Icons](https://github.com/simple-icons/simple-icons) (CC0), [Devicon](https://github.com/devicons/devicon) (MIT), [Lobe Icons](https://github.com/lobehub/lobe-icons) (MIT) |
 | Flags | `public/pictures/flags` | [Circle Flags](https://github.com/HatScripts/circle-flags) (MIT) |
