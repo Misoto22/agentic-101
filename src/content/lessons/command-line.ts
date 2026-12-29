@@ -149,7 +149,7 @@ export const commandLine: LessonBody = {
         {
           type: "sorter",
           data: {
-            prompt: { en: "An agent wants to run this in your café project. What do you do?", zh: "agent 想在咖啡馆项目里运行这条命令，你怎么办？" },
+            prompt: { en: "An agent wants to run these commands in your café project. What do you do with each one?", zh: "agent 想在咖啡馆项目里运行下面这些命令，每一条你会怎么处理？" },
             bins: [
               { id: "fine", label: { en: "It only looks", zh: "只是查看" }, tone: "tool" },
               { id: "check", label: { en: "Changes things: check the names", zh: "会改动：核对名字" }, tone: "harness" },
