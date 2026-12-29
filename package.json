@@ -1,12 +1,12 @@
 {
-  "name": "agentic-atlas",
+  "name": "agentic-101",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "build": "next build && node scripts/export.mjs",
+    "start": "wrangler dev --port 3000",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "node --test tests/*.test.ts",
     "check": "pnpm typecheck && pnpm test && pnpm build"
@@ -49,6 +49,7 @@
     "postcss": "^8.5.35",
     "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
-    "typescript": "^7.1.2"
+    "typescript": "^7.1.2",
+    "wrangler": "^4.177.0"
   }
 }

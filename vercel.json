@@ -1,4 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "pnpm check"
+  "framework": null,
+  "installCommand": "true",
+  "buildCommand": "mkdir -p moved && echo Moved to https://agentic101.org > moved/moved.txt",
+  "outputDirectory": "moved",
+  "redirects": [{ "source": "/:path*", "destination": "https://agentic101.org/:path*", "permanent": true }]
 }

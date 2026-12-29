@@ -7,8 +7,8 @@ import { TechIcon } from "@/components/brand";
 import { Icon } from "@/components/icons";
 import { Banner, pick } from "@/components/art";
 import { localize } from "@/lib/localize";
-import { languageLinks } from "@/lib/site";
-export async function generateMetadata({ params }: PageProps<"/[locale]/tools">) { const t = await getTranslations({ locale: (await params).locale as Locale, namespace: "tools" }); return { title: t("title"), description: t("lead"), alternates: languageLinks("/tools") }; }
+import { pageMeta } from "@/lib/seo";
+export async function generateMetadata({ params }: PageProps<"/[locale]/tools">) { const locale = (await params).locale as Locale, t = await getTranslations({ locale, namespace: "tools" }); return pageMeta(locale, "/tools", { title: t("title"), description: t("lead") }); }
 /** One hue per layer, only to tell neighbours apart. */
 const hues = ["text-model", "text-harness", "text-tool", "text-human", "text-data"];
 export default async function Page({ params }: PageProps<"/[locale]/tools">) {

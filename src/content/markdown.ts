@@ -1,3 +1,4 @@
+import { asChoices, letter } from "@/lib/quiz";
 import type { Block, LessonBody } from "./types";
 import type { Localized } from "@/lib/localize";
 import type { getLesson } from "./index";
@@ -19,11 +20,11 @@ function block(b: Localized<Block>): string {
     case "context": return b.data.segments.map((x) => `- ${x.label}: ${x.base}k + ${x.perTurn}k / turn`).join("\n");
     case "story": return b.data.steps.map((x, i) => `${i + 1}. **${x.title}** ${x.text}${x.log ? ` (\`${x.log}\`)` : ""}`).join("\n");
     case "vectors": return b.data.docs.map((x) => `- ${x.label}`).join("\n");
-    case "benchmarks": return "Data: /api/benchmarks";
+    case "benchmarks": return "Data: /api/benchmarks.json";
   }
 }
 export function lessonMarkdown(l: NonNullable<ReturnType<typeof getLesson>>): string {
   const head = `# ${l.no} ${l.meta.title}\n\n${l.meta.question}`, b = l.body as Localized<LessonBody> | null;
   if (!b) return head;
-  return [head, `**${b.essence}**`, ...(l.origin ? [`> **${l.origin.word}** ${l.origin.was} → ${l.origin.now}`] : []), ...b.sections.map((s) => `## ${s.title}\n\n${s.blocks.map(block).join("\n\n")}`), `## Tools\n\n${b.tools.map((t) => `- [${t.name}](${t.url}): ${t.text}`).join("\n")}`, `## Quiz\n\n${b.quiz.map((q, i) => `${i + 1}. ${q.q}\n${q.options.map((o) => `   - ${o}`).join("\n")}\n   Answer: ${q.options[q.answer]}. ${q.why}`).join("\n")}`, `## Sources\n\n${b.sources.map((s) => `- [${s.label}](${s.url})`).join("\n")}`].join("\n\n") + "\n";
+  return [head, `**${b.essence}**`, ...(l.origin ? [`> **${l.origin.word}** ${l.origin.was} → ${l.origin.now}`] : []), ...b.sections.map((s) => `## ${s.title}\n\n${s.blocks.map(block).join("\n\n")}`), `## Tools\n\n${b.tools.map((t) => `- [${t.name}](${t.url}): ${t.text}`).join("\n")}`, `## Quiz\n\n${b.quiz.map((q, i) => { const { options, right } = asChoices(q, ["True", "False"]); return `${i + 1}. ${q.q}\n${options.map((o, k) => `   - ${letter(k)}. ${o}`).join("\n")}\n   Answer: ${right.map(letter).join(", ")}. ${q.why}`; }).join("\n")}`, `## Sources\n\n${b.sources.map((s) => `- [${s.label}](${s.url})`).join("\n")}`].join("\n\n") + "\n";
 }

@@ -55,13 +55,15 @@ export type Block =
 /** Section kinds fix the reading order: idea, how it works, example, practice, tools. */
 export type SectionKind = "idea" | "mechanism" | "example" | "practice" | "tools";
 export type Section = { id: string; kind: SectionKind; title: Text; blocks: Block[] };
+/** `answer` decides the kind of question: an index is one choice, a list of indexes is several, and a boolean is true or false (no options). */
+export type QuizItem = { q: Text; options: Text[]; answer: number | number[]; why: Text } | { q: Text; answer: boolean; why: Text };
 export type LessonBody = {
   /** The one sentence to remember. */
   essence: Text;
   sections: Section[];
   /** What to build it with, once the idea is clear. `brand` is an id in icon-ids.json when there is one. */
   tools: { name: string; brand?: string; url: string; text: Text }[];
-  quiz: { q: Text; options: Text[]; answer: number; why: Text }[];
+  quiz: QuizItem[];
   sources: { label: string; url: string }[];
 };
 export type LessonMeta = { slug: string; part: string; icon: IconName; minutes: number; title: Text; question: Text; concept?: string; /** Basics lessons this one leans on. */ needs?: string[] };

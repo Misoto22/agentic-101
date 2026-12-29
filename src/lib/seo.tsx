@@ -1,0 +1,29 @@
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
+import type { Locale } from "@/i18n/routing";
+import { author, languageLinks, siteUrl } from "./site";
+
+/** Language tags: what a page declares, and what share cards expect. */
+export const languageTag: Record<Locale, string> = { en: "en", zh: "zh-Hans", "zh-Hant": "zh-Hant" };
+const cardLocale: Record<Locale, string> = { en: "en_US", zh: "zh_CN", "zh-Hant": "zh_HK" };
+export const pageUrl = (locale: Locale, path = "") => `${siteUrl}/${locale}${path}`;
+/** Every page has its own share card in every language, drawn by scripts/cards.mjs. */
+export const cardOf = (locale: string, path: string) => `/og/${locale}/${path.slice(1).replaceAll("/", "-") || "home"}.jpg`;
+
+/** Everything a search engine or a share card needs to know about one page. */
+export async function pageMeta(locale: Locale, path: string, { title, description, article }: { title?: string; description?: string; article?: boolean } = {}): Promise<Metadata> {
+  const t = await getTranslations({ locale, namespace: "site" }), about = description ?? t("description"), name = title ?? `${t("name")} · ${t("tagline")}`;
+  const images = [{ url: cardOf(locale, path), width: 1200, height: 630, alt: name }];
+  return {
+    ...(title && { title }), description: about, alternates: languageLinks(path, locale),
+    openGraph: { title: name, description: about, url: `/${locale}${path}`, siteName: t("name"), type: article ? "article" : "website", locale: cardLocale[locale], alternateLocale: Object.values(cardLocale).filter((l) => l !== cardLocale[locale]), images },
+    twitter: { card: "summary_large_image", title: name, description: about, images },
+  };
+}
+
+type Thing = Record<string, unknown>;
+/** Facts about the page in the schema.org vocabulary, for search and answer engines. */
+export const JsonLd = ({ data }: { data: Thing | Thing[] }) => <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@graph": [data].flat() }).replace(/</g, "\\u003c") }} />;
+export const maker = { "@type": "Person", "@id": `${siteUrl}/#author`, name: author.name, url: author.links.find((l) => l.id === "website")!.url, sameAs: author.links.map((l) => l.url) };
+export const courseId = (locale: Locale) => `${pageUrl(locale, "/learn")}#course`;
+export const crumbs = (locale: Locale, items: [label: string, path: string][]) => ({ "@type": "BreadcrumbList", itemListElement: items.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: pageUrl(locale, path) })) });

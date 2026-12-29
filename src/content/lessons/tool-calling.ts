@@ -3,21 +3,21 @@ import type { LessonBody } from "../types";
 export const toolCalling: LessonBody | null = {
   essence: {
     en: "The model writes down which tool it wants and with what input. The harness runs it and sends back what happened.",
-    zh: "模型写下想用哪个工具、输入是什么；harness 去执行，再把发生了什么告诉它。",
+    zh: "模型写明要用哪个工具、输入是什么；harness 负责执行，再把结果告诉它。",
   },
   sections: [
     {
       id: "a-tool-is-a-description",
       kind: "idea",
-      title: { en: "What the model sees of a tool", zh: "模型眼里的工具长什么样" },
+      title: { en: "What the model sees of a tool", zh: "模型看到的工具是什么样" },
       blocks: [
-        { type: "p", text: { en: "A customer writes to a shop: “Where is my order 1042?” The answer is in the shop's database. The model cannot open that database. It can only write text.", zh: "一位顾客问网店：“我的订单 1042 到哪儿了？”答案在网店的数据库里。模型打不开数据库，它只会写文字。" } },
-        { type: "p", text: { en: "So you agree on a form it can fill in. That form is a **tool**. To the model, a tool has three parts, and your actual function is hidden from it.", zh: "那就约定一张它能填写的表单，这张表单就是**工具**。模型看到的工具只有三部分，至于背后的函数怎么写，它看不到。" } },
+        { type: "p", text: { en: "A customer writes to a shop: “Where is my order 1042?” The answer is in the shop's database. The model cannot open that database. It can only write text.", zh: "一位顾客问网店：“我的订单 1042 到哪儿了？”答案在网店的数据库里。模型无法打开数据库，它只能写文字。" } },
+        { type: "p", text: { en: "So you agree on a form it can fill in. That form is a **tool**. To the model, a tool has three parts, and your actual function is hidden from it.", zh: "因此，需要约定一张它能填写的表单，这张表单就是**工具**。模型看到的工具只有三部分，看不到背后的函数。" } },
         {
           type: "terms",
           items: [
-            { term: { en: "Name", zh: "名称" }, icon: "flag", text: { en: "A short label the model writes when it wants the tool, such as `get_order`.", zh: "一个短标签，模型想用工具时就写它，例如 `get_order`。" } },
-            { term: { en: "Description", zh: "说明" }, icon: "text", text: { en: "Plain words: what it does, when to use it, what it does not do.", zh: "用平常的话写清楚：它做什么，什么时候用，不能做什么。" } },
+            { term: { en: "Name", zh: "名称" }, icon: "flag", text: { en: "A short label the model writes when it wants the tool, such as `get_order`.", zh: "一个简短的标识，模型要用工具时会写出它，例如 `get_order`。" } },
+            { term: { en: "Description", zh: "说明" }, icon: "text", text: { en: "Plain words: what it does, when to use it, what it does not do.", zh: "用平实的语言写明：它做什么，什么时候用，不能做什么。" } },
             { term: { en: "Input schema", zh: "输入格式" }, icon: "json", text: { en: "The fields to fill in and their types, written in a standard format called JSON Schema.", zh: "要填哪些字段、各是什么类型，用一种叫 JSON Schema 的标准格式来写。" } },
           ],
         },
@@ -47,7 +47,7 @@ export const toolCalling: LessonBody | null = {
       kind: "mechanism",
       title: { en: "Request, run, result", zh: "请求、执行、结果" },
       blocks: [
-        { type: "p", text: { en: "In this run the first call fails. Watch how the error message helps the model correct itself.", zh: "这次运行里，第一次调用会失败。留意报错信息是怎样帮模型改正的。" } },
+        { type: "p", text: { en: "In this run the first call fails. Watch how the error message helps the model correct itself.", zh: "这次运行里，第一次调用会失败。请留意报错信息怎样帮助模型改正。" } },
         {
           type: "scene",
           scene: {
@@ -74,7 +74,7 @@ export const toolCalling: LessonBody | null = {
               { title: { en: "The lookup fails", zh: "查询失败" }, text: { en: "The harness runs the real function. No order has the ID 1042.", zh: "harness 执行真正的函数，但没有编号为 1042 的订单。" }, on: ["harness", "orders"], flow: [{ from: "harness", to: "orders", label: { en: "find 1042", zh: "查 1042" } }, { from: "orders", to: "harness", label: { en: "not found", zh: "找不到" } }] },
               {
                 title: { en: "The error goes to the model", zh: "把错误告诉模型" },
-                text: { en: "The program does not crash. The error becomes an ordinary result, marked `is_error`, that says what a correct ID looks like.", zh: "程序没有崩溃。错误也作为一条结果送回去，标上 `is_error`，并说明正确的编号是什么样子。" },
+                text: { en: "The program does not crash. The error becomes an ordinary result, marked `is_error`, that says what a correct ID looks like.", zh: "程序没有崩溃。错误作为一条普通结果返回，带有 `is_error` 标记，并说明正确编号的格式。" },
                 on: ["harness", "model"],
                 flow: [{ from: "harness", to: "model", label: { en: "error + hint", zh: "错误和提示" } }],
                 panel: { title: { en: "Result 1", zh: "第 1 次结果" }, code: '{\n  "type": "tool_result",\n  "tool_use_id": "toolu_01",\n  "is_error": true,\n  "content": "No order 1042. Try the form A-1042."\n}' },
@@ -90,7 +90,7 @@ export const toolCalling: LessonBody | null = {
             ],
           },
         },
-        { type: "note", tone: "key", title: { en: "An error is information", zh: "报错也是信息" }, text: { en: "“Failed” leaves the model guessing. Say what went wrong and what to try next. Set a retry limit too, because some errors cannot be fixed by trying again.", zh: "只回一句“失败”，模型就只能猜。要写清楚哪里错了、下一步可以试什么。同时限制重试次数，因为有些错误再试多少次也没用。" } },
+        { type: "note", tone: "key", title: { en: "An error is information", zh: "报错也是信息" }, text: { en: "“Failed” leaves the model guessing. Say what went wrong and what to try next. Set a retry limit too, because some errors cannot be fixed by trying again.", zh: "只返回“失败”，模型就只能猜测。应该写明哪里出错、下一步可以尝试什么。同时要限制重试次数，因为有些错误无法靠重试解决。" } },
       ],
     },
     {
@@ -129,7 +129,7 @@ def run_tools(reply):
         results.append(result)
     return {"role": "user", "content": results}`,
         },
-        { type: "p", text: { en: "**Parallel calls.** If the customer asks about two orders, the model may put two requests in one reply. You choose whether to run them one after another or at the same time. Either way, return one result for each request, all together in the next `user` message. The `id` shows which is which.", zh: "**并行调用。** 如果顾客问的是两个订单，模型可能在一次回复里写两个请求。先后执行还是同时执行，由你决定。无论哪种，每个请求都要有一条结果，并且全部放进紧接着的同一条 `user` 消息里，靠 `id` 区分谁是谁的。" } },
+        { type: "p", text: { en: "**Parallel calls.** If the customer asks about two orders, the model may put two requests in one reply. You choose whether to run them one after another or at the same time. Either way, return one result for each request, all together in the next `user` message. The `id` shows which is which.", zh: "**并行调用。** 如果顾客问的是两个订单，模型可能在一次回复里写两个请求。先后执行还是同时执行，由你决定。无论哪种，每个请求都要有一条结果，并且全部放进紧接着的同一条 `user` 消息里，用 `id` 区分对应关系。" } },
         { type: "code", lang: "json", title: { en: "Two results, one message", zh: "两条结果，放在一条消息里" }, code: `{
   "role": "user",
   "content": [
@@ -139,48 +139,48 @@ def run_tools(reply):
       "content": "A-1077: packing, not shipped yet" }
   ]
 }` },
-        { type: "p", text: { en: "Running calls at the same time is safe for independent lookups. If two calls change the same thing, such as an address and a shipment, run them in order.", zh: "互不相关的查询可以放心同时执行。如果两个调用会改动同一件事，比如改地址和发货，就按顺序来。" } },
+        { type: "p", text: { en: "Running calls at the same time is safe for independent lookups. If two calls change the same thing, such as an address and a shipment, run them in order.", zh: "互不相关的查询可以放心同时执行。如果两个调用会改动同一件事，例如修改地址和发货，就要按顺序执行。" } },
       ],
     },
     {
       id: "write-descriptions",
       kind: "practice",
-      title: { en: "Write descriptions the model can use", zh: "写出模型用得上的说明" },
+      title: { en: "Write descriptions the model can use", zh: "编写对模型有用的说明" },
       blocks: [
-        { type: "p", text: { en: "The model chooses a tool by reading its name and description. Write them as you would for a new colleague on the first day.", zh: "模型靠名称和说明来挑工具。写的时候，就当是写给第一天上班的新同事。" } },
+        { type: "p", text: { en: "The model chooses a tool by reading its name and description. Write them as you would for a new colleague on the first day.", zh: "模型根据名称和说明选择工具。编写时，可以把读者当作第一天上班的新同事。" } },
         {
           type: "table",
-          head: [{ en: "Write", zh: "要写清" }, { en: "Example", zh: "例子" }],
+          head: [{ en: "Write", zh: "需要写明" }, { en: "Example", zh: "例子" }],
           rows: [
             [{ en: "What it does", zh: "它做什么" }, { en: "Looks up one order by ID", zh: "按编号查询一个订单" }],
             [{ en: "When to use it", zh: "什么时候用" }, { en: "The customer asks about delivery", zh: "顾客询问配送情况时" }],
             [{ en: "What it does not do", zh: "它不做什么" }, { en: "Cannot cancel or change an order", zh: "不能取消或修改订单" }],
-            [{ en: "What the input looks like", zh: "输入长什么样" }, { en: "`order_id`, such as A-1042", zh: "`order_id`，例如 A-1042" }],
+            [{ en: "What the input looks like", zh: "输入的格式" }, { en: "`order_id`, such as A-1042", zh: "`order_id`，例如 A-1042" }],
             [{ en: "What comes back", zh: "会返回什么" }, { en: "Status, carrier, expected date", zh: "状态、承运商、预计送达日期" }],
           ],
         },
         {
           type: "sorter",
           data: {
-            prompt: { en: "A shop agent has several tools. From each description alone, can the model tell when to choose it?", zh: "一个网店 agent 有好几个工具。只看说明，模型能判断什么时候该选它吗？" },
+            prompt: { en: "A shop agent has several tools. From each description alone, can the model tell when to choose it?", zh: "一个网店 agent 有多个工具。只看每条说明，模型能判断什么时候该选择它吗？" },
             bins: [
               { id: "clear", label: { en: "Clear choice", zh: "能选对" }, tone: "tool" },
               { id: "guess", label: { en: "Has to guess", zh: "只能猜" }, tone: "neutral" },
             ],
             items: [
-              { label: { en: "get_data: Gets data.", zh: "get_data：获取数据。" }, bin: "guess", icon: "database", why: { en: "Which data? It could be orders, products or customers.", zh: "什么数据？订单、商品、顾客，都说得通。" } },
+              { label: { en: "get_data: Gets data.", zh: "get_data：获取数据。" }, bin: "guess", icon: "database", why: { en: "Which data? It could be orders, products or customers.", zh: "什么数据？订单、商品、顾客都有可能。" } },
               { label: { en: "search_products: Find products by words in the name. Use before a purchase. For past orders use get_order.", zh: "search_products：按名称里的词查找商品。用于购买之前。查已有订单请用 get_order。" }, bin: "clear", icon: "search", why: { en: "It says when to use it and points to the right tool for the similar case.", zh: "写明了使用时机，还为容易混淆的情况指出了该用的工具。" } },
-              { label: { en: "order_tool: Handles orders.", zh: "order_tool：处理订单。" }, bin: "guess", icon: "package", why: { en: "“Handles” could mean look up, change or cancel. A wrong guess here could cancel an order.", zh: "“处理”可以是查询、修改，也可以是取消。猜错了，可能会把订单取消掉。" } },
-              { label: { en: "start_refund: Open a refund request for a delivered order. A person reviews it. Does not send money.", zh: "start_refund：为已送达的订单提交退款申请，由人工审核。不会直接退钱。" }, bin: "clear", icon: "money", why: { en: "The condition, the effect and the limit are all stated.", zh: "条件、作用和限制都写清楚了。" } },
-              { label: { en: "lookup_v2: New version of lookup, faster.", zh: "lookup_v2：新版查询，更快。" }, bin: "guess", icon: "rocket", why: { en: "This is a note for developers. It does not say what is looked up.", zh: "这是写给开发者看的备注，没有说明到底查什么。" } },
+              { label: { en: "order_tool: Handles orders.", zh: "order_tool：处理订单。" }, bin: "guess", icon: "package", why: { en: "“Handles” could mean look up, change or cancel. A wrong guess here could cancel an order.", zh: "“处理”可以是查询、修改，也可以是取消。猜错可能会导致订单被取消。" } },
+              { label: { en: "start_refund: Open a refund request for a delivered order. A person reviews it. Does not send money.", zh: "start_refund：为已送达的订单提交退款申请，由人工审核。不会直接退款。" }, bin: "clear", icon: "money", why: { en: "The condition, the effect and the limit are all stated.", zh: "条件、作用和限制都写清楚了。" } },
+              { label: { en: "lookup_v2: New version of lookup, faster.", zh: "lookup_v2：新版查询，更快。" }, bin: "guess", icon: "rocket", why: { en: "This is a note for developers. It does not say what is looked up.", zh: "这是写给开发者看的备注，没有说明查询的内容。" } },
             ],
           },
         },
         {
           type: "list",
           items: [
-            { en: "If a person cannot tell two tools apart, merge them or rewrite both descriptions.", zh: "如果连人都分不清两个工具，就合并它们，或者把两份说明都重写。" },
-            { en: "Return only what helps the next decision. A full database row fills the conversation with noise.", zh: "只返回对下一步有用的内容。把整行数据库记录都塞回去，对话里就全是杂音。" },
+            { en: "If a person cannot tell two tools apart, merge them or rewrite both descriptions.", zh: "如果人也分不清两个工具，就把它们合并，或者重写两份说明。" },
+            { en: "Return only what helps the next decision. A full database row fills the conversation with noise.", zh: "只返回对下一步有用的内容。返回整行数据库记录，会让对话中充满无关信息。" },
             { en: "Check the input in your function. A correct-looking request can still contain a wrong value, or belong to another customer.", zh: "在函数里检查输入。格式正确的请求，值也可能是错的，或者查的是别人的订单。" },
           ],
         },
@@ -192,9 +192,11 @@ def run_tools(reply):
     { name: "MCP", brand: "mcp", url: "https://modelcontextprotocol.io", text: { en: "A shared way to offer tools, so that one tool can serve many harnesses. It has its own lesson.", zh: "提供工具的统一方式，一个工具写好后可以给多个 harness 使用。后面有专门一课。" } },
   ],
   quiz: [
-    { q: { en: "The model returns a `tool_use` block for `start_refund`. What has happened to the refund?", zh: "模型返回了一个 `start_refund` 的 `tool_use` 块。这时退款进行到哪一步了？" }, options: [{ en: "Nothing yet", zh: "什么都还没发生" }, { en: "It has been requested in the shop system", zh: "已经在网店系统里提交了" }, { en: "The money is on its way", zh: "钱已经在退回的路上" }], answer: 0, why: { en: "The block is only text. Something happens when the harness runs the function.", zh: "这个块只是文字。等 harness 执行了函数，事情才会真的发生。" } },
-    { q: { en: "A tool times out. What should the harness do?", zh: "某个工具超时了，harness 该怎么做？" }, options: [{ en: "Leave out the result and call the model again", zh: "不给结果，直接再次调用模型" }, { en: "Send an empty result so the model does not worry", zh: "送一条空结果，免得模型受影响" }, { en: "Send a result marked as an error that explains the timeout", zh: "送回一条标记为错误的结果，说明超时了" }], answer: 2, why: { en: "Every request needs a result. A clear error lets the model retry, choose another way, or tell the customer.", zh: "每个请求都要有结果。错误写清楚了，模型才能选择重试、换个办法，或如实告诉顾客。" } },
-    { q: { en: "The model keeps using `search_products` when customers ask about deliveries. What do you try first?", zh: "顾客问配送，模型却总去用 `search_products`。先试什么？" }, options: [{ en: "Make the function faster", zh: "让函数跑得更快" }, { en: "Rewrite both descriptions to say when each one applies", zh: "重写两个工具的说明，写明各自的使用时机" }, { en: "Turn off parallel calls", zh: "关掉并行调用" }], answer: 1, why: { en: "The choice is made from the name and description, so that is the place to fix it.", zh: "模型是根据名称和说明来选的，所以该从这里改起。" } },
+    { q: { en: "A customer asks for a refund, and the model returns a `tool_use` block that requests the `start_refund` tool. What has happened to the refund?", zh: "顾客要求退款，模型返回了一个 `tool_use` 块，请求使用 `start_refund` 工具。这时退款进行到哪一步了？" }, options: [{ en: "Nothing has happened yet", zh: "还没有任何变化" }, { en: "It has been filed in the shop system", zh: "已经在网店系统里提交" }, { en: "It has been approved by a person", zh: "已经通过人工审核" }], answer: 0, why: { en: "The block is only text. Something happens when the harness runs the function.", zh: "这个块只是文字。harness 执行函数之后，才会产生实际效果。" } },
+    { q: { en: "When one reply contains two tool requests, the harness must run them at the same time.", zh: "一次回复里有两个工具请求时，harness 必须同时执行它们。" }, answer: false, why: { en: "You choose the order. Independent lookups can run together, and calls that change the same thing should run one after another.", zh: "执行方式由你决定。互不相关的查询可以同时执行，会改动同一件事的调用则应该按顺序执行。" } },
+    { q: { en: "A tool times out. What should the harness do?", zh: "某个工具超时了，harness 应该怎么做？" }, options: [{ en: "Leave out the result and call the model again", zh: "不提供结果，直接再次调用模型" }, { en: "Send an empty result and call the model again", zh: "返回一条空结果，再次调用模型" }, { en: "Send a result marked as an error that explains the timeout", zh: "返回一条标记为错误的结果，说明已超时" }], answer: 2, why: { en: "Every request needs a result. A clear error lets the model retry, choose another way, or tell the customer.", zh: "每个请求都要有结果。错误写得明确，模型才能选择重试、换一种方法，或如实告诉顾客。" } },
+    { q: { en: "You are describing a tool called `cancel_order`. Which sentences help the model decide when to use it? Select all that apply.", zh: "你在为工具 `cancel_order` 编写说明。哪些句子能帮助模型判断什么时候使用它？" }, options: [{ en: "“Rewritten this year and faster than before.”", zh: "“今年重写过，比以前更快。”" }, { en: "“Cancels one order, found by its ID.”", zh: "“按编号取消一个订单。”" }, { en: "“Maintained by the orders team.”", zh: "“由订单团队负责维护。”" }, { en: "“Cannot cancel an order that has shipped.”", zh: "“不能取消已经发货的订单。”" }], answer: [1, 3], why: { en: "What a tool does and what it cannot do both guide the choice. Speed and ownership are notes for developers and say nothing about when to use it.", zh: "工具做什么、不能做什么，都有助于选择。速度和维护团队是写给开发者的备注，没有说明什么时候使用。" } },
+    { q: { en: "The model keeps using `search_products` when customers ask about deliveries. What do you try first?", zh: "顾客询问配送时，模型却总是使用 `search_products`。应该先尝试什么？" }, options: [{ en: "Make the lookup function return faster", zh: "让查询函数更快返回结果" }, { en: "State in both descriptions when each tool applies", zh: "在两个工具的说明里写明各自的使用时机" }, { en: "Run the two tools one after another", zh: "让两个工具按先后顺序执行" }], answer: 1, why: { en: "The choice is made from the name and description, so that is the place to fix it.", zh: "模型根据名称和说明来选择，所以应该从这里修改。" } },
   ],
   sources: [
     { label: "Claude docs: Define tools", url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools" },

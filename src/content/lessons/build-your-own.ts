@@ -3,24 +3,24 @@ import type { LessonBody } from "../types";
 export const buildYourOwn: LessonBody | null = {
   essence: {
     en: "A harness is ordinary code: a loop, some functions, one check before each action, one file for memory, and a way to stop.",
-    zh: "harness 就是普通代码：一个循环，几个函数，每次动手前的一道检查，一个记忆文件，再加上停下来的办法。",
+    zh: "harness 就是普通代码：一个循环，几个函数，每次执行动作前的一道检查，一个记忆文件，以及一种停止的办法。",
   },
   sections: [
     {
       id: "what-you-build",
       kind: "idea",
-      title: { en: "What you will build", zh: "你要做的东西" },
+      title: { en: "What you will build", zh: "你将构建什么" },
       blocks: [
         { type: "p", text: { en: "You will write a small coding agent in Python. It reads files, changes them, runs commands and remembers facts about your project. The running example is the one from the first lesson: a failing test in a shopping cart.", zh: "你会用 Python 写一个小型编程 agent。它能读文件、改文件、运行命令，还能记住项目里的事实。例子沿用第一课：购物车里一个失败的测试。" } },
         {
           type: "list",
           ordered: true,
           items: [
-            { en: "**Loop**: ask the model, carry out its requests, ask again.", zh: "**循环**：问模型，执行它的请求，再问一次。" },
+            { en: "**Loop**: ask the model, carry out its requests, ask again.", zh: "**循环**：询问模型，执行它的请求，再次询问。" },
             { en: "**Tools**: three functions and their descriptions.", zh: "**工具**：三个函数和它们的描述。" },
-            { en: "**Permission check**: your code decides what may run.", zh: "**权限检查**：能不能执行，由你的代码决定。" },
+            { en: "**Permission check**: your code decides what may run.", zh: "**权限检查**：是否执行，由你的代码决定。" },
             { en: "**Memory file**: facts that survive the end of the program.", zh: "**记忆文件**：程序结束后仍然保留的事实。" },
-            { en: "**Compaction and a step limit**: room to continue, and a sure way to stop.", zh: "**compaction 与步数上限**：腾出空间继续做，也保证一定会停。" },
+            { en: "**Compaction and a step limit**: room to continue, and a sure way to stop.", zh: "**compaction 与步数上限**：留出继续工作的空间，并保证运行一定会停止。" },
           ],
         },
         {
@@ -32,7 +32,7 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install anthropic
 ant auth login        # or: export ANTHROPIC_API_KEY=...`,
         },
-        { type: "p", text: { en: "`ant` is Anthropic's [command line tool](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart), installed separately. Calls to the model cost money. You can test all the logic for free first, as shown near the end.", zh: "`ant` 是 Anthropic 的[命令行工具](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart)，需要另外安装。调用模型要花钱，不过全部逻辑都可以先免费测试，方法在后面。" } },
+        { type: "p", text: { en: "`ant` is Anthropic's [command line tool](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart), installed separately. Calls to the model cost money. You can test all the logic for free first, as shown near the end.", zh: "`ant` 是 Anthropic 的[命令行工具](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart)，需要另外安装。调用模型会产生费用，但全部逻辑都可以先免费测试，方法见后文。" } },
       ],
     },
     {
@@ -41,7 +41,7 @@ ant auth login        # or: export ANTHROPIC_API_KEY=...`,
       title: { en: "Five small steps", zh: "五个小步骤" },
       blocks: [
         { type: "p", text: { en: "Each step adds one part. Read them in order. The complete file comes right after.", zh: "每一步加一个部件，请按顺序看，完整文件紧跟在后面。" } },
-        { type: "p", text: { en: "**Step 1: the loop.** The model's reply has a `stop_reason`. `tool_use` means it wants something done. `end_turn` means it has finished. Anything else, such as a reply cut off by its length limit, may contain half a request, so we stop and run nothing. We add the whole reply to `messages`, including blocks we do not read ourselves, because the model needs them back unchanged.", zh: "**第 1 步：循环。** 模型的回复里有 `stop_reason`。`tool_use` 表示它想让你做点什么，`end_turn` 表示做完了。其他情况，比如回复因长度上限被截断，里面可能只有半个请求，所以直接停下，什么都不执行。整条回复都要加进 `messages`，包括我们自己用不到的内容块，因为模型需要原样拿回它们。" } },
+        { type: "p", text: { en: "**Step 1: the loop.** The model's reply has a `stop_reason`. `tool_use` means it wants something done. `end_turn` means it has finished. Anything else, such as a reply cut off by its length limit, may contain half a request, so we stop and run nothing. We add the whole reply to `messages`, including blocks we do not read ourselves, because the model needs them back unchanged.", zh: "**第 1 步：循环。** 模型的回复里有 `stop_reason`。`tool_use` 表示它请求执行某个操作，`end_turn` 表示它已经完成。其他情况，例如回复因长度上限被截断，里面可能只有半个请求，所以应停止运行，不执行任何操作。整条回复都要加进 `messages`，包括我们自己用不到的内容块，因为模型需要原样拿回它们。" } },
         { type: "code", lang: "python", title: { en: "Step 1: loop (SPECS and execute come next)", zh: "第 1 步：循环（SPECS 和 execute 在下一步）" }, code: String.raw`import anthropic
 
 MODEL = "claude-opus-5-6"
@@ -66,7 +66,7 @@ def agent(task):
         messages.append({"role": "assistant", "content": reply.content})
         calls = [b for b in reply.content if b.type == "tool_use"]
         messages.append({"role": "user", "content": [execute(c) for c in calls]})` },
-        { type: "p", text: { en: "**Step 2: tools.** Each tool is a Python function plus a description that the model reads. When a tool fails, we return the error as text with `is_error`. The model can then try another way, and the program keeps running.", zh: "**第 2 步：工具。** 每个工具是一个 Python 函数，加上一段给模型看的描述。工具出错时，把错误作为文字返回，并标上 `is_error`。这样模型可以换个办法，程序也不会崩溃。" } },
+        { type: "p", text: { en: "**Step 2: tools.** Each tool is a Python function plus a description that the model reads. When a tool fails, we return the error as text with `is_error`. The model can then try another way, and the program keeps running.", zh: "**第 2 步：工具。** 每个工具是一个 Python 函数，加上一段给模型看的描述。工具出错时，把错误作为文字返回，并标上 `is_error`。这样模型可以换一种方法，程序也不会崩溃。" } },
         { type: "code", lang: "python", title: { en: "Step 2: tools (place above step 1)", zh: "第 2 步：工具（放在第 1 步的代码之前）" }, code: String.raw`import subprocess
 from pathlib import Path
 
@@ -101,7 +101,7 @@ def execute(call):
         return {**result, "content": TOOLS[call.name][0](**call.input)}
     except Exception as e:
         return {**result, "content": f"{type(e).__name__}: {e}", "is_error": True}` },
-        { type: "p", text: { en: "**Step 3: permission.** Reading is allowed. Writing files and running commands need your yes. `inside` keeps the file tools within the project folder. A refusal goes back to the model as a tool error, so it knows and can adapt.", zh: "**第 3 步：权限。** 读取直接放行，写文件和执行命令要你同意。`inside` 让文件工具出不了项目文件夹。你的拒绝会作为工具错误返回给模型，它知道后可以调整做法。" } },
+        { type: "p", text: { en: "**Step 3: permission.** Reading is allowed. Writing files and running commands need your yes. `inside` keeps the file tools within the project folder. A refusal goes back to the model as a tool error, so it knows and can adapt.", zh: "**第 3 步：权限。** 读取直接放行，写文件和执行命令需要你同意。`inside` 把文件工具限制在项目文件夹内。你的拒绝会作为工具错误返回给模型，它知道后可以调整做法。" } },
         { type: "code", lang: "python", title: { en: "Step 3: permission check", zh: "第 3 步：权限检查" }, code: String.raw`ALLOWED = {"read_file"}
 
 def permitted(name, args):
@@ -119,7 +119,7 @@ def inside(path):
 # In execute, inside the try block, before the tool runs:
         if not permitted(call.name, call.input):
             raise PermissionError("the user said no")` },
-        { type: "p", text: { en: "**Step 4: memory.** `remember` adds a line to `MEMORY.md`. The file is read once, when a run starts. A new note is therefore seen by the next run. Within a run the system text stays the same, which also keeps the earlier conversation valid.", zh: "**第 4 步：记忆。** `remember` 往 `MEMORY.md` 里加一行。这个文件只在每次运行开始时读一遍，所以新笔记要到下次运行才会看到。同一次运行中，系统说明保持不变，前面的对话也因此一直有效。" } },
+        { type: "p", text: { en: "**Step 4: memory.** `remember` adds a line to `MEMORY.md`. The file is read once, when a run starts. A new note is therefore seen by the next run. Within a run the system text stays the same, which also keeps the earlier conversation valid.", zh: "**第 4 步：记忆。** `remember` 向 `MEMORY.md` 里加一行。这个文件只在每次运行开始时读取一次，所以新笔记要到下次运行才会看到。同一次运行中，系统说明保持不变，前面的对话也因此一直有效。" } },
         { type: "code", lang: "python", title: { en: "Step 4: memory file", zh: "第 4 步：记忆文件" }, code: String.raw`MEMORY = ROOT / "MEMORY.md"
 
 def remember(note):
@@ -133,7 +133,7 @@ def remember(note):
 # In agent, before the loop:
     memory = MEMORY.read_text() if MEMORY.exists() else "(empty)"
     system = f"You are a careful coding agent. Check your work.\n\nProject memory:\n{memory}"` },
-        { type: "p", text: { en: "**Step 5: compaction and a step limit.** When the input grows past a limit, we ask for a summary and start a fresh list with the task and that summary. We keep no old messages beside it. Current Claude models check that their earlier thinking still belongs to the same conversation, so mixing old replies into a rewritten history can be rejected. The step limit ends a run that goes in circles.", zh: "**第 5 步：compaction 与步数上限。** 输入超过上限时，让模型写一份摘要，然后用“任务加摘要”开启一个全新的列表，不保留旧消息。当前的 Claude 模型会检查先前的思考内容是否仍属于同一段对话，把旧回复混进改写过的历史，请求可能被拒绝。步数上限用来结束原地打转的运行。" } },
+        { type: "p", text: { en: "**Step 5: compaction and a step limit.** When the input grows past a limit, we ask for a summary and start a fresh list with the task and that summary. We keep no old messages beside it. Current Claude models check that their earlier thinking still belongs to the same conversation, so mixing old replies into a rewritten history can be rejected. The step limit ends a run that repeats itself without progress.", zh: "**第 5 步：compaction 与步数上限。** 输入超过上限时，让模型写一份摘要，然后用“任务加摘要”开启一个全新的列表，不保留旧消息。当前的 Claude 模型会检查先前的思考内容是否仍属于同一段对话，把旧回复混进改写过的历史，请求可能被拒绝。步数上限用来结束陷入循环的运行。" } },
         { type: "code", lang: "python", title: { en: "Step 5: compaction and step limit", zh: "第 5 步：compaction 与步数上限" }, code: String.raw`MAX_STEPS = 30          # passes through the loop per run
 COMPACT_AT = 60_000     # input tokens
 
@@ -159,7 +159,7 @@ def compact(system, messages, task):
     {
       id: "the-whole-file",
       kind: "example",
-      title: { en: "The whole file, running", zh: "完整文件，跑起来" },
+      title: { en: "The whole file, running", zh: "运行完整文件" },
       blocks: [
         { type: "code", lang: "python", title: { en: "harness.py (100 lines)", zh: "harness.py（100 行）" }, code: String.raw`import subprocess
 from pathlib import Path
@@ -261,7 +261,7 @@ def agent(task):
 
 if __name__ == "__main__":
     print(agent(input("Task: ")))` },
-        { type: "p", text: { en: "Now watch it repair the cart. Every box is a function or a file you just wrote.", zh: "现在看它修购物车。每个方框都是你刚写的函数或文件。" } },
+        { type: "p", text: { en: "Now watch it repair the cart. Every box is a function or a file you just wrote.", zh: "接下来看它如何修复购物车。每个方框都是你刚写的函数或文件。" } },
         {
           type: "scene",
           scene: {
@@ -282,13 +282,13 @@ if __name__ == "__main__":
               { title: { en: "Start", zh: "开始" }, text: { en: "The file is read once and becomes part of the system text. Your task is the first message.", zh: "记忆文件读一次，放进系统说明。你的任务是第一条消息。" }, on: ["memory", "you", "agent"], flow: [{ from: "memory", to: "agent", label: { en: "saved notes", zh: "旧笔记" } }, { from: "you", to: "agent", label: { en: "task", zh: "任务" } }] },
               {
                 title: { en: "The model asks for a command", zh: "模型请求执行命令" },
-                text: { en: "It wants to see the test fail before changing anything.", zh: "它想先看到测试失败的样子，再动手改。" },
+                text: { en: "It wants to see the test fail before changing anything.", zh: "它要先看到测试失败的情况，再修改代码。" },
                 on: ["agent", "model"],
                 flow: [{ from: "model", to: "agent", label: { en: "run(...)", zh: "执行请求" } }],
                 panel: { title: { en: "One block of the reply", zh: "回复中的一个内容块" }, code: '{\n  "type": "tool_use",\n  "id": "toolu_01",\n  "name": "run",\n  "input": { "command": "python test_cart.py" }\n}' },
               },
               {
-                title: { en: "Your code asks you", zh: "你的代码来问你" },
+                title: { en: "Your code asks you", zh: "你的代码请求批准" },
                 text: { en: "`run` is not in the allowed set, so the program waits for your key press.", zh: "`run` 不在允许列表里，程序停下来等你按键。" },
                 on: ["agent", "gate", "you"],
                 flow: [{ from: "agent", to: "gate", label: { en: "may it run?", zh: "能执行吗" } }, { from: "you", to: "gate", label: { en: "y", zh: "y" } }],
@@ -301,7 +301,7 @@ if __name__ == "__main__":
                 flow: [{ from: "tools", to: "agent", label: { en: "exit 1", zh: "退出码 1" } }, { from: "agent", to: "model", label: { en: "tool result", zh: "工具结果" } }],
                 panel: { title: { en: "The tool result", zh: "工具结果" }, code: '{\n  "type": "tool_result",\n  "tool_use_id": "toolu_01",\n  "content": "exit 1\\nAssertionError"\n}' },
               },
-              { title: { en: "Fix, test, remember", zh: "修复、测试、记下来" }, text: { en: "The loop goes round a few more times. At the end the model saves how to run the tests.", zh: "循环又转了几圈。最后，模型把运行测试的方法记了下来。" }, on: ["model", "agent", "tools", "memory"], flow: [{ from: "agent", to: "tools", label: { en: "write cart.py", zh: "写入文件" } }, { from: "agent", to: "memory", label: { en: "one new line", zh: "新的一行" } }] },
+              { title: { en: "Fix, test, remember", zh: "修复、测试、记录" }, text: { en: "The loop runs a few more turns. At the end the model saves how to run the tests.", zh: "循环又执行了几轮。最后，模型保存了运行测试的方法。" }, on: ["model", "agent", "tools", "memory"], flow: [{ from: "agent", to: "tools", label: { en: "write cart.py", zh: "写入文件" } }, { from: "agent", to: "memory", label: { en: "one new line", zh: "新的一行" } }] },
               {
                 title: { en: "If the task gets long", zh: "如果任务很长" },
                 text: { en: "Past the token limit, the summary takes the place of the conversation and the loop goes on.", zh: "超过 token 上限后，摘要替换掉整段对话，循环继续。" },
@@ -312,7 +312,7 @@ if __name__ == "__main__":
             ],
           },
         },
-        { type: "note", tone: "warn", title: { en: "Mind the `run` tool", zh: "小心 `run` 这个工具" }, text: { en: "`inside` protects the two file tools only. A shell command can reach anything your account can reach. Read each command before you type `y`, and practise in a folder without secrets. For runs with nobody watching, use a container.", zh: "`inside` 只保护两个文件工具。shell 命令能碰到你账号能碰到的一切。输入 `y` 之前先看清命令，并在没有机密的文件夹里练习。无人看管时，请放进容器里运行。" } },
+        { type: "note", tone: "warn", title: { en: "Mind the `run` tool", zh: "谨慎使用 `run` 工具" }, text: { en: "`inside` protects the two file tools only. A shell command can reach anything your account can reach. Read each command before you type `y`, and practise in a folder without secrets. For runs with nobody watching, use a container.", zh: "`inside` 只保护两个文件工具。shell 命令能访问你的账号可以访问的一切。输入 `y` 之前先看清命令，并在没有机密的文件夹里练习。无人看管时，请放进容器里运行。" } },
       ],
     },
     {
@@ -341,9 +341,9 @@ print("refusal works")` },
         { type: "p", text: { en: "Write the same kind of test for three more cases: a path such as `../secret`, a run that reaches the step limit, and a reply with `max_tokens`, which must run no tool.", zh: "再用同样的方法测三种情况：`../secret` 这样的路径、达到步数上限的运行，以及 `max_tokens` 的回复（此时不能执行任何工具）。" } },
         {
           type: "table",
-          head: [{ en: "Still missing", zh: "还缺什么" }, { en: "Add it when", zh: "什么时候加" }],
+          head: [{ en: "Still missing", zh: "尚缺的功能" }, { en: "Add it when", zh: "何时添加" }],
           rows: [
-            [{ en: "Streaming, so text appears as it is written", zh: "流式输出，边写边显示" }, { en: "A person is waiting in front of the screen", zh: "有人在屏幕前等着" }],
+            [{ en: "Streaming, so text appears as it is written", zh: "流式输出，边写边显示" }, { en: "A person is waiting in front of the screen", zh: "有人在屏幕前等待" }],
             [{ en: "Prompt caching", zh: "提示词缓存" }, { en: "Runs take many steps. Then count cached tokens in the compaction check too", zh: "运行步数很多时。此时 compaction 的判断也要算上缓存的 token" }],
             [{ en: "A log of every request and result", zh: "记录每次请求和结果的日志" }, { en: "You need to explain a wrong answer", zh: "你需要解释一次错误的回答" }],
             [{ en: "A sandbox", zh: "沙箱" }, { en: "It runs without you, or on input from strangers", zh: "无人看管时运行，或要处理陌生人的输入" }],
@@ -354,7 +354,7 @@ print("refusal works")` },
     {
       id: "projects",
       kind: "practice",
-      title: { en: "Four projects, and how to know you are done", zh: "四个练手项目，以及怎样算完成" },
+      title: { en: "Four projects, and how to know you are done", zh: "四个练习项目与完成标准" },
       blocks: [
         { type: "p", text: { en: "Each project changes one part of the harness. Write the checks first, then the code.", zh: "每个项目只改 harness 的一个部件。先写验收检查，再写代码。" } },
         {
@@ -367,19 +367,20 @@ print("refusal works")` },
             [{ en: "Long research task", zh: "长时间的调研任务" }, { en: "Memory and compaction", zh: "记忆与 compaction" }, { en: "With `COMPACT_AT` set low, it compacts at least twice and the final report still covers every question in the task", zh: "把 `COMPACT_AT` 调低，至少压缩两次，最终报告仍然覆盖任务里的每个问题" }],
           ],
         },
-        { type: "note", tone: "key", title: { en: "Where to go from here", zh: "接下来往哪走" }, text: { en: "Run your harness and Claude Code on the same small task and compare the steps. The differences you see are the parts worth studying next.", zh: "让你的 harness 和 Claude Code 做同一个小任务，对比它们的步骤。看到的差别，就是接下来值得研究的部件。" } },
+        { type: "note", tone: "key", title: { en: "Where to go from here", zh: "下一步" }, text: { en: "Run your harness and Claude Code on the same small task and compare the steps. The differences you see are the parts worth studying next.", zh: "让你的 harness 和 Claude Code 做同一个小任务，对比它们的步骤。看到的差别，就是接下来值得研究的部件。" } },
       ],
     },
   ],
   tools: [
     { name: "Anthropic Python SDK", brand: "anthropic", url: "https://github.com/anthropics/anthropic-sdk-python", text: { en: "The official library used in this lesson. It also retries failed calls for you.", zh: "本课使用的官方库，调用失败时还会自动重试。" } },
-    { name: "Tool runner", brand: "claude", url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner", text: { en: "Part of the same SDK, in beta. It runs the loop from step 1, so you only write tools.", zh: "同一个 SDK 的一部分，处于 beta 阶段。它替你跑第 1 步的循环，你只写工具。" } },
+    { name: "Tool runner", brand: "claude", url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner", text: { en: "Part of the same SDK, in beta. It runs the loop from step 1, so you only write tools.", zh: "同一个 SDK 的一部分，处于 beta 阶段。它替你运行第 1 步的循环，你只需编写工具。" } },
     { name: "Claude Agent SDK", brand: "claude", url: "https://code.claude.com/docs/en/agent-sdk/overview", text: { en: "The next step when you want file tools, permissions and compaction ready-made.", zh: "想直接用现成的文件工具、权限和 compaction 时，可以换成它。" } },
   ],
   quiz: [
-    { q: { en: "The user types “n” when asked. What does the model receive?", zh: "程序询问时，用户输入了“n”。模型会收到什么？" }, options: [{ en: "Nothing, the program ends", zh: "什么都没有，程序结束" }, { en: "A tool result marked as an error", zh: "一条标记为错误的工具结果" }, { en: "The same question again", zh: "再次收到同样的问题" }], answer: 1, why: { en: "Every request needs a result. An error with a reason lets the model choose another way.", zh: "每个请求都要有结果。返回带原因的错误，模型才能换个办法。" } },
-    { q: { en: "The model saves a note with `remember`. When does it appear in the system text?", zh: "模型用 `remember` 存了一条笔记。它什么时候会出现在系统说明里？" }, options: [{ en: "On the next model call", zh: "下一次调用模型时" }, { en: "After compaction", zh: "compaction 之后" }, { en: "When the next run starts", zh: "下一次运行开始时" }], answer: 2, why: { en: "`agent` reads the file once at the start and leaves the system text alone after that.", zh: "`agent` 只在开始时读一次文件，之后不再改动系统说明。" } },
-    { q: { en: "A reply arrives with `stop_reason` set to `max_tokens` and contains a tool request. What should the harness do?", zh: "一条回复的 `stop_reason` 是 `max_tokens`，里面还有一个工具请求。harness 该怎么办？" }, options: [{ en: "Run no tool, because the request may be cut off", zh: "不执行任何工具，因为请求可能被截断了" }, { en: "Run the tool and continue", zh: "执行工具，然后继续" }, { en: "Write the request to memory", zh: "把请求写进记忆" }], answer: 0, why: { en: "Half a command or half a file can do damage. Act only when the reason is `tool_use`.", zh: "半条命令、半个文件都可能造成破坏。只有原因是 `tool_use` 时才执行。" } },
+    { q: { en: "The program asks whether a tool may run, and the user types “n” for no. What does the model receive?", zh: "程序询问是否执行某个工具时，用户输入了“n”（不同意）。模型会收到什么？" }, options: [{ en: "Nothing, because the program ends", zh: "什么都没有，因为程序结束了" }, { en: "A tool result marked as an error", zh: "一条标记为错误的工具结果" }, { en: "The same task as a new message", zh: "一条内容相同的新任务消息" }], answer: 1, why: { en: "A refusal goes back as a tool error. The model then knows the reason and can choose another way.", zh: "拒绝会作为工具错误返回。模型了解原因后，可以换一种方法。" } },
+    { q: { en: "The model saves a note with `remember`. The system text of the current run stays the same.", zh: "模型用 `remember` 保存了一条笔记，当前这次运行的系统说明不会随之改变。" }, answer: true, why: { en: "`agent` reads the memory file once, at the start. The note appears in the system text of the next run.", zh: "`agent` 只在开始时读取一次记忆文件，这条笔记会出现在下一次运行的系统说明里。" } },
+    { q: { en: "A reply arrives with `stop_reason` set to `max_tokens` and contains a tool request. What should the harness do?", zh: "一条回复的 `stop_reason` 是 `max_tokens`，里面还有一个工具请求。harness 应该怎么做？" }, options: [{ en: "Run no tool, because the request may be cut off", zh: "不执行任何工具，因为请求可能被截断" }, { en: "Run the tool, because the model asked for it", zh: "执行这个工具，因为模型提出了请求" }, { en: "Save the request to memory for the next run", zh: "把请求写进记忆，留到下一次运行" }], answer: 0, why: { en: "The limit may have cut the request in half. Act only when the reason is `tool_use`.", zh: "长度上限可能把请求截成了一半。只有原因是 `tool_use` 时才执行。" } },
+    { q: { en: "In the finished `harness.py`, which requests wait for your yes? Choose all that apply.", zh: "在完整的 `harness.py` 里，哪些请求要等你同意才会执行？" }, options: [{ en: "Run `python test_cart.py`", zh: "运行 `python test_cart.py`" }, { en: "Read `cart.py`", zh: "读取 `cart.py`" }, { en: "Replace `cart.py` with a new version", zh: "用新版本替换 `cart.py`" }, { en: "Save a note with `remember`", zh: "用 `remember` 保存一条笔记" }], answer: [0, 2], why: { en: "Only `read_file` and `remember` are in `ALLOWED`. Saving a note does write to a file, but the tool is on the list, so it runs without a question.", zh: "`ALLOWED` 里只有 `read_file` 和 `remember`。保存笔记虽然也会写入文件，但这个工具在列表里，所以不会询问。" } },
   ],
   sources: [
     { label: "Claude docs: How tool use works", url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works" },

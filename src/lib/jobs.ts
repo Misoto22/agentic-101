@@ -1,7 +1,7 @@
 import roles from "@/data/roles.json";
 import trends from "@/data/trends.json";
 
-/** [country, day, agentInTitle, level, minYears, concepts, stack] */
+/** [country, day, direction, level, minYears, concepts, stack] */
 export type Row = [number, number, number, number, number, number[], number[]];
 export const rows = roles.rows as unknown as Row[];
 export const countries = roles.countries;
@@ -16,5 +16,5 @@ export const lessonFor: Record<string, string> = { "tool-calling": "tool-calling
 export function marketSummary(country?: string) {
   const rs = rowsOf(country), c = shares(rs, 5, roles.concepts.length), s = shares(rs, 6, roles.stack.length);
   const rank = <T,>(xs: T[]) => xs.sort((a, b) => (b as { percent: number }).percent - (a as { percent: number }).percent);
-  return { country: country ?? "all", jobs: rs.length, collectedTo: roles.collected, note: "Share of AI-agent job posts that mention each item. Posts were found with AI-related searches.", skills: rank(roles.concepts.map((x, i) => ({ id: x.id, percent: c[i], alsoWrittenAs: x.aliases.map((a) => a.name) }))), tools: rank(roles.stack.map((x, i) => ({ id: x.id, name: x.label, category: x.category, percent: s[i] })).filter((x) => x.percent > 0)) };
+  return { country: country ?? "all", jobs: rs.length, collectedTo: roles.collected, note: "Share of AI job posts that mention each item: engineering, product, test and design posts that mention agents or language models.", skills: rank(roles.concepts.map((x, i) => ({ id: x.id, percent: c[i], alsoWrittenAs: x.aliases.map((a) => a.name) }))), tools: rank(roles.stack.map((x, i) => ({ id: x.id, name: x.label, category: x.category, percent: s[i] })).filter((x) => x.percent > 0)) };
 }

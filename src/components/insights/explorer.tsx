@@ -14,7 +14,7 @@ import { Select } from "@/components/select";
 import { Link } from "@/i18n/navigation";
 import { Tip, Versus } from "./charts";
 
-export type ExplorerData = { country: string; rows: Row[]; origin: string; to: string; concepts: { id: string; aliases: { name: string; count: number }[]; lesson: string }[]; stack: { id: string; label: string; category: string }[]; others: { id: string; shares: number[] }[] };
+export type ExplorerData = { country: string; /** In the order the rows count them. */ directions: string[]; rows: Row[]; origin: string; to: string; concepts: { id: string; aliases: { name: string; count: number }[]; lesson: string }[]; stack: { id: string; label: string; category: string }[]; others: { id: string; shares: number[] }[] };
 const catIcon: Record<string, IconName> = { languages: "code", agents: "robot", models: "brain", infra: "server", database: "database", backend: "stack", frontend: "desktop" };
 const CATS = ["languages", "agents", "models", "infra", "database", "backend", "frontend"] as const, LEVELS = ["entry", "mid", "senior", "lead_"] as const;
 const pct = (n: number, of: number) => (of ? Math.round((n / of) * 100) : 0);
@@ -36,7 +36,7 @@ export function Explorer({ data }: { data: ExplorerData }) {
   const t = useTranslations(), locale = useLocale(), day0 = parseDate(data.origin), max = parseDate(data.to), min = parseDate("2026-10-01"), full = { start: min, end: max };
   const [level, setLevel] = useState("all"), [role, setRole] = useState("all"), [range, setRange] = useState(full), [other, setOther] = useState(data.others[0].id);
   // Older posts that are still open count with the first day of the range.
-  const rows = useMemo(() => { const a = range.start.compare(day0), b = range.end.compare(day0), first = range.start.compare(min) === 0; return data.rows.filter((r) => (level === "all" || r[3] === +level) && (role === "all" || r[2] === 1) && (first || r[1] >= a) && r[1] <= b); }, [data.rows, level, role, range, day0, min]);
+  const rows = useMemo(() => { const a = range.start.compare(day0), b = range.end.compare(day0), first = range.start.compare(min) === 0; return data.rows.filter((r) => (level === "all" || r[3] === +level) && (role === "all" || r[2] === +role) && (first || r[1] >= a) && r[1] <= b); }, [data.rows, level, role, range, day0, min]);
   const count = (f: 5 | 6, n: number) => { const x = new Array<number>(n).fill(0); for (const r of rows) for (const i of r[f]) x[i]++; return x; };
   const cc = count(5, data.concepts.length), sc = count(6, data.stack.length), n = rows.length;
   const concepts = data.concepts.map((c, i) => ({ ...c, n: cc[i], p: pct(cc[i], n) })).sort((a, b) => b.n - a.n), top = Math.max(1, concepts[0]?.p);
@@ -45,9 +45,9 @@ export function Explorer({ data }: { data: ExplorerData }) {
   const cmp = data.others.find((o) => o.id === other)!, here = t(`countries.${data.country as "AU"}`), dirty = level !== "all" || role !== "all" || range.start.compare(min) !== 0 || range.end.compare(max) !== 0;
   return (
     <div className="filtered space-y-14">
-      <div className="top-header z-20 -mx-4 flex flex-wrap items-end gap-3 border-b border-border bg-background px-4 py-3 lg:sticky">
+      <div className="top-header z-20 -mx-4 flex flex-wrap items-end gap-3 border-b border-border bg-background px-4 py-3 lg:sticky lg:pt-6">
         <Select className="w-[calc(50%-0.4rem)] sm:w-38" label={t("insights.level")} value={level} onChange={setLevel} options={[{ id: "all", label: t("insights.allLevels") }, ...LEVELS.map((k, i) => ({ id: `${i}`, label: t(`insights.${k}`) }))]} />
-        <Select className="w-[calc(50%-0.4rem)] sm:w-44" label={t("insights.role")} value={role} onChange={setRole} options={[{ id: "all", label: t("insights.allRoles") }, { id: "agent", label: t("insights.agentTitled") }]} />
+        <Select className="w-[calc(50%-0.4rem)] sm:w-62" label={t("insights.role")} value={role} onChange={setRole} options={[{ id: "all", label: t("insights.allRoles") }, ...data.directions.map((label, i) => ({ id: `${i}`, label }))]} />
         <I18nProvider locale={locale === "zh" ? "zh-CN" : locale === "zh-Hant" ? "zh-HK" : "en-AU"}><Dates label={t("insights.dates")} value={range} onChange={setRange} min={min} max={max} /></I18nProvider>
         {dirty ? <Button variant="ghost" size="sm" onPress={() => { setLevel("all"); setRole("all"); setRange(full); }}>{t("insights.clear")}</Button> : null}
         <p className="ml-auto text-sm text-muted" aria-live="polite"><strong className="font-mono text-xl text-foreground tabular-nums"><Num value={n} /></strong> {t("insights.jobs")}{n > 0 && n < 50 ? <span className="block text-xs text-data">{t("insights.small")}</span> : null}</p>
@@ -55,7 +55,7 @@ export function Explorer({ data }: { data: ExplorerData }) {
       {n === 0 ? <p className="panel p-8 text-center text-muted">{t("insights.noData")}</p> : <>
         <section aria-labelledby="skills"><h2 id="skills" className="text-3xl font-semibold">{t("insights.conceptsTitle")}</h2><p className="mt-1 mb-5 text-muted">{t("insights.conceptsText")}</p>
           <ul className="panel grid gap-x-10 gap-y-1 p-4 sm:p-5 lg:grid-cols-2">{concepts.map((c) => (
-            <li key={c.id}><Tip tip={<><p className="font-medium">{t("insights.posts", { n: c.n })}</p><p className="mt-1 text-muted">{t("insights.merged")}</p><ul>{c.aliases.map((a) => <li key={a.name}>{a.name}</li>)}</ul></>}><Link href={`/learn/${c.lesson}`} className="grid grid-cols-[2.75rem_1fr] items-center gap-3.5 rounded-2xl p-2 hover:bg-surface-secondary"><span className="icon-tile size-11 text-chart-1"><Icon name={conceptIcons[c.id]} weight="fill" className="size-6.5" /></span><span><span className="mb-1.5 flex justify-between text-sm"><span className="font-medium">{t(`concepts.${c.id as "mcp"}`)}</span><strong className="font-mono"><Num value={c.p} unit="%" /></strong></span><Pill share={(c.p / top) * 100} /></span></Link></Tip></li>))}</ul></section>
+            <li key={c.id}><Tip tip={<><p className="font-medium">{t("insights.posts", { n: c.n })}</p><p className="mt-1 text-muted">{t("insights.merged")}</p><ul>{c.aliases.map((a) => <li key={a.name}>{a.name}</li>)}</ul></>}><Link href={`/learn/${c.lesson}`} className="grid grid-cols-[2.75rem_1fr] items-center gap-3.5 rounded-2xl p-2 hover:bg-surface-secondary"><Icon name={conceptIcons[c.id]} className="mx-auto size-7 text-foreground" /><span><span className="mb-1.5 flex justify-between text-sm"><span className="font-medium">{t(`concepts.${c.id as "mcp"}`)}</span><strong className="font-mono"><Num value={c.p} unit="%" /></strong></span><Pill className="h-2" track={false} share={(c.p / top) * 100} /></span></Link></Tip></li>))}</ul></section>
         <section aria-labelledby="stack"><h2 id="stack" className="text-3xl font-semibold">{t("insights.stackTitle")}</h2><p className="mt-1 mb-5 text-muted">{t("insights.stackText")}</p>
           <div className="space-y-4">{CATS.map((k) => { const items = stack.filter((s) => s.category === k); return items.length ? (
             <div key={k} className="panel reveal p-4 sm:p-6"><h3 className="mb-5 flex items-center gap-3 font-semibold"><span className="icon-tile size-9 text-chart-2"><Icon name={catIcon[k]} weight="fill" className="size-5" /></span>{t(`stack.${k}`)}</h3>

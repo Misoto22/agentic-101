@@ -14,7 +14,9 @@
     --map-parcel: #f6bd55;
     --tooltip-delay: 120ms;
     --tooltip-close-delay: 60ms;
-    --header-height: 4rem;
+    --bar-height: 3.5rem;
+    --header-height: var(--bar-height);
+    --crumbs-height: 3rem;
     --measure: 48rem;
     --flow: 900ms;
     /* Brand marks always sit on a light tile, so dark logos stay readable in dark mode. */
@@ -40,7 +42,7 @@
     --focus: oklch(0.55 0.19 257);
     /* Meaning colours: the same thing has the same colour in every diagram and chart. */
     --model: oklch(0.55 0.19 257);
-    --harness: oklch(0.59 0.2 32);
+    --harness: oklch(0.55 0.19 32);
     --tool: oklch(0.53 0.13 156);
     --human: oklch(0.57 0.2 358);
     --data: oklch(0.57 0.13 68);
@@ -195,6 +197,8 @@
   --color-primary: var(--foreground);
   --radius-panel: var(--panel-radius);
   --spacing-header: var(--header-height);
+  --spacing-bar: var(--bar-height);
+  --spacing-crumbs: var(--crumbs-height);
   --container-measure: var(--measure);
 }
 @theme {

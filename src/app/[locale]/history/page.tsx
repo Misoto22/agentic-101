@@ -8,17 +8,17 @@ import { Division } from "@/components/history/division";
 import { EventTable } from "@/components/history/event-table";
 import { Timeline } from "@/components/history/timeline";
 import { Icon, type IconName } from "@/components/icons";
-import { languageLinks } from "@/lib/site";
+import { pageMeta } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 const reasons = [["brain", "brain", "text-model", "/learn/how-a-model-works"], ["hands", "hand", "text-harness", "/learn/anatomy-of-a-harness"], ["person", "user", "text-human", "/learn/permissions"]] as const satisfies readonly (readonly [string, IconName, string, string])[];
-export async function generateMetadata({ params }: PageProps<"/[locale]/history">) { const t = await getTranslations({ locale: (await params).locale as Locale, namespace: "history" }); return { title: t("title"), description: t("lead"), alternates: languageLinks("/history") }; }
+export async function generateMetadata({ params }: PageProps<"/[locale]/history">) { const locale = (await params).locale as Locale, t = await getTranslations({ locale, namespace: "history" }); return pageMeta(locale, "/history", { title: t("title"), description: t("lead") }); }
 export default async function Page({ params }: PageProps<"/[locale]/history">) {
   const locale = (await params).locale as Locale; setRequestLocale(locale);
   const t = await getTranslations("history"), items = getHistory(locale), eras = getEras(locale);
   return (
     <div className="mx-auto max-w-page px-4 py-4 sm:px-8 lg:py-6">
-      <Banner side="top" art={pick("page-history", "model-vs-harness")} title={t("title")} text={t("lead")} />
+      <Banner side="left" art={pick("page-history", "model-vs-harness")} title={t("title")} text={t("lead")} />
       <section className="mt-16" aria-labelledby="paper"><Attention data={getAttention(locale)} /></section>
       <section className="mt-20" aria-label={t("title")}><Timeline items={items} eras={eras} /></section>
       <section className="mt-20" aria-labelledby="who"><h2 id="who" className="text-3xl sm:text-4xl">{t("whoTitle")}</h2>

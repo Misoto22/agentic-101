@@ -1,0 +1,39 @@
+# Infrastructure
+
+The site is a folder of files on Cloudflare's network. A small Worker answers only the requests that match no file.
+
+| Owner | What |
+| --- | --- |
+| wrangler | The Worker and the site's files: `wrangler.jsonc`, published by `deploy.sh` |
+| OpenTofu | Everything around it: the address, the `www` redirect, DNS records, DNSSEC, transport settings, the rule that lets AI crawlers in, and Web Analytics |
+
+The site used to live on Vercel. `vercel.json` is all that is left there: it sends the old address to the new one.
+
+Keep each thing in one place only, or the two tools undo each other's changes.
+
+## Use
+
+Needs OpenTofu (the version in `.opentofu-version`) and the 1Password CLI.
+
+```bash
+cp infra/private.env.example infra/private.env   # then fill it in; Git ignores it
+infra/deploy.sh                                  # first, because the address needs a Worker to point at
+infra/tofu.sh init
+infra/tofu.sh plan -out=site.tfplan              # read it
+infra/tofu.sh apply site.tfplan
+```
+
+Nothing applies changes automatically.
+
+Creating the Web Analytics site needs Account Settings Write, which can also change who belongs to the account. To keep that out of the token, add the site in the Cloudflare dashboard (Web Analytics, automatic setup) and import it: `infra/tofu.sh import cloudflare_web_analytics_site.site ACCOUNT_ID/SITE_TAG`.
+
+DNSSEC stays `pending`, and shows up in every plan, until the registry has published the key.
+
+## After the first deployment
+
+- Add the domain in Google Search Console and Bing Webmaster Tools, put the TXT values they give into `search_verification`, apply, and submit `/sitemap.xml`.
+- `node scripts/indexnow.mjs https://agentic101.org` tells Bing and others about every page. Run it again after larger changes.
+
+## What stays out of this repository
+
+This repository is public. The account id, the state bucket, the names of vault items and every credential live in `private.env` and in 1Password. State is encrypted before it leaves the machine.

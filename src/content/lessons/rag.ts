@@ -11,8 +11,8 @@ export const rag: LessonBody | null = {
       kind: "idea",
       title: { en: "An open-book exam", zh: "一场开卷考试" },
       blocks: [
-        { type: "p", text: { en: "A customer asks your shop: “Can I send shoes back after 20 days?” The model has never read your return policy. If it answers from what it learned in training, it may give a polite, confident and wrong answer.", zh: "客户问你的网店：“鞋子买了 20 天还能退吗？”模型从没读过你的退货规则。如果只凭训练时学到的东西回答，它可能礼貌、自信地给出一个错误答案。" } },
-        { type: "p", text: { en: "The fix is to let it look things up. First search your documents, then add the best passages to the message, then ask for an answer based on them. This is **retrieval-augmented generation**, or RAG. Retrieval means finding. Generation means writing.", zh: "办法是让它先查资料：在你的文档里搜索，把最合适的几段加进消息，再要求它依据这些内容回答。这就是**检索增强生成**，简称 RAG。检索是查找，生成是写作。" } },
+        { type: "p", text: { en: "A customer asks your shop: “Can I send shoes back after 20 days?” The model has never read your return policy. If it answers from what it learned in training, it may give a polite, confident and wrong answer.", zh: "客户问你的网店：“鞋子买了 20 天还能退吗？”模型从没读过你的退货规则。如果只凭训练时学到的内容回答，它可能给出一个礼貌、自信但错误的答案。" } },
+        { type: "p", text: { en: "The fix is to let it look things up. First search your documents, then add the best passages to the message, then ask for an answer based on them. This is **retrieval-augmented generation**, or RAG. Retrieval means finding. Generation means writing.", zh: "解决办法是让它先查资料：在你的文档里搜索，把最合适的几段加进消息，再要求它依据这些内容回答。这就是**检索增强生成**，简称 RAG。检索是查找，生成是写作。" } },
         { type: "p", text: { en: "Nothing inside the model changes. It only receives better text. That is why you can correct a document today and get the new answer as soon as the search index is updated.", zh: "模型本身没有任何改变，只是收到了更合适的文字。所以今天改了文档，搜索索引一更新，就能得到新的答案。" } },
       ],
     },
@@ -49,7 +49,7 @@ export const rag: LessonBody | null = {
             steps: [
               {
                 title: { en: "Split", zh: "切分" },
-                text: { en: "Long files are cut into passages. Each one keeps a note of where it came from.", zh: "把长文件切成一段一段，每段都记下自己的出处。" },
+                text: { en: "Long files are cut into passages. Each one keeps a note of where it came from.", zh: "把长文件切分成段落，每段都标明出处。" },
                 on: ["docs", "chunks"],
                 flow: [{ from: "docs", to: "chunks", label: { en: "passages", zh: "段落" } }],
                 panel: { title: { en: "One chunk", zh: "一个文本块" }, code: { en: '{\n  "id": "returns-2",\n  "source": "returns.md",\n  "title": "Return period",\n  "text": "Shoes and clothing can be returned\\n           within 30 days of delivery."\n}', zh: '{\n  "id": "returns-2",\n  "source": "returns.md",\n  "title": "退货期限",\n  "text": "鞋类和服装可在送达后 30 天内退货。"\n}' } },
@@ -81,7 +81,7 @@ export const rag: LessonBody | null = {
             ],
           },
         },
-        { type: "p", text: { en: "Real embeddings have hundreds or thousands of numbers. The space below has only three, with positions chosen by hand. Pick a question and see which passages lie nearest.", zh: "真实的向量有几百到几千个数字。下面这个空间只有三个，位置是手工摆放的。选一个问题，看看哪些段落离它最近。" } },
+        { type: "p", text: { en: "Real embeddings have hundreds or thousands of numbers. The space below has only three, with positions chosen by hand. Pick a question and see which passages lie nearest.", zh: "真实的向量有几百到几千个数字。下面这个空间只有三个，位置是手工摆放的。选择一个问题，观察哪些段落离它最近。" } },
         {
           type: "vectors",
           data: {
@@ -101,7 +101,7 @@ export const rag: LessonBody | null = {
             ],
           },
         },
-        { type: "note", tone: "key", title: { en: "Meaning and exact words", zh: "含义与原词" }, text: { en: "Embeddings can match “package” with “parcel”. They can miss an exact code such as `ERR-4031`. Keyword search is good at that. Many systems run both and merge the results.", zh: "向量能把“快递”和“包裹”对应起来，却可能漏掉 `ERR-4031` 这样的精确编号，而关键词搜索正擅长这个。很多系统两种都用，再把结果合并。" } },
+        { type: "note", tone: "key", title: { en: "Meaning and exact words", zh: "含义与原词" }, text: { en: "Embeddings can match “package” with “parcel”. They can miss an exact code such as `ERR-4031`. Keyword search is good at that. Many systems run both and merge the results.", zh: "向量能把“快递”和“包裹”对应起来，却可能漏掉 `ERR-4031` 这样的精确编号。关键词搜索擅长这类匹配。很多系统同时使用两种搜索，再合并结果。" } },
       ],
     },
     {
@@ -109,39 +109,39 @@ export const rag: LessonBody | null = {
       kind: "example",
       title: { en: "The smallest version that runs", zh: "能运行的最小版本" },
       blocks: [
-        { type: "p", text: { en: "This program keeps the same shape: passages, a score, the best matches, a message with sources. To run without any service, it counts shared words where a real system might compare embeddings.", zh: "这个程序保留了同样的结构：文本块、打分、取最好的几段、组装带出处的消息。为了不依赖任何服务，它用相同单词的数量来打分，真实系统可以在这里换成向量比较。" } },
+        { type: "p", text: { en: "This program keeps the same shape: passages, a score, the best matches, a message with sources. To run without any service, it counts shared words where a real system might compare embeddings.", zh: "这个程序保留了同样的结构：文本块、打分、选出最匹配的几段、组装带出处的消息。为了不依赖任何服务，它用相同单词的数量来打分，真实系统可以在这里换成向量比较。" } },
         { type: "code", lang: "python", title: { en: "mini_rag.py", zh: "mini_rag.py" }, code: 'import re\n\nCHUNKS = [\n    ("returns.md", "Shoes and clothing can be returned within 30 days of delivery."),\n    ("returns.md", "To send an item back, use the label in the box."),\n    ("shipping.md", "Delivery takes 2 to 4 working days."),\n    ("sizes.md", "Our running shoes are small. Choose one size up."),\n]\n\nSTOP = {"a", "an", "the", "i", "to", "of", "in", "is", "are", "can", "and", "be", "my"}\n\ndef words(text):\n    return set(re.findall(r"[a-z0-9]+", text.lower())) - STOP\n\ndef search(question, k=2):\n    q = words(question)\n    scored = [(len(q & words(text)), source, text) for source, text in CHUNKS]\n    scored.sort(key=lambda row: row[0], reverse=True)\n    return [row for row in scored[:k] if row[0] > 0]\n\ndef build_message(question):\n    found = search(question)\n    if not found:\n        return None  # Say "I could not find this" and skip the guess.\n    passages = "\\n".join(f"[{i}] {s}: {t}" for i, (_, s, t) in enumerate(found, 1))\n    return f"Answer from these passages. Name the source.\\n{passages}\\n\\nQuestion: {question}"\n\nprint(build_message("Can shoes be returned after 20 days?"))\nprint(build_message("Where is my parcel?"))' },
-        { type: "p", text: { en: "The first question finds the right rule. The second prints `None`, although `shipping.md` is about parcels: no word is shared. Embeddings help with exactly this gap.", zh: "第一个问题找到了正确的规则。第二个输出 `None`，虽然 `shipping.md` 讲的就是包裹配送，但没有一个相同的单词。向量弥补的正是这个缺口。" } },
+        { type: "p", text: { en: "The first question finds the right rule. The second prints `None`, although `shipping.md` is about parcels: no word is shared. Embeddings help with exactly this gap.", zh: "第一个问题找到了正确的规则。第二个输出 `None`，虽然 `shipping.md` 讲的是包裹配送，但两者没有相同的单词。向量可以弥补这个不足。" } },
       ],
     },
     {
       id: "choose-and-repair",
       kind: "practice",
-      title: { en: "Start simple, then repair the search", zh: "从简单开始，再修搜索" },
+      title: { en: "Start simple, then repair the search", zh: "从简单方案开始，再改进搜索" },
       blocks: [
         {
           type: "table",
           head: [{ en: "Your situation", zh: "你的情况" }, { en: "Start with", zh: "先用" }],
           rows: [
             [{ en: "All documents fit comfortably in the context window", zh: "所有文档都能轻松放进上下文窗口" }, { en: "Put them all in the message, and use prompt caching to lower the cost", zh: "全部放进消息，用提示缓存降低费用" }],
-            [{ en: "People search for names, codes or exact terms", zh: "大家搜的是名称、编号或固定说法" }, { en: "Plain keyword search", zh: "普通的关键词搜索" }],
-            [{ en: "Code or a folder of text files that changes often", zh: "代码，或经常变动的文本文件夹" }, { en: "Give the agent file search (`grep`) and let it look, read and look again", zh: "给 agent 文件搜索工具（`grep`），让它边找边读，不够再找" }],
+            [{ en: "People search for names, codes or exact terms", zh: "用户搜索的是名称、编号或固定说法" }, { en: "Plain keyword search", zh: "普通的关键词搜索" }],
+            [{ en: "Code or a folder of text files that changes often", zh: "代码，或经常变动的文本文件夹" }, { en: "Give the agent file search (`grep`) and let it look, read and look again", zh: "给 agent 文件搜索工具（`grep`），让它查找、阅读，再继续查找" }],
             [{ en: "Many documents, and people use other words than the authors", zh: "文档很多，提问者的用词又和作者不同" }, { en: "Embeddings together with keyword search", zh: "向量搜索加关键词搜索" }],
           ],
         },
-        { type: "p", text: { en: "File search has a clear advantage: there is no index that can go out of date. Its price is time, because the agent needs several steps to explore.", zh: "文件搜索有一个明显的好处：没有会过期的索引。代价是时间，因为 agent 要多走几步去摸索。" } },
+        { type: "p", text: { en: "File search has a clear advantage: there is no index that can go out of date. Its price is time, because the agent needs several steps to explore.", zh: "文件搜索有一个明显的好处：没有会过期的索引。代价是时间，因为 agent 需要多个步骤来查找。" } },
         {
           type: "table",
           head: [{ en: "What you see", zh: "你看到的现象" }, { en: "Likely cause", zh: "可能的原因" }, { en: "What to try", zh: "可以怎么做" }],
           rows: [
-            [{ en: "The right passage exists but is not found", zh: "明明有正确的段落，却没找到" }, { en: "Different words, or an exact code", zh: "用词不同，或者是精确编号" }, { en: "Combine both kinds of search", zh: "两种搜索一起用" }],
-            [{ en: "A passage says “this limit” and nobody knows which", zh: "段落里写着“该期限”，却不知道指什么" }, { en: "Splitting removed the surrounding text", zh: "切分时丢掉了前后文" }, { en: "Add the title and a line of context to each chunk", zh: "给每块加上标题和一句背景说明" }],
-            [{ en: "The answer uses an old rule", zh: "答案用的是旧规则" }, { en: "The index is out of date", zh: "索引没有更新" }, { en: "Update it when files change, and delete old versions", zh: "文件一改就更新索引，并删掉旧版本" }],
-            [{ en: "The right passage is found, the answer is still wrong", zh: "段落找对了，答案还是错" }, { en: "Too many passages, or unclear instructions", zh: "段落太多，或指令不清楚" }, { en: "Send fewer and better passages, sorted by a reranker", zh: "用重排模型（reranker）排序，只留更少更好的段落" }],
+            [{ en: "The right passage exists but is not found", zh: "有正确的段落，但没有找到" }, { en: "Different words, or an exact code", zh: "用词不同，或者是精确编号" }, { en: "Combine both kinds of search", zh: "两种搜索一起用" }],
+            [{ en: "A passage says “this limit” and nobody knows which", zh: "段落里写着“该期限”，却不知道指什么" }, { en: "Splitting removed the surrounding text", zh: "切分时丢掉了前后文" }, { en: "Add the title and a line of context to each chunk", zh: "给每个文本块加上标题和一句背景说明" }],
+            [{ en: "The answer uses an old rule", zh: "答案用的是旧规则" }, { en: "The index is out of date", zh: "索引没有更新" }, { en: "Update it when files change, and delete old versions", zh: "文件修改后更新索引，并删除旧版本" }],
+            [{ en: "The right passage is found, the answer is still wrong", zh: "段落正确，答案仍然错误" }, { en: "Too many passages, or unclear instructions", zh: "段落太多，或指令不清楚" }, { en: "Send fewer and better passages, sorted by a reranker", zh: "用重排模型（reranker）排序，只保留少量最相关的段落" }],
             [{ en: "A customer sees internal notes", zh: "客户看到了内部资料" }, { en: "Search ignores access rights", zh: "搜索没有考虑访问权限" }, { en: "Filter by the reader's rights before the search returns", zh: "在返回结果之前，按读者的权限过滤" }],
           ],
         },
-        { type: "note", tone: "key", title: { en: "Check the search first", zh: "先检查搜索" }, text: { en: "When an answer is wrong, look at the passages that were found. If the right one is missing, a stronger model cannot repair it. Measure the search and the answer separately.", zh: "答案错了，先看找到了哪些段落。如果正确的那段根本不在里面，换更强的模型也没用。搜索和回答要分开衡量。" } },
+        { type: "note", tone: "key", title: { en: "Check the search first", zh: "先检查搜索" }, text: { en: "When an answer is wrong, look at the passages that were found. If the right one is missing, a stronger model cannot repair it. Measure the search and the answer separately.", zh: "答案出错时，先检查找到了哪些段落。如果缺少正确的那段，换成更强的模型也无法解决。搜索和回答要分开衡量。" } },
       ],
     },
   ],
@@ -151,9 +151,11 @@ export const rag: LessonBody | null = {
     { name: "Elasticsearch", brand: "elasticsearch", url: "https://www.elastic.co/elasticsearch", text: { en: "Keyword search and vector search in one system.", zh: "一个系统同时支持关键词搜索和向量搜索。" } },
   ],
   quiz: [
-    { q: { en: "The agent quotes last year's return rule. The file was corrected yesterday. Where do you look first?", zh: "Agent 引用了去年的退货规则，而文件昨天已经改过。先查哪里？" }, options: [{ en: "The model's training", zh: "模型的训练" }, { en: "Whether the index was updated", zh: "索引有没有更新" }, { en: "The wording of the question", zh: "问题的措辞" }], answer: 1, why: { en: "The search reads the index. If the index still holds the old passage, the model receives the old rule.", zh: "搜索读的是索引。索引里还是旧段落，模型收到的就是旧规则。" } },
-    { q: { en: "You have twelve short help pages that fit easily in one message. What is a sensible first version?", zh: "你只有十二篇很短的帮助文档，一条消息就能轻松放下。第一版怎么做比较合理？" }, options: [{ en: "A vector database with a reranker", zh: "搭建向量数据库，再加重排模型" }, { en: "Train a model on the pages", zh: "用这些文档训练一个模型" }, { en: "Send all twelve pages with the question", zh: "把十二篇和问题一起发过去" }], answer: 2, why: { en: "With nothing to search, the search cannot fail. Add retrieval when the documents outgrow the message.", zh: "不需要搜索，就不会搜错。等文档多到放不下，再加检索。" } },
-    { q: { en: "Users type part numbers such as `KX-2207`, and embedding search often returns the wrong part. What helps most?", zh: "用户输入 `KX-2207` 这样的零件号，向量搜索经常返回错误的零件。最有效的做法是？" }, options: [{ en: "Add keyword search for exact matches", zh: "加上关键词搜索，做精确匹配" }, { en: "Cut the documents into larger chunks", zh: "把文档切成更大的块" }, { en: "Ask the model to be more careful", zh: "提醒模型更仔细一些" }], answer: 0, why: { en: "A part number has almost no meaning to compare. It has to match letter by letter.", zh: "零件号几乎没有“含义”可比较，需要逐字匹配。" } },
+    { q: { en: "You have twelve short help pages that fit easily in one message. What is a sensible first version?", zh: "你只有十二篇很短的帮助文档，一条消息就能轻松放下。第一版怎样做比较合理？" }, options: [{ en: "Build a vector database with a reranker", zh: "搭建向量数据库，再加重排模型" }, { en: "Train a model on the twelve pages", zh: "用这十二篇文档训练一个模型" }, { en: "Send all twelve pages with the question", zh: "把十二篇文档和问题一起发送" }], answer: 2, why: { en: "With nothing to search, the search cannot fail. Add retrieval when the documents outgrow the message.", zh: "不需要搜索，也就不会搜错。等文档多到放不下，再加入检索。" } },
+    { q: { en: "When a document changes, the model must be trained again before RAG can give the new answer.", zh: "文档修改之后，必须重新训练模型，RAG 才能给出新的答案。" }, answer: false, why: { en: "RAG changes only the text the model receives. Updating the search index is enough.", zh: "RAG 改变的只是模型收到的文字，更新搜索索引就够了。" } },
+    { q: { en: "The agent quotes last year's return rule. The file was corrected yesterday. Where do you look first?", zh: "Agent 引用了去年的退货规则，而文件昨天已经改过。应该先检查哪里？" }, options: [{ en: "What the model learned in training", zh: "模型在训练中学到的内容" }, { en: "Whether the index was updated", zh: "索引是否已经更新" }, { en: "How the customer worded the question", zh: "客户提问时的措辞" }], answer: 1, why: { en: "The search reads the index. If the index still holds the old passage, the model receives the old rule.", zh: "搜索读取的是索引。如果索引里仍是旧段落，模型收到的就是旧规则。" } },
+    { q: { en: "Answers are wrong because the right passage exists but is never found. Which changes can help?", zh: "正确的段落明明存在，却总是找不到，因此答案出错。哪些改动可能有帮助？" }, options: [{ en: "Switch to a stronger model for the answer", zh: "换用更强的模型来回答" }, { en: "Use keyword search and embeddings together", zh: "同时使用关键词搜索和向量搜索" }, { en: "Ask the model to name its sources", zh: "要求模型注明出处" }, { en: "Add a title and a line of context to each chunk", zh: "给每个文本块加上标题和一句背景说明" }], answer: [1, 3], why: { en: "Both make the passage easier to find. A stronger model cannot repair the answer when the passage never reaches it.", zh: "这两种做法都能让段落更容易被找到。如果段落没有送到模型那里，再强的模型也无法弥补。" } },
+    { q: { en: "Users type part numbers such as `KX-2207`, and embedding search often returns the wrong part. What helps most?", zh: "用户输入 `KX-2207` 这样的零件号，向量搜索经常返回错误的零件。哪种做法最有效？" }, options: [{ en: "Add keyword search for exact matches", zh: "加入关键词搜索，做精确匹配" }, { en: "Cut the documents into larger chunks", zh: "把文档切成更大的文本块" }, { en: "Ask the model to be more careful", zh: "提醒模型回答时更加仔细" }], answer: 0, why: { en: "A part number has almost no meaning to compare. It has to match letter by letter.", zh: "零件号几乎没有可供比较的含义，需要逐字匹配。" } },
   ],
   sources: [
     { label: "Anthropic: Introducing Contextual Retrieval", url: "https://www.anthropic.com/engineering/contextual-retrieval" },

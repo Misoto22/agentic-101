@@ -3,15 +3,16 @@ import type { Locale } from "@/i18n/routing";
 import { Banner, pick } from "@/components/art";
 import { CopyButton } from "@/components/copy-button";
 import { Icon, type IconName } from "@/components/icons";
-import { languageLinks, siteUrl } from "@/lib/site";
-export async function generateMetadata({ params }: PageProps<"/[locale]/agents">) { const t = await getTranslations({ locale: (await params).locale as Locale, namespace: "agents" }); return { title: t("title"), description: t("lead"), alternates: languageLinks("/agents") }; }
+import { pageMeta } from "@/lib/seo";
+import { siteUrl } from "@/lib/site";
+export async function generateMetadata({ params }: PageProps<"/[locale]/agents">) { const locale = (await params).locale as Locale, t = await getTranslations({ locale, namespace: "agents" }); return pageMeta(locale, "/agents", { title: t("title"), description: t("lead") }); }
 export default async function Page({ params }: PageProps<"/[locale]/agents">) {
   const locale = (await params).locale as Locale; setRequestLocale(locale); const t = await getTranslations("agents"), tl = await getTranslations("learn");
   const Code = ({ text }: { text: string }) => <div className="mt-3 flex items-start gap-2 rounded-lg bg-code-bg py-1.5 pr-1.5 pl-4"><code className="min-w-0 flex-1 py-1.5 text-xs leading-relaxed break-words whitespace-pre-wrap text-code-text">{text}</code><CopyButton iconOnly text={text} label={t("copy")} done={tl("copied")} /></div>;
   const cards: { icon: IconName; title: string; text: string; code: string[] }[] = [
-    { icon: "plug", title: t("mcpTitle"), text: t("mcpText"), code: [`claude mcp add --transport http agentic-atlas ${siteUrl}/mcp`] },
+    { icon: "plug", title: t("mcpTitle"), text: t("mcpText"), code: [`claude mcp add --transport http agentic-101 ${siteUrl}/mcp`] },
     { icon: "file", title: t("mdTitle"), text: t("mdText"), code: [`${siteUrl}/llms.txt`, `${siteUrl}/${locale}/learn/agent-loop.md`] },
-    { icon: "json", title: t("dataTitle"), text: t("dataText"), code: [`${siteUrl}/api/market?country=AU`] },
+    { icon: "json", title: t("dataTitle"), text: t("dataText"), code: [`${siteUrl}/api/market/au.json`] },
     { icon: "message", title: t("promptTitle"), text: "", code: [t("prompt", { url: siteUrl })] },
   ];
   return <div className="mx-auto max-w-page px-4 py-4 sm:px-8 lg:py-6"><Banner side="right" art={pick("page-agents", "context-window")} title={t("title")} text={t("lead")} />

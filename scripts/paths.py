@@ -1,5 +1,7 @@
 """Evidence for the career paths: posts per path, and how many ask for agent or LLM skills. Counts only; no job or employer is written out."""
 import csv, json, os, re, collections as C
+from directions import posts
+from taxonomy import CONCEPTS
 csv.field_size_limit(10**9)
 P = {'agent': r'agentic|\bai agents?\b|\bagents? (?:engineer|develop|platform|architect)|agent\s?(?:开发|研发|工程|平台|算法|应用|架构)|智能体|forward[- ]deployed|\bfde\b',
  'design': r'design engineer|design technologist|ux engineer|ui engineer|product designer|\bu[xi]\b.*design|ui/ux|交互设计|界面设计|体验设计|ui设计|产品设计师',
@@ -11,6 +13,8 @@ P = {'agent': r'agentic|\bai agents?\b|\bagents? (?:engineer|develop|platform|ar
 HARD = re.compile(r'mechanical|electrical|civil|structural|hydraulic|asic|vlsi|circuit|piping|hardware|机械|结构|电气', re.I)
 P = {k: re.compile(v, re.I) for k, v in P.items()}; TITLE_DE = re.compile(r'design engineer|design technologist|ux engineer', re.I)
 AG = re.compile(r'\bagentic\b|\bai agents?\b|\bllm agents?\b|智能体|\bagent\b', re.I); LLM = re.compile(r'\bllms?\b|large language model|generative ai|\bgen ?ai\b|大模型|生成式|claude|chatgpt|copilot|cursor', re.I)
+CON = {k: re.compile('|'.join(v.values()), re.I) for k, v in CONCEPTS.items()}
+asks = C.defaultdict(C.Counter); asked = C.Counter()
 norm = lambda s: re.sub(r'[\W_]+', '', s.lower()); seen = set(); T = C.defaultdict(lambda: [0, 0, 0]); de = C.Counter()
 for r in csv.DictReader(open(os.environ['JOBS_CSV'])):
     c = r['country']
@@ -21,7 +25,10 @@ for r in csv.DictReader(open(os.environ['JOBS_CSV'])):
     if not f or (f == 'design' and HARD.search(r['title'] + ' ' + r['d'][:1500])): continue
     if TITLE_DE.search(r['title']): de[c] += 1
     v = T[(f, c)]; v[0] += 1; v[1] += bool(AG.search(r['d'])); v[2] += bool(LLM.search(r['d']))
+for g, r in posts():
+    asked[g] += 1; asks[g].update(k for k, p in CON.items() if p.search(r['d']))
 out = {f: {c: dict(posts=T[(f, c)][0], agent=T[(f, c)][1], ai=T[(f, c)][2]) for c in ('AU', 'CN', 'HK')} for f in P}
-json.dump({'paths': out, 'designEngineerTitles': dict(de)}, open('src/data/paths.json', 'w'), indent=1)
+needs = {p: dict(posts=n, top=[dict(id=k, share=round(100 * v / n)) for k, v in asks[p].most_common(6)]) for p, n in asked.items()}
+json.dump({'paths': out, 'needs': needs, 'designEngineerTitles': dict(de)}, open('src/data/paths.json', 'w'), indent=1)
 for f, v in out.items(): n = sum(x['posts'] for x in v.values()); print(f, n, {c: x['posts'] for c, x in v.items()}, 'agent %d%%' % (100 * sum(x['agent'] for x in v.values()) / n), 'ai %d%%' % (100 * sum(x['ai'] for x in v.values()) / n))
 print('design engineer titles', dict(de))
