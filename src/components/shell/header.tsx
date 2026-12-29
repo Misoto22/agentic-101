@@ -20,7 +20,7 @@ import { cn } from "@/lib/utils";
 const groups = [
   { id: "learn", items: [] },
   { id: "industry", items: [["paths", "compass", "text-harness"], ["insights", "chart", "text-model"], ["history", "hourglass", "text-human"]] },
-  { id: "library", items: [["glossary", "text", "text-human"], ["tools", "tool", "text-tool"], ["reading", "books", "text-data"], ["agents", "robot", "text-model"]] },
+  { id: "library", items: [["play", "game", "text-harness"], ["glossary", "text", "text-human"], ["tools", "tool", "text-tool"], ["reading", "books", "text-data"], ["agents", "robot", "text-model"]] },
 ] as const satisfies readonly { id: string; items: readonly (readonly [string, IconName, string])[] }[];
 type Group = (typeof groups)[number];
 export type NavPart = { id: string; icon: IconName; title: string; text: string };

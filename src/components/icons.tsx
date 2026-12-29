@@ -1,7 +1,7 @@
 import {
   ArrowsClockwiseIcon, CaretLeftIcon, CaretRightIcon, MinusIcon, PlusIcon, ArrowsMergeIcon, BooksIcon, BracketsCurlyIcon, BrainIcon, ChartLineUpIcon, ChatCircleTextIcon, ChatsCircleIcon, CheckCircleIcon, CloudIcon, CodeIcon,
   CompassIcon, CpuIcon, CubeIcon, CurrencyDollarIcon, DatabaseIcon, DesktopIcon, EyeIcon, FileTextIcon, FlagIcon, FlaskIcon, FolderOpenIcon, FunnelIcon, GaugeIcon, GitBranchIcon, GlobeIcon, GraduationCapIcon,
-  HammerIcon, HandPalmIcon, HardDrivesIcon, HourglassIcon, KeyIcon, LightbulbIcon, ListChecksIcon, LockIcon, MagnifyingGlassIcon, MapTrifoldIcon, MemoryIcon, NotebookIcon, PackageIcon, PlugsConnectedIcon,
+  GameControllerIcon, HammerIcon, HandPalmIcon, HardDrivesIcon, HourglassIcon, KeyIcon, LightbulbIcon, ListChecksIcon, LockIcon, MagnifyingGlassIcon, MapTrifoldIcon, MemoryIcon, NotebookIcon, PackageIcon, PlugsConnectedIcon,
   PuzzlePieceIcon, RobotIcon, RocketLaunchIcon, RulerIcon, ScalesIcon, ScissorsIcon, ShieldCheckIcon, SlidersIcon, SparkleIcon, StackIcon, StairsIcon, SteeringWheelIcon, TargetIcon, TerminalWindowIcon, TextTIcon, TimerIcon, TrashIcon, TreeStructureIcon,
   UserIcon, UsersThreeIcon, WarningIcon, WebhooksLogoIcon, WrenchIcon, XCircleIcon,
 } from "@phosphor-icons/react/dist/ssr";
@@ -10,7 +10,7 @@ export const icons = {
   left: CaretLeftIcon, right: CaretRightIcon, plus: PlusIcon, minus: MinusIcon,
   loop: ArrowsClockwiseIcon, merge: ArrowsMergeIcon, books: BooksIcon, json: BracketsCurlyIcon, brain: BrainIcon, chart: ChartLineUpIcon, message: ChatCircleTextIcon, chats: ChatsCircleIcon, check: CheckCircleIcon, cloud: CloudIcon, code: CodeIcon,
   compass: CompassIcon, chip: CpuIcon, cube: CubeIcon, money: CurrencyDollarIcon, database: DatabaseIcon, desktop: DesktopIcon, eye: EyeIcon, file: FileTextIcon, flag: FlagIcon, flask: FlaskIcon, folder: FolderOpenIcon, funnel: FunnelIcon, gauge: GaugeIcon, branch: GitBranchIcon, globe: GlobeIcon, graduate: GraduationCapIcon,
-  hammer: HammerIcon, hand: HandPalmIcon, server: HardDrivesIcon, hourglass: HourglassIcon, key: KeyIcon, idea: LightbulbIcon, checklist: ListChecksIcon, lock: LockIcon, search: MagnifyingGlassIcon, map: MapTrifoldIcon, memory: MemoryIcon, notebook: NotebookIcon, package: PackageIcon, plug: PlugsConnectedIcon,
+  game: GameControllerIcon, hammer: HammerIcon, hand: HandPalmIcon, server: HardDrivesIcon, hourglass: HourglassIcon, key: KeyIcon, idea: LightbulbIcon, checklist: ListChecksIcon, lock: LockIcon, search: MagnifyingGlassIcon, map: MapTrifoldIcon, memory: MemoryIcon, notebook: NotebookIcon, package: PackageIcon, plug: PlugsConnectedIcon,
   puzzle: PuzzlePieceIcon, robot: RobotIcon, rocket: RocketLaunchIcon, ruler: RulerIcon, scales: ScalesIcon, scissors: ScissorsIcon, shield: ShieldCheckIcon, sliders: SlidersIcon, sparkle: SparkleIcon, stack: StackIcon, stairs: StairsIcon, harness: SteeringWheelIcon, target: TargetIcon, terminal: TerminalWindowIcon, text: TextTIcon, timer: TimerIcon, trash: TrashIcon, tree: TreeStructureIcon,
   user: UserIcon, team: UsersThreeIcon, warning: WarningIcon, hook: WebhooksLogoIcon, tool: WrenchIcon, wrong: XCircleIcon,
 };
