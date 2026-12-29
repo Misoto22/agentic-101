@@ -20,6 +20,15 @@ const List = ({ items, active }: { items: TocItem[]; active?: string }) => (
     <Glide on={active} className="-ml-0.5 max-w-1 scale-y-80 rounded-full bg-accent" />
   </ol>
 );
+/** Beside the lesson, once the window has room for a third column. On narrower windows the course contents list the sections, and below that `TocInline` does. */
+export function TocAside({ items }: { items: TocItem[] }) {
+  const t = useTranslations("learn"), active = useActive(items);
+  return (
+    <aside className="quiet-scroll sticky top-header hidden h-[calc(100dvh-var(--header-height))] overflow-y-auto py-3 toc:block">
+      <nav aria-label={t("onPage")}><p className="mb-3 text-sm font-semibold">{t("onPage")}</p><List items={items} active={active} /></nav>
+    </aside>
+  );
+}
 export function TocInline({ items }: { items: TocItem[] }) {
   const t = useTranslations("learn");
   return (
