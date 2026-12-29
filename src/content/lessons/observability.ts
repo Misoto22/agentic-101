@@ -41,7 +41,7 @@ export const observability: LessonBody | null = {
             [{ en: "Model call", zh: "模型调用" }, { en: "Model, tokens in and out, time, why it stopped", zh: "模型名、输入和输出 token、耗时、停止原因" }, { en: "Why is it slow or expensive? Was the answer cut off?", zh: "为什么慢、为什么贵？回答是不是被截断了？" }],
             [{ en: "Tool call", zh: "工具调用" }, { en: "Tool, input, size and source of the result, error", zh: "工具名、输入、结果的大小和来源、错误" }, { en: "Did it ask for the right thing? What came back?", zh: "它请求的内容对吗？返回了什么？" }],
             [{ en: "Permission check", zh: "权限检查" }, { en: "Action, decision, who or which rule decided", zh: "动作、决定、由谁或哪条规则决定" }, { en: "Who allowed this?", zh: "这是谁批准的？" }],
-            [{ en: "Context change", zh: "上下文变化" }, { en: "When old messages were summarised or removed", zh: "旧消息在何时被总结或删除" }, { en: "Did it forget something important?", zh: "它是否忘记了重要的信息？" }],
+            [{ en: "Context change", zh: "上下文变化" }, { en: "When old messages were summarised or removed", zh: "旧消息在何时被总结或删除" }, { en: "Did the summary lose something important?", zh: "摘要是否漏掉了重要的信息？" }],
           ],
         },
       ],

@@ -5,7 +5,7 @@ import type { IconName } from "@/components/icons";
 export const parts: { id: string; icon: IconName; title: Text; text: Text }[] = [
   { id: "basics", icon: "books", title: { en: "Software basics", zh: "软件基础" }, text: { en: "New to code? Four short lessons on how software is put together. Skip them if you already write code.", zh: "适合没有编程经验的读者：用四节短课了解软件的基本构成。会写代码的读者可以跳过。" } },
   { id: "words", icon: "idea", title: { en: "Core concepts", zh: "核心概念" }, text: { en: "What is the model, what is the harness, and what each one can do.", zh: "了解什么是模型、什么是 harness，以及它们各自能做什么。" } },
-  { id: "inside", icon: "harness", title: { en: "Inside the harness", zh: "Harness 的内部结构" }, text: { en: "The loop, tools, context, memory, forgetting and permissions, one part at a time.", zh: "循环、工具、上下文、记忆、遗忘和权限，每课讲解一个部件。" } },
+  { id: "inside", icon: "harness", title: { en: "Inside the harness", zh: "Harness 的内部结构" }, text: { en: "The loop, tools, context, memory, compaction and permissions, one part at a time.", zh: "循环、工具、上下文、记忆、压缩和权限，每课讲解一个部件。" } },
   { id: "extend", icon: "puzzle", title: { en: "Extend the harness", zh: "扩展 harness" }, text: { en: "Ways to give an agent more reach without rewriting it.", zh: "不必重写 agent，也能扩展它的能力。" } },
   { id: "trust", icon: "shield", title: { en: "Evaluate, improve, release", zh: "评测、改进与上线" }, text: { en: "Measure results, trace each step, improve what falls short and control cost, so that an agent runs steadily.", zh: "衡量效果、追踪过程、改进不足、控制成本，让 agent 稳定运行。" } },
   { id: "real", icon: "hammer", title: { en: "Real tools and projects", zh: "真实工具与实践" }, text: { en: "Take a real product apart, choose a model and tools, then build your own.", zh: "分析一个真实产品，学习如何选择模型和工具，再构建自己的 agent。" } },

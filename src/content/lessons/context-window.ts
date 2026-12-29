@@ -86,7 +86,7 @@ export const contextWindow: LessonBody | null = {
             ],
           },
         },
-        { type: "p", text: { en: "Tool results take most of the space: one search or one opened file can be longer than everything you typed. How to make room again is the subject of [Forgetting](/learn/forgetting).", zh: "占用空间最多的是工具结果：一次搜索或一个打开的文件，就可能比你输入的所有文字还长。怎样重新腾出空间，见[遗忘](/learn/forgetting)一课。" } },
+        { type: "p", text: { en: "Tool results take most of the space: one search or one opened file can be longer than everything you typed. How to make room again is the subject of [Compaction and forgetting](/learn/forgetting).", zh: "占用空间最多的是工具结果：一次搜索或一个打开的文件，就可能比你输入的所有文字还长。怎样重新腾出空间，见[压缩与遗忘](/learn/forgetting)一课。" } },
         { type: "p", text: { en: "Two different problems appear as the window fills:", zh: "随着窗口逐渐填满，会出现两个不同的问题：" } },
         {
           type: "table",

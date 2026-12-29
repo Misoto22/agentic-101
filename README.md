@@ -50,8 +50,8 @@
 <td width="50%" valign="top">
 <img src="pictures/art/part-inside.webp" alt="" width="100%">
 <h3>2. Inside the harness</h3>
-<p>The loop, tools, context, memory, forgetting and permissions, one part at a time.</p>
-<p><a href="https://agentic101.org/en/learn/anatomy-of-a-harness">Anatomy of a harness</a> · <a href="https://agentic101.org/en/learn/prompting">Instructions and prompts</a> · <a href="https://agentic101.org/en/learn/agent-loop">The agent loop</a> · <a href="https://agentic101.org/en/learn/tool-calling">Tool calling</a> · <a href="https://agentic101.org/en/learn/context-window">The context window</a> · <a href="https://agentic101.org/en/learn/memory">Memory</a> · <a href="https://agentic101.org/en/learn/forgetting">Forgetting</a> · <a href="https://agentic101.org/en/learn/permissions">Permissions and guardrails</a></p>
+<p>The loop, tools, context, memory, compaction and permissions, one part at a time.</p>
+<p><a href="https://agentic101.org/en/learn/anatomy-of-a-harness">Anatomy of a harness</a> · <a href="https://agentic101.org/en/learn/prompting">Instructions and prompts</a> · <a href="https://agentic101.org/en/learn/agent-loop">The agent loop</a> · <a href="https://agentic101.org/en/learn/tool-calling">Tool calling</a> · <a href="https://agentic101.org/en/learn/context-window">The context window</a> · <a href="https://agentic101.org/en/learn/memory">Memory</a> · <a href="https://agentic101.org/en/learn/forgetting">Compaction and forgetting</a> · <a href="https://agentic101.org/en/learn/permissions">Permissions and guardrails</a></p>
 </td>
 <td width="50%" valign="top">
 <img src="pictures/art/part-extend.webp" alt="" width="100%">

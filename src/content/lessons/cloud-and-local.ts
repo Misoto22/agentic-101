@@ -46,7 +46,7 @@ export const cloudAndLocal: LessonBody | null = {
           rows: [
             [{ en: "Memory", zh: "内存" }, { en: "The model does not load, or part of it runs on the slow processor", zh: "模型加载不了，或者有一部分落到较慢的 CPU 上" }, { en: "A smaller model or fewer bits", zh: "换小一点的模型，或用更低的位数" }],
             [{ en: "Speed", zh: "速度" }, { en: "Words appear slowly, since the weights must be read again for every new piece of text", zh: "文字输出很慢，因为每写出一小段文字，都要重新读一遍权重" }, { en: "Faster memory, or a “mixture of experts” model, which uses only some of its weights each time", zh: "用更快的内存，或选“混合专家”模型，它每次只用到一部分权重" }],
-            [{ en: "Context", zh: "上下文" }, { en: "It forgets the start of a long task", zh: "任务较长时，它会忘记开头" }, { en: "Raise the context setting, if memory allows", zh: "内存够的话，把上下文长度调大" }],
+            [{ en: "Context", zh: "上下文" }, { en: "The start of a long task no longer fits, so the model cannot see it", zh: "任务较长时，开头的内容放不下，模型就看不到了" }, { en: "Raise the context setting, if memory allows", zh: "内存够的话，把上下文长度调大" }],
           ],
         },
         { type: "note", tone: "warn", title: { en: "Look at the file size, not only the name", zh: "除了名字，还要看文件大小" }, text: { en: "Qwen4-35B-A3B sounds like a 17.5 GB model at 4 bits. Its Ollama download is 37 GB, partly because it carries about 20 billion extra parameters outside the “35B”.", zh: "按名字算，Qwen4-35B-A3B 的 4 位版本应该是 17.5 GB，但在 Ollama 上要下载 37 GB。原因之一是，它还有约 200 亿个参数没有算进“35B”里。" } },
