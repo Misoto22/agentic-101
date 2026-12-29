@@ -113,7 +113,7 @@ pnpm start      # the built site in a local copy of the Workers runtime
 
 </details>
 
-To suggest a change, open a pull request. CI runs `pnpm check`. The site is published separately with `infra/deploy.sh`: see [`infra/README.md`](infra/README.md).
+To suggest a change, open a pull request. CI runs `pnpm check`, and publishes the site when a change reaches `main`: see [`infra/README.md`](infra/README.md).
 
 ## Licence
 
