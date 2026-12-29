@@ -21,7 +21,9 @@ import { cn } from "@/lib/utils";
 const size = sizes as unknown as Record<string, [number, number]>, ratio = (id: string) => (size[id] ? size[id][1] / size[id][0] : 0.8);
 const pageIcon: Record<string, IconName> = { history: "hourglass", paths: "compass", insights: "chart", tools: "tool", reading: "books" };
 const ease = [0.45, 0, 0.15, 1] as const;
-const Model = ({ id, shown, className }: { id: string; shown: number; className?: string }) => <img {...mapImage(id, shown)} alt="" draggable={false} className={cn("pointer-events-none block h-auto w-full select-none", className)} />;
+/** The largest island is what a visitor waits for, so it loads before the rest. */
+const main = "isle-inside";
+const Model = ({ id, shown, className }: { id: string; shown: number; className?: string }) => <img {...mapImage(id, shown)} fetchPriority={id === main ? "high" : undefined} alt="" draggable={false} className={cn("pointer-events-none block h-auto w-full select-none", className)} />;
 
 /** The course as a small game world: fly between islands, each building is a lesson, and finished ones get a flag. */
 export function CourseMap({ parts, plan, children }: { parts: LocalPart[]; plan: Plan; children: React.ReactNode }) {
