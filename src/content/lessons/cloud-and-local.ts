@@ -23,7 +23,7 @@ export const cloudAndLocal: LessonBody | null = {
           ],
         },
         { type: "p", text: { en: "Open and local are two different things. An open-weight model can also run in a provider's data centre. To run a model locally, though, you need its weights.", zh: "“开放”和“本地”是两个不同的概念。开放权重模型也可以在服务商的机房里运行，但要在本地运行，就必须先获得权重。" } },
-        { type: "p", text: { en: "Today the strongest models are closed cloud models. In late December 2026, the top ten on the Artificial Analysis leaderboard were all closed. The best scored 65 and the best open-weight model scored 43. Long agent tasks have many steps, and one early mistake can spoil the rest, so developers usually start them on a strong cloud model.", zh: "目前最强的模型都是闭源的云端模型。2026 年 12 月下旬，Artificial Analysis 排行榜的前十名全部闭源，第一名 65 分，最好的开放权重模型 43 分。Agent 的长任务步骤很多，前面错一步，后面的工作可能全部作废，所以开发这类任务时，通常先用能力强的云端模型。" } },
+        { type: "p", text: { en: "Today the strongest models are closed cloud models. In late December 2026, the top ten on the Artificial Analysis leaderboard were all closed. Long agent tasks have many steps, and one early mistake can spoil the rest, so developers usually start them on a strong cloud model.", zh: "目前最强的模型都是闭源的云端模型。2026 年 12 月下旬，Artificial Analysis 排行榜的前十名全部闭源。Agent 的长任务步骤很多，前面错一步，后面的工作可能全部作废，所以开发这类任务时，通常先用能力强的云端模型。" } },
       ],
     },
     {

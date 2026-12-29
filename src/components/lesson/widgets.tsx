@@ -133,19 +133,13 @@ export function VectorMap({ data }: { data: Localized<VectorData> }) {
 }
 
 const dimIcon: Record<string, IconName> = { "agentic-coding": "code", "terminal-use": "terminal", "tool-use": "tool", "hard-reasoning": "brain", "long-context": "stack", documents: "file", cost: "money" };
-const vendorIcon: Record<string, string> = { Anthropic: "claude", OpenAI: "openai", Google: "gemini", "Moonshot AI": "kimi", Moonshot: "kimi", DeepSeek: "deepseek", Alibaba: "qwen" };
-export function Benchmarks({ data: benchmarks }: { data: Localized<typeof raw> }) {
+/** What each public test measures. The scores stay with the site that measured them: its terms do not allow copies. */
+export function Benchmarks({ data }: { data: Localized<typeof raw> }) {
   const t = useTranslations("widget");
-  const [id, setId] = useState(benchmarks.dimensions[0].id), dim = benchmarks.dimensions.find((d) => d.id === id)!, usd = dim.benchmark.unit === "USD", low = dim.benchmark.higherIsBetter === false;
-  const rows = [...dim.scores].filter((s) => s.value != null).sort((a, b) => (low ? a.value - b.value : b.value - a.value)), max = usd ? Math.max(...rows.map((r) => r.value)) : 100;
   return (
-    <Frame className="space-y-5">
-      <div role="group" aria-label={t("dimension")} className="flex flex-wrap gap-1.5">{benchmarks.dimensions.map((d) => <button key={d.id} type="button" aria-pressed={d.id === id} onClick={() => setId(d.id)} className={cn("flex cursor-pointer items-center gap-1.5 rounded-full border border-border px-2.5 py-1.5 text-sm transition-colors hover:border-foreground", d.id === id && "border-model bg-model/14 font-medium")}><Icon name={dimIcon[d.id] ?? "gauge"} className="size-4.5 text-model" />{d.name}</button>)}</div>
-      <div><p className="text-sm">{dim.plain}</p><p className="mt-1 text-xs text-muted"><a className="prose-link" href={dim.benchmark.url}>{dim.benchmark.name} {dim.benchmark.version}</a>{" · "}{dim.benchmark.measures}{" · "}{low ? t("lower") : t("higher")}</p></div>
-      <ul className="space-y-2.5">{rows.map((r) => { const m = benchmarks.models.find((x) => x.id === r.model)!; return (
-        <li key={r.model} className="grid grid-cols-[2rem_1fr] items-center gap-3" title={r.note}><TechIcon id={vendorIcon[m.vendor]} label={m.vendor} className="size-8" />
-          <div><div className="mb-1 flex items-baseline justify-between gap-2 text-sm"><span>{m.name}{m.openWeights ? <span className="ml-2 text-2xs text-muted">{t("open")}</span> : null}</span><a href={r.source} title={r.kind === "independent" ? t("independent") : t("vendor")} className="font-mono text-xs tabular-nums hover:text-link">{usd ? `$${r.value.toFixed(2)}` : `${r.value}%`}</a></div><span className="block h-1.5 overflow-hidden rounded-full bg-surface-tertiary"><motion.span className="block h-full rounded-full bg-model" initial={false} transition={soft} animate={{ width: `${(r.value / max) * 100}%` }} /></span></div></li>); })}</ul>
-      <div className="border-t border-border pt-4 text-xs text-muted"><p className="mb-1 font-medium text-foreground">{t("limits")}</p><ul className="list-disc space-y-1 pl-4">{benchmarks.caveats.map((c, i) => <li key={i}>{c}</li>)}</ul><p className="mt-2">{t("benchAsOf", { date: benchmarks.asOf })}</p></div>
-    </Frame>
+    <Frame><ul className="divide-y divide-border">{data.dimensions.map(({ id, name, plain, benchmark: b }) => (
+      <li key={id} className="grid grid-cols-[auto_1fr] gap-x-3 py-4 first:pt-0 last:pb-0"><Icon name={dimIcon[id] ?? "gauge"} className="mt-0.5 size-5 text-model" />
+        <div><p className="font-medium">{name}</p><p className="mt-1 text-sm">{plain}</p><p className="mt-1 text-xs text-muted">{b.name} {b.version}{" · "}{b.measures}</p>
+          <a className="prose-link mt-2 inline-block text-sm" href={b.url} aria-label={`${t("scores")}: ${b.name}`}>{t("scores")}</a></div></li>))}</ul></Frame>
   );
 }
