@@ -1,0 +1,3 @@
+/** Colours of the 3D world. WebGL cannot read CSS variables, so the game keeps its own small set of tokens here. */
+export const paint = { grass: "#8cc26a", grassDark: "#6fa853", rock: "#a67c5b", sand: "#f0d9a8", path: "#ead6a4", trunk: "#8a5a3c", leaf: "#4f9a5e", leafLight: "#7fbf6a", autumn: "#e59a44", white: "#fbf6ec", cream: "#f4e4c4", wood: "#c98f5a", red: "#df5a48", blue: "#3f7fd6", sky: "#8cc6ec", yellow: "#f3b93f", pink: "#ee9fb1", green: "#4fa36a", navy: "#2f4a75", dark: "#33394a", grey: "#aab3bf", glow: "#ffe6a0", brain: "#b79cf2" } as const;
+export const light = { day: { sky: "#cfe8fb", ground: "#e6d6b0", hemi: 2.15, sun: 2.3, sunColor: "#fff1d6" }, night: { sky: "#5a6fae", ground: "#2b2b4a", hemi: 1.0, sun: 0.8, sunColor: "#b9c8ff" } } as const;

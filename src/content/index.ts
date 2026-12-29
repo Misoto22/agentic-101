@@ -7,6 +7,7 @@ import { bodies } from "./lessons";
 import { glossary } from "./glossary";
 import { markLesson } from "@/lib/mark-terms";
 import { origins } from "./origins";
+import { handover, levels } from "./levels";
 import { orbs, recipes } from "./orbs";
 import { paths } from "./paths";
 import { eras, history } from "./history";
@@ -64,6 +65,8 @@ export function getGlossary(locale: Locale) {
 }
 export type GlossaryEntry = GlossaryGroup["terms"][number];
 export type GlossaryGroup = ReturnType<typeof getGlossary>[number];
+export const getLevels = (locale: Locale) => localize(levels, locale);
+export const getHandover = (locale: Locale) => localize(handover, locale);
 export const getDivision = (locale: Locale) => localize(division, locale);
 export type Division = ReturnType<typeof getDivision>[number];
 export const getRun = (locale: Locale) => localize(run, locale);
