@@ -31,7 +31,7 @@ export const commandLine: LessonBody = {
       title: { en: "Files, folders and paths", zh: "文件、文件夹和路径" },
       blocks: [
         { type: "p", text: { en: "A software project is a folder with files in it. Imagine a small café that keeps its website in a folder called `cafe`.", zh: "一个软件项目就是一个装着许多文件的文件夹。假设有一家小咖啡馆，网站的文件都放在名为 `cafe` 的文件夹里。" } },
-        { type: "code", lang: "bash", title: { en: "What is inside the folder", zh: "文件夹里有什么" }, code: "cafe/\n  menu.txt\n  menu-old.txt\n  photos/\n    latte.jpg" },
+        { type: "code", lang: "text", title: { en: "What is inside the folder", zh: "文件夹里有什么" }, code: "cafe/\n  menu.txt\n  menu-old.txt\n  photos/\n    latte.jpg" },
         { type: "p", text: { en: "A **path** is the address of a file. It names the folders on the way, with `/` between them.", zh: "**路径**是文件的地址，依次写出途经的文件夹，中间用 `/` 隔开。" } },
         {
           type: "table",

@@ -39,10 +39,10 @@ function Stage({ scene, p, tall }: { scene: S; p: Player; tall: boolean }) {
       {scene.nodes.map((n) => {
         const q = at(n.id), on = cur.on.includes(n.id), first = flow.flatMap((f, i) => (f.from === n.id ? [begin[i]] : f.to === n.id ? [begin[i] + TRIP * 0.9] : [])), wake = on && first.length && !still ? Math.max(0, Math.min(...first) - LEAD) : 0;
         return (
-          <motion.div key={n.id} className="absolute flex w-26 flex-col items-center sm:w-34" style={{ left: `${q.x}%`, top: `${q.y}%`, x: "-50%", y: "-50%" }} initial={false} transition={{ ...snap, delay: wake }} animate={{ scale: on ? 1.06 : 1, opacity: on ? 1 : 0.5 }}>
-            <span className="relative grid size-12 place-items-center sm:size-14">
+          <motion.div key={n.id} className="absolute flex w-26 flex-col items-center sm:w-34" style={{ left: `${q.x}%`, top: `${q.y}%`, x: "-50%", y: "-50%" }} initial={false} transition={{ ...snap, delay: wake }} animate={{ scale: on ? 1.06 : 1 }}>
+            <span className="relative grid size-12 place-items-center rounded-2xl bg-background sm:size-14">
               {still ? null : flow.map((f, i) => (f.to === n.id ? <motion.span key={`${take}-${i}`} aria-hidden className="absolute inset-0 rounded-2xl" style={{ background: toneOf(f) }} initial={{ opacity: 0, scale: 1 }} animate={{ opacity: [0, 0.45, 0], scale: [1, 1.2, 1.55] }} transition={{ duration: 0.7, delay: begin[i] + TRIP * 0.9 }} /> : null))}
-              <motion.span key={take} className="relative grid size-full place-items-center rounded-2xl text-place-ink" style={{ background: toneVar[n.tone] }} animate={still ? {} : flow.some((f) => f.to === n.id && f.bad) ? { x: [0, -5, 5, -3, 0] } : on ? { y: [0, -4, 0] } : {}} transition={{ duration: 0.5, ease: "easeOut", delay: wake + (flow.some((f) => f.to === n.id && f.bad) ? begin[flow.findIndex((f) => f.to === n.id && f.bad)] + TRIP * 0.9 - wake : 0) }}><Icon name={n.icon} weight="fill" className="size-6 sm:size-7" /></motion.span>
+              <motion.span className="relative size-full" initial={false} animate={{ opacity: on ? 1 : 0.45 }} transition={{ duration: 0.3, delay: wake }}><motion.span key={take} className="grid size-full place-items-center rounded-2xl text-place-ink" style={{ background: toneVar[n.tone] }} animate={still ? {} : flow.some((f) => f.to === n.id && f.bad) ? { x: [0, -5, 5, -3, 0] } : on ? { y: [0, -4, 0] } : {}} transition={{ duration: 0.5, ease: "easeOut", delay: wake + (flow.some((f) => f.to === n.id && f.bad) ? begin[flow.findIndex((f) => f.to === n.id && f.bad)] + TRIP * 0.9 - wake : 0) }}><Icon name={n.icon} weight="fill" className="size-6 sm:size-7" /></motion.span></motion.span>
             </span>
             <span className={cn("relative mt-2 rounded-full bg-background px-2 text-center text-xs leading-snug font-medium", !on && "text-muted")}>{n.label}</span>
           </motion.div>
@@ -62,7 +62,7 @@ function Stage({ scene, p, tall }: { scene: S; p: Player; tall: boolean }) {
                 <span style={{ color: tone }}><Icon name={icon} weight="fill" className="size-4" /></span>{f.label}
               </motion.span>}
               <motion.span className={cn("absolute z-[5] flex items-center gap-1 rounded-full bg-background px-2 py-0.5 text-xs whitespace-nowrap", f.bad && "font-medium text-danger")} style={{ left: `${mid.x}%`, top: `${mid.y}%`, x: "-50%", y: "-50%" }} initial={{ opacity: 0 }} animate={{ opacity: gone == null ? 1 : [0, 1, 1, 0] }} transition={gone == null ? { duration: stay, delay: a } : { duration: still ? TRIP : stay, delay: a, times: [0, 0.2, 0.8, 1] }}>
-                {flow.length > 1 ? <span className="font-mono text-2xs text-muted">{i + 1}</span> : null}{f.label}{size ? <span style={{ color: tone, rotate: `${angle(s, e)}deg` }}><Icon name="right" weight="bold" className="size-3" /></span> : null}
+                {flow.length > 1 ? <span className="font-mono text-2xs text-muted">{i + 1}</span> : null}{f.bad ? <Icon name="wrong" weight="fill" className="size-3.5" /> : null}{f.label}{size ? <span style={{ color: tone, rotate: `${angle(s, e)}deg` }}><Icon name="right" weight="bold" className="size-3" /></span> : null}
               </motion.span>
             </motion.div>
           );

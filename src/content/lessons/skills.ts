@@ -13,7 +13,7 @@ export const skills: LessonBody | null = {
       blocks: [
         { type: "p", text: { en: "A support agent can already read orders and write emails. It still does not know how **your** shop answers a refund request: which rule applies, what to check first, how the reply should sound. You could paste that explanation into every chat. A skill lets you write it once.", zh: "一个客服 agent 已经能查询订单、撰写邮件，但它不知道**你的店**怎么处理退款：适用哪条规则，先核对什么，回信用什么语气。你可以每次聊天都粘贴一遍说明，也可以写成 skill，只写一次。" } },
         { type: "p", text: { en: "A skill is an ordinary folder. The only file it must have is `SKILL.md`. That file begins with a name and a description, followed by the instructions.", zh: "Skill 就是一个普通文件夹，唯一必需的文件是 `SKILL.md`。文件开头是名字和说明，后面是具体做法。" } },
-        { type: "code", lang: "bash", title: { en: "A skill on disk", zh: "磁盘上的一个 skill" }, code: "refund-reply/\n├── SKILL.md            # name, description, steps\n├── policy.md           # the full refund rules\n└── scripts/\n    └── days_since.py   # counts days exactly" },
+        { type: "code", lang: "text", title: { en: "A skill on disk", zh: "磁盘上的一个 skill" }, code: "refund-reply/\n├── SKILL.md            # name, description, steps\n├── policy.md           # the full refund rules\n└── scripts/\n    └── days_since.py   # counts days exactly" },
         { type: "p", text: { en: "The system prompt is not the place for all of this, because it is sent on every model call. Fifty handbooks there would fill the context window and distract the model, although today's task needs only one of them.", zh: "这些内容不适合全部写进系统提示词，因为每次调用模型都要发送它。放进五十本手册，上下文窗口会被占满，模型也会分心，而今天的任务只需要其中一本。" } },
       ],
     },

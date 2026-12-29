@@ -45,10 +45,12 @@ export type StoryData = {
   steps: { chip: Text; title: Text; text: Text; room: "hall" | "kitchen" | "store"; waiter: StoryPlace; cook: StoryPlace; carry?: { by: "waiter" | "cook"; model: string }; say?: { by: "guest" | "waiter" | "cook"; text: Text }; served?: boolean; page: "ready" | "waiting" | "done"; log?: Text; left: number }[];
 };
 
+/** `bash` is commands to run. `console` is a terminal with `$ ` before each command and output below it. `text` has no language: a prompt, a log, a folder tree. */
+export type CodeLang = "python" | "typescript" | "json" | "bash" | "markdown" | "console" | "text";
 export type Block =
   | { type: "p"; text: Text }
   | { type: "list"; ordered?: boolean; items: Text[] }
-  | { type: "code"; lang: "python" | "typescript" | "json" | "bash" | "markdown"; title: Text; code: string }
+  | { type: "code"; lang: CodeLang; title: Text; code: string }
   | { type: "note"; tone: "key" | "warn" | "example"; title: Text; text: Text }
   | { type: "table"; head: Text[]; rows: Text[][] }
   | { type: "terms"; items: { term: Text; icon?: IconName; text: Text }[] }

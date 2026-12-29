@@ -122,7 +122,7 @@ print("emails sent:", mail.execute("SELECT COUNT(*) FROM sent").fetchone()[0])`,
         },
         {
           type: "code",
-          lang: "bash",
+          lang: "console",
           title: { en: "Run it twice", zh: "运行两次" },
           code: `$ python3 job.py crash
 run  collect -> 120 reviews
