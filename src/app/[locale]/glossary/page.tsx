@@ -1,0 +1,17 @@
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getGlossary } from "@/content";
+import type { Locale } from "@/i18n/routing";
+import { GlossaryList } from "@/components/glossary/glossary-list";
+import { languageLinks } from "@/lib/site";
+
+export async function generateMetadata({ params }: PageProps<"/[locale]/glossary">) { const t = await getTranslations({ locale: (await params).locale as Locale, namespace: "glossary" }); return { title: t("title"), description: t("lead"), alternates: languageLinks("/glossary") }; }
+export default async function Page({ params }: PageProps<"/[locale]/glossary">) {
+  const locale = (await params).locale as Locale; setRequestLocale(locale);
+  const t = await getTranslations("glossary"), groups = getGlossary(locale);
+  return (
+    <div className="mx-auto max-w-page px-4 py-10 sm:px-8 lg:py-14">
+      <h1 className="text-4xl sm:text-5xl">{t("title")}</h1><p className="mt-3 max-w-measure text-lg text-muted">{t("lead")}</p>
+      <GlossaryList groups={groups} />
+    </div>
+  );
+}

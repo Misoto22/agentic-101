@@ -1,0 +1,29 @@
+import type { Block, LessonBody } from "./types";
+import type { Localized } from "@/lib/localize";
+import type { getLesson } from "./index";
+
+const cell = (s: string) => s.replaceAll("|", "\\|").replaceAll("\n", " ");
+/** The same content without pictures: animations become numbered steps with their data. */
+function block(b: Localized<Block>): string {
+  switch (b.type) {
+    case "p": return b.text;
+    case "list": return b.items.map((x, i) => `${b.ordered ? `${i + 1}.` : "-"} ${x}`).join("\n");
+    case "code": return `${b.title}\n\n\`\`\`${b.lang}\n${b.code}\n\`\`\``;
+    case "note": return `> **${b.title}** ${b.text}`;
+    case "table": return [`| ${b.head.map(cell).join(" | ")} |`, `|${b.head.map(() => " --- |").join("")}`, ...b.rows.map((r) => `| ${r.map(cell).join(" | ")} |`)].join("\n");
+    case "terms": return b.items.map((x) => `- **${x.term}**: ${x.text}`).join("\n");
+    case "scene": return `**${b.scene.title}**\n\n${b.scene.steps.map((s, i) => `${i + 1}. **${s.title}** ${s.text}${s.panel ? `\n\n   ${s.panel.title}\n\n   \`\`\`\n${s.panel.code.split("\n").map((l) => `   ${l}`).join("\n")}\n   \`\`\`` : ""}`).join("\n")}`;
+    case "sorter": return `${b.data.prompt}\n\n${b.data.items.map((x) => `- ${x.label} → **${b.data.bins.find((y) => y.id === x.bin)?.label}**. ${x.why}`).join("\n")}`;
+    case "parts": return b.data.parts.map((x) => `- **${x.label}**: ${x.does} / ${x.without}`).join("\n");
+    case "tokens": return b.data.prompts.map((x) => `- "${x.text}" → ${x.options.map((o) => o.token).join(", ")}`).join("\n");
+    case "context": return b.data.segments.map((x) => `- ${x.label}: ${x.base}k + ${x.perTurn}k / turn`).join("\n");
+    case "story": return b.data.steps.map((x, i) => `${i + 1}. **${x.title}** ${x.text}${x.log ? ` (\`${x.log}\`)` : ""}`).join("\n");
+    case "vectors": return b.data.docs.map((x) => `- ${x.label}`).join("\n");
+    case "benchmarks": return "Data: /api/benchmarks";
+  }
+}
+export function lessonMarkdown(l: NonNullable<ReturnType<typeof getLesson>>): string {
+  const head = `# ${l.no} ${l.meta.title}\n\n${l.meta.question}`, b = l.body as Localized<LessonBody> | null;
+  if (!b) return head;
+  return [head, `**${b.essence}**`, ...(l.origin ? [`> **${l.origin.word}** ${l.origin.was} → ${l.origin.now}`] : []), ...b.sections.map((s) => `## ${s.title}\n\n${s.blocks.map(block).join("\n\n")}`), `## Tools\n\n${b.tools.map((t) => `- [${t.name}](${t.url}): ${t.text}`).join("\n")}`, `## Quiz\n\n${b.quiz.map((q, i) => `${i + 1}. ${q.q}\n${q.options.map((o) => `   - ${o}`).join("\n")}\n   Answer: ${q.options[q.answer]}. ${q.why}`).join("\n")}`, `## Sources\n\n${b.sources.map((s) => `- [${s.label}](${s.url})`).join("\n")}`].join("\n\n") + "\n";
+}

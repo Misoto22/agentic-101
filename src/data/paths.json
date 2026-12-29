@@ -1,0 +1,127 @@
+{
+ "paths": {
+  "agent": {
+   "AU": {
+    "posts": 146,
+    "agent": 122,
+    "ai": 109
+   },
+   "CN": {
+    "posts": 479,
+    "agent": 415,
+    "ai": 382
+   },
+   "HK": {
+    "posts": 105,
+    "agent": 92,
+    "ai": 79
+   }
+  },
+  "design": {
+   "AU": {
+    "posts": 18,
+    "agent": 3,
+    "ai": 2
+   },
+   "CN": {
+    "posts": 50,
+    "agent": 9,
+    "ai": 16
+   },
+   "HK": {
+    "posts": 21,
+    "agent": 3,
+    "ai": 7
+   }
+  },
+  "product": {
+   "AU": {
+    "posts": 421,
+    "agent": 44,
+    "ai": 47
+   },
+   "CN": {
+    "posts": 784,
+    "agent": 186,
+    "ai": 284
+   },
+   "HK": {
+    "posts": 430,
+    "agent": 48,
+    "ai": 58
+   }
+  },
+  "data": {
+   "AU": {
+    "posts": 202,
+    "agent": 43,
+    "ai": 54
+   },
+   "CN": {
+    "posts": 216,
+    "agent": 54,
+    "ai": 87
+   },
+   "HK": {
+    "posts": 125,
+    "agent": 34,
+    "ai": 59
+   }
+  },
+  "quality": {
+   "AU": {
+    "posts": 91,
+    "agent": 7,
+    "ai": 9
+   },
+   "CN": {
+    "posts": 475,
+    "agent": 54,
+    "ai": 101
+   },
+   "HK": {
+    "posts": 44,
+    "agent": 2,
+    "ai": 9
+   }
+  },
+  "platform": {
+   "AU": {
+    "posts": 437,
+    "agent": 63,
+    "ai": 63
+   },
+   "CN": {
+    "posts": 279,
+    "agent": 49,
+    "ai": 66
+   },
+   "HK": {
+    "posts": 199,
+    "agent": 12,
+    "ai": 24
+   }
+  },
+  "software": {
+   "AU": {
+    "posts": 1395,
+    "agent": 177,
+    "ai": 271
+   },
+   "CN": {
+    "posts": 2013,
+    "agent": 378,
+    "ai": 587
+   },
+   "HK": {
+    "posts": 812,
+    "agent": 98,
+    "ai": 178
+   }
+  }
+ },
+ "designEngineerTitles": {
+  "AU": 11,
+  "HK": 6
+ }
+}

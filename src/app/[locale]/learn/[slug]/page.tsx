@@ -1,0 +1,71 @@
+import { FileMdIcon } from "@phosphor-icons/react/dist/ssr";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { notFound } from "next/navigation";
+import { getLesson, getParts, getRoutes, getReading, slugs } from "@/content";
+import { Link } from "@/i18n/navigation";
+import type { Locale } from "@/i18n/routing";
+import { Flag, TechIcon } from "@/components/brand";
+import { CopyButton } from "@/components/copy-button";
+import { ArtHero, hasArt, quiet, Phrases } from "@/components/art";
+import { Breadcrumbs } from "@/components/breadcrumbs";
+import { Icon, type IconName } from "@/components/icons";
+import { OriginCard } from "@/components/origin";
+import { BlockView } from "@/components/lesson/blocks";
+import { Sources } from "@/components/lesson/sources";
+import { NextLinks } from "@/components/lesson/route";
+import { CourseDrawer } from "@/components/lesson/course-nav";
+import { Inline } from "@/components/lesson/inline";
+import { DoneButton, Quiz } from "@/components/lesson/quiz";
+import { TocInline } from "@/components/lesson/toc";
+import { ReadingList } from "@/components/reading-list";
+import { conceptShare, countries } from "@/lib/jobs";
+import { languageLinks } from "@/lib/site";
+import { cn } from "@/lib/utils";
+
+const kind: Record<string, [IconName, string]> = { idea: ["idea", "text-data"], mechanism: ["loop", "text-model"], example: ["flask", "text-tool"], practice: ["hammer", "text-harness"], tools: ["tool", "text-human"] };
+
+export const generateStaticParams = () => slugs.map((slug) => ({ slug }));
+export const dynamicParams = false;
+export async function generateMetadata({ params }: PageProps<"/[locale]/learn/[slug]">) {
+  const { locale, slug } = await params, l = getLesson(slug, locale as Locale);
+  return l ? { title: l.meta.title, description: l.body?.essence ?? l.meta.question, alternates: { ...languageLinks(`/learn/${slug}`), types: { "text/markdown": `/${locale}/learn/${slug}.md` } } } : {};
+}
+export default async function Page({ params }: PageProps<"/[locale]/learn/[slug]">) {
+  const { locale: raw, slug } = await params, locale = raw as Locale; setRequestLocale(locale);
+  const l = getLesson(slug, locale, true); if (!l) notFound();
+  const t = await getTranslations("learn"), tc = await getTranslations("countries"), routes = getRoutes(locale), body = l.body, read = getReading(locale, slug), md = `/${locale}/learn/${slug}.md`, side = hasArt(slug) ? quiet(slug) : l.n % 2 ? "left" as const : "right" as const;
+  const toc = body ? [...body.sections.map((s) => ({ id: s.id, title: s.title })), { id: "tools", title: t("tools") }, { id: "quiz", title: t("quiz") }, ...(read.length ? [{ id: "reading", title: t("reading") }] : []), { id: "sources", title: t("sources") }] : [];
+  return (
+    <article className="w-full min-w-0 py-4 lg:py-6">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <Breadcrumbs parts={[{ href: "/learn", label: t("title") }, { href: `/learn#${l.meta.part}`, label: l.part.title }]} /><CourseDrawer parts={getParts(locale)} routes={routes} />
+        </div>
+        <header><ArtHero art={slug} side={side} icon={l.meta.icon} plate={l.partIndex} className="flex flex-col-reverse md:flex-col md:justify-center">
+          <div className={cn("p-6 sm:p-9 lg:p-11", side === "top" ? "text-center md:pb-1" : cn("md:w-[46%] md:content-center", hasArt(slug) ? "md:min-h-96" : "md:min-h-72", side === "right" && "md:ml-auto"))}>
+            <p aria-hidden className="text-2xl font-semibold tabular-nums opacity-55">{l.no}</p><h1 className="mt-1 text-4xl sm:text-5xl"><Phrases text={l.meta.title} /></h1><p className="mt-4 text-xl text-balance">{l.meta.question}</p><p className={cn("mt-6 flex items-center gap-2 text-sm font-medium opacity-75", side === "top" && "justify-center")}><Icon name="timer" weight="bold" className="size-4.5" />{t("minutes", { n: l.meta.minutes })}</p></div>
+        </ArtHero></header>
+        {body ? (
+          <>
+            <div className="mt-6 flex flex-wrap items-start justify-between gap-x-10 gap-y-4"><div className="max-w-measure flex-1 basis-96"><p className="text-sm font-medium text-muted">{t("essence")}</p><p className="mt-1 text-2xl leading-snug font-semibold tracking-tight"><Inline text={body.essence} /></p></div>
+              <div className="flex flex-wrap gap-1"><CopyButton from={md} label={t("copy")} done={t("copied")} /><a href={md} className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm text-muted hover:text-foreground"><FileMdIcon aria-hidden className="size-4.5" />{t("markdown")}</a></div></div>
+            {l.meta.needs?.length ? <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm"><span className="text-muted">{t("needs")}</span>{getParts(locale).flatMap((p) => p.lessons).filter((x) => l.meta.needs!.includes(x.slug)).map((x) => <Link key={x.slug} href={`/learn/${x.slug}`} className="flex items-center gap-1.5 rounded-full bg-surface-secondary px-3 py-1 hover:text-link"><Icon name={x.icon} className="size-4 text-data" />{x.no} {x.title}</Link>)}</p> : null}
+            {l.origin ? <div className="mt-8"><OriginCard large origin={l.origin} /></div> : null}
+            <div className="mt-6">            <TocInline items={toc} /></div>
+            {body.sections.map((s, n) => <section key={s.id} aria-labelledby={s.id} className="mt-16"><p className={cn("flex items-center gap-2.5 text-sm font-medium", kind[s.kind][1])}><span className="icon-tile size-8"><Icon name={kind[s.kind][0]} weight="fill" className="size-5" /></span>{l.no}.{n + 1} {t(`kinds.${s.kind}`)}</p><h2 id={s.id} className="mt-3 mb-5 scroll-mt-12 text-3xl">{s.title}</h2><div className="space-y-5">{s.blocks.map((b, i) => <BlockView key={i} block={b} />)}</div></section>)}
+            {l.meta.concept ? (
+              <aside className="panel mt-14 p-5"><p className="font-medium">{t("demand")}</p>
+                <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4">{countries.map((c) => ({ c, n: conceptShare(l.meta.concept!, c) })).sort((a, b) => b.n - a.n).map(({ c, n }) => <li key={c}><Link href={`/insights/${c.toLowerCase()}`} className="flex items-center gap-2.5 hover:text-link"><Flag country={c} className="size-6" /><span className="text-sm leading-tight"><span className="block font-mono font-medium tabular-nums">{n}%</span><span className="text-xs text-muted">{tc(c as "AU")}</span></span></Link></li>)}</ul>
+                <p className="mt-4 text-xs text-muted">{t("demandNote")}</p></aside>
+            ) : null}
+            <section className="mt-14" aria-labelledby="tools"><h2 id="tools" className="text-3xl">{t("tools")}</h2><p className="mt-1 mb-5 text-muted">{t("toolsNote")}</p>
+              <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{body.tools.map((x) => <li key={x.name}><a href={x.url} className="panel flex h-full gap-3.5 p-4 transition-colors hover:border-foreground/40"><TechIcon id={x.brand} label={x.name} className="size-10" /><span><span className="block font-medium">{x.name}</span><span className="block text-sm text-muted">{x.text}</span></span></a></li>)}</ul></section>
+            <section className="mt-14" aria-labelledby="quiz"><h2 id="quiz" className="mb-5 text-3xl">{t("quiz")}</h2><Quiz items={body.quiz} /></section>
+            {read.length ? <section className="mt-14" aria-labelledby="reading"><h2 id="reading" className="mb-5 text-3xl">{t("reading")}</h2><ReadingList items={read.slice(0, 3)} /></section> : null}
+            <section className="mt-14" aria-labelledby="sources"><h2 id="sources" className="mb-4 text-3xl">{t("sources")}</h2><Sources items={body.sources} /></section>
+          </>
+        ) : <p className="panel mt-10 p-6 text-muted">{t("writing")}</p>}
+        <div className="mt-14 flex justify-center"><DoneButton slug={slug} /></div>
+        <NextLinks routes={routes} slug={slug} prev={l.prev} next={l.next} />
+    </article>
+  );
+}

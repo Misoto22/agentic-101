@@ -1,0 +1,92 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+@import "../styles/tokens.css";
+@custom-variant dark (&:is(.dark *));
+
+@layer base {
+  html { scroll-padding-top: calc(var(--header-height) + 1.5rem); }
+  body { background: var(--background); color: var(--foreground); font-family: var(--font-sans-stack); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--font-display-stack); font-weight: 600; text-wrap: balance; letter-spacing: -0.03em; }
+  /* Chinese needs more air between lines, no squeezing between characters, and a small gap where it meets Latin letters. */
+  :lang(zh) { text-autospace: normal; }
+  :lang(zh) body { line-height: 1.7; }
+  :lang(zh) h1, :lang(zh) h2, :lang(zh) h3 { letter-spacing: 0; word-break: auto-phrase; }
+  .filtered :is(section, h2) { scroll-margin-top: calc(var(--header-height) + 7rem); }
+  .keep-words { word-break: keep-all; overflow-wrap: anywhere; }
+  * { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+  code, pre { font-family: var(--font-mono-stack); }
+  ::selection { background: color-mix(in oklab, var(--accent) 28%, transparent); }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+}
+@layer utilities { :lang(zh) .tracking-tight { letter-spacing: 0; } }
+@layer components {
+  .panel { background: var(--surface); border: 1px solid var(--panel-line); border-radius: var(--panel-radius); box-shadow: var(--panel-shadow); }
+  .lift { transition: transform 420ms cubic-bezier(0.34, 1.4, 0.64, 1), box-shadow 300ms; }
+  .lift:hover { transform: translateY(-3px); }
+  /* A solid tile with a light icon. Its colour says which part of the course or which layer this is. */
+  .icon-tile { display: grid; place-items: center; flex-shrink: 0; border-radius: 30%; background: currentColor; }
+  .icon-tile > * { color: var(--place-ink); }
+  /* Scrollbar only while the pointer is over the list. */
+  /* A tilted tile that sits inside a headline, like a sticker. */
+  .sticker { display: inline-grid; place-items: center; width: 1.05em; height: 1.05em; margin-inline: 0.08em; vertical-align: middle; border-radius: 28%; border: 0.055em solid var(--sticker-line); background: var(--sticker-color); color: var(--place-ink); box-shadow: var(--sticker-shadow); rotate: var(--tilt, -7deg); transition: rotate 420ms cubic-bezier(0.34, 1.6, 0.64, 1), translate 420ms cubic-bezier(0.34, 1.6, 0.64, 1); }
+  
+  :is(h1, a):hover .sticker { rotate: 0deg; translate: 0 -4%; }
+  .quiet-scroll { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+  .quiet-scroll:hover, .quiet-scroll:focus-within { scrollbar-color: var(--border) transparent; }
+  .blueprint { background: radial-gradient(var(--border) 1px, transparent 1px) center / 1.5rem 1.5rem; }
+  .prose-link { color: var(--link); text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+  .prose-code { font-family: var(--font-mono-stack); font-size: 0.875em; background: var(--surface-tertiary); border-radius: 0.25rem; padding: 0.1em 0.35em; overflow-wrap: anywhere; }
+  .shiki { --shiki-foreground: var(--code-text); --shiki-background: transparent; --shiki-token-comment: var(--code-comment); --shiki-token-keyword: var(--code-keyword); --shiki-token-string: var(--code-string); --shiki-token-string-expression: var(--code-string); --shiki-token-function: var(--code-function); --shiki-token-constant: var(--code-number); --shiki-token-parameter: var(--code-text); --shiki-token-punctuation: var(--code-text); --shiki-token-link: var(--code-function); }
+  .shiki { background: transparent !important; font-size: var(--text-xs); line-height: 1.6; padding: 1rem; overflow-x: auto; }
+  .orbit { transform-origin: 50% 50%; animation: orbit 9s linear infinite; }
+  main > * { animation: page-in 520ms cubic-bezier(0.16, 1, 0.3, 1); }
+}
+/* The course map. --unit undoes the camera zoom, so signs keep their size. */
+.map-sign { transform: translateX(-50%) scale(var(--unit)); transform-origin: 50% 0; }
+.map-pin { transform: scale(var(--unit)); transform-origin: 50% 50%; }
+.map-shadow { background: radial-gradient(closest-side, var(--map-shade), transparent); }
+.map-bob { animation: map-bob 9s ease-in-out infinite; }
+.map-float { animation: map-bob 4s ease-in-out infinite; }
+.map-drift { animation: map-drift 46s ease-in-out infinite alternate; }
+.map-ring { animation: map-ring 1.8s ease-out infinite; }
+.dark .map-bob img { filter: brightness(0.82) saturate(0.92); }
+@keyframes map-bob { 50% { translate: 0 -9px; } }
+@keyframes map-drift { from { translate: -40px 0; } to { translate: 70px 0; } }
+@keyframes map-ring { from { scale: 0.7; opacity: 1; } to { scale: 1.25; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .map-bob, .map-float, .map-drift, .map-ring { animation: none; } }
+@keyframes orbit { to { transform: rotate(360deg); } }
+@keyframes page-in { from { translate: 0 14px; } }
+@keyframes rise { from { opacity: 0; translate: 0 36px; scale: 0.98; } }
+/* Sections rise as they scroll in. Browsers without scroll timelines simply show them. */
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 32%; } } }
+@media (prefers-reduced-motion: reduce) { .orbit, main > * { animation: none; } }
+/* The picture dissolves into the colour of its panel on the side where the title stands. On phones the title is always below. */
+.art-fade { mask-image: linear-gradient(to top, transparent, #000 26%); }
+@media (width >= 48rem) {
+  .art-fade[data-side="left"] { mask-image: linear-gradient(to right, transparent, #000 34%); }
+  .art-fade[data-side="right"] { mask-image: linear-gradient(to left, transparent, #000 34%); }
+  .art-fade[data-side="top"] { mask-image: linear-gradient(to bottom, transparent, #000 24%); }
+}
+/* Switching theme opens a circle from the button; switching language fades. HeroUI turns page snapshots off, so they come back for the change. */
+:root[data-change] { view-transition-name: root; }
+[data-change="theme"]::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+[data-change="theme"]::view-transition-new(root) { animation: open-circle 620ms cubic-bezier(0.4, 0, 0.1, 1); mix-blend-mode: normal; }
+[data-change="theme"] *, [data-change="theme"] *::before, [data-change="theme"] *::after { transition: none !important; }
+[data-change="fade"]::view-transition-group(root) { animation-duration: 320ms; }
+[data-change="fade"] main > * { animation: none; }
+@keyframes open-circle { from { clip-path: circle(0 at var(--from-x) var(--from-y)); } to { clip-path: circle(var(--reach) at var(--from-x) var(--from-y)); } }
+
+/* Career orbs. Places come as --x --y --d for wide screens and --tx --ty --td for phones, in hundredths of the stage width. */
+.orb-stage { container-type: inline-size; position: relative; aspect-ratio: 100 / 146; }
+.orb-stage > .at { position: absolute; left: calc(var(--tx) * 1cqw); top: calc(var(--ty) * 1cqw); width: calc(var(--td) * 1cqw); translate: -50% -50%; }
+@media (width >= 48rem) {
+  .orb-stage { aspect-ratio: 100 / 42; }
+  .orb-stage > .at { left: calc(var(--x) * 1cqw); top: calc(var(--y) * 1cqw); width: calc(var(--d) * 1cqw); }
+}
+.orb { aspect-ratio: 1; border-radius: 50%; box-shadow: var(--orb-shadow); transition: left 900ms var(--orb-ease), top 900ms var(--orb-ease), width 900ms var(--orb-ease), filter 400ms, opacity 400ms; }
+.orb:not(:disabled):hover { filter: brightness(1.06) saturate(1.08); }
+@media (prefers-reduced-motion: reduce) { .orb { transition: none; } }
+
+/* A glossary word in running text. It wraps like the words around it. */
+.term { display: inline; cursor: pointer; text-align: inherit; text-decoration: underline dotted; text-decoration-color: color-mix(in oklab, var(--accent) 70%, transparent); text-decoration-thickness: 2px; text-underline-offset: 0.3em; border-radius: 0.25em; transition: background-color 200ms, color 200ms; }
+.term:hover, .term[aria-expanded="true"] { background-color: color-mix(in oklab, var(--accent) 12%, transparent); color: var(--link); }

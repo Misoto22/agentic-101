@@ -1,0 +1,2 @@
+import { countries, marketSummary } from "@/lib/jobs";
+export function GET(req: Request) { const c = new URL(req.url).searchParams.get("country")?.toUpperCase(); if (c && !countries.includes(c)) return Response.json({ error: `Unknown country. Use one of ${countries.join(", ")}.` }, { status: 400 }); return Response.json(marketSummary(c), { headers: { "cache-control": "public, s-maxage=86400", "access-control-allow-origin": "*" } }); }

@@ -1,0 +1,77 @@
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import { test } from "node:test";
+import { course, parts } from "../src/content/course.ts";
+import { division } from "../src/content/division.ts";
+import { orbs, type OrbId, recipes } from "../src/content/orbs.ts";
+import { paths } from "../src/content/paths.ts";
+import { pack, rank } from "../src/lib/orbs.ts";
+import { glidePath } from "../src/lib/camera.ts";
+import { starts } from "../src/content/starts.ts";
+import { islands, outposts } from "../src/content/world.ts";
+import { toolMap } from "../src/content/tool-map.ts";
+import type { Block, LessonBody, Text } from "../src/content/types.ts";
+
+const json = (f: string) => JSON.parse(readFileSync(`src/data/${f}.json`, "utf8"));
+const slugs = course.map((l) => l.slug), iconIds: string[] = json("icon-ids"), roles = json("roles"), reading = json("reading");
+const bodies: Record<string, LessonBody> = Object.fromEntries(await Promise.all(slugs.map(async (s) => [s, Object.values(await import(`../src/content/lessons/${s}.ts`))[0] as LessonBody])));
+const walk = (v: unknown, f: (t: Text) => void) => { if (!v || typeof v !== "object") return; if ("en" in v && "zh" in v) f(v as Text); else Object.values(v).forEach((x) => walk(x, f)); };
+
+test("every lesson is complete and in both languages", () => {
+  for (const s of slugs) {
+    const l = bodies[s]; assert.ok(l, `${s} has no body`); assert.ok(l.sections.length >= 3 && l.quiz.length >= 2 && l.sources.length, s);
+    walk(l, (t) => assert.ok(String(t.en).trim() && String(t.zh).trim(), `${s}: empty text`));
+    const ids = l.sections.map((x) => x.id); assert.equal(new Set(ids).size, ids.length, `${s}: repeated section id`);
+    for (const id of ["tools", "quiz", "reading", "sources"]) assert.ok(!ids.includes(id), `${s}: section id ${id} is taken by the page`);
+    for (const q of l.quiz) assert.ok(q.options[q.answer], `${s}: quiz answer out of range`);
+  }
+});
+test("scenes stay on their grid and move only along drawn links", () => {
+  for (const s of slugs) for (const b of bodies[s].sections.flatMap((x) => x.blocks) as Block[]) {
+    if (b.type !== "scene") continue;
+    const { nodes, edges, steps, cols, rows } = b.scene, ids = new Set(nodes.map((n) => n.id)), cells = new Set(nodes.map((n) => `${n.col},${n.row}`));
+    assert.equal(cells.size, nodes.length, `${s}: two nodes share a cell`);
+    for (const n of nodes) assert.ok(n.col >= 1 && n.col <= cols && n.row >= 1 && n.row <= rows, `${s}: ${n.id} is off the grid`);
+    const linked = new Set(edges.flatMap(([a, z]) => [`${a}>${z}`, `${z}>${a}`]));
+    for (const st of steps) { for (const o of st.on) assert.ok(ids.has(o), `${s}: unknown node ${o}`); for (const f of st.flow ?? []) assert.ok(linked.has(`${f.from}>${f.to}`), `${s}: no link ${f.from} to ${f.to}`); }
+  }
+});
+test("brands, art and lesson links exist", () => {
+  for (const s of slugs) { for (const t of bodies[s].tools) assert.ok(!t.brand || iconIds.includes(t.brand), `${s}: no icon ${t.brand}`); assert.ok(existsSync(`public/art/${s}.webp`), `${s}: no illustration`); }
+  for (const p of ["page-insights", "page-tools", "page-reading", "page-agents", "page-paths", "page-history", ...parts.map((x) => `part-${x.id}`)]) assert.ok(existsSync(`public/art/${p}.webp`), p);
+  for (const l of toolMap) { assert.ok(slugs.includes(l.lesson), l.lesson); for (const t of l.tools) assert.ok(!t.brand || iconIds.includes(t.brand), `${t.name}: no icon ${t.brand}`); }
+  for (const r of reading) for (const s of r.lessons) assert.ok(slugs.includes(s), `${r.id}: ${s}`);
+  for (const l of course) assert.ok(parts.some((p) => p.id === l.part));
+});
+test("the map has one building for every lesson, and routes use real lessons", () => {
+  assert.deepEqual(islands.map((i) => i.id), parts.map((p) => p.id));
+  for (const i of islands) assert.deepEqual(i.spots.map((s) => s.slug), course.filter((l) => l.part === i.id).map((l) => l.slug), i.id);
+  for (const m of [...slugs, ...[...islands, ...outposts].map((i) => i.model), "isle-small", "balloon", "cloud-a", "cloud-b"]) assert.ok(existsSync(`public/map/${m}.webp`) && json("map")[m], `${m}: no model`);
+  for (const s of starts) for (const l of s.lessons) assert.ok(slugs.includes(l), `${s.id}: ${l}`);
+  for (const l of course) for (const n of l.needs ?? []) assert.ok(slugs.includes(n), `${l.slug}: ${n}`);
+});
+test("each period of the bug story moves at least one step", () => {
+  for (const d of division) { assert.ok(d.frames.length >= 4, d.id); walk(d, (t) => assert.ok(String(t.en).trim() && String(t.zh).trim(), d.id)); assert.ok(d.frames.every((f) => f.at === "code" || f.side), `${d.id}: a frame points at an empty window`); }
+});
+test("published job data is limited to three markets and names no company", () => {
+  assert.deepEqual(roles.countries, ["AU", "CN", "HK"]); assert.ok(!("companies" in roles));
+  for (const r of roles.rows) { assert.equal(r.length, 7); assert.ok(r[0] < 3 && r[5].every((i: number) => roles.concepts[i]) && r[6].every((i: number) => roles.stack[i])); }
+});
+test("every path has a recipe that leads back to it, and every orb is used", () => {
+  assert.deepEqual(recipes.map((r) => r.id).sort(), paths.map((p) => p.id).sort());
+  const css = readFileSync("src/styles/tokens.css", "utf8");
+  for (const r of recipes) { assert.equal(new Set(r.made).size, 4, r.id); assert.equal(rank(r.made)[0].id, r.id); }
+  for (const o of orbs) { assert.ok(recipes.some((r) => (r.made as OrbId[]).includes(o.id)), o.id); assert.ok(existsSync(`public/orbs/${o.id}.webp`), `${o.id}: no globe`); assert.ok(css.includes(`--orb-${o.id}:`), `${o.id}: no colour`); assert.ok(rank([o.id])[0].score > 0); }
+});
+test("orbs touch without piling up", () => {
+  for (let n = 1; n <= 4; n++) { const c = pack([10, 8.6, 7.6, 6.8].slice(0, n)); assert.equal(c.length, n); for (let i = 1; i < n; i++) { const near = c.slice(0, i).map((o) => Math.hypot(o.x - c[i].x, o.y - c[i].y) / (o.r + c[i].r)); assert.ok(Math.min(...near) > 0.92 && Math.min(...near) < 0.94, `${n}: ${near}`); } }
+});
+test("the map camera starts and ends exactly where it should", () => {
+  const a = { x: 1500, y: 800, w: 3000 }, b = { x: 400, y: 1200, w: 900 }, p = glidePath(a, b);
+  for (const [t, v] of [[0, a], [1, b]] as const) for (const k of ["x", "y", "w"] as const) assert.ok(Math.abs(p.at(t)[k] - v[k]) < 0.01, `${t} ${k}`);
+});
+test("commands use pnpm, and a designer is not sent to retrieval first", () => {
+  for (const s of slugs) assert.ok(!/(^|[^p])npm (run|test|i|install)|npx /.test(JSON.stringify(bodies[s])), s);
+  for (const p of paths) { assert.ok(p.learn.length >= 4 && p.learn.every((l) => slugs.includes(l)), p.id); }
+  assert.ok(!paths.find((p) => p.id === "design")!.learn.includes("rag"));
+});

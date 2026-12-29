@@ -1,0 +1,18 @@
+name: CI
+
+# Vercel deploys: every pull request gets a preview, every push to main goes to production.
+# This workflow is the gate: types, tests and a production build.
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    uses: Misoto22/ci/.github/workflows/node-ci.yml@70236ba93504f2b5deb11ccdbff522db23455574 # v0.14.0
+    with:
+      command: pnpm run check

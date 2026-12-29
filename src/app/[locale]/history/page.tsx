@@ -1,0 +1,31 @@
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getAttention, getDivision, getEras, getHistory } from "@/content";
+import { Link } from "@/i18n/navigation";
+import type { Locale } from "@/i18n/routing";
+import { Banner, pick } from "@/components/art";
+import { Attention } from "@/components/history/attention";
+import { Division } from "@/components/history/division";
+import { EventTable } from "@/components/history/event-table";
+import { Timeline } from "@/components/history/timeline";
+import { Icon, type IconName } from "@/components/icons";
+import { languageLinks } from "@/lib/site";
+import { cn } from "@/lib/utils";
+
+const reasons = [["brain", "brain", "text-model", "/learn/how-a-model-works"], ["hands", "hand", "text-harness", "/learn/anatomy-of-a-harness"], ["person", "user", "text-human", "/learn/permissions"]] as const satisfies readonly (readonly [string, IconName, string, string])[];
+export async function generateMetadata({ params }: PageProps<"/[locale]/history">) { const t = await getTranslations({ locale: (await params).locale as Locale, namespace: "history" }); return { title: t("title"), description: t("lead"), alternates: languageLinks("/history") }; }
+export default async function Page({ params }: PageProps<"/[locale]/history">) {
+  const locale = (await params).locale as Locale; setRequestLocale(locale);
+  const t = await getTranslations("history"), items = getHistory(locale), eras = getEras(locale);
+  return (
+    <div className="mx-auto max-w-page px-4 py-4 sm:px-8 lg:py-6">
+      <Banner side="top" art={pick("page-history", "model-vs-harness")} title={t("title")} text={t("lead")} />
+      <section className="mt-16" aria-labelledby="paper"><Attention data={getAttention(locale)} /></section>
+      <section className="mt-20" aria-label={t("title")}><Timeline items={items} eras={eras} /></section>
+      <section className="mt-20" aria-labelledby="who"><h2 id="who" className="text-3xl sm:text-4xl">{t("whoTitle")}</h2>
+        <p className="mt-2 max-w-measure text-lg text-muted">{t("whoText")}</p><Division films={getDivision(locale)} eras={eras} /></section>
+      <section className="mt-20" aria-labelledby="why"><h2 id="why" className="text-3xl sm:text-4xl">{t("whyTitle")}</h2><p className="mt-2 max-w-measure text-lg text-muted">{t("whyText")}</p>
+        <ul className="mt-8 grid gap-8 md:grid-cols-3">{reasons.map(([k, icon, color, href]) => <li key={k}><span className={cn("icon-tile size-14", color)}><Icon name={icon} weight="fill" className="size-8" /></span><h3 className="mt-4 text-2xl">{t(`${k}.title`)}</h3><p className="mt-2 text-muted">{t(`${k}.text`)}</p><Link href={href} className="prose-link mt-3 inline-block">{t(`${k}.link`)}</Link></li>)}</ul></section>
+      <section className="mt-20" aria-labelledby="list"><h2 id="list" className="text-3xl sm:text-4xl">{t("listTitle")}</h2><p className="mt-2 max-w-measure text-lg text-muted">{t("listText")}</p><EventTable items={items} eras={eras} /></section>
+    </div>
+  );
+}

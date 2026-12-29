@@ -1,0 +1,691 @@
+[
+ {
+  "id": "how-claude-code-works",
+  "title": "How Claude Code works",
+  "publisher": "Anthropic",
+  "url": "https://code.claude.com/docs/en/how-claude-code-works",
+  "date": "",
+  "level": "start",
+  "lessons": [
+   "model-vs-harness",
+   "anatomy-of-a-harness",
+   "claude-code-dissected"
+  ],
+  "why": {
+   "en": "Anyone unsure where the model ends and the product begins should start here.",
+   "zh": "分不清模型和产品边界的人，先读这一篇。"
+  },
+  "takeaway": {
+   "en": "The model does the reasoning, tools do the acting, and Claude Code is the harness around the model that supplies tools and manages what it sees.",
+   "zh": "模型负责推理，工具负责执行；Claude Code 是包在模型外面的 harness，提供工具并管理模型能看到的内容。"
+  },
+  "image": "https://claude-code.mintlify.site/docs/_mintlify/api/og/v2?division=Core+concepts&title=How+Claude+Code+works&description=Understand+the+agentic+loop%2C+built-in+tools%2C+and+how+Claude+Code+interacts+with+your+project.&theme=530a8be943feaed760f06a08&signature=3a3533364aea86009f9dec813b42694137acee6854e091448e48e7afcc3dd04e"
+ },
+ {
+  "id": "model-and-effort-level",
+  "title": "Choosing a Claude model and effort level in Claude Code",
+  "publisher": "Anthropic",
+  "url": "https://claude.com/resources/articles/claude-model-and-effort-level-in-claude-code",
+  "date": "2026-07",
+  "level": "start",
+  "lessons": [
+   "how-a-model-works",
+   "model-vs-harness",
+   "model-capabilities",
+   "cost-and-latency"
+  ],
+  "why": {
+   "en": "Beginners who want a plain picture of tokens, weights and next-token prediction.",
+   "zh": "想用大白话弄懂 token、权重和逐个预测 token 的初学者。"
+  },
+  "takeaway": {
+   "en": "Choosing a model picks a set of frozen weights, while effort decides how much work, and so how many tokens, that model spends on the task.",
+   "zh": "选模型就是选一组固定的权重；effort 决定模型为任务做多少工作，也就是花多少 token。"
+  },
+  "image": "https://claude.com/resources/articles/claude-model-and-effort-level-in-claude-code/opengraph-image/og"
+ },
+ {
+  "id": "tracing-thoughts",
+  "title": "Tracing the thoughts of a large language model",
+  "publisher": "Anthropic",
+  "url": "https://www.anthropic.com/research/tracing-thoughts-language-model",
+  "date": "2025-03",
+  "level": "deep",
+  "lessons": [
+   "how-a-model-works"
+  ],
+  "why": {
+   "en": "Curious readers who want evidence of what happens inside a model, beyond the next-word story.",
+   "zh": "好奇模型内部到底发生了什么、不满足于“预测下一个词”这种说法的读者。"
+  },
+  "takeaway": {
+   "en": "Interpretability work shows a model can plan ahead and share concepts across languages, and that its explanation of its own reasoning is not always the real one.",
+   "zh": "可解释性研究发现，模型会提前规划，也会跨语言共享概念，但它对自己推理过程的解释不一定属实。"
+  },
+  "image": "https://assets.claude.com/99f8c253f52c0a55b28bcf63181e0d30058927c6.jpg"
+ },
+ {
+  "id": "how-teams-evaluate-new-models",
+  "title": "How to evaluate new models: four best practices from six teams",
+  "publisher": "Anthropic",
+  "url": "https://claude.com/resources/articles/how-teams-evaluate-new-models",
+  "date": "2026-12",
+  "level": "build",
+  "lessons": [
+   "model-capabilities",
+   "evals",
+   "choosing-tools"
+  ],
+  "why": {
+   "en": "Teams choosing a model who need more than a public leaderboard.",
+   "zh": "要选模型、又不想只看公开榜单的团队。"
+  },
+  "takeaway": {
+   "en": "Test models on your own real work at every effort level, and score cost, speed and consistency as well as accuracy.",
+   "zh": "用自己的真实工作、在每个 effort 档位上测试模型，除了准确率，还要看成本、速度和稳定性。"
+  },
+  "image": "https://claude.com/resources/articles/how-teams-evaluate-new-models/opengraph-image/og"
+ },
+ {
+  "id": "infrastructure-noise",
+  "title": "Quantifying infrastructure noise in agentic coding evals",
+  "publisher": "Anthropic",
+  "url": "https://www.anthropic.com/research/infrastructure-noise",
+  "date": "2026-02",
+  "level": "deep",
+  "lessons": [
+   "model-capabilities",
+   "evals"
+  ],
+  "why": {
+   "en": "Anyone who compares models by benchmark scores and wants to know how far to trust small gaps.",
+   "zh": "习惯用跑分比较模型、想知道小分差有多可信的人。"
+  },
+  "takeaway": {
+   "en": "Machine resources alone moved Terminal-Bench 2.0 scores by about six points, so a small leaderboard lead may say little about the model.",
+   "zh": "仅仅改变机器资源，Terminal-Bench 2.0 的分数就能相差约 6 个百分点，所以榜单上的微小领先未必说明模型更强。"
+  },
+  "image": "https://assets.claude.com/c92904f077f752dc4a5d970e683892a5bf8ce262.jpg"
+ },
+ {
+  "id": "harnessing-claudes-intelligence",
+  "title": "Agent Harness Design: 3 Patterns for Harnessing Claude's Intelligence",
+  "publisher": "Anthropic",
+  "url": "https://claude.com/resources/articles/harnessing-claudes-intelligence",
+  "date": "2026-04",
+  "level": "build",
+  "lessons": [
+   "anatomy-of-a-harness",
+   "model-vs-harness",
+   "permissions",
+   "observability",
+   "cost-and-latency"
+  ],
+  "why": {
+   "en": "Builders deciding what belongs in a harness and what to leave to the model.",
+   "zh": "正在决定哪些事交给 harness、哪些留给模型的开发者。"
+  },
+  "takeaway": {
+   "en": "Every harness part encodes a guess about what the model cannot do, so retest those guesses with each new model and remove what is no longer needed.",
+   "zh": "harness 的每个部件都隐含一个“模型做不到”的假设，每次换新模型都要重新检验，删掉不再需要的部分。"
+  },
+  "image": "https://claude.com/resources/articles/harnessing-claudes-intelligence/opengraph-image/og"
+ },
+ {
+  "id": "effective-harnesses-long-running",
+  "title": "Effective harnesses for long-running agents",
+  "publisher": "Anthropic",
+  "url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+  "date": "2025-11",
+  "level": "build",
+  "lessons": [
+   "anatomy-of-a-harness",
+   "memory",
+   "build-your-own"
+  ],
+  "why": {
+   "en": "Builders whose agent must keep going across many sessions.",
+   "zh": "需要让 agent 跨多个会话持续工作的开发者。"
+  },
+  "takeaway": {
+   "en": "Files on disk, such as a feature list, a progress log and git history, let each fresh session pick up the work without guessing.",
+   "zh": "把功能清单、进度日志和 git 历史留在磁盘上，每个新会话就能直接接手，不必猜测。"
+  },
+  "image": "https://assets.claude.com/abd0fc76a8a94e730cc46b07b85c1db1a1ff6704.jpg"
+ },
+ {
+  "id": "building-effective-agents",
+  "title": "Building effective agents",
+  "publisher": "Anthropic",
+  "url": "https://www.anthropic.com/research/building-effective-agents",
+  "date": "2024-12",
+  "level": "start",
+  "lessons": [
+   "agent-loop",
+   "choosing-tools",
+   "anatomy-of-a-harness"
+  ],
+  "why": {
+   "en": "Everyone designing a first agent; read it for the basic patterns, as the page notes its tooling section has aged.",
+   "zh": "所有要设计第一个 agent 的人；重点看基本模式，原文注明其中的工具部分已经过时。"
+  },
+  "takeaway": {
+   "en": "Start with the simplest thing that works: workflows follow paths fixed in code, agents choose their own steps, and extra complexity has to earn its place.",
+   "zh": "从最简单可行的方案开始：工作流走代码写死的路径，agent 自己决定步骤，只有确实更好时才增加复杂度。"
+  },
+  "image": "https://assets.claude.com/62ee69f140ef8421d0390ef6f39e411d785b0be1.jpg"
+ },
+ {
+  "id": "agent-loop-sdk",
+  "title": "How the agent loop works",
+  "publisher": "Anthropic",
+  "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop",
+  "date": "",
+  "level": "build",
+  "lessons": [
+   "agent-loop",
+   "claude-code-dissected",
+   "build-your-own"
+  ],
+  "why": {
+   "en": "Developers who want to follow one real task through the loop, turn by turn.",
+   "zh": "想跟着一个真实任务，逐轮看清循环的开发者。"
+  },
+  "takeaway": {
+   "en": "The loop alternates between model output and tool results until a reply contains no tool call, with turn and spending limits as brakes.",
+   "zh": "循环在模型输出和工具结果之间交替，直到某次回复不再调用工具；轮数和费用上限起到刹车作用。"
+  },
+  "image": "https://claude-code.mintlify.site/docs/_mintlify/api/og/v2?division=Core+concepts&title=How+the+agent+loop+works&description=Understand+the+message+lifecycle%2C+tool+execution%2C+context+window%2C+and+architecture+that+power+your+SDK+agents.&theme=530a8be943feaed760f06a08&signature=d89defda2a5b2a3a8acd38bcaa12c270fa5c22a50880fed641647390b3e2a81b"
+ },
+ {
+  "id": "react-paper",
+  "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+  "publisher": "arXiv (Yao et al.)",
+  "url": "https://arxiv.org/abs/2210.03629",
+  "date": "2022-10",
+  "level": "deep",
+  "lessons": [
+   "agent-loop",
+   "tool-calling"
+  ],
+  "why": {
+   "en": "Readers who want the research roots of today's agent loop.",
+   "zh": "想了解当今 agent 循环研究源头的读者。"
+  },
+  "takeaway": {
+   "en": "Interleaving reasoning with actions lets a model adjust its plan from what it observes, and beat reasoning-only or acting-only methods.",
+   "zh": "让推理和行动交替进行，模型就能根据观察调整计划，效果优于只推理或只行动的方法。"
+  },
+  "image": null
+ },
+ {
+  "id": "how-tool-use-works",
+  "title": "How tool use works",
+  "publisher": "Anthropic",
+  "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works",
+  "date": "",
+  "level": "start",
+  "lessons": [
+   "tool-calling",
+   "agent-loop"
+  ],
+  "why": {
+   "en": "Anyone who thinks the model itself runs commands.",
+   "zh": "以为命令是模型自己执行的人。"
+  },
+  "takeaway": {
+   "en": "The model only emits a structured request; your code or the provider's server runs it and sends the result back.",
+   "zh": "模型只发出结构化的请求，真正执行的是你的代码或服务商的服务器，再把结果送回给模型。"
+  },
+  "image": "https://platform.claude.com/web-api/og/docs/en/agents-and-tools/tool-use/how-tool-use-works?design-rev=5"
+ },
+ {
+  "id": "writing-tools-for-agents",
+  "title": "Writing effective tools for agents — with agents",
+  "publisher": "Anthropic",
+  "url": "https://www.anthropic.com/research/writing-tools-for-agents",
+  "date": "2025-09",
+  "level": "build",
+  "lessons": [
+   "tool-calling",
+   "evals",
+   "mcp"
+  ],
+  "why": {
+   "en": "Developers whose agent keeps picking or using tools badly.",
+   "zh": "agent 总是选错或用错工具的开发者。"
+  },
+  "takeaway": {
+   "en": "Design tools for a caller that can misread them: few and distinct, with clear descriptions and compact results, improved through evals.",
+   "zh": "要为一个可能误解工具的调用者来设计：数量少、区分清楚、描述明确、返回精简，并用评测不断改进。"
+  },
+  "image": "https://assets.claude.com/0c51189956cc37d10a212ef25a85f284ba188753.jpg"
+ },
+ {
+  "id": "build-a-tool-using-agent",
+  "title": "Tutorial: Build a tool-using agent",
+  "publisher": "Anthropic",
+  "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/build-a-tool-using-agent",
+  "date": "",
+  "level": "build",
+  "lessons": [
+   "build-your-own",
+   "tool-calling",
+   "agent-loop"
+  ],
+  "why": {
+   "en": "Hands-on learners ready to write their first agent.",
+   "zh": "准备动手写第一个 agent 的学习者。"
+  },
+  "takeaway": {
+   "en": "Five small runnable programs grow one tool call into a full loop with parallel calls and error handling, then swap the handwritten loop for an SDK helper.",
+   "zh": "五个可独立运行的小程序，从一次工具调用逐步扩展成支持并行和错误处理的完整循环，最后用 SDK 替换手写循环。"
+  },
+  "image": "https://platform.claude.com/web-api/og/docs/en/agents-and-tools/tool-use/build-a-tool-using-agent?design-rev=5"
+ },
+ {
+  "id": "context-engineering",
+  "title": "Effective context engineering for AI agents",
+  "publisher": "Anthropic",
+  "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+  "date": "2025-09",
+  "level": "start",
+  "lessons": [
+   "context-window",
+   "forgetting",
+   "memory",
+   "rag",
+   "subagents"
+  ],
+  "why": {
+   "en": "Everyone moving from writing prompts to running agents.",
+   "zh": "所有从写提示词走向运行 agent 的人。"
+  },
+  "takeaway": {
+   "en": "Attention is a limited budget, so give the model the smallest set of useful tokens and manage the rest with compaction, notes and subagents.",
+   "zh": "注意力是有限的预算，所以只给模型最少且有用的 token，其余靠压缩、笔记和子 agent 来管理。"
+  },
+  "image": "https://assets.claude.com/f30ee982765baffdf3c90058e6e9bafe9f1e5542.jpg"
+ },
+ {
+  "id": "session-management-1m-context",
+  "title": "Using Claude Code: session management and 1M context",
+  "publisher": "Anthropic",
+  "url": "https://claude.com/resources/articles/using-claude-code-session-management-and-1m-context",
+  "date": "2026-04",
+  "level": "start",
+  "lessons": [
+   "forgetting",
+   "context-window",
+   "claude-code-dissected"
+  ],
+  "why": {
+   "en": "Daily Claude Code users whose long sessions get worse over time.",
+   "zh": "每天用 Claude Code、发现会话越长效果越差的人。"
+  },
+  "takeaway": {
+   "en": "After each turn you can continue, rewind, clear, compact or delegate, and choosing on purpose keeps stale content out of the window.",
+   "zh": "每一轮之后都可以继续、回退、清空、压缩或委派，有意识地选择才能不让过时内容占据窗口。"
+  },
+  "image": "https://claude.com/resources/articles/using-claude-code-session-management-and-1m-context/opengraph-image/og"
+ },
+ {
+  "id": "compaction-overview",
+  "title": "Compaction overview",
+  "publisher": "Anthropic",
+  "url": "https://platform.claude.com/docs/en/build-with-claude/compaction",
+  "date": "",
+  "level": "build",
+  "lessons": [
+   "forgetting",
+   "context-window"
+  ],
+  "why": {
+   "en": "API developers adding controlled forgetting to a long conversation.",
+   "zh": "要在长对话里加入可控遗忘的 API 开发者。"
+  },
+  "takeaway": {
+   "en": "Compaction swaps older turns for a summary; the real design choices are when it runs and which recent turns stay word for word.",
+   "zh": "压缩用摘要替换较早的对话；真正要设计的是何时触发，以及哪些近期内容原样保留。"
+  },
+  "image": "https://platform.claude.com/web-api/og/docs/en/build-with-claude/compaction?design-rev=5"
+ },
+ {
+  "id": "components-of-agent-memory",
+  "title": "The components of agent memory",
+  "publisher": "Anthropic",
+  "url": "https://www.anthropic.com/research/components-of-agent-memory",
+  "date": "2026-11",
+  "level": "deep",
+  "lessons": [
+   "memory",
+   "forgetting"
+  ],
+  "why": {
+   "en": "Builders designing memory that lasts between sessions.",
+   "zh": "要设计跨会话记忆的开发者。"
+  },
+  "takeaway": {
+   "en": "Good memory is selective and maintained: agents save what they expect to need, then review past transcripts offline to correct, merge and prune notes.",
+   "zh": "好的记忆既有取舍也有维护：agent 只记预计会用到的内容，再离线回看记录，修正、合并和删减笔记。"
+  },
+  "image": "https://assets.claude.com/500bd9f7e6324d1a64ffed23b02919b660f4a943.jpg"
+ },
+ {
+  "id": "how-claude-remembers",
+  "title": "How Claude remembers your project",
+  "publisher": "Anthropic",
+  "url": "https://code.claude.com/docs/en/memory",
+  "date": "",
+  "level": "start",
+  "lessons": [
+   "memory",
+   "claude-code-dissected"
+  ],
+  "why": {
+   "en": "Claude Code users tired of repeating the same instructions.",
+   "zh": "厌倦了反复交代同样要求的 Claude Code 用户。"
+  },
+  "takeaway": {
+   "en": "Each session starts empty, so knowledge carries over only through files: instructions you write and notes Claude keeps for itself.",
+   "zh": "每个会话都从空白开始，知识只能靠文件延续：你写的指令，以及 Claude 自己记的笔记。"
+  },
+  "image": "https://claude-code.mintlify.site/docs/_mintlify/api/og/v2?division=Use+Claude+Code&title=How+Claude+remembers+your+project&description=Give+Claude+persistent+instructions+with+CLAUDE.md+or+AGENTS.md+files%2C+and+let+Claude+accumulate+learnings+automatically+with+auto+memory.&theme=530a8be943feaed760f06a08&signature=b2e26812f41f0c13134045223827cb6536e1879144e0a2e929c42db6ae1c80f3"
+ },
+ {
+  "id": "how-we-contain-claude",
+  "title": "How we contain Claude across products",
+  "publisher": "Anthropic",
+  "url": "https://www.anthropic.com/research/how-we-contain-claude",
+  "date": "2026-05",
+  "level": "deep",
+  "lessons": [
+   "permissions",
+   "mcp"
+  ],
+  "why": {
+   "en": "Anyone giving an agent real access who wants lessons from real failures.",
+   "zh": "要给 agent 真实权限、想从真实事故中学习的人。"
+  },
+  "takeaway": {
+   "en": "Set hard limits on what the agent can reach first, then steer its behaviour, because approval prompts and model-level defences both miss things.",
+   "zh": "先对 agent 能接触的范围设硬边界，再去引导它的行为，因为人工审批和模型层防护都会有遗漏。"
+  },
+  "image": "https://assets.claude.com/b6eb843219862250bc1194cb0b369ff2966d5a7b.jpg"
+ },
+ {
+  "id": "claude-code-auto-mode",
+  "title": "How we built Claude Code auto mode: a safer way to skip permissions",
+  "publisher": "Anthropic",
+  "url": "https://www.anthropic.com/research/claude-code-auto-mode",
+  "date": "2026-03",
+  "level": "deep",
+  "lessons": [
+   "permissions",
+   "claude-code-dissected"
+  ],
+  "why": {
+   "en": "Readers who want to see how approvals can be automated without dropping them.",
+   "zh": "想了解如何把审批自动化、又不直接取消审批的读者。"
+  },
+  "takeaway": {
+   "en": "People approve about 93% of prompts, so a separate classifier checks risky actions against what the user actually asked for.",
+   "zh": "用户会批准约 93% 的权限提示，所以改用独立的分类器，对照用户的真实要求检查有风险的操作。"
+  },
+  "image": "https://assets.claude.com/5ab984f159ae1ebc60f3308659688c1f539c9675.jpg"
+ },
+ {
+  "id": "mcp-architecture",
+  "title": "Architecture overview",
+  "publisher": "Model Context Protocol",
+  "url": "https://modelcontextprotocol.io/docs/learn/architecture",
+  "date": "",
+  "level": "start",
+  "lessons": [
+   "mcp"
+  ],
+  "why": {
+   "en": "Anyone who needs MCP explained by its parts rather than by slogans.",
+   "zh": "想从组成部分而不是口号来理解 MCP 的人。"
+  },
+  "takeaway": {
+   "en": "A host opens one client per server, and servers offer tools, resources and prompts over a shared JSON-RPC protocol.",
+   "zh": "宿主为每个服务器建立一个客户端，服务器通过统一的 JSON-RPC 协议提供工具、资源和提示模板。"
+  },
+  "image": "https://raw.githubusercontent.com/modelcontextprotocol/docs/2eb6171ddbfeefde349dc3b8d5e2b87414c26250/images/og-image.png"
+ },
+ {
+  "id": "code-execution-with-mcp",
+  "title": "Code execution with MCP: Building more efficient agents",
+  "publisher": "Anthropic",
+  "url": "https://www.anthropic.com/research/code-execution-with-mcp",
+  "date": "2025-11",
+  "level": "build",
+  "lessons": [
+   "mcp",
+   "cost-and-latency",
+   "tool-calling"
+  ],
+  "why": {
+   "en": "Builders whose agent is connected to many MCP servers and is getting slow or costly.",
+   "zh": "接了很多 MCP 服务器、agent 变慢或变贵的开发者。"
+  },
+  "takeaway": {
+   "en": "Letting the agent call MCP tools from code loads only the definitions it needs and keeps bulky intermediate data out of the context.",
+   "zh": "让 agent 用代码调用 MCP 工具，只加载需要的定义，大块的中间数据也不会进入上下文。"
+  },
+  "image": "https://assets.claude.com/a7ec054fc759aa6d1155b49e382b921492815dcf.jpg"
+ },
+ {
+  "id": "agent-skills",
+  "title": "Equipping agents for the real world with Agent Skills",
+  "publisher": "Anthropic",
+  "url": "https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills",
+  "date": "2025-10",
+  "level": "start",
+  "lessons": [
+   "skills",
+   "context-window"
+  ],
+  "why": {
+   "en": "Anyone who wants to know what a skill is and why it stays cheap until used.",
+   "zh": "想知道 skill 是什么、为什么不用时几乎不占成本的人。"
+  },
+  "takeaway": {
+   "en": "A skill is a folder of instructions and scripts that loads in stages: short description first, full text when relevant, extra files only if needed.",
+   "zh": "skill 是一个装着说明和脚本的文件夹，分阶段加载：先是简短描述，相关时才读全文，需要时才读附加文件。"
+  },
+  "image": "https://assets.claude.com/f5e6656803835320bf39c7b6de1352837c6d8740.jpg"
+ },
+ {
+  "id": "skills-explained",
+  "title": "Skills explained: How Skills compares to prompts, Projects, MCP, and subagents",
+  "publisher": "Anthropic",
+  "url": "https://claude.com/resources/articles/skills-explained",
+  "date": "2026-03",
+  "level": "start",
+  "lessons": [
+   "choosing-tools",
+   "skills",
+   "mcp",
+   "subagents"
+  ],
+  "why": {
+   "en": "Readers who mix up prompts, projects, skills, MCP and subagents.",
+   "zh": "分不清提示词、项目、skill、MCP 和子 agent 的读者。"
+  },
+  "takeaway": {
+   "en": "Each block answers a different need: skills carry know-how, projects hold background, MCP connects systems and subagents take delegated work.",
+   "zh": "每种构件解决不同的问题：skill 承载方法，项目存放背景，MCP 连接系统，子 agent 承接委派的工作。"
+  },
+  "image": "https://claude.com/resources/articles/skills-explained/opengraph-image/og"
+ },
+ {
+  "id": "steering-claude-code",
+  "title": "Steering Claude Code: when to use CLAUDE.md, skills, hooks, and subagents",
+  "publisher": "Anthropic",
+  "url": "https://claude.com/resources/articles/steering-claude-code-skills-hooks-rules-subagents-and-more",
+  "date": "2026-06",
+  "level": "build",
+  "lessons": [
+   "choosing-tools",
+   "claude-code-dissected",
+   "skills"
+  ],
+  "why": {
+   "en": "Claude Code users deciding where an instruction should live.",
+   "zh": "不确定某条指令该放在哪里的 Claude Code 用户。"
+  },
+  "takeaway": {
+   "en": "Pick the place for an instruction by when it loads, whether it survives compaction, what it costs in context and how strictly it must hold.",
+   "zh": "指令放在哪里，取决于它何时加载、压缩后是否还在、占用多少上下文，以及必须多严格地执行。"
+  },
+  "image": "https://claude.com/resources/articles/steering-claude-code-skills-hooks-rules-subagents-and-more/opengraph-image/og"
+ },
+ {
+  "id": "contextual-retrieval",
+  "title": "Introducing Contextual Retrieval",
+  "publisher": "Anthropic",
+  "url": "https://www.anthropic.com/research/contextual-retrieval",
+  "date": "2024-09",
+  "level": "build",
+  "lessons": [
+   "rag"
+  ],
+  "why": {
+   "en": "Developers building search over a large document set.",
+   "zh": "要在大量文档上做检索的开发者。"
+  },
+  "takeaway": {
+   "en": "Chunks lose meaning when cut out of a document, so adding a short context note to each before indexing makes retrieval fail far less often.",
+   "zh": "文本块脱离原文就会丢失含义，索引前给每块补一小段背景说明，检索失败会大幅减少。"
+  },
+  "image": "https://assets.claude.com/e81642c949d3942e998d6ba331abf4074dd5050a.jpg"
+ },
+ {
+  "id": "rag-paper",
+  "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+  "publisher": "arXiv (Lewis et al.)",
+  "url": "https://arxiv.org/abs/2005.11401",
+  "date": "2020-05",
+  "level": "deep",
+  "lessons": [
+   "rag"
+  ],
+  "why": {
+   "en": "Readers who want the paper behind the term RAG.",
+   "zh": "想读 RAG 这个说法背后那篇论文的读者。"
+  },
+  "takeaway": {
+   "en": "Pairing what a model learned in training with a searchable external index lets it use knowledge that is not stored in its weights.",
+   "zh": "把模型训练时学到的知识和可检索的外部索引结合起来，模型就能使用权重里没有的知识。"
+  },
+  "image": null
+ },
+ {
+  "id": "multi-agent-research-system",
+  "title": "How we built our multi-agent research system",
+  "publisher": "Anthropic",
+  "url": "https://www.anthropic.com/research/multi-agent-research-system",
+  "date": "2025-06",
+  "level": "build",
+  "lessons": [
+   "subagents",
+   "rag",
+   "cost-and-latency"
+  ],
+  "why": {
+   "en": "Builders wondering when several agents are worth the price.",
+   "zh": "在考虑多个 agent 是否值这个成本的开发者。"
+  },
+  "takeaway": {
+   "en": "Parallel subagents did much better on broad research but used about 15 times the tokens of a chat, so the task must be valuable and easy to split.",
+   "zh": "并行子 agent 在广度研究上明显更强，但 token 用量约为普通聊天的 15 倍，所以任务必须有价值且容易拆分。"
+  },
+  "image": "https://assets.claude.com/0c51189956cc37d10a212ef25a85f284ba188753.jpg"
+ },
+ {
+  "id": "when-to-fold-subagents",
+  "title": "Building agents: When to fold subagents into your main agent loop",
+  "publisher": "Anthropic",
+  "url": "https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop",
+  "date": "2026-10",
+  "level": "deep",
+  "lessons": [
+   "subagents",
+   "skills",
+   "agent-loop"
+  ],
+  "why": {
+   "en": "Teams whose agent design has started to look like their org chart.",
+   "zh": "agent 架构越来越像公司组织架构图的团队。"
+  },
+  "takeaway": {
+   "en": "One loop that loads skills and tools on demand often beats a set of specialist agents, because handoffs lose detail and add delay.",
+   "zh": "一个按需加载 skill 和工具的循环，往往胜过一组专家 agent，因为每次交接都会丢失细节并增加延迟。"
+  },
+  "image": "https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop/opengraph-image/og"
+ },
+ {
+  "id": "demystifying-evals",
+  "title": "Demystifying evals for AI agents",
+  "publisher": "Anthropic",
+  "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+  "date": "2026-01",
+  "level": "build",
+  "lessons": [
+   "evals"
+  ],
+  "why": {
+   "en": "Anyone who changes an agent and cannot tell whether it got better.",
+   "zh": "改了 agent 却说不清有没有变好的人。"
+  },
+  "takeaway": {
+   "en": "Run realistic tasks several times and grade the final state of the environment as well as the transcript, with a mix of code, model and human graders.",
+   "zh": "把贴近真实的任务多跑几次，除了看过程记录，还要检查环境的最终状态，并结合代码、模型和人工评分。"
+  },
+  "image": "https://assets.claude.com/15c1e4c583560d32864f5859be82c4e64ffa73cf.jpg"
+ },
+ {
+  "id": "agent-sdk-observability",
+  "title": "Observability with OpenTelemetry",
+  "publisher": "Anthropic",
+  "url": "https://code.claude.com/docs/en/agent-sdk/observability",
+  "date": "",
+  "level": "build",
+  "lessons": [
+   "observability"
+  ],
+  "why": {
+   "en": "Developers putting an agent into production who need to see what it did.",
+   "zh": "要把 agent 放到生产环境、需要看清它做了什么的开发者。"
+  },
+  "takeaway": {
+   "en": "Traces, metrics and events show which tools ran, how long each model call took, what it cost in tokens and where it failed.",
+   "zh": "链路追踪、指标和事件能告诉你调用了哪些工具、每次模型请求多久、花了多少 token、在哪里失败。"
+  },
+  "image": "https://claude-code.mintlify.site/docs/_mintlify/api/og/v2?division=Control+and+observability&title=Observability+with+OpenTelemetry&description=Export+traces%2C+metrics%2C+and+events+from+the+Agent+SDK+to+your+observability+backend+using+OpenTelemetry.&theme=530a8be943feaed760f06a08&signature=0238212ba05f30b09d14a53ba41585a2f53db9d19d3ff780deeadd719f282188"
+ },
+ {
+  "id": "prompt-caching-is-everything",
+  "title": "Lessons from building Claude Code: Prompt caching is everything",
+  "publisher": "Anthropic",
+  "url": "https://claude.dev/blog/lessons-from-building-claude-code-prompt-caching-is-everything/",
+  "date": "2026-04",
+  "level": "deep",
+  "lessons": [
+   "cost-and-latency",
+   "claude-code-dissected",
+   "forgetting"
+  ],
+  "why": {
+   "en": "Builders who want to know why long agent sessions can be affordable.",
+   "zh": "想知道长时间运行的 agent 为什么负担得起的开发者。"
+  },
+  "takeaway": {
+   "en": "Caching matches from the start of the request, so keep stable content first and avoid changing tools or models partway through a session.",
+   "zh": "缓存从请求开头逐段匹配，所以稳定内容放在最前面，会话中途不要更换工具或模型。"
+  },
+  "image": "https://claude.dev/blog/lessons-from-building-claude-code-prompt-caching-is-everything/og.png"
+ }
+]
