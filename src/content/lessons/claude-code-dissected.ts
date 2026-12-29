@@ -3,7 +3,7 @@ import type { LessonBody } from "../types";
 export const claudeCodeDissected: LessonBody | null = {
   essence: {
     en: "Claude Code is a harness. Every part you studied is in it under a product name, and the Claude model inside can be switched.",
-    zh: "Claude Code 是一个 harness。前面学过的每个部件它都有，只是使用了产品自己的名称，里面的 Claude 模型也可以切换。",
+    zh: "Claude Code 是一个 harness。前面学过的每个部件它都有，只是叫法不同。里面用哪个 Claude 模型，可以随时切换。",
   },
   sections: [
     {

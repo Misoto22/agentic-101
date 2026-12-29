@@ -18,8 +18,8 @@ export const commandLine: LessonBody = {
           items: [
             { term: { en: "GUI", zh: "GUI（图形界面）" }, icon: "desktop", text: { en: "Graphical User Interface. Windows, icons and buttons: the way you use most apps.", zh: "Graphical User Interface 的缩写，指由窗口、图标和按钮组成的界面。你平时用的软件大多是这样。" } },
             { term: { en: "CLI", zh: "CLI（命令行界面）" }, icon: "code", text: { en: "Command Line Interface. You use a program by typing commands. A program used this way is often called “a CLI”.", zh: "Command Line Interface 的缩写，指靠输入命令来使用程序。用这种方式操作的程序，也常直接叫“一个 CLI”。" } },
-            { term: { en: "Terminal", zh: "终端" }, icon: "terminal", text: { en: "The window itself. It shows what you type and what comes back. On a Mac it is an app called Terminal.", zh: "指窗口本身，显示你输入的内容和返回的结果。Mac 上自带的叫“终端”（Terminal）。" } },
-            { term: { en: "Shell", zh: "Shell" }, icon: "chats", text: { en: "The program inside the window that reads your line, starts the right program and passes back the answer. Common ones are zsh, bash and PowerShell.", zh: "在窗口里工作的程序。它读取你输入的那行文字，启动对应的程序，再返回结果。常见的有 zsh、bash 和 PowerShell。" } },
+            { term: { en: "Terminal", zh: "终端" }, icon: "terminal", text: { en: "The window you type commands into. It shows what you type and what comes back. On a Mac it is an app called Terminal.", zh: "用来输入命令的那个窗口，显示你输入的内容和返回的结果。Mac 自带的那个就叫“终端”（Terminal）。" } },
+            { term: { en: "Shell", zh: "Shell" }, icon: "chats", text: { en: "The program inside the terminal that reads your line, starts the right program and passes back the answer. Common ones are zsh, bash and PowerShell.", zh: "在终端里工作的程序。它读取你输入的那行文字，启动对应的程序，再返回结果。常见的有 zsh、bash 和 PowerShell。" } },
           ],
         },
         { type: "p", text: { en: "In daily talk people mix up “terminal”, “shell” and “command line”. That is fine. If an agent says “run this in your terminal”, it means: open that window, paste the line, press Enter.", zh: "日常交流中，“终端”“shell”“命令行”经常混用，这没有关系。agent 让你“在终端里运行这条命令”，意思就是：打开那个窗口，粘贴这行字，按回车。" } },

@@ -10,6 +10,7 @@ Read `types.ts`, `course.ts` and the finished sample `lessons/model-vs-harness.t
 - Tone means something: `model` = model, `harness` = harness parts, `tool` = outside world, `human` = people, `data` = stored text or data.
 - Use one running example through the lesson. Prefer everyday ones (a customer order, a failing test, a trip booking).
 - Text: short plain sentences for a beginner programmer. Define a term before using it. English and Simplified Chinese are both originals: write natural Chinese, not a translation, and check that every fact matches. No em dashes, no slogans, no "not X but Y" patterns, no hype. Inline `code`, **bold** and [links](https://...) work in text.
+- The text of a `terms` item is also shown alone in the glossary and in hints. It must make sense without the lesson around it: no “the window itself”, no metaphor that only the lesson explains.
 - Facts about products, limits and prices need a source you opened today. Prefer official Claude pages, linked in `sources` (2 to 4). Do not quote text; explain in your own words. Avoid numbers that go stale unless they are needed.
 - Current Claude models: Fable 5.2, Opus 5.6, Sonnet 5.6, Haiku 5.5. Model ids: claude-opus-5-6, claude-sonnet-5-6, claude-haiku-5-5.
 - `quiz`: 2 to 3 questions that test understanding, not memory. Vary the position of the right answer.

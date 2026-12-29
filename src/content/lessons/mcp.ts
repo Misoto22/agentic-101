@@ -150,7 +150,7 @@ export const mcp: LessonBody | null = {
             [{ en: "“MCP keeps you safe”", zh: "“用 MCP 就安全”" }, { en: "The protocol cannot enforce consent. The host and you must check.", zh: "协议本身无法强制执行授权，要靠宿主和你自己把关。" }],
           ],
         },
-        { type: "p", text: { en: "A server gives you two things you did not write: code, and text that your model will read. Both need trust.", zh: "接入一个 server，就引入了两样不是由你编写的内容：代码，以及模型会读到的文字。两者都需要信任。" } },
+        { type: "p", text: { en: "A server gives you two things you did not write: code, and text that your model will read. Both need trust.", zh: "接入一个 server，就等于引入了两样别人写的东西：代码，以及模型会读到的文字。两者都需要信任。" } },
         {
           type: "list",
           items: [

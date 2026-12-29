@@ -98,7 +98,7 @@ export const costAndLatency: LessonBody | null = {
             { en: "**20 turns, with cache:** 48,000 tokens are new and get saved, $0.24. The other 532,000 are read from the cache, about $0.11. Output is still $0.20. Total about $0.55.", zh: "**20 轮，用缓存：**48,000 个新 token 写入缓存，0.24 美元；其余 532,000 个从缓存读，约 0.11 美元；输出还是 0.20 美元。合计约 0.55 美元。" },
           ],
         },
-        { type: "p", text: { en: "The cache column assumes every call matches and follows within five minutes. It also shows what caching leaves alone: output costs the same, and the cached tokens still take up [the context window](/learn/context-window).", zh: "“用缓存”这一列假设每次都能命中，而且相邻两次调用间隔不超过五分钟。它也说明缓存改变不了什么：输出的费用不变，缓存的 token 照样占用[上下文窗口](/learn/context-window)。" } },
+        { type: "p", text: { en: "The cache column assumes every call matches and follows within five minutes. It also shows what caching leaves alone: output costs the same, and the cached tokens still take up [the context window](/learn/context-window).", zh: "“用缓存”这一列假设每次都能命中，而且相邻两次调用间隔不超过五分钟。有两件事缓存改变不了：输出的费用不变，缓存的 token 照样占用[上下文窗口](/learn/context-window)。" } },
       ],
     },
     {

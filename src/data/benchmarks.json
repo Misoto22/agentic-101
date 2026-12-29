@@ -49,7 +49,7 @@
       "id": "agentic-coding",
       "name": {
         "en": "Agentic coding",
-        "zh": "智能体编程"
+        "zh": "Agent 编程"
       },
       "plain": {
         "en": "Can it change a real codebase well enough that a maintainer would accept the work?",

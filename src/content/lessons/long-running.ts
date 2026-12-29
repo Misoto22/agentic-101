@@ -29,7 +29,7 @@ export const longRunning: LessonBody | null = {
       kind: "mechanism",
       title: { en: "Crash after step 3, continue at step 4", zh: "第 3 步后崩溃，从第 4 步继续" },
       blocks: [
-        { type: "p", text: { en: "The job has four steps: collect customer reviews, group them by topic, write a report, email it. A **worker** is the running program that does the job. Look at what survives when the worker dies.", zh: "这个任务有四步：收集顾客评价、按主题分组、写报告、发邮件。执行任务的运行中程序叫 **worker**。请留意 worker 崩溃之后，哪些内容还在。" } },
+        { type: "p", text: { en: "The job has four steps: collect customer reviews, group them by topic, write a report, email it. A **worker** is the running program that does the job. Look at what survives when the worker dies.", zh: "这个任务有四步：收集顾客评价、按主题分组、写报告、发邮件。正在运行、负责执行这个任务的程序叫 **worker**。请留意 worker 崩溃之后，哪些内容还在。" } },
         {
           type: "scene",
           scene: {
@@ -59,7 +59,7 @@ export const longRunning: LessonBody | null = {
               { title: { en: "Read before working", zh: "执行前先读取检查点" }, text: { en: "Worker B first asks what is already done. Three steps are finished, so it skips them and pays for no model call twice.", zh: "Worker B 先查询哪些步骤已经完成。前三步都有记录，可以跳过，也不必为同样的模型调用再次付费。" }, on: ["store", "b"], flow: [{ from: "store", to: "b", label: { en: "3 steps done", zh: "已完成 3 步" } }] },
               {
                 title: { en: "Continue at step 4", zh: "从第 4 步继续" },
-                text: { en: "It sends the email with a key, saves, and reports the job as finished. Only now does the queue delete it.", zh: "它带着一个 key 发出邮件，保存进度，然后报告任务完成。这时队列才删除任务。" },
+                text: { en: "It sends the email with a key, saves, and reports the job as finished. Only now does the queue delete it.", zh: "它发出邮件，并附上一个 key（用处见下文），保存进度，然后报告任务完成。这时队列才删除任务。" },
                 on: ["b", "mail", "store", "queue"],
                 flow: [{ from: "b", to: "mail", label: { en: "report + key", zh: "报告和 key" } }, { from: "b", to: "store", label: { en: "step 4 done", zh: "第 4 步完成" } }, { from: "b", to: "queue", label: { en: "finished", zh: "已完成" } }],
               },

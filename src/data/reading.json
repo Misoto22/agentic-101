@@ -13,7 +13,7 @@
   ],
   "why": {
    "en": "Anyone unsure where the model ends and the product begins should start here.",
-   "zh": "适合希望分清模型与产品边界的读者首先阅读。"
+   "zh": "想分清模型和产品边界的读者，建议先读这篇。"
   },
   "takeaway": {
    "en": "The model does the reasoning, tools do the acting, and Claude Code is the harness around the model that supplies tools and manages what it sees.",
@@ -36,7 +36,7 @@
   ],
   "why": {
    "en": "Beginners who want a plain picture of tokens, weights and next-token prediction.",
-   "zh": "希望通过通俗解释理解 token、权重和逐个预测 token 的初学者。"
+   "zh": "想用通俗的话弄懂 token、权重，以及模型怎样逐个预测 token 的初学者。"
   },
   "takeaway": {
    "en": "Choosing a model picks a set of frozen weights, while effort decides how much work, and so how many tokens, that model spends on the task.",
@@ -171,7 +171,7 @@
   },
   "takeaway": {
    "en": "Start with the simplest thing that works: workflows follow paths fixed in code, agents choose their own steps, and extra complexity has to earn its place.",
-   "zh": "从最简单可行的方案开始：工作流走代码写死的路径，agent 自己决定步骤，仅在效果确实更好时才增加复杂度。"
+   "zh": "从最简单可行的方案开始，效果确实更好时才增加复杂度。工作流按代码写好的路径走，agent 则自己决定步骤。"
   },
   "image": "https://assets.claude.com/62ee69f140ef8421d0390ef6f39e411d785b0be1.jpg"
  },
@@ -257,7 +257,7 @@
   },
   "takeaway": {
    "en": "Design tools for a caller that can misread them: few and distinct, with clear descriptions and compact results, improved through evals.",
-   "zh": "要为一个可能误解工具的调用者来设计：数量少、区分清楚、描述明确、返回精简，并用评测不断改进。"
+   "zh": "设计工具时，要假设调用者可能会误解它：数量少、区分清楚、描述明确、返回精简，并用评测不断改进。"
   },
   "image": "https://assets.claude.com/0c51189956cc37d10a212ef25a85f284ba188753.jpg"
  },
@@ -325,7 +325,7 @@
   },
   "takeaway": {
    "en": "After each turn you can continue, rewind, clear, compact or delegate, and choosing on purpose keeps stale content out of the window.",
-   "zh": "每一轮之后都可以继续、回退、清空、压缩或委派，有意识地选择才能不让过时内容占据窗口。"
+   "zh": "每一轮之后都可以继续、回退、清空、压缩或委派，主动做出选择，过时的内容才不会占满窗口。"
   },
   "image": "https://claude.com/resources/articles/using-claude-code-session-management-and-1m-context/opengraph-image/og"
  },
@@ -367,7 +367,7 @@
   },
   "takeaway": {
    "en": "Good memory is selective and maintained: agents save what they expect to need, then review past transcripts offline to correct, merge and prune notes.",
-   "zh": "好的记忆既有取舍也有维护：agent 只记预计会用到的内容，再离线回看记录，修正、合并和删减笔记。"
+   "zh": "好的记忆要会取舍，也要有人维护：agent 只记预计会用到的内容，再离线回看记录，修正、合并和删减笔记。"
   },
   "image": "https://assets.claude.com/500bd9f7e6324d1a64ffed23b02919b660f4a943.jpg"
  },

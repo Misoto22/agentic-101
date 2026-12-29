@@ -3,7 +3,7 @@ import type { LessonBody } from "../types";
 export const apiAndSdk: LessonBody = {
   essence: {
     en: "An API is the list of requests a program accepts from other programs. An SDK is a toolkit that makes those requests easier to write.",
-    zh: "API 规定了一个程序接受其他程序的哪些请求，SDK 是让这些请求更容易编写的工具包。",
+    zh: "API 规定了一个程序接受其他程序的哪些请求，SDK 是帮你写好这些请求的工具包。",
   },
   sections: [
     {
@@ -12,11 +12,11 @@ export const apiAndSdk: LessonBody = {
       title: { en: "A service counter for programs", zh: "给程序用的服务窗口" },
       blocks: [
         { type: "p", text: { en: "A small tea shop shows “your parcel is in Melbourne” on its website. The shop does not know where the parcel is. The courier does. So the shop's backend asks the courier's backend, and gets an answer in less than a second. No person is involved.", zh: "一家小茶叶店的网站上写着“您的包裹已到墨尔本”。茶叶店不知道包裹在哪里，快递公司知道。于是茶叶店的后端向快递公司的后端查询，不到一秒就有了答案，中间没有人参与。" } },
-        { type: "p", text: { en: "For this to work, the courier has to say which questions it accepts and how to ask them. That agreement is an **API**, short for Application Programming Interface. Think of a service counter with a printed form. You fill in the form correctly, you get your answer. You never walk into the back office.", zh: "要做到这一点，快递公司要先说明：可以问哪些问题，应该怎样问。这套约定就是 **API**，全称 Application Programming Interface，应用程序编程接口。可以把它想成一个服务窗口，窗口上放着固定的表格。表格填写正确，就能拿到结果，你不会走进后面的办公室。" } },
+        { type: "p", text: { en: "For this to work, the courier has to say which questions it accepts and how to ask them. That agreement is an **API**, short for Application Programming Interface. Think of a service counter with a printed form. You fill in the form correctly, you get your answer. You never walk into the back office.", zh: "要做到这一点，快递公司要先说明：可以问哪些问题，应该怎样问。这套约定就是 **API**，全称 Application Programming Interface，应用程序编程接口。可以把它想成一个服务窗口，窗口上放着固定的表格。表格填写正确，就能拿到结果，不需要走进后面的办公室。" } },
         {
           type: "terms",
           items: [
-            { term: { en: "Request", zh: "请求" }, icon: "message", text: { en: "The question one program sends: what it wants, plus any details needed.", zh: "一个程序发出的问题：想要什么，再附上必要的信息。" } },
+            { term: { en: "Request", zh: "请求" }, icon: "message", text: { en: "The message one program sends to another: what it wants, plus any details needed.", zh: "一个程序发给另一个程序的消息：想要什么，再附上必要的信息。" } },
             { term: { en: "Response", zh: "响应" }, icon: "package", text: { en: "What comes back: a number that says how it went, and usually some data.", zh: "对方返回的内容：一个说明结果的数字，通常还带着数据。" } },
             { term: { en: "Endpoint", zh: "端点（endpoint）" }, icon: "map", text: { en: "The address for one kind of request. A courier may have one for tracking and another for prices.", zh: "某一类请求的专用地址。查包裹是一个地址，查运费是另一个。" } },
             { term: { en: "HTTP", zh: "HTTP" }, icon: "globe", text: { en: "The set of rules browsers and servers use to exchange messages. Most APIs on the internet use it too.", zh: "浏览器和服务器收发消息所用的规则。互联网上的 API 大多也用它。" } },
@@ -30,7 +30,7 @@ export const apiAndSdk: LessonBody = {
       kind: "mechanism",
       title: { en: "A request goes out and comes back", zh: "一个请求的往返过程" },
       blocks: [
-        { type: "p", text: { en: "You ask an agent: “Where is parcel A1042?” Follow the request to an invented courier. Three of the four tries fail, and each time a number says why.", zh: "你问 agent：“包裹 A1042 到哪儿了？”下面跟随这个请求，了解一家虚构的快递公司怎样处理它。四次请求中有三次失败，每次都有一个数字说明原因。" } },
+        { type: "p", text: { en: "You ask an agent: “Where is parcel A1042?” Follow the request to an invented courier. Three of the four tries fail, and each time a number says why.", zh: "你问 agent：“包裹 A1042 到哪儿了？”下面跟着这个问题，看一家虚构的快递公司怎样处理它。四次请求里有三次失败，每次都会返回一个数字，说明原因。" } },
         {
           type: "scene",
           scene: {
@@ -191,7 +191,7 @@ for block in message.content:
       kind: "practice",
       title: { en: "Treat an API key like a bank card", zh: "像保管银行卡一样保管密钥" },
       blocks: [
-        { type: "p", text: { en: "An **API key** is a long string of characters that tells the service who is calling. Whoever holds it can act as you, read what you can read, and spend on your account. The service cannot tell that it is someone else.", zh: "**API 密钥**（API key）是一长串字符，用来告诉对方是谁在调用。拿到它的人可以用你的身份操作，读取你能读取的数据，花费你账户里的钱。对方无法分辨那不是你。" } },
+        { type: "p", text: { en: "An **API key** is a long string of characters that tells the service who is calling. Whoever holds it can act as you, read what you can read, and spend on your account. The service cannot tell that it is someone else.", zh: "**API 密钥**（API key）是一长串字符，用来告诉对方是谁在调用。拿到它的人可以用你的身份操作，读取你能读取的数据，花费你账户里的钱。对方分辨不出那不是你本人。" } },
         {
           type: "list",
           items: [

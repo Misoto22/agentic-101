@@ -16,10 +16,10 @@ export const codeToProduction: LessonBody = {
         {
           type: "terms",
           items: [
-            { term: { en: "Commit", zh: "提交（commit）" }, icon: "flag", text: { en: "One saved point in the history: the state of the files, who saved it, when, and a short note. You can go back to any of them.", zh: "历史上的一个存档点：当时文件的样子、谁存的、什么时候存的，再加一句说明。你可以回到任何一个存档点。" } },
+            { term: { en: "Commit", zh: "提交（commit）" }, icon: "flag", text: { en: "One saved point in the history of a repository: the state of the files, who saved it, when, and a short note. You can go back to any of them.", zh: "代码仓库历史里的一个存档点：当时文件的样子、谁存的、什么时候存的，再加一句说明。你可以回到任何一个存档点。" } },
             { term: { en: "Branch", zh: "分支（branch）" }, icon: "branch", text: { en: "A separate line of work. Changes made there do not touch the main version, which is often called `main`.", zh: "一条独立的工作线。在上面做的改动不影响主版本。主版本一般叫 `main`。" } },
             { term: { en: "Pull request (PR)", zh: "拉取请求（pull request，PR）" }, icon: "message", text: { en: "A proposal: “please take the changes from my branch into `main`”. People discuss it and see every changed line there.", zh: "一份提议：“请把我分支上的改动收进 `main`。”大家在这里讨论，也能看到改动的每一行。" } },
-            { term: { en: "Merge", zh: "合并（merge）" }, icon: "merge", text: { en: "Accepting the proposal. The changes become part of the main version.", zh: "接受提议。改动从此成为主版本的一部分。" } },
+            { term: { en: "Merge", zh: "合并（merge）" }, icon: "merge", text: { en: "Accepting a pull request. Its changes become part of the main version.", zh: "接受一个拉取请求。其中的改动从此成为主版本的一部分。" } },
           ],
         },
         { type: "note", tone: "key", title: { en: "Git and GitHub are two things", zh: "Git 和 GitHub 的区别" }, text: { en: "Git is the program that records history, and it works on your own computer without internet. GitHub is a website that stores Git repositories online and adds teamwork on top, including pull requests. GitLab and others do a similar job.", zh: "Git 是记录历史的程序，在你自己的电脑上运行，不联网也能使用。GitHub 是一个网站，把 Git 仓库存到网上，再加上协作功能，拉取请求就是其中之一。GitLab 等网站做的也是类似的事。" } },
@@ -53,7 +53,7 @@ def test_order_of_49_pays_shipping():
           head: [{ en: "Environment", zh: "环境" }, { en: "Where it runs", zh: "在哪里运行" }, { en: "Who sees it", zh: "谁看得到" }, { en: "If it breaks", zh: "出错的后果" }],
           rows: [
             [{ en: "Local", zh: "本地（local）" }, { en: "On one computer, yours or the agent's", zh: "某一台电脑上，你的或 agent 的" }, { en: "Whoever is working there", zh: "正在用这台电脑的人" }, { en: "Nothing. Try again", zh: "没有影响，重试即可" }],
-            [{ en: "Staging, or preview", zh: "预发（staging），也叫预览" }, { en: "On a server, set up much like the real one", zh: "服务器上，配置尽量接近正式环境" }, { en: "The team", zh: "团队成员" }, { en: "You found it in time", zh: "及时发现了问题" }],
+            [{ en: "Staging, or preview", zh: "预发（staging），也叫预览" }, { en: "On a server, set up much like the real one", zh: "服务器上，配置尽量接近正式环境" }, { en: "The team", zh: "团队成员" }, { en: "You found it in time", zh: "没有影响用户，问题发现得及时" }],
             [{ en: "Production", zh: "生产（production），也叫线上" }, { en: "On the real servers, with real data", zh: "正式的服务器上，用的是真实数据" }, { en: "Everyone", zh: "所有用户" }, { en: "Customers notice", zh: "顾客会受影响" }],
           ],
         },

@@ -16,7 +16,7 @@ export const modelVsHarness: LessonBody | null = {
           type: "terms",
           items: [
             { term: { en: "Model", zh: "模型" }, icon: "brain", text: { en: "The part that thinks, such as Opus 5.6. It receives text and returns text. It cannot open a file, run a test, or remember your last message by itself.", zh: "负责思考的部分，例如 Opus 5.6。它收到文字，返回文字。它自己不能打开文件，不能运行测试，也记不住你的上一句话。" } },
-            { term: { en: "Harness", zh: "Harness" }, icon: "harness", text: { en: "Claude Code. An ordinary program that sends text to the model, reads the answer, does what it asks, and sends back the result.", zh: "Claude Code。它是一个普通程序：把文字发给模型，读取回答，按要求执行，再把结果发回去。" } },
+            { term: { en: "Harness", zh: "Harness" }, icon: "harness", text: { en: "The program around the model, such as Claude Code. It sends text to the model, reads the answer, does what it asks, and sends back the result.", zh: "包在模型外面的程序，例如 Claude Code。它把文字发给模型，读取回答，按要求执行，再把结果发回去。" } },
           ],
         },
         { type: "p", text: { en: "The word comes from horses. A harness is the set of straps that turns a strong animal into something that can pull a cart. The strength was there already. The harness gives it a direction and a load.", zh: "harness 原意是马具。马本来就有力气，套上马具，力气才有了方向，才能拉车。模型和 harness 的关系也是这样。" } },

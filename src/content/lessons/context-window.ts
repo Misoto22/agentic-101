@@ -3,7 +3,7 @@ import type { LessonBody } from "../types";
 export const contextWindow: LessonBody | null = {
   essence: {
     en: "On each call the model knows its training and the text in front of it. The harness chooses that text.",
-    zh: "每次调用时，模型依靠的只有训练所得和眼前的文字，而这些文字由 harness 选择。",
+    zh: "每次调用时，模型能依靠的只有训练中学到的东西和眼前的文字，而眼前放哪些文字，由 harness 决定。",
   },
   sections: [
     {
@@ -11,13 +11,13 @@ export const contextWindow: LessonBody | null = {
       kind: "idea",
       title: { en: "A desk of limited size", zh: "一张大小有限的书桌" },
       blocks: [
-        { type: "p", text: { en: "You ask an agent to plan a trip: “Three days in Kyoto in April, budget $900, and I am vegetarian.” Ten minutes later it suggests a famous beef restaurant. Did it forget? For the model, the question is simpler: was the word “vegetarian” in the text it read this time, and was it easy to notice?", zh: "你让 agent 安排旅行：“四月去京都玩三天，预算 900 美元，我吃素。”十分钟后，它却推荐了一家有名的牛肉店。它忘记了吗？对模型来说，问题更简单：它这次读到的文字里有没有“吃素”两个字，是否容易注意到。" } },
+        { type: "p", text: { en: "You ask an agent to plan a trip: “Three days in Kyoto in April, budget $900, and I am vegetarian.” Ten minutes later it suggests a famous beef restaurant. Did it forget? For the model, the question is simpler: was the word “vegetarian” in the text it read this time, and was it easy to notice?", zh: "你让 agent 安排旅行：“四月去京都玩三天，预算 900 美元，我吃素。”十分钟后，它却推荐了一家有名的牛肉店。它忘记了吗？对模型来说，问题更简单：这次发给它的文字里有没有“吃素”两个字？如果有，够不够显眼？" } },
         {
           type: "terms",
           items: [
             { term: { en: "Context", zh: "上下文" }, icon: "stack", text: { en: "Everything the model reads in one call. Picture the papers on a desk.", zh: "模型在一次调用里读到的全部内容，可以想成摊在书桌上的纸。" } },
-            { term: { en: "Context window", zh: "上下文窗口" }, icon: "ruler", text: { en: "The most tokens that fit, counting the answer as well. This is the size of the desk. Each model has its own limit.", zh: "最多能放下多少 token，模型写出的回答也算在内。这就是书桌的大小，每个模型的上限不同。" } },
-            { term: { en: "Context engineering", zh: "上下文工程" }, icon: "funnel", text: { en: "Deciding what goes on the desk, what stays in the drawer, and what is thrown away.", zh: "决定哪些放上桌，哪些留在抽屉里，哪些应该丢弃。" } },
+            { term: { en: "Context window", zh: "上下文窗口" }, icon: "ruler", text: { en: "The most tokens the context can hold, counting the answer as well. If the context is paper on a desk, this is the size of the desk. Each model has its own limit.", zh: "上下文最多能放下多少 token，模型写出的回答也算在内。如果上下文是书桌上的纸，它就是书桌的大小。每个模型的上限不同。" } },
+            { term: { en: "Context engineering", zh: "上下文工程" }, icon: "funnel", text: { en: "Deciding what the model sees in each call: what goes into the context, what is stored until needed, and what is thrown away.", zh: "决定每次调用给模型看什么：哪些内容放进上下文，哪些先存着、用到再取，哪些直接丢掉。" } },
           ],
         },
       ],

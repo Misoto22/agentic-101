@@ -11,7 +11,7 @@ export const starts: { id: string; icon: IconName; who: Text; /** For menus. */ 
   },
   {
     id: "around", icon: "user", short: { en: "Work with engineers", zh: "和工程师共事" }, who: { en: "I work with engineers, but do not write code", zh: "我与工程师共事，但不写代码" }, know: { en: "Product, design, operations, testing", zh: "比如产品、设计、运营、测试" },
-    advice: { en: "You know what an app is made of. Fill in the two gaps that agents touch most, then learn to describe work and check it.", zh: "你已大致了解应用的构成。先补充 agent 最常用到的两部分知识，再学习如何描述任务和验收结果。" },
+    advice: { en: "You know what an app is made of. Fill in the two gaps that agents touch most, then learn to describe work and check it.", zh: "你已大致了解应用的构成。先补上 agent 最常碰到的两块知识，再学怎样把任务说清楚、怎样检查结果。" },
     lessons: ["command-line", "api-and-sdk", "model-vs-harness", "prompting", "agent-loop", "permissions", "skills", "evals"],
     basics: ["command-line", "api-and-sdk", "code-to-production"], known: [], codes: false,
   },
@@ -23,7 +23,7 @@ export const starts: { id: string; icon: IconName; who: Text; /** For menus. */ 
   },
   {
     id: "builder", icon: "hammer", short: { en: "Build agents", zh: "在做 agent" }, who: { en: "I already use or build agents", zh: "我已经在用或在做 agent" }, know: { en: "Claude Code is open every day, or I have called a model API", zh: "日常使用 Claude Code，或调用过模型 API" },
-    advice: { en: "Go straight to what separates a demo from a product: context, evaluation, visibility, cost and long jobs.", zh: "直接学习从演示到产品所需的内容：上下文、评测、可观测性、成本和长任务。" },
+    advice: { en: "Go straight to what separates a demo from a product: context, evaluation, visibility, cost and long jobs.", zh: "直接学怎样把演示变成真正的产品：上下文、评测、可观测性、成本和长任务。" },
     lessons: ["context-window", "forgetting", "subagents", "evals", "observability", "cost-and-latency", "long-running", "claude-code-dissected"],
     basics: [], known: ["model-vs-harness"], codes: true,
   },

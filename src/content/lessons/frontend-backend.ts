@@ -98,7 +98,7 @@ export const frontendBackend: LessonBody = {
       kind: "example",
       title: { en: "Which part does it belong to?", zh: "它属于哪一部分？" },
       blocks: [
-        { type: "p", text: { en: "Stay with the pottery booking site. Ask yourself three questions. Is it about how something looks or reacts on the screen? Is it a rule or a job to do? Is it a fact that must still be there tomorrow?", zh: "还是这个陶艺课预约网站。判断时问自己三个问题：它是屏幕上的外观或反应吗？它是一条规则，或者一项要完成的工作吗？它是明天仍然要能查到的信息吗？" } },
+        { type: "p", text: { en: "Stay with the pottery booking site. Ask yourself three questions. Is it about how something looks or reacts on the screen? Is it a rule or a job to do? Is it a fact that must still be there tomorrow?", zh: "还是这个陶艺课预约网站。判断时问自己三个问题：它是屏幕上看到的样子或反应吗？它是一条规则，或者一项要完成的工作吗？它是明天仍然要能查到的信息吗？" } },
         {
           type: "sorter",
           data: {

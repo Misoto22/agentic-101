@@ -12,11 +12,11 @@ export const evals: LessonBody | null = {
       title: { en: "Better, or just lucky?", zh: "是改进，还是偶然？" },
       blocks: [
         { type: "p", text: { en: "Your refund agent paid a customer who was outside the 30-day limit. You add a line to the prompt, try the same message again, and it refuses correctly. That does not prove it is fixed. You have seen one good run. You do not know whether the next run will be good, or whether normal refunds still work.", zh: "你的退款 agent 给一位超过 30 天期限的客户退了款。你在提示词里加了一句，再试同样的消息，它正确拒绝了。但这还不能证明问题已经解决：你只看到一次正确的结果，不知道下一次是否仍然正确，也不知道正常的退款是否还能办理。" } },
-        { type: "p", text: { en: "A model can answer the same question differently each time. So testing an agent needs two additions to ordinary testing: repeat each task, and look at how often it succeeds.", zh: "同一个问题，模型每次的回答可能不同。所以测试 agent 比普通测试多两点：每道题要重复测试，还要看成功的比例。" } },
+        { type: "p", text: { en: "A model can answer the same question differently each time. So testing an agent needs two additions to ordinary testing: repeat each task, and look at how often it succeeds.", zh: "同一个问题，模型每次的回答可能不同。所以测试 agent 要比普通测试多做两件事：每道题重复测几次，再看成功的比例。" } },
         {
           type: "terms",
           items: [
-            { term: { en: "Task", zh: "任务（task）" }, icon: "file", text: { en: "One test case: a starting situation, a request, and what counts as success.", zh: "一道题：初始情况、一个请求，以及怎样才算成功。" } },
+            { term: { en: "Task", zh: "任务（task）" }, icon: "file", text: { en: "One test case: a starting situation, a request, and what counts as success.", zh: "评测里的一道题，写明初始情况、一个请求，以及怎样才算成功。" } },
             { term: { en: "Trial", zh: "试验（trial）" }, icon: "loop", text: { en: "One attempt at a task. Several trials show how steady the agent is.", zh: "对一道题的一次尝试。多次试验才能看出 agent 是否稳定。" } },
             { term: { en: "Grader", zh: "评分器（grader）" }, icon: "scales", text: { en: "The rule that checks a trial. It can be code, a model or a person.", zh: "检查一次试验的规则，可以是代码、模型或人。" } },
             { term: { en: "Transcript", zh: "过程记录（transcript）" }, icon: "message", text: { en: "Everything that happened in a trial: messages, tool calls, results.", zh: "一次试验中发生的一切：消息、工具调用和返回结果。" } },

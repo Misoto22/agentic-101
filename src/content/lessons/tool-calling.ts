@@ -18,7 +18,7 @@ export const toolCalling: LessonBody | null = {
           items: [
             { term: { en: "Name", zh: "名称" }, icon: "flag", text: { en: "A short label the model writes when it wants the tool, such as `get_order`.", zh: "一个简短的标识，模型要用工具时会写出它，例如 `get_order`。" } },
             { term: { en: "Description", zh: "说明" }, icon: "text", text: { en: "Plain words: what it does, when to use it, what it does not do.", zh: "用平实的语言写明：它做什么，什么时候用，不能做什么。" } },
-            { term: { en: "Input schema", zh: "输入格式" }, icon: "json", text: { en: "The fields to fill in and their types, written in a standard format called JSON Schema.", zh: "要填哪些字段、各是什么类型，用一种叫 JSON Schema 的标准格式来写。" } },
+            { term: { en: "Input schema", zh: "输入格式" }, icon: "json", text: { en: "The fields to fill in and their types, written in a standard format called JSON Schema.", zh: "使用工具时要填哪些字段、各是什么类型，用一种叫 JSON Schema 的标准格式来写。" } },
           ],
         },
         {
@@ -162,7 +162,7 @@ def run_tools(reply):
         {
           type: "sorter",
           data: {
-            prompt: { en: "A shop agent has several tools. From each description alone, can the model tell when to choose it?", zh: "一个网店 agent 有多个工具。只看每条说明，模型能判断什么时候该选择它吗？" },
+            prompt: { en: "A shop agent has several tools. From each description alone, can the model tell when to choose it?", zh: "一个网店 agent 有好几个工具，下面是它们的说明。只看说明，模型能判断什么时候该用这个工具吗？" },
             bins: [
               { id: "clear", label: { en: "Clear choice", zh: "能选对" }, tone: "tool" },
               { id: "guess", label: { en: "Has to guess", zh: "只能猜" }, tone: "neutral" },

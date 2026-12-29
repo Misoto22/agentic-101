@@ -32,7 +32,7 @@ export const permissions: LessonBody | null = {
         {
           type: "terms",
           items: [
-            { term: { en: "Least privilege", zh: "最小权限" }, icon: "key", text: { en: "Give the agent only what this task needs. If it compares prices, it does not need your customer list. What it cannot reach, it cannot leak.", zh: "只给 agent 完成这个任务所需的权限。比价用不到客户名单。它接触不到的内容，也就无法泄露。" } },
+            { term: { en: "Least privilege", zh: "最小权限" }, icon: "key", text: { en: "Give the agent only what this task needs. If it compares prices, it does not need your customer list. What it cannot reach, it cannot leak.", zh: "只给 agent 完成这个任务所需的权限。例如，只负责比价的 agent 用不到客户名单。它接触不到的内容，也就无法泄露。" } },
             { term: { en: "Permission rules", zh: "权限规则" }, icon: "shield", text: { en: "Code that compares each call with a list of allow, ask and deny rules before it runs.", zh: "在执行之前，用代码把每个调用和允许、询问、拒绝的规则对照一遍。" } },
             { term: { en: "Human approval", zh: "人工批准" }, icon: "user", text: { en: "A person sees the exact action, including who receives it, and decides. Ask too often and people click yes without reading.", zh: "由人看到完整的动作，包括发给谁，再做决定。问得太频繁，人就会不看内容，直接点击同意。" } },
             { term: { en: "Sandbox", zh: "沙箱" }, icon: "cube", text: { en: "A closed area for running commands. Limits on files and network come from the operating system or a virtual machine, so they hold even while a command runs.", zh: "执行命令的封闭空间。能访问哪些文件和网络，由操作系统或虚拟机来限制，命令运行期间也一直有效。" } },
@@ -91,7 +91,7 @@ export const permissions: LessonBody | null = {
             ],
           },
         },
-        { type: "p", text: { en: "Least privilege would have stopped this one step earlier. An agent that only checks prices should have no email tool and no access to `customers.csv`.", zh: "如果做到了最小权限，这件事在上一步就能避免：只负责查价格的 agent，本来就不该有发邮件的工具，也不该接触到 `customers.csv`。" } },
+        { type: "p", text: { en: "Least privilege would have stopped this one step earlier. An agent that only checks prices should have no email tool and no access to `customers.csv`.", zh: "如果做到了最小权限，根本不会走到需要你拒绝的这一步：只负责查价格的 agent，本来就不该有发邮件的工具，也不该接触到 `customers.csv`。" } },
       ],
     },
     {

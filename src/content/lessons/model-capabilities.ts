@@ -9,9 +9,9 @@ export const modelCapabilities: LessonBody | null = {
     {
       id: "many-abilities",
       kind: "idea",
-      title: { en: "“Which model is best?” is an incomplete question", zh: "“哪个模型最好？”这个问题不完整" },
+      title: { en: "“Which model is best?” is an incomplete question", zh: "“哪个模型最好？”要看用来做什么" },
       blocks: [
-        { type: "p", text: { en: "The answer depends on the task. Imagine an agent that handles refund requests for a shop. It reads a long email thread, opens a PDF invoice, looks up the order, applies the refund policy and calls the payment tool. Each step leans on a different ability, and a model can be strong in one and average in another.", zh: "答案取决于任务。设想一个替网店处理退款的 agent：它要读一长串邮件，打开 PDF 发票，查订单，套用退款规则，再调用付款工具。每一步依靠的能力都不同，而一个模型可能某项很强，另一项一般。" } },
+        { type: "p", text: { en: "The answer depends on the task. Imagine an agent that handles refund requests for a shop. It reads a long email thread, opens a PDF invoice, looks up the order, applies the refund policy and calls the payment tool. Each step leans on a different ability, and a model can be strong in one and average in another.", zh: "任务不同，答案就不同。设想一个替网店处理退款的 agent：它要读一长串邮件，打开 PDF 发票，查订单，套用退款规则，再调用付款工具。每一步依靠的能力都不同，而一个模型可能某项很强，另一项一般。" } },
         {
           type: "terms",
           items: [
