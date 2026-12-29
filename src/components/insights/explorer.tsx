@@ -1,11 +1,8 @@
 "use client";
-import { Button, DateField, DateRangePicker, Label, RangeCalendar } from "@heroui/react";
-import { type CalendarDate, parseDate } from "@internationalized/date";
+import { Button } from "@heroui/react";
 import { motion } from "motion/react";
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
-import { I18nProvider } from "react-aria-components";
-import { useLocale } from "next-intl";
 import type { Row } from "@/lib/jobs";
 import { Flag, TechIcon } from "@/components/brand";
 import { conceptIcons, Icon, type IconName } from "@/components/icons";
@@ -14,42 +11,27 @@ import { Select } from "@/components/select";
 import { Link } from "@/i18n/navigation";
 import { Tip, Versus } from "./charts";
 
-export type ExplorerData = { country: string; /** In the order the rows count them. */ directions: string[]; rows: Row[]; origin: string; to: string; concepts: { id: string; aliases: { name: string; count: number }[]; lesson: string }[]; stack: { id: string; label: string; category: string }[]; others: { id: string; shares: number[] }[] };
+export type ExplorerData = { country: string; /** In the order the rows count them. */ directions: string[]; rows: Row[]; concepts: { id: string; aliases: { name: string; count: number }[]; lesson: string }[]; stack: { id: string; label: string; category: string }[]; others: { id: string; shares: number[] }[] };
 const catIcon: Record<string, IconName> = { languages: "code", agents: "robot", models: "brain", infra: "server", database: "database", backend: "stack", frontend: "desktop" };
 const CATS = ["languages", "agents", "models", "infra", "database", "backend", "frontend"] as const, LEVELS = ["entry", "mid", "senior", "lead_"] as const;
 const pct = (n: number, of: number) => (of ? Math.round((n / of) * 100) : 0);
 
-function Dates({ value, onChange, min, max, label }: { value: { start: CalendarDate; end: CalendarDate }; onChange: (v: { start: CalendarDate; end: CalendarDate }) => void; min: CalendarDate; max: CalendarDate; label: string }) {
-  return (
-    <DateRangePicker className="w-full sm:w-76" value={value} onChange={(v) => v && onChange(v as { start: CalendarDate; end: CalendarDate })} minValue={min} maxValue={max}>
-      <Label>{label}</Label>
-      <DateField.Group fullWidth><DateField.Input slot="start">{(s) => <DateField.Segment segment={s} />}</DateField.Input><DateRangePicker.RangeSeparator /><DateField.Input slot="end">{(s) => <DateField.Segment segment={s} />}</DateField.Input><DateField.Suffix><DateRangePicker.Trigger><DateRangePicker.TriggerIndicator /></DateRangePicker.Trigger></DateField.Suffix></DateField.Group>
-      <DateRangePicker.Popover><RangeCalendar aria-label={label}>
-        <RangeCalendar.Header><RangeCalendar.Heading /><RangeCalendar.NavButton slot="previous" /><RangeCalendar.NavButton slot="next" /></RangeCalendar.Header>
-        <RangeCalendar.Grid><RangeCalendar.GridHeader>{(d) => <RangeCalendar.HeaderCell>{d}</RangeCalendar.HeaderCell>}</RangeCalendar.GridHeader><RangeCalendar.GridBody>{(d) => <RangeCalendar.Cell date={d} />}</RangeCalendar.GridBody></RangeCalendar.Grid>
-      </RangeCalendar></DateRangePicker.Popover>
-    </DateRangePicker>
-  );
-}
-
 export function Explorer({ data }: { data: ExplorerData }) {
-  const t = useTranslations(), locale = useLocale(), day0 = parseDate(data.origin), max = parseDate(data.to), min = parseDate("2026-10-01"), full = { start: min, end: max };
-  const [level, setLevel] = useState("all"), [role, setRole] = useState("all"), [range, setRange] = useState(full), [other, setOther] = useState(data.others[0].id);
-  // Older posts that are still open count with the first day of the range.
-  const rows = useMemo(() => { const a = range.start.compare(day0), b = range.end.compare(day0), first = range.start.compare(min) === 0; return data.rows.filter((r) => (level === "all" || r[3] === +level) && (role === "all" || r[2] === +role) && (first || r[1] >= a) && r[1] <= b); }, [data.rows, level, role, range, day0, min]);
+  const t = useTranslations();
+  const [level, setLevel] = useState("all"), [role, setRole] = useState("all"), [other, setOther] = useState(data.others[0].id);
+  const rows = useMemo(() => data.rows.filter((r) => (level === "all" || r[3] === +level) && (role === "all" || r[2] === +role)), [data.rows, level, role]);
   const count = (f: 5 | 6, n: number) => { const x = new Array<number>(n).fill(0); for (const r of rows) for (const i of r[f]) x[i]++; return x; };
   const cc = count(5, data.concepts.length), sc = count(6, data.stack.length), n = rows.length;
   const concepts = data.concepts.map((c, i) => ({ ...c, n: cc[i], p: pct(cc[i], n) })).sort((a, b) => b.n - a.n), top = Math.max(1, concepts[0]?.p);
   const stack = data.stack.map((s, i) => ({ ...s, n: sc[i], p: pct(sc[i], n) })).filter((s) => s.n > 0).sort((a, b) => b.n - a.n);
   const lv = LEVELS.map((k, i) => ({ k, n: rows.filter((r) => r[3] === i).length })), stated = rows.filter((r) => r[4] >= 0), years = [["0–1", 0, 1], ["2–3", 2, 3], ["4–5", 4, 5], ["6–8", 6, 8], ["9+", 9, 99]].map(([name, a, b]) => ({ name: String(name), posts: stated.filter((r) => r[4] >= +a && r[4] <= +b).length }));
-  const cmp = data.others.find((o) => o.id === other)!, here = t(`countries.${data.country as "AU"}`), dirty = level !== "all" || role !== "all" || range.start.compare(min) !== 0 || range.end.compare(max) !== 0;
+  const cmp = data.others.find((o) => o.id === other)!, here = t(`countries.${data.country as "AU"}`), dirty = level !== "all" || role !== "all";
   return (
     <div className="filtered space-y-14">
       <div className="under-header relative z-20 -mx-4 flex flex-wrap items-end gap-3 border-b border-border bg-background px-4 py-3 lg:sticky lg:top-header lg:pt-6">
         <Select className="w-[calc(50%-0.4rem)] sm:w-38" label={t("insights.level")} value={level} onChange={setLevel} options={[{ id: "all", label: t("insights.allLevels") }, ...LEVELS.map((k, i) => ({ id: `${i}`, label: t(`insights.${k}`) }))]} />
         <Select className="w-[calc(50%-0.4rem)] sm:w-62" label={t("insights.role")} value={role} onChange={setRole} options={[{ id: "all", label: t("insights.allRoles") }, ...data.directions.map((label, i) => ({ id: `${i}`, label }))]} />
-        <I18nProvider locale={locale === "zh" ? "zh-CN" : locale === "zh-Hant" ? "zh-HK" : "en-AU"}><Dates label={t("insights.dates")} value={range} onChange={setRange} min={min} max={max} /></I18nProvider>
-        {dirty ? <Button variant="ghost" size="sm" onPress={() => { setLevel("all"); setRole("all"); setRange(full); }}>{t("insights.clear")}</Button> : null}
+        {dirty ? <Button variant="ghost" size="sm" onPress={() => { setLevel("all"); setRole("all"); }}>{t("insights.clear")}</Button> : null}
         <p className="ml-auto text-sm text-muted" aria-live="polite"><strong className="font-mono text-xl text-foreground tabular-nums"><Num value={n} /></strong> {t("insights.jobs")}{n > 0 && n < 50 ? <span className="block text-xs text-data">{t("insights.small")}</span> : null}</p>
       </div>
       {n === 0 ? <p className="panel p-8 text-center text-muted">{t("insights.noData")}</p> : <>
