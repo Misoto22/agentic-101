@@ -114,7 +114,7 @@ def run_agent(task, max_steps=10):
         {
           type: "sorter",
           data: {
-            prompt: { en: "The model has just replied. What should the loop do?", zh: "模型刚刚回复。循环接下来该怎么做？" },
+            prompt: { en: "The model has just replied. What should the loop do for each stop reason?", zh: "模型刚刚回复。遇到下面每种停止原因，循环接下来该怎么做？" },
             bins: [
               { id: "continue", label: { en: "Go round again", zh: "继续循环" }, tone: "harness" },
               { id: "finish", label: { en: "Return the answer", zh: "返回答案" }, tone: "human" },

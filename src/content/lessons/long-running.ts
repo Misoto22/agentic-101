@@ -165,7 +165,7 @@ emails sent: 1`,
         {
           type: "sorter",
           data: {
-            prompt: { en: "A step timed out and you do not know if it worked. The service offers no idempotency key. Can you simply try again?", zh: "某一步超时了，不知道是否成功。服务也不支持幂等键。可以直接重试吗？" },
+            prompt: { en: "Each of these steps timed out, and you do not know if it worked. The service offers no idempotency key. Which ones can you simply try again?", zh: "下面这些步骤都超时了，不知道是否成功。服务也不支持幂等键。哪些可以直接重试？" },
             bins: [
               { id: "retry", label: { en: "Safe to retry", zh: "可以直接重试" }, tone: "tool" },
               { id: "check", label: { en: "Check first", zh: "需要先检查" }, tone: "human" },
