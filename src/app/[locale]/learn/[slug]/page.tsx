@@ -17,7 +17,7 @@ import { CourseDrawer } from "@/components/lesson/course-nav";
 import { Inline } from "@/components/lesson/inline";
 import type { SectionKind } from "@/content/types";
 import { DoneButton, Quiz } from "@/components/lesson/quiz";
-import { TocInline } from "@/components/lesson/toc";
+import { TocAside, TocInline } from "@/components/lesson/toc";
 import { ReadingList } from "@/components/reading-list";
 import { conceptShare, countries } from "@/lib/jobs";
 import { siteUrl } from "@/lib/site";
@@ -39,6 +39,7 @@ export default async function Page({ params }: PageProps<"/[locale]/learn/[slug]
   const t = await getTranslations("learn"), tc = await getTranslations("countries"), tk = await getTranslations("concepts"), plan = getPlan(locale), body = l.body, read = getReading(locale, slug), md = `/${locale}/learn/${slug}.md`, side = hasArt(slug) ? quiet(slug) : l.n % 2 ? "left" as const : "right" as const;
   const toc = body ? [...body.sections.map((s) => ({ id: s.id, title: s.title })), { id: "tools", title: t("tools") }, { id: "quiz", title: t("quiz") }, ...(read.length ? [{ id: "reading", title: t("reading") }] : []), { id: "sources", title: t("sources") }] : [];
   return (
+    <div className="toc:grid toc:grid-cols-[minmax(0,1fr)_12rem] toc:gap-8">
     <article className="w-full min-w-0 pb-4 lg:pb-6">
         <JsonLd data={[{ "@type": ["Article", "LearningResource"], headline: l.meta.title, description: body?.essence ?? l.meta.question, url: pageUrl(locale, `/learn/${slug}`), image: siteUrl + cardOf(locale, `/learn/${slug}`), inLanguage: languageTag[locale], learningResourceType: "Lesson", educationalLevel: l.meta.advanced ? "Advanced" : "Beginner", isAccessibleForFree: true, timeRequired: `PT${l.meta.minutes}M`, isPartOf: { "@id": courseId(locale) }, author: maker, citation: body?.sources.map((s) => s.url) }, crumbs(locale, [[t("title"), "/learn"], [l.part.title, `/learn#${l.meta.part}`], [l.meta.title, `/learn/${slug}`]])]} />
         <div className="crumb-bar sticky top-header z-20 md:before:absolute md:before:inset-x-0 md:before:-top-6 md:before:h-6 md:before:bg-background -mx-4 mb-2 flex h-crumbs items-center justify-between gap-3 bg-background px-4 sm:-mx-1 sm:px-1">
@@ -71,5 +72,7 @@ export default async function Page({ params }: PageProps<"/[locale]/learn/[slug]
         <div className="mt-14 flex justify-center"><DoneButton slug={slug} /></div>
         <NextLinks plan={plan} slug={slug} prev={l.prev} next={l.next} />
     </article>
+    <TocAside items={toc} />
+    </div>
   );
 }
