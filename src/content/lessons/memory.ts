@@ -129,7 +129,7 @@ export const memory: LessonBody | null = {
         {
           type: "list",
           items: [
-            { en: "Update an existing entry before adding a new one. [Forgetting](/learn/forgetting#when-memories-conflict) shows what to do when old and new disagree.", zh: "先更新已有的条目，再考虑新增。新旧内容互相矛盾时如何处理，见[遗忘](/learn/forgetting#when-memories-conflict)一课。" },
+            { en: "Update an existing entry before adding a new one. [Compaction and forgetting](/learn/forgetting#when-memories-conflict) shows what to do when old and new disagree.", zh: "先更新已有的条目，再考虑新增。新旧内容互相矛盾时如何处理，见[压缩与遗忘](/learn/forgetting#when-memories-conflict)一课。" },
             { en: "Keep each user's memories apart, and check in code that a path stays inside the memory folder.", zh: "不同用户的记忆要分开存放，并用代码检查路径没有超出记忆文件夹。" },
             { en: "Be careful with text from web pages and emails. If a false instruction is saved, it comes back in every later chat.", zh: "对来自网页和邮件的内容要小心。一条假指令如果被存下来，以后每个对话都会再次出现。" },
           ],

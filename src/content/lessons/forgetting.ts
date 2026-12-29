@@ -2,27 +2,30 @@ import type { LessonBody } from "../types";
 
 export const forgetting: LessonBody | null = {
   essence: {
-    en: "An agent forgets for two reasons: the model can only read so much at once, and some of what was saved is no longer true.",
-    zh: "Agent 需要遗忘，原因有两个：模型一次能读的内容有限；保存过的内容，有些已经不再正确。",
+    en: "Compaction makes room in the current conversation. Forgetting corrects or removes what was saved in long-term memory.",
+    zh: "压缩为当前对话腾出空间；遗忘则是修正或移除已经存入长期记忆的内容。",
   },
   sections: [
     {
-      id: "why-forget",
+      id: "two-different-jobs",
       kind: "idea",
-      title: { en: "Why forget on purpose", zh: "为什么要主动遗忘" },
+      title: { en: "Two different jobs", zh: "两件不同的事" },
       blocks: [
         { type: "p", text: { en: "An agent is planning your ten-day trip to Japan. After forty steps, its conversation holds dozens of hotel pages, old flight lists and three versions of the route. Somewhere in there is one line from you: “Do not book anything before I say yes.”", zh: "一个 agent 正在帮你规划十天的日本之行。执行四十步之后，对话里积累了几十个酒店页面、过时的航班列表和三个版本的路线。其中还有你说过的一句话：“在我同意之前，不要预订任何东西。”" } },
         { type: "p", text: { en: "The **context window** is the most text a model can take in on one call. A growing conversation causes trouble even before that limit: each call costs more, and important lines are harder for the model to pick out.", zh: "**上下文窗口**是模型一次调用最多能接收的文字量。即使还没到上限，对话变长也会带来问题：每次调用的费用更高，重要的内容也更难被模型注意到。" } },
+        { type: "p", text: { en: "Shortening this conversation is called **compaction**. It is part of managing the context. **Forgetting** is a different job: it changes the long-term memory that later conversations load. The two are easy to mix up, because information can be lost in both. In compaction, that loss is a side effect. In forgetting, removing something is the purpose.", zh: "缩短这个对话，叫作**压缩**（compaction），属于上下文管理。**遗忘**是另一件事：它改变的是以后的对话会载入的长期记忆。两者容易混淆，因为都可能失去信息。对压缩来说，丢失信息是副作用；对遗忘来说，移除内容正是目的。" } },
         {
-          type: "terms",
-          items: [
-            { term: { en: "Clear", zh: "清除" }, icon: "trash", text: { en: "Remove old tool results, such as a hotel page already read. Leave a short mark where each one was.", zh: "移除旧的工具结果，比如已经看过的酒店页面，并在原处留一个简短标记。" } },
-            { term: { en: "Compact", zh: "压缩" }, icon: "scissors", text: { en: "Replace older messages with a summary of them. The chat continues.", zh: "用一份摘要替换较早的消息，对话继续。" } },
-            { term: { en: "Start fresh", zh: "重新开始" }, icon: "rocket", text: { en: "Write notes to a file, open a new conversation, and read the notes there.", zh: "把笔记写进文件，新开一个对话，再从笔记读起。" } },
-            { term: { en: "Expire", zh: "过期" }, icon: "hourglass", text: { en: "Correct or delete long-term memories that are no longer true.", zh: "修正或删除已经不成立的长期记忆。" } },
+          type: "table",
+          head: [{ en: "Aspect", zh: "对比项" }, { en: "Compaction", zh: "压缩" }, { en: "Forgetting", zh: "遗忘" }],
+          rows: [
+            [{ en: "What it changes", zh: "改变什么" }, { en: "The current conversation", zh: "当前的对话" }, { en: "Saved long-term memory", zh: "已保存的长期记忆" }],
+            [{ en: "Why", zh: "为什么做" }, { en: "The context window is limited", zh: "上下文窗口有限" }, { en: "An entry is out of date, wrong or no longer useful", zh: "某条内容过时、有误或不再有用" }],
+            [{ en: "When", zh: "什么时候" }, { en: "The conversation is getting too long", zh: "对话变得太长时" }, { en: "A fact changes, an end date passes, or the user asks", zh: "事实改变、到了截止日期，或用户提出要求时" }],
+            [{ en: "How", zh: "怎么做" }, { en: "Put a summary in place of older messages", zh: "用摘要替换较早的消息" }, { en: "Replace, expire, delete or rank lower", zh: "替换、设定期限、删除或降低排序" }],
+            [{ en: "What can go wrong", zh: "可能出什么问题" }, { en: "The summary leaves out a detail", zh: "摘要漏掉细节" }, { en: "A fact that is still true is removed", zh: "误删仍然正确的内容" }],
           ],
         },
-        { type: "p", text: { en: "The first three make room in one conversation. The last one keeps long-term memory correct, and it matters even when there is plenty of room: a new fact can contradict an old one. The lesson starts with making room and ends with facts that contradict each other.", zh: "前三种是为当前对话腾出空间。最后一种是让长期记忆保持正确，即使空间充足也需要，因为新的事实可能与旧记忆冲突。本课先讲如何腾出空间，最后讲新旧内容冲突时怎么办。" } },
+        { type: "p", text: { en: "Compaction does not touch long-term memory, and forgetting does not shorten this conversation. The lesson takes them one after the other.", zh: "压缩不会改动长期记忆，遗忘也不会缩短当前对话。下面先讲压缩，再讲遗忘。" } },
       ],
     },
     {
@@ -30,7 +33,7 @@ export const forgetting: LessonBody | null = {
       kind: "mechanism",
       title: { en: "Compaction, step by step", zh: "压缩的步骤" },
       blocks: [
-        { type: "p", text: { en: "Start with the gentlest cut. Old tool results are large, and the agent can usually fetch them again. A summary comes next, because it changes the words themselves.", zh: "先从影响最小的内容开始。旧的工具结果体积大，需要时通常还能重新获取。摘要会改写原话，所以放在后面。" } },
+        { type: "p", text: { en: "Start with the gentlest cut. **Clearing** removes old tool results, which are large and can usually be fetched again. A summary comes next, because it changes the words themselves.", zh: "先从影响最小的内容开始。**清除**是移除旧的工具结果，它们体积大，需要时通常还能重新获取。摘要会改写原话，所以放在后面。" } },
         {
           type: "scene",
           scene: {
@@ -113,7 +116,7 @@ export const forgetting: LessonBody | null = {
     {
       id: "what-must-stay",
       kind: "practice",
-      title: { en: "What must never be dropped", zh: "哪些内容必须保留" },
+      title: { en: "What compaction must keep", zh: "压缩时必须保留什么" },
       blocks: [
         {
           type: "list",
@@ -149,9 +152,19 @@ export const forgetting: LessonBody | null = {
     {
       id: "when-memories-conflict",
       kind: "practice",
-      title: { en: "When new information contradicts old", zh: "新信息与旧记忆冲突时" },
+      title: { en: "Forgetting: when saved facts go out of date", zh: "遗忘：当保存的内容过时" },
       blocks: [
-        { type: "p", text: { en: "The other reason to forget is that something is no longer true. [Long-term memory](/learn/memory) says you are vegetarian, and today you say that you eat fish. If both notes stay, a later chat may load the wrong one. So before it writes, the harness finds the entries on the same topic and shows them to the model. The model decides how the new information relates to them, and the harness carries out the change.", zh: "另一个需要遗忘的原因，是有些内容不再正确。[长期记忆](/learn/memory)里写着你吃素，今天你说现在吃鱼了。如果两条都留着，以后的对话可能会载入错的那条。所以写入之前，harness 要先找出同一主题的旧条目，交给模型看。由模型判断新旧信息的关系，再由 harness 执行修改。" } },
+        { type: "p", text: { en: "Now look at [long-term memory](/learn/memory). There may be plenty of space, and an entry can still be a problem: the next conversation loads it and treats it as true. There are four common ways to forget.", zh: "再来看[长期记忆](/learn/memory)。即使空间充足，某条记忆仍可能带来问题：下一个对话会载入它，并当作事实使用。常见的遗忘方式有四种。" } },
+        {
+          type: "terms",
+          items: [
+            { term: { en: "Replace", zh: "替换" }, icon: "merge", text: { en: "Put the new fact in place of the old one, such as “eats fish” for “vegetarian”.", zh: "用新的事实换掉旧的，例如把“吃素”换成“吃鱼”。" } },
+            { term: { en: "Expire", zh: "到期失效" }, icon: "hourglass", text: { en: "Save a memory with an end date, such as the plan for one trip, and stop loading it afterwards.", zh: "保存时写上截止日期，例如某次行程的安排，过期后不再载入。" } },
+            { term: { en: "Delete", zh: "删除" }, icon: "trash", text: { en: "Remove a memory that is wrong, or that the user wants removed, together with its copies.", zh: "移除有误的，或用户要求移除的记忆，连同它的副本。" } },
+            { term: { en: "Rank lower", zh: "降低排序" }, icon: "stairs", text: { en: "Keep a memory, but let it come up less often when it is old and has rarely been used.", zh: "记忆仍然保留，但如果时间久、又很少用到，就减少它被载入的机会。" } },
+          ],
+        },
+        { type: "p", text: { en: "**When new information contradicts old.** Memory says you are vegetarian, and today you say that you eat fish. If both notes stay, a later chat may load the wrong one. So before it writes, the harness finds the entries on the same topic and shows them to the model. The model decides how the new information relates to them, and the harness carries out the change.", zh: "**新信息与旧记忆冲突时。** 记忆里写着你吃素，今天你说现在吃鱼了。如果两条都留着，以后的对话可能会载入错的那条。所以写入之前，harness 要先找出同一主题的旧条目，交给模型看。由模型判断新旧信息的关系，再由 harness 执行修改。" } },
         {
           type: "table",
           head: [{ en: "How they relate", zh: "新旧信息的关系" }, { en: "Example", zh: "例子" }, { en: "What to do", zh: "怎么处理" }],
@@ -163,7 +176,6 @@ export const forgetting: LessonBody | null = {
           ],
         },
         { type: "note", tone: "key", title: { en: "Newer does not always win", zh: "新的不一定对" }, text: { en: "Look at the source as well as the date. What the user said directly outranks what the agent guessed, even if the guess is newer. Text from a web page or an email should never overwrite what the user said. This is why each entry keeps its source.", zh: "除了日期，还要看来源。用户亲口说的，优先于 agent 猜测的，即使猜测更新。网页或邮件里的文字，不应该覆盖用户说过的话。这就是每条记忆都要保存来源的原因。" } },
-        { type: "p", text: { en: "**Not every old fact is contradicted out loud.** A price goes out of date silently, so save where to look it up. A plan for one trip needs an end date. A file path or a setting should be checked again before use.", zh: "**有些内容过时了，也没有人会提醒。** 价格会悄悄变动，所以只保存查询的位置；某次行程的安排，要写上截止日期；文件路径或设置，使用之前要重新核对。" } },
         { type: "p", text: { en: "**Replace, or keep the history?** Replacing is simplest and suits preferences. Sometimes the past matters too: “Which address did we use in March?” Then keep the old row, give it an end date, and load only rows without one. Zep, a memory service, works in this way: a new fact that contradicts an old one marks the old one as no longer valid.", zh: "**直接替换，还是保留历史？** 直接替换最简单，适合偏好类信息。有时过去的情况也有用，例如“三月份用的是哪个地址？”这时可以保留旧的行，写上失效日期，平时只载入没有失效日期的行。记忆服务 Zep 就采用这种做法：新事实与旧事实矛盾时，把旧事实标记为已失效。" } },
         {
           type: "sorter",
@@ -191,7 +203,7 @@ export const forgetting: LessonBody | null = {
   ],
   quiz: [
     { q: { en: "The window is filling up. What is usually the safest thing to remove first?", zh: "窗口快满了，通常先移除什么最稳妥？" }, options: [{ en: "The user's first message", zh: "用户的第一条消息" }, { en: "The system instructions", zh: "系统说明" }, { en: "Old tool results that can be fetched again", zh: "可以重新获取的旧工具结果" }], answer: 2, miss: { 0: { en: "It usually states the goal. Without it, the agent may drift.", zh: "第一条消息通常写着目标，删掉之后，agent 可能会偏离任务。" }, 1: { en: "They hold the rules for the whole run and take up a fixed, small space.", zh: "系统说明是整次运行都要遵守的规则，而且占用的空间小而固定。" } }, why: { en: "They take the most space, and nothing is lost for good. The first message often holds the goal.", zh: "它们占用的空间最多，而且需要时可以重新获取。第一条消息里往往写着目标。" } },
-    { q: { en: "After an old tool result is cleared, the agent no longer knows that it opened that page.", zh: "清除一条旧的工具结果之后，agent 就不再知道自己打开过那个页面。" }, answer: false, why: { en: "Only the result is removed. The request that fetched the page stays, with a short mark where the result was.", zh: "移除的只是结果。当初的请求仍然保留，结果的位置也留有简短标记。" } },
+    { q: { en: "Compacting a long conversation also removes outdated facts from long-term memory.", zh: "压缩一个很长的对话，也会清理长期记忆中过时的内容。" }, answer: false, why: { en: "Compaction changes only the current conversation. An outdated memory stays saved, and will be loaded again, until it is replaced, expired or deleted.", zh: "压缩只改变当前对话。过时的记忆仍然保存着，以后还会被载入，直到它被替换、到期失效或删除。" } },
     { q: { en: "An agent is moving your website to a new server, and its conversation is about to be compacted. Which items should be kept word for word?", zh: "一个 agent 正在把你的网站迁移到新服务器，对话即将压缩。哪些内容应该原样保留？" }, options: [{ en: "A log file that can be opened again", zh: "一份可以再次打开的日志" }, { en: "The file path of the backup", zh: "备份文件的路径" }, { en: "A failed connection that worked on the second try", zh: "一次失败的连接，第二次就成功了" }, { en: "Your rule “do not delete the old site”", zh: "你的要求：“不要删除旧网站”" }], answer: [1, 3], miss: { 0: { en: "Its path is enough. The agent can open the file again.", zh: "记下路径就够了，需要时可以重新打开。" }, 2: { en: "The problem is solved, so the details no longer affect the next steps.", zh: "问题已经解决，这些细节不会影响接下来的步骤。" } }, why: { en: "A path cannot be guessed, and a reworded limit can become a suggestion. The log is long, but it can be opened again when it is needed.", zh: "路径无法猜测，限制一旦被改写就可能变成建议。日志虽然内容多，需要时还能再打开。" } },
     { q: { en: "After compaction, the agent books a hotel without asking. What most likely went wrong?", zh: "压缩之后，agent 没有询问你就预订了酒店。最可能的原因是什么？" }, options: [{ en: "The summary left out your rule, and no code enforced it", zh: "摘要漏掉了你的要求，也没有代码强制执行" }, { en: "The harness cleared the old hotel pages too early", zh: "harness 过早清除了旧的酒店页面" }, { en: "The notes file held too many exact prices", zh: "笔记文件里保存了太多准确价格" }], answer: 0, miss: { 1: { en: "Those pages held hotel details. Your rule about asking first was somewhere else.", zh: "那些页面里是酒店信息，而“先询问你”的要求写在别处。" }, 2: { en: "Exact prices do no harm here. Think about what is missing.", zh: "保存准确价格并没有坏处。想一想，缺少的是什么？" } }, why: { en: "A rule kept only in the conversation can disappear. Keep it exact, and put a check on the booking tool.", zh: "只存在于对话里的规则可能会丢失。要原样保留它，并在预订工具上加一道检查。" } },
     { q: { en: "Memory says “meetings: mornings (user said so)”. Today the user writes: “This week, put my meetings in the afternoon.” What should the agent do with the memory?", zh: "记忆里写着“会议：安排在上午（用户说的）”。今天用户说：“这周的会议都放到下午。”agent 应该怎样处理这条记忆？" }, options: [{ en: "Replace it with “afternoons”, because that is newer", zh: "换成“下午”，因为这是更新的说法" }, { en: "Delete it, because the user has contradicted it", zh: "删除它，因为用户的说法与它矛盾" }, { en: "Leave it, and use afternoons for this week only", zh: "保持不变，只在这一周安排到下午" }], answer: 2, miss: { 0: { en: "Then next month's meetings would also move. Look at how long the user's request lasts.", zh: "这样下个月的会议也会被改到下午。看看用户的要求持续多久。" }, 1: { en: "The preference would be lost, although the user never withdrew it.", zh: "用户并没有取消这个偏好，删除后就丢失了。" } }, why: { en: "“This week” marks an exception. The standing preference is still true afterwards.", zh: "“这周”说明只是例外，过后原来的偏好仍然成立。" } },
@@ -199,7 +211,8 @@ export const forgetting: LessonBody | null = {
   sources: [
     { label: "Claude docs: Compaction", url: "https://platform.claude.com/docs/en/build-with-claude/compaction" },
     { label: "Claude docs: Context editing", url: "https://platform.claude.com/docs/en/build-with-claude/context-editing" },
-    { label: "Claude Code: Explore the context window", url: "https://code.claude.com/docs/en/context-window" },
+    { label: "Memory for Autonomous LLM Agents: Mechanisms, Evaluation, and Emerging Frontiers", url: "https://arxiv.org/html/2603.07670" },
+    { label: "MemoryBank: Enhancing Large Language Models with Long-Term Memory", url: "https://arxiv.org/pdf/2305.10250" },
     { label: "Zep: A Temporal Knowledge Graph Architecture for Agent Memory", url: "https://arxiv.org/html/2501.13956" },
     { label: "Anthropic: Effective context engineering for AI agents", url: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" },
   ],
