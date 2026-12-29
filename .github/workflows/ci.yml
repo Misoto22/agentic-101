@@ -16,3 +16,6 @@ jobs:
     uses: Misoto22/ci/.github/workflows/node-ci.yml@70236ba93504f2b5deb11ccdbff522db23455574 # v0.14.0
     with:
       command: pnpm run check
+      # The self-hosted Linux runner when CI_RUNNER_LINUX is set, GitHub's otherwise. The machine keeps its own pnpm store.
+      runs-on: ${{ vars.CI_RUNNER_LINUX && format('["{0}"]', vars.CI_RUNNER_LINUX) || '["ubuntu-latest"]' }}
+      enable-node-cache: ${{ vars.CI_RUNNER_LINUX == '' }}
