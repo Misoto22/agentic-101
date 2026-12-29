@@ -58,8 +58,8 @@ test("each period of the bug story moves at least one step", () => {
   for (const d of division) { assert.ok(d.frames.length >= 4, d.id); walk(d, (t) => assert.ok(String(t.en).trim() && String(t.zh).trim(), d.id)); assert.ok(d.frames.every((f) => f.at === "code" || f.side), `${d.id}: a frame points at an empty window`); }
 });
 test("published job data is limited to three markets and names no company", () => {
-  assert.deepEqual(roles.countries, ["AU", "CN", "HK"]); assert.ok(!("companies" in roles));
-  for (const r of roles.rows) { assert.equal(r.length, 7); assert.ok(r[0] < 3 && r[5].every((i: number) => roles.concepts[i]) && r[6].every((i: number) => roles.stack[i])); }
+  assert.deepEqual(roles.countries, ["AU", "CN", "HK"]); assert.deepEqual([...roles.directions].sort(), paths.map((p) => p.id).sort()); assert.ok(!("companies" in roles));
+  for (const r of roles.rows) { assert.equal(r.length, 7); assert.ok(r[0] < 3 && roles.directions[r[2]] && r[5].every((i: number) => roles.concepts[i]) && r[6].every((i: number) => roles.stack[i])); }
 });
 test("every path has a recipe that leads back to it, and every orb is used", () => {
   assert.deepEqual(recipes.map((r) => r.id).sort(), paths.map((p) => p.id).sort());

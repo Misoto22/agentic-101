@@ -121,157 +121,107 @@
   }
  },
  "needs": {
-  "software": {
-   "posts": 685,
+  "data": {
+   "posts": 1751,
    "top": [
     {
      "id": "rag",
-     "share": 50
-    },
-    {
-     "id": "tool-calling",
-     "share": 49
-    },
-    {
-     "id": "evals",
-     "share": 48
-    },
-    {
-     "id": "context",
-     "share": 44
-    },
-    {
-     "id": "orchestration",
      "share": 39
     },
     {
-     "id": "observability",
-     "share": 37
-    }
-   ]
-  },
-  "data": {
-   "posts": 2588,
-   "top": [
-    {
-     "id": "rag",
-     "share": 35
-    },
-    {
      "id": "evals",
-     "share": 30
-    },
-    {
-     "id": "observability",
-     "share": 26
+     "share": 32
     },
     {
      "id": "fine-tuning",
-     "share": 26
+     "share": 31
+    },
+    {
+     "id": "observability",
+     "share": 30
     },
     {
      "id": "prompting",
      "share": 24
     },
     {
-     "id": "guardrails",
-     "share": 20
-    }
-   ]
-  },
-  "product": {
-   "posts": 482,
-   "top": [
-    {
-     "id": "evals",
-     "share": 34
-    },
-    {
-     "id": "rag",
-     "share": 21
-    },
-    {
-     "id": "observability",
-     "share": 17
-    },
-    {
-     "id": "prompting",
-     "share": 16
-    },
-    {
-     "id": "ai-coding",
-     "share": 14
-    },
-    {
      "id": "tool-calling",
-     "share": 14
+     "share": 21
     }
    ]
   },
   "quality": {
-   "posts": 137,
+   "posts": 196,
    "top": [
     {
-     "id": "delivery",
-     "share": 34
+     "id": "evals",
+     "share": 52
     },
     {
-     "id": "evals",
-     "share": 34
+     "id": "delivery",
+     "share": 28
     },
     {
      "id": "observability",
-     "share": 26
-    },
-    {
-     "id": "ai-coding",
      "share": 24
     },
     {
      "id": "prompting",
+     "share": 21
+    },
+    {
+     "id": "ai-coding",
      "share": 20
     },
     {
      "id": "rag",
-     "share": 18
+     "share": 19
     }
    ]
   },
-  "platform": {
-   "posts": 200,
+  "software": {
+   "posts": 698,
    "top": [
+    {
+     "id": "tool-calling",
+     "share": 53
+    },
+    {
+     "id": "evals",
+     "share": 52
+    },
+    {
+     "id": "context",
+     "share": 50
+    },
+    {
+     "id": "rag",
+     "share": 48
+    },
+    {
+     "id": "orchestration",
+     "share": 42
+    },
+    {
+     "id": "prompting",
+     "share": 37
+    }
+   ]
+  },
+  "product": {
+   "posts": 473,
+   "top": [
+    {
+     "id": "evals",
+     "share": 39
+    },
+    {
+     "id": "rag",
+     "share": 22
+    },
     {
      "id": "observability",
-     "share": 80
-    },
-    {
-     "id": "delivery",
-     "share": 62
-    },
-    {
-     "id": "ai-coding",
-     "share": 30
-    },
-    {
-     "id": "cost-latency",
-     "share": 26
-    },
-    {
-     "id": "guardrails",
-     "share": 20
-    },
-    {
-     "id": "rag",
      "share": 18
-    }
-   ]
-  },
-  "design": {
-   "posts": 29,
-   "top": [
-    {
-     "id": "ai-coding",
-     "share": 52
     },
     {
      "id": "prompting",
@@ -279,19 +229,69 @@
     },
     {
      "id": "tool-calling",
-     "share": 10
-    },
-    {
-     "id": "evals",
-     "share": 10
-    },
-    {
-     "id": "observability",
-     "share": 10
+     "share": 16
     },
     {
      "id": "context",
-     "share": 7
+     "share": 14
+    }
+   ]
+  },
+  "platform": {
+   "posts": 255,
+   "top": [
+    {
+     "id": "observability",
+     "share": 64
+    },
+    {
+     "id": "delivery",
+     "share": 47
+    },
+    {
+     "id": "cost-latency",
+     "share": 32
+    },
+    {
+     "id": "rag",
+     "share": 23
+    },
+    {
+     "id": "evals",
+     "share": 22
+    },
+    {
+     "id": "tool-calling",
+     "share": 21
+    }
+   ]
+  },
+  "design": {
+   "posts": 33,
+   "top": [
+    {
+     "id": "ai-coding",
+     "share": 36
+    },
+    {
+     "id": "prompting",
+     "share": 15
+    },
+    {
+     "id": "tool-calling",
+     "share": 9
+    },
+    {
+     "id": "observability",
+     "share": 9
+    },
+    {
+     "id": "context",
+     "share": 6
+    },
+    {
+     "id": "cost-latency",
+     "share": 6
     }
    ]
   }

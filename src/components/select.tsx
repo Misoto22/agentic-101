@@ -9,14 +9,14 @@ export function Select({ label, hideLabel, lead, options, value, onChange, class
     <HeroSelect className={className} aria-label={hideLabel ? label : undefined} value={value} onChange={(key) => key != null && onChange(String(key))}>
       {hideLabel ? null : <Label>{label}</Label>}
       <HeroSelect.Trigger>
-        {lead}<HeroSelect.Value />
+        {lead}<HeroSelect.Value className="min-w-0 overflow-hidden" />
         <HeroSelect.Indicator />
       </HeroSelect.Trigger>
-      <HeroSelect.Popover className="w-(--trigger-width) min-w-0">
+      <HeroSelect.Popover className="w-auto min-w-(--trigger-width)">
         <ListBox>
           {options.map((o) => (
             <ListBox.Item key={o.id} id={o.id} textValue={o.label}>
-              <span className="flex items-center gap-2 whitespace-nowrap">{o.icon}{o.label}</span>
+              <span className="flex min-w-0 items-center gap-2 whitespace-nowrap">{o.icon}<span className="truncate">{o.label}</span></span>
               <ListBox.ItemIndicator />
             </ListBox.Item>
           ))}
