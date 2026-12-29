@@ -87,10 +87,10 @@ export const prompting: LessonBody | null = {
       title: { en: "The same task, written twice", zh: "同一个任务，两种写法" },
       blocks: [
         { type: "p", text: { en: "Here is a request to a coding agent, before and after. The project is invented. The first version forces the agent to guess which dates, wrong in what way, and when to stop.", zh: "下面是交给编程 agent 的一个任务，改写前和改写后。项目是虚构的。第一种写法中，是哪些日期、错在哪里、做到什么程度算完成，都要由 agent 猜测。" } },
-        { type: "code", lang: "markdown", title: { en: "Before", zh: "改写前" }, code: "The dates on invoices are wrong, please fix." },
+        { type: "code", lang: "text", title: { en: "Before", zh: "改写前" }, code: "The dates on invoices are wrong, please fix." },
         {
           type: "code",
-          lang: "markdown",
+          lang: "text",
           title: { en: "After", zh: "改写后" },
           code: `Goal: invoices must show the date in the customer's time zone.
 

@@ -35,7 +35,7 @@ export const cloudAndLocal: LessonBody | null = {
         { type: "p", text: { en: "**Quantisation** stores each weight with fewer bits. It is like rounding 3.14159 to 3.1. The file shrinks, and answers may get a little worse.", zh: "**量化**就是用更少的位数来存每个权重，好比把 3.14159 记成 3.1。文件变小了，回答质量可能会下降一些。" } },
         {
           type: "code",
-          lang: "markdown",
+          lang: "text",
           title: { en: "Size of a 31B model", zh: "31B 模型的大小" },
           code: "memory for weights = number of weights x bits per weight / 8\n\n16-bit:  31 billion x 16 / 8 = 62 GB\n 4-bit:  31 billion x  4 / 8 = 15.5 GB",
         },

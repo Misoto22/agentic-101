@@ -202,7 +202,7 @@ for block in message.content:
             { en: "**If it leaks, replace it at once.** Turn the old key off in the service's settings. Deleting the message or the file is not enough, because someone may have copied it.", zh: "**泄露后立即更换。** 到服务的设置页停用旧密钥。只删除消息或文件不够，因为可能已经有人复制了它。" },
           ],
         },
-        { type: "code", lang: "markdown", title: { en: "A safe way to ask an agent", zh: "向 agent 提出要求的安全写法" }, code: `Connect our order page to the courier's tracking API.
+        { type: "code", lang: "text", title: { en: "A safe way to ask an agent", zh: "向 agent 提出要求的安全写法" }, code: `Connect our order page to the courier's tracking API.
 
 The key is in the environment variable COURIER_API_KEY.
 Read it in the backend only. Never print it, never write it

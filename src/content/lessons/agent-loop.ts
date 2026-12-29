@@ -137,7 +137,7 @@ def run_agent(task, max_steps=10):
       title: { en: "When it does not stop", zh: "循环不停止时怎么办" },
       blocks: [
         { type: "p", text: { en: "A model can repeat an action that will never work. Nothing crashes, so without a limit the loop simply continues. Each step also sends a longer list than the one before, so late steps usually cost more than early ones.", zh: "模型有时会反复尝试一个不可能成功的操作。程序没有崩溃，所以如果没有上限，循环会一直执行下去。而且每一步发送的列表都比上一步长，越往后费用通常越高。" } },
-        { type: "code", lang: "bash", title: { en: "Log of a stuck run", zh: "一次卡住的运行日志" }, code: "step 4  run_tests(cart.test.ts)  ERROR database not running\nstep 5  run_tests(cart.test.ts)  ERROR database not running\nstep 6  run_tests(cart.test.ts)  ERROR database not running\nstop    same call failed 3 times" },
+        { type: "code", lang: "text", title: { en: "Log of a stuck run", zh: "一次卡住的运行日志" }, code: "step 4  run_tests(cart.test.ts)  ERROR database not running\nstep 5  run_tests(cart.test.ts)  ERROR database not running\nstep 6  run_tests(cart.test.ts)  ERROR database not running\nstop    same call failed 3 times" },
         {
           type: "table",
           head: [{ en: "Brake", zh: "限制方式" }, { en: "What it catches", zh: "能拦住什么" }],

@@ -10,6 +10,7 @@ import { glidePath } from "../src/lib/camera.ts";
 import { glossary } from "../src/content/glossary.ts";
 import { markText } from "../src/lib/mark-terms.ts";
 import { find, rank as nearest, type SearchItem, search } from "../src/lib/search.ts";
+import { commandsOf, splitTitle } from "../src/lib/code.ts";
 import { compose, readChoice, writeChoice } from "../src/lib/route.ts";
 import { preferred } from "../worker/language.ts";
 import { starts } from "../src/content/starts.ts";
@@ -47,6 +48,15 @@ test("scenes stay on their grid and move only along drawn links", () => {
     for (const n of nodes) assert.ok(n.col >= 1 && n.col <= cols && n.row >= 1 && n.row <= rows, `${s}: ${n.id} is off the grid`);
     const linked = new Set(edges.flatMap(([a, z]) => [`${a}>${z}`, `${z}>${a}`]));
     for (const st of steps) { for (const o of st.on) assert.ok(ids.has(o), `${s}: unknown node ${o}`); for (const f of st.flow ?? []) assert.ok(linked.has(`${f.from}>${f.to}`), `${s}: no link ${f.from} to ${f.to}`); }
+  }
+});
+test("a code frame names its language, its file and its commands truthfully", () => {
+  assert.deepEqual(splitTitle("harness.py (100 lines)"), ["harness.py", " (100 lines)"]); assert.deepEqual(splitTitle(".claude/settings.json"), [".claude/settings.json", ""]); assert.deepEqual(splitTitle("Step 1: loop"), ["", "Step 1: loop"]);
+  assert.equal(commandsOf("$ python a.py\nok\n\n$ python b.py"), "python a.py\npython b.py");
+  for (const s of slugs) for (const b of bodies[s].sections.flatMap((x) => x.blocks) as Block[]) {
+    if (b.type !== "code") continue;
+    assert.equal(b.lang === "console", /^\$ /m.test(b.code), `${s}: "${b.title.en}" is a console exactly when commands start with "$ "`);
+    if (b.lang === "bash") assert.ok(!/[├└]/.test(b.code), `${s}: "${b.title.en}" is a folder tree, not commands`);
   }
 });
 test("brands, art and lesson links exist", () => {
