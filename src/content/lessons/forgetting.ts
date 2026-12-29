@@ -2,8 +2,8 @@ import type { LessonBody } from "../types";
 
 export const forgetting: LessonBody | null = {
   essence: {
-    en: "The model can only read so much at once. Forgetting means choosing what leaves, so that what matters can stay.",
-    zh: "模型一次能读的内容有限。遗忘，就是选择哪些内容可以移除，让重要的内容留下来。",
+    en: "An agent forgets for two reasons: the model can only read so much at once, and some of what was saved is no longer true.",
+    zh: "Agent 需要遗忘，原因有两个：模型一次能读的内容有限；保存过的内容，有些已经不再正确。",
   },
   sections: [
     {
@@ -22,6 +22,7 @@ export const forgetting: LessonBody | null = {
             { term: { en: "Expire", zh: "过期" }, icon: "hourglass", text: { en: "Correct or delete long-term memories that are no longer true.", zh: "修正或删除已经不成立的长期记忆。" } },
           ],
         },
+        { type: "p", text: { en: "The first three make room in one conversation. The last one keeps long-term memory correct, and it matters even when there is plenty of room: a new fact can contradict an old one. Most of this lesson is about making room. The end returns to memories that are out of date.", zh: "前三种是为当前对话腾出空间。最后一种是让长期记忆保持正确，即使空间充足也需要，因为新的事实可能与旧记忆冲突。本课主要讲如何腾出空间，最后再谈过时的记忆。" } },
       ],
     },
     {
@@ -143,7 +144,7 @@ export const forgetting: LessonBody | null = {
             ],
           },
         },
-        { type: "p", text: { en: "**Long-term memories need care too.** Suppose memory says “the user is vegetarian”, and today you say you eat fish again. The agent should edit that entry. If it only adds a second one, a later chat may load either.", zh: "**长期记忆也需要维护。** 假设记忆里写着“用户吃素”，今天你说又开始吃鱼了。agent 应该修改那一条。如果只是再加一条，以后的对话可能载入其中任何一条。" } },
+        { type: "p", text: { en: "**Long-term memories need care too.** Suppose memory says “the user is vegetarian”, and today you say you eat fish again. The agent should edit that entry. If it only adds a second one, a later chat may load either. The memory lesson shows [how to decide when new and old disagree](/learn/memory#when-memories-conflict).", zh: "**长期记忆也需要维护。** 假设记忆里写着“用户吃素”，今天你说又开始吃鱼了。agent 应该修改那一条。如果只是再加一条，以后的对话可能载入其中任何一条。具体如何判断，见记忆一课的[新信息与旧记忆冲突时](/learn/memory#when-memories-conflict)。" } },
         {
           type: "table",
           head: [{ en: "Kind of memory", zh: "记忆类型" }, { en: "How to keep it accurate", zh: "怎样保持准确" }],
