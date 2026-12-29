@@ -16,12 +16,12 @@ export const run: { chip: Text; title: Text; text: Text; add?: { label: Text; to
   {
     chip: { en: "Decide", zh: "决定" }, title: { en: "The model writes only the next step", zh: "模型提出下一步" },
     text: { en: "It cannot run anything. It writes a request in a fixed format, naming the tool and the details. That is tool calling.", zh: "模型本身无法执行操作，只会按固定格式写出请求，说明使用哪个工具、参数是什么。这就是工具调用（tool calling）。" },
-    add: [{ label: { en: "Tool request", zh: "工具申请" }, tokens: 60, tone: "model" }],
+    add: [{ label: { en: "Tool request", zh: "工具请求" }, tokens: 60, tone: "model" }],
     show: { kind: "call", label: { en: "Model", zh: "模型" }, body: { en: '{\n  "tool": "run_tests",\n  "input": { "path": "tests/login" }\n}', zh: '{\n  "tool": "run_tests",\n  "input": { "path": "tests/login" }\n}' } },
   },
   {
     chip: { en: "Act", zh: "动手" }, title: { en: "The harness does the work and brings back the result", zh: "Harness 执行请求并返回结果" },
-    text: { en: "It checks permission, runs the tests, and puts the output on top of the pile. Now the model has a fact to work with.", zh: "Harness 先检查权限，再运行测试，然后把输出加入上下文。模型由此获得判断的依据。" },
+    text: { en: "It checks permission, runs the tests, and puts the output on top of the pile. Now the model has a fact to work with.", zh: "Harness 先检查权限，再运行测试，然后把输出加入上下文。这样，模型就有了判断的依据。" },
     add: [{ label: { en: "Test output", zh: "测试输出" }, tokens: 900, tone: "tool" }],
     show: { kind: "result", label: { en: "run_tests", zh: "run_tests" }, body: { en: "FAIL  tests/login\n  expected 401, got 500\n  at session.ts:42", zh: "FAIL  tests/login\n  expected 401, got 500\n  at session.ts:42" } },
   },

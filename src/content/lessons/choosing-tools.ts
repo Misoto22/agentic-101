@@ -3,7 +3,7 @@ import type { LessonBody } from "../types";
 export const choosingTools: LessonBody | null = {
   essence: {
     en: "Decide which parts of the harness you want to own. Take the rest ready-made, and start with the smallest thing that works.",
-    zh: "先决定 harness 的哪些部件由自己掌握，其余使用现成的，并从能满足需要的最小方案开始。",
+    zh: "先想清楚 harness 的哪些部件要自己掌握，其余用现成的。从够用的最小方案开始。",
   },
   sections: [
     {
@@ -49,7 +49,7 @@ export const choosingTools: LessonBody | null = {
             steps: [
               {
                 title: { en: "Will a person drive it?", zh: "是人直接操作吗？" },
-                text: { en: "If someone sits in front of it and the work fits an existing product, configure that product. You can start today.", zh: "如果有人在屏幕前操作，任务又适合某个现成产品，配置这个产品即可，今天就能开始。" },
+                text: { en: "If someone sits in front of it and the work fits an existing product, configure that product. You can start today.", zh: "如果有人在屏幕前操作，任务又适合某个现成产品，把它配置好就行，今天就能开始。" },
                 on: ["q1", "product"],
                 flow: [{ from: "q1", to: "product", label: { en: "yes", zh: "是" } }],
                 panel: { title: { en: "Example task", zh: "示例任务" }, code: { en: "“Fix bugs in our shop's code\nand let me review each change.”\n\n→ Claude Code + a CLAUDE.md file", zh: "“修我们商店代码里的 bug，\n每处改动都让我看过。”\n\n→ Claude Code + 一份 CLAUDE.md" } },
@@ -74,7 +74,7 @@ export const choosingTools: LessonBody | null = {
             ],
           },
         },
-        { type: "note", tone: "key", title: { en: "Ask one thing before all three", zh: "三个问题之前的问题" }, text: { en: "Check first whether the task needs an agent at all. If you can write the steps down in advance, ordinary code with one or two model calls is cheaper and easier to test.", zh: "先确认这个任务是否需要 agent。如果步骤可以事先写清楚，普通代码加一两次模型调用成本更低，也更容易测试。" } },
+        { type: "note", tone: "key", title: { en: "Ask one thing before all three", zh: "先问一句：真的需要 agent 吗？" }, text: { en: "Check first whether the task needs an agent at all. If you can write the steps down in advance, ordinary code with one or two model calls is cheaper and easier to test.", zh: "回答上面三个问题之前，先确认这个任务是否需要 agent。如果步骤可以事先写清楚，用普通代码加一两次模型调用就够了，成本更低，也更容易测试。" } },
       ],
     },
     {
@@ -188,7 +188,7 @@ export const choosingTools: LessonBody | null = {
     { q: { en: "You want an agent to fix bugs in your shop's code while you review every change. Where do you start?", zh: "你想让 agent 修复商店代码里的 bug，并由你审查每处改动。应该从哪里开始？" }, options: [{ en: "Configure an existing coding product", zh: "配置一个现成的编程产品" }, { en: "Write a loop on the model API", zh: "基于模型 API 编写循环" }, { en: "Build a graph of steps in LangGraph", zh: "用 LangGraph 搭建步骤图" }], answer: 0, why: { en: "A person drives the work and coding products already do it well, so configuration is enough.", zh: "这项工作由人操作，现成的编程产品已经很擅长，只需配置即可。" } },
     { q: { en: "In LangGraph, one step sends an email and then calls `interrupt()`. When the run resumes, the email is sent again.", zh: "在 LangGraph 里，某一步先发送邮件，再调用 `interrupt()`。恢复运行时，邮件会再发送一次。" }, answer: true, why: { en: "The step runs again from its first line. Put such actions in a later step.", zh: "这一步会从第一行重新运行。这类动作应放到后面的步骤里。" } },
     { q: { en: "You may switch frameworks next year. What should you keep in your own code? Choose all that apply.", zh: "明年可能要更换框架。哪些内容应该留在自己的代码里？" }, options: [{ en: "The framework's internal prompts", zh: "框架内部的提示词" }, { en: "The tool functions", zh: "工具函数" }, { en: "The permission rules", zh: "权限规则" }, { en: "The tests that judge results", zh: "判断结果好坏的测试" }], answer: [1, 2, 3], why: { en: "Tools, rules and tests describe your business and work with any harness. The internal prompts belong to the framework and are replaced with it.", zh: "工具、规则和测试描述的是你的业务，可以配合任何 harness 使用。内部提示词属于框架，会随框架一起更换。" } },
-    { q: { en: "Which need is the strongest reason to add a framework such as LangGraph?", zh: "下面哪个需求最能说明应该引入 LangGraph 这样的框架？" }, options: [{ en: "The agent has two tools and each run takes a few seconds", zh: "agent 有两个工具，每次运行只需几秒" }, { en: "The answers are often wrong and you want a smarter model", zh: "回答经常出错，想要更聪明的模型" }, { en: "A run must wait for a person and continue after a restart", zh: "运行要等待人的答复，并在重启后继续" }], answer: 2, why: { en: "Saving and restoring a half-finished run is what a framework helps with. It does not change the model.", zh: "保存并恢复执行到一半的运行，正是框架的用处。框架不会改变模型。" } },
+    { q: { en: "Which need is the strongest reason to add a framework such as LangGraph?", zh: "下面哪个需求最能说明应该引入 LangGraph 这样的框架？" }, options: [{ en: "The agent has two tools and each run takes a few seconds", zh: "agent 有两个工具，每次运行只需几秒" }, { en: "The answers are often wrong and you want a smarter model", zh: "回答经常出错，想要更聪明的模型" }, { en: "A run must wait for a person and continue after a restart", zh: "运行要等待人的答复，并在重启后继续" }], answer: 2, why: { en: "Saving and restoring a half-finished run is what a framework helps with. It does not change the model.", zh: "保存并恢复执行到一半的运行，正是框架的用处。框架不会让模型变得更聪明。" } },
   ],
   sources: [
     { label: "Claude Agent SDK overview", url: "https://code.claude.com/docs/en/agent-sdk/overview" },

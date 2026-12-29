@@ -67,7 +67,7 @@ export const history: { id: string; lane: Lane; date: string; big?: boolean; bra
   {
     id: "chatgpt-tab", lane: "harness", date: "2022-11-30", brand: "openai", name: "ChatGPT in a browser tab",
     what: { en: "ChatGPT opened as a free research preview: a chat box that also answered questions about code.", zh: "ChatGPT 以免费研究预览的形式上线，在这个聊天框里也能问代码问题。" },
-    why: { en: "You pasted in an error and pasted back a fix. You were the link between the AI and your files.", zh: "把报错粘贴进去，再把修改方案粘贴回来。AI 与文件之间的传递全部由人完成。" },
+    why: { en: "You pasted in an error and pasted back a fix. You were the link between the AI and your files.", zh: "把报错粘贴进去，再把修改方案粘贴回来。AI 和你的文件之间，全靠你来回搬运。" },
     source: { label: "OpenAI: Introducing ChatGPT", url: "https://openai.com/index/chatgpt/" },
   },
   {
@@ -199,7 +199,7 @@ export const history: { id: string; lane: Lane; date: string; big?: boolean; bra
   {
     id: "gemini-3", lane: "model", date: "2025-11-18", brand: "gemini", name: "Gemini 3",
     what: { en: "Google released Gemini 3 with stronger tool use, alongside its agentic coding platform Antigravity.", zh: "Google 发布 Gemini 3，工具使用能力更强，同时推出 agent 编程平台 Antigravity。" },
-    why: { en: "You had another strong model for agent work, available in Google's tools and in other companies' editors.", zh: "执行 agent 任务时多了一个强模型可选，Google 的工具和其他公司的编辑器都支持它。" },
+    why: { en: "You had another strong model for agent work, available in Google's tools and in other companies' editors.", zh: "让 agent 干活时，又多了一个强模型可选，Google 的工具和其他公司的编辑器都支持它。" },
     source: { label: "Google: A new era of intelligence with Gemini 3", url: "https://blog.google/products-and-platforms/products/gemini/gemini-3/" },
   },
   {

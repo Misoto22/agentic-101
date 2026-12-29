@@ -11,7 +11,7 @@ export const anatomyOfAHarness: LessonBody | null = {
       kind: "idea",
       title: { en: "Start from what the model lacks", zh: "从模型缺少什么说起" },
       blocks: [
-        { type: "p", text: { en: "A model receives text and returns text, once per call. Now ask it to do a real job: “Refund order 1042 if our policy allows it.” It has to look up the order, read the policy, pay the money back and tell the customer. The gap between one text answer and that finished job is filled by the harness.", zh: "模型每次调用只做一件事：收到文字，返回文字。现在交给它一项实际工作：“如果符合规定，就给订单 1042 退款。”它需要查询订单、阅读规定、退款，再通知顾客。从一段文字回答到完成这项工作，中间的部分都由 harness 负责。" } },
+        { type: "p", text: { en: "A model receives text and returns text, once per call. Now ask it to do a real job: “Refund order 1042 if our policy allows it.” It has to look up the order, read the policy, pay the money back and tell the customer. The gap between one text answer and that finished job is filled by the harness.", zh: "模型每次调用只做一件事：收到文字，返回文字。现在交给它一项实际工作：“如果符合规定，就给订单 1042 退款。”它需要查询订单、阅读规定、退款，再通知顾客。模型只能给出一段文字，要把这件事真正办完，剩下的都靠 harness。" } },
         {
           type: "table",
           head: [{ en: "The model cannot", zh: "模型做不到" }, { en: "So the harness has", zh: "所以 harness 有" }, { en: "Lesson", zh: "对应课程" }],
@@ -20,7 +20,7 @@ export const anatomyOfAHarness: LessonBody | null = {
             [{ en: "Act on the world", zh: "对外界采取行动" }, { en: "Tools", zh: "工具" }, { en: "[Tool calling](/learn/tool-calling)", zh: "[工具调用](/learn/tool-calling)" }],
             [{ en: "See anything it was not sent", zh: "看到没发给它的东西" }, { en: "Context assembly", zh: "上下文组装" }, { en: "[The context window](/learn/context-window)", zh: "[上下文窗口](/learn/context-window)" }],
             [{ en: "Remember an earlier session", zh: "记住上一次会话" }, { en: "Memory", zh: "记忆" }, { en: "[Memory](/learn/memory)", zh: "[记忆](/learn/memory)" }],
-            [{ en: "Read without limit", zh: "无限量地阅读" }, { en: "Forgetting", zh: "遗忘" }, { en: "[Forgetting](/learn/forgetting)", zh: "[遗忘](/learn/forgetting)" }],
+            [{ en: "Read without limit", zh: "读下无限长的内容" }, { en: "Forgetting", zh: "遗忘" }, { en: "[Forgetting](/learn/forgetting)", zh: "[遗忘](/learn/forgetting)" }],
             [{ en: "Enforce its own limits", zh: "可靠地约束自己" }, { en: "Permissions", zh: "权限" }, { en: "[Permissions and guardrails](/learn/permissions)", zh: "[权限与护栏](/learn/permissions)" }],
           ],
         },
@@ -32,7 +32,7 @@ export const anatomyOfAHarness: LessonBody | null = {
       kind: "mechanism",
       title: { en: "The parts working together", zh: "各个部件怎样配合" },
       blocks: [
-        { type: "p", text: { en: "Follow the refund through one turn of the loop. Everything except the model is ordinary code.", zh: "下面跟随这笔退款执行一轮循环。除了模型，其他部分都是普通代码。" } },
+        { type: "p", text: { en: "Follow the refund through one turn of the loop. Everything except the model is ordinary code.", zh: "下面跟着这笔退款，走一轮循环。除了模型，其他部分都是普通代码。" } },
         {
           type: "scene",
           scene: {
@@ -108,7 +108,7 @@ export const anatomyOfAHarness: LessonBody | null = {
       kind: "practice",
       title: { en: "Extend it, and build it in order", zh: "如何扩展，按什么顺序搭建" },
       blocks: [
-        { type: "p", text: { en: "“Extension” covers several different things. Ask what you want to add, and the right one follows. Product names differ, and the ideas stay the same.", zh: "“扩展”包含几种不同的东西。先明确要增加什么，就知道该用哪一种。各产品的名称不同，思路是一样的。" } },
+        { type: "p", text: { en: "“Extension” covers several different things. Ask what you want to add, and the right one follows. Product names differ, and the ideas stay the same.", zh: "“扩展”有好几种做法。先想清楚要加什么，就知道该用哪一种。各产品的叫法不同，思路是一样的。" } },
         {
           type: "table",
           head: [{ en: "You want to add", zh: "你想加的是" }, { en: "Use", zh: "用什么" }, { en: "In the refund example", zh: "在退款的例子中" }],
@@ -132,7 +132,7 @@ export const anatomyOfAHarness: LessonBody | null = {
             { en: "Extensions, when you have a second use for them.", zh: "扩展点，等有第二处需要时再加。" },
           ],
         },
-        { type: "note", tone: "key", title: { en: "A map for the next lessons", zh: "后续课程的地图" }, text: { en: "When an agent misbehaves, come back to this list and ask which part should have caught it. The following lessons open the parts one at a time.", zh: "以后 agent 出现问题时，可以回到这张清单，检查应该由哪个部件拦住它。后面的课程会逐一讲解这些部件。" } },
+        { type: "note", tone: "key", title: { en: "A map for the next lessons", zh: "后续课程的地图" }, text: { en: "When an agent misbehaves, come back to this list and ask which part should have caught it. The following lessons open the parts one at a time.", zh: "以后 agent 出现问题时，可以回到这张清单，看看本该由哪个部件拦住这个问题。后面的课程会逐一讲解这些部件。" } },
       ],
     },
   ],

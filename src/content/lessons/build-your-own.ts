@@ -119,7 +119,7 @@ def inside(path):
 # In execute, inside the try block, before the tool runs:
         if not permitted(call.name, call.input):
             raise PermissionError("the user said no")` },
-        { type: "p", text: { en: "**Step 4: memory.** `remember` adds a line to `MEMORY.md`. The file is read once, when a run starts. A new note is therefore seen by the next run. Within a run the system text stays the same, which also keeps the earlier conversation valid.", zh: "**第 4 步：记忆。** `remember` 向 `MEMORY.md` 里加一行。这个文件只在每次运行开始时读取一次，所以新笔记要到下次运行才会看到。同一次运行中，系统说明保持不变，前面的对话也因此一直有效。" } },
+        { type: "p", text: { en: "**Step 4: memory.** `remember` adds a line to `MEMORY.md`. The file is read once, when a run starts. A new note is therefore seen by the next run. Within a run the system text stays the same, which also keeps the earlier conversation valid.", zh: "**第 4 步：记忆。** `remember` 向 `MEMORY.md` 里加一行。这个文件只在每次运行开始时读取一次，所以新笔记要到下次运行才会看到。同一次运行中，系统说明保持不变，这样前面的对话才不会失效。" } },
         { type: "code", lang: "python", title: { en: "Step 4: memory file", zh: "第 4 步：记忆文件" }, code: String.raw`MEMORY = ROOT / "MEMORY.md"
 
 def remember(note):
@@ -341,7 +341,7 @@ print("refusal works")` },
         { type: "p", text: { en: "Write the same kind of test for three more cases: a path such as `../secret`, a run that reaches the step limit, and a reply with `max_tokens`, which must run no tool.", zh: "再用同样的方法测三种情况：`../secret` 这样的路径、达到步数上限的运行，以及 `max_tokens` 的回复（此时不能执行任何工具）。" } },
         {
           type: "table",
-          head: [{ en: "Still missing", zh: "尚缺的功能" }, { en: "Add it when", zh: "何时添加" }],
+          head: [{ en: "Still missing", zh: "还缺什么" }, { en: "Add it when", zh: "什么时候加" }],
           rows: [
             [{ en: "Streaming, so text appears as it is written", zh: "流式输出，边写边显示" }, { en: "A person is waiting in front of the screen", zh: "有人在屏幕前等待" }],
             [{ en: "Prompt caching", zh: "提示词缓存" }, { en: "Runs take many steps. Then count cached tokens in the compaction check too", zh: "运行步数很多时。此时 compaction 的判断也要算上缓存的 token" }],

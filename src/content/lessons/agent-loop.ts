@@ -11,7 +11,7 @@ export const agentLoop: LessonBody | null = {
       kind: "idea",
       title: { en: "One call is not enough", zh: "只调用一次是不够的" },
       blocks: [
-        { type: "p", text: { en: "Ask a model to fix a failing test and it can answer once. But it has not seen the test yet. After it reads the test, it needs to see the code. After it edits the code, it needs to see whether the test passes. Each new fact calls for a new decision.", zh: "让模型修复一个失败的测试，它可以马上回答一次，但这时它还没有看过测试。读完测试，它需要看代码；改完代码，它需要知道测试是否通过。每得到一条新信息，就要重新做一次决定。" } },
+        { type: "p", text: { en: "Ask a model to fix a failing test and it can answer once. But it has not seen the test yet. After it reads the test, it needs to see the code. After it edits the code, it needs to see whether the test passes. Each new fact calls for a new decision.", zh: "你让模型修复一个失败的测试，它可以马上给出一个回答，但这时它连测试都还没看过。看完测试，它还要看代码；改完代码，它还要知道测试有没有通过。每多知道一点，就要重新决定下一步做什么。" } },
         { type: "p", text: { en: "So the harness calls the model in a loop. Each time round is called a **step**: the model decides, the harness acts, and the result is added to the conversation.", zh: "所以 harness 会在循环里调用模型。每一轮称为**一步**：模型做决定，harness 负责执行，再把结果加进对话。" } },
         {
           type: "terms",
@@ -108,7 +108,7 @@ def run_agent(task, max_steps=10):
           items: [
             { en: "There are three ways out: a finished answer, an unexpected stop, and the step limit.", zh: "循环有三个出口：正常完成、意外停止、达到步数上限。" },
             { en: "The reply goes into the list unchanged. The next call needs the original tool request and its `id`.", zh: "模型的回复要原样放进列表，因为下一次调用需要看到原来的工具请求和它的 `id`。" },
-            { en: "Tool results are sent as a `user` message. Here, “user” means your side of the conversation, not a person typing.", zh: "工具结果以 `user` 消息发送。这里的 user 指对话里你的程序这一方，不是指真人在输入。" },
+            { en: "Tool results are sent as a `user` message. Here, “user” means your side of the conversation, not a person typing.", zh: "工具结果以 `user` 消息发送。这里的 user 指的是对话中你的程序这一方，并不表示有真人在打字。" },
           ],
         },
         {
@@ -145,7 +145,7 @@ def run_agent(task, max_steps=10):
             [{ en: "Step limit", zh: "步数上限" }, { en: "Any run that goes on too long", zh: "任何持续过久的运行" }],
             [{ en: "Time and cost limit", zh: "时间和费用上限" }, { en: "A few steps that are very slow or very expensive", zh: "步数不多，但特别慢或特别贵的情况" }],
             [{ en: "Repeat check", zh: "重复检查" }, { en: "The same call failing again and again", zh: "同一个调用一再失败" }],
-            [{ en: "Stop button", zh: "停止按钮" }, { en: "Anything a person notices first", zh: "人先发现的任何问题" }],
+            [{ en: "Stop button", zh: "停止按钮" }, { en: "Anything a person notices first", zh: "人比程序先察觉到的任何问题" }],
           ],
         },
         { type: "p", text: { en: "Choose the first step limit from real runs. If good runs need about 8 steps, 20 leaves room and still catches a stuck one. When the limit is reached, save the messages and tell the user what was done and what is left.", zh: "步数上限可以根据真实运行来估计。如果正常任务大约要 8 步，设成 20 就既有余量，又能拦住卡死的情况。到达上限时，保存消息列表，并告诉用户完成了什么、还剩什么。" } },

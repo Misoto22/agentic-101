@@ -11,7 +11,7 @@ export const cloudAndLocal: LessonBody | null = {
       kind: "idea",
       title: { en: "Same question, two places to run it", zh: "同一个问题，可以在两个地方运行" },
       blocks: [
-        { type: "p", text: { en: "You run an online shoe shop. A customer writes: “My parcel is late, my phone number is...” You want an AI to tag the message. Should that text leave your computer? The answer depends on where the model runs.", zh: "你开了一家网上鞋店。客户留言：“我的快递迟到了，我的电话是……”你想让 AI 给留言打个标签。这段文字要不要离开你的电脑？这取决于模型在哪里运行。" } },
+        { type: "p", text: { en: "You run an online shoe shop. A customer writes: “My parcel is late, my phone number is...” You want an AI to tag the message. Should that text leave your computer? The answer depends on where the model runs.", zh: "你开了一家网上鞋店。客户留言：“我的快递迟到了，我的电话是……”你想让 AI 给留言打个标签。这段文字会不会离开你的电脑，取决于模型在哪里运行。" } },
         {
           type: "terms",
           items: [
@@ -110,7 +110,7 @@ export const cloudAndLocal: LessonBody | null = {
         {
           type: "sorter",
           data: {
-            prompt: { en: "Where would you try each job first? The reason appears after you choose.", zh: "每项任务，你会先在哪里尝试？选择后会显示原因。" },
+            prompt: { en: "Where would you try each job first? The reason appears after you choose.", zh: "下面每项任务，你会先用本地模型还是云端模型来试？选择后会显示原因。" },
             bins: [
               { id: "local", label: { en: "Local", zh: "本地" }, tone: "data" },
               { id: "cloud", label: { en: "Cloud", zh: "云端" }, tone: "model" },
