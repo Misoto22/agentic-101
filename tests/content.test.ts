@@ -133,3 +133,6 @@ test("the Worker picks the reader's language", () => {
   assert.equal(ask("zh-CN,zh;q=0.9,en;q=0.8"), "zh"); assert.equal(ask("zh-TW,zh;q=0.9"), "zh-Hant"); assert.equal(ask("zh-Hant-HK"), "zh-Hant"); assert.equal(ask("zh-Hans-HK"), "zh");
   assert.equal(ask("fr-FR,fr;q=0.9,zh;q=0.5,en;q=0.7"), "en"); assert.equal(ask("de"), "en"); assert.equal(ask(""), "en"); assert.equal(ask("en", "a=1; NEXT_LOCALE=zh"), "zh"); assert.equal(ask("en", "NEXT_LOCALE=xx"), "en");
 });
+test("benchmarks link to their scores and do not copy them", () => {
+  for (const d of json("benchmarks").dimensions) { assert.match(d.benchmark.url, /^https:/, d.id); assert.ok(!("scores" in d), `${d.id}: scores belong to the site that measured them`); }
+});

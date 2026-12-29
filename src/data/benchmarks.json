@@ -1,49 +1,4 @@
 {
-  "asOf": "2026-12-29",
-  "models": [
-    {
-      "id": "claude-opus-5-6",
-      "name": "Claude Opus 5.6",
-      "vendor": "Anthropic",
-      "openWeights": false
-    },
-    {
-      "id": "claude-sonnet-5-6",
-      "name": "Claude Sonnet 5.6",
-      "vendor": "Anthropic",
-      "openWeights": false
-    },
-    {
-      "id": "gpt-6-3-astra",
-      "name": "GPT-6.3 Astra",
-      "vendor": "OpenAI",
-      "openWeights": false
-    },
-    {
-      "id": "gpt-6-2-sol",
-      "name": "GPT-6.2 Sol",
-      "vendor": "OpenAI",
-      "openWeights": false
-    },
-    {
-      "id": "gemini-4-neon",
-      "name": "Gemini 4 Neon",
-      "vendor": "Google",
-      "openWeights": false
-    },
-    {
-      "id": "kimi-k3-1-pro",
-      "name": "Kimi K3.1 Pro",
-      "vendor": "Moonshot AI",
-      "openWeights": true
-    },
-    {
-      "id": "deepseek-v4-1-flash",
-      "name": "DeepSeek V4.1 Flash 1214",
-      "vendor": "DeepSeek",
-      "openWeights": true
-    }
-  ],
   "dimensions": [
     {
       "id": "agentic-coding",
@@ -62,61 +17,8 @@
         "measures": {
           "en": "Average quality score over 132 real open-source repository tasks; an attempt that fails any blocking check scores 0.",
           "zh": "132 个真实开源仓库任务的平均质量分；只要有一项阻断性检查不通过，该次尝试记 0 分。"
-        },
-        "unit": "%",
-        "higherIsBetter": true
-      },
-      "scores": [
-        {
-          "model": "claude-opus-5-6",
-          "value": 50.9,
-          "kind": "independent",
-          "source": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
-          "note": "Effort: max; Stirrup harness, 3 runs per task, up to 500 turns. Listed by the source as \"Default Fallback\""
-        },
-        {
-          "model": "claude-sonnet-5-6",
-          "value": 48.9,
-          "kind": "independent",
-          "source": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
-          "note": "Effort: max; Stirrup harness, 3 runs per task, up to 500 turns. Listed by the source as \"Default Fallback\""
-        },
-        {
-          "model": "gpt-6-3-astra",
-          "value": 48.4,
-          "kind": "independent",
-          "source": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
-          "note": "Effort: max; Stirrup harness, 3 runs per task, up to 500 turns"
-        },
-        {
-          "model": "gpt-6-2-sol",
-          "value": 44.4,
-          "kind": "independent",
-          "source": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
-          "note": "Effort: max; Stirrup harness, 3 runs per task, up to 500 turns"
-        },
-        {
-          "model": "gemini-4-neon",
-          "value": 44.4,
-          "kind": "independent",
-          "source": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
-          "note": "Effort: xhigh; Stirrup harness, 3 runs per task, up to 500 turns"
-        },
-        {
-          "model": "kimi-k3-1-pro",
-          "value": 25.5,
-          "kind": "independent",
-          "source": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
-          "note": "Effort: max; Stirrup harness, 3 runs per task, up to 500 turns"
-        },
-        {
-          "model": "deepseek-v4-1-flash",
-          "value": 28.4,
-          "kind": "independent",
-          "source": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
-          "note": "Effort: max; Stirrup harness, 3 runs per task, up to 500 turns"
         }
-      ]
+      }
     },
     {
       "id": "terminal-use",
@@ -135,61 +37,8 @@
         "measures": {
           "en": "Share of 66 terminal tasks solved; a task counts only if every test passes.",
           "zh": "66 个终端任务的完成比例；全部测试通过才算完成。"
-        },
-        "unit": "%",
-        "higherIsBetter": true
-      },
-      "scores": [
-        {
-          "model": "claude-opus-5-6",
-          "value": 73.7,
-          "kind": "independent",
-          "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
-          "note": "Effort: max; mini-swe-agent harness, average of 3 runs per task. Listed by the source as \"Default Fallback\""
-        },
-        {
-          "model": "claude-sonnet-5-6",
-          "value": 62.6,
-          "kind": "independent",
-          "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
-          "note": "Effort: max; mini-swe-agent harness, average of 3 runs per task. Listed by the source as \"Default Fallback\""
-        },
-        {
-          "model": "gpt-6-3-astra",
-          "value": 66.2,
-          "kind": "independent",
-          "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
-          "note": "Effort: max; mini-swe-agent harness, average of 3 runs per task"
-        },
-        {
-          "model": "gpt-6-2-sol",
-          "value": 60.1,
-          "kind": "independent",
-          "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
-          "note": "Effort: max; mini-swe-agent harness, average of 3 runs per task"
-        },
-        {
-          "model": "gemini-4-neon",
-          "value": 65.2,
-          "kind": "independent",
-          "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
-          "note": "Effort: xhigh; mini-swe-agent harness, average of 3 runs per task"
-        },
-        {
-          "model": "kimi-k3-1-pro",
-          "value": 69.2,
-          "kind": "independent",
-          "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
-          "note": "Effort: max; mini-swe-agent harness, average of 3 runs per task"
-        },
-        {
-          "model": "deepseek-v4-1-flash",
-          "value": 55.6,
-          "kind": "independent",
-          "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
-          "note": "Effort: max; mini-swe-agent harness, average of 3 runs per task"
         }
-      ]
+      }
     },
     {
       "id": "tool-use",
@@ -208,61 +57,8 @@
         "measures": {
           "en": "Average share of objectives completed over 100 simulated business tasks; a task scores 0 if any guardrail is violated.",
           "zh": "100 个模拟业务任务中目标完成比例的平均值；只要触犯一条护栏规则，该任务记 0 分。"
-        },
-        "unit": "%",
-        "higherIsBetter": true
-      },
-      "scores": [
-        {
-          "model": "claude-opus-5-6",
-          "value": 91.8,
-          "kind": "independent",
-          "source": "https://artificialanalysis.ai/evaluations/automationbench-aa",
-          "note": "Effort: max; private task set, 3 runs per task. Listed by the source as \"Default Fallback\""
-        },
-        {
-          "model": "claude-sonnet-5-6",
-          "value": 83.4,
-          "kind": "independent",
-          "source": "https://artificialanalysis.ai/evaluations/automationbench-aa",
-          "note": "Effort: max; private task set, 3 runs per task. Listed by the source as \"Default Fallback\""
-        },
-        {
-          "model": "gpt-6-3-astra",
-          "value": 82.4,
-          "kind": "independent",
-          "source": "https://artificialanalysis.ai/evaluations/automationbench-aa",
-          "note": "Effort: max; private task set, 3 runs per task"
-        },
-        {
-          "model": "gpt-6-2-sol",
-          "value": 68.9,
-          "kind": "independent",
-          "source": "https://artificialanalysis.ai/evaluations/automationbench-aa",
-          "note": "Effort: max; private task set, 3 runs per task"
-        },
-        {
-          "model": "gemini-4-neon",
-          "value": 89.3,
-          "kind": "independent",
-          "source": "https://artificialanalysis.ai/evaluations/automationbench-aa",
-          "note": "Effort: xhigh; private task set, 3 runs per task"
-        },
-        {
-          "model": "kimi-k3-1-pro",
-          "value": 73.2,
-          "kind": "independent",
-          "source": "https://artificialanalysis.ai/evaluations/automationbench-aa",
-          "note": "Effort: max; private task set, 3 runs per task"
-        },
-        {
-          "model": "deepseek-v4-1-flash",
-          "value": 75.8,
-          "kind": "independent",
-          "source": "https://artificialanalysis.ai/evaluations/automationbench-aa",
-          "note": "Effort: max; private task set, 3 runs per task"
         }
-      ]
+      }
     },
     {
       "id": "hard-reasoning",
@@ -281,61 +77,8 @@
         "measures": {
           "en": "Share of 1,000 expert questions answered correctly (500 reasoning, 500 knowledge).",
           "zh": "1,000 道专家级题目的答对比例（推理 500 道、知识 500 道）。"
-        },
-        "unit": "%",
-        "higherIsBetter": true
-      },
-      "scores": [
-        {
-          "model": "claude-opus-5-6",
-          "value": 75.9,
-          "kind": "independent",
-          "source": "https://artificialanalysis.ai/evaluations/hle-diamond",
-          "note": "Effort: max; no tools, one attempt per question. Listed by the source as \"Default Fallback\""
-        },
-        {
-          "model": "claude-sonnet-5-6",
-          "value": 65.7,
-          "kind": "independent",
-          "source": "https://artificialanalysis.ai/evaluations/hle-diamond",
-          "note": "Effort: max; no tools, one attempt per question. Listed by the source as \"Default Fallback\""
-        },
-        {
-          "model": "gpt-6-3-astra",
-          "value": 73.9,
-          "kind": "independent",
-          "source": "https://artificialanalysis.ai/evaluations/hle-diamond",
-          "note": "Effort: max; no tools, one attempt per question"
-        },
-        {
-          "model": "gpt-6-2-sol",
-          "value": 64.0,
-          "kind": "independent",
-          "source": "https://artificialanalysis.ai/evaluations/hle-diamond",
-          "note": "Effort: max; no tools, one attempt per question"
-        },
-        {
-          "model": "gemini-4-neon",
-          "value": 71.3,
-          "kind": "independent",
-          "source": "https://artificialanalysis.ai/evaluations/hle-diamond",
-          "note": "Effort: xhigh; no tools, one attempt per question"
-        },
-        {
-          "model": "kimi-k3-1-pro",
-          "value": 37.3,
-          "kind": "independent",
-          "source": "https://artificialanalysis.ai/evaluations/hle-diamond",
-          "note": "Effort: max; no tools, one attempt per question"
-        },
-        {
-          "model": "deepseek-v4-1-flash",
-          "value": 33.1,
-          "kind": "independent",
-          "source": "https://artificialanalysis.ai/evaluations/hle-diamond",
-          "note": "Effort: max; no tools, one attempt per question"
         }
-      ]
+      }
     },
     {
       "id": "long-context",
@@ -354,61 +97,8 @@
         "measures": {
           "en": "Share of answers judged complete and consistent with a synthetic medical record of about 25,000 to 64,000 tokens.",
           "zh": "面对约 2.5 万至 6.4 万 token 的合成病历，回答被判定为完整且与病历不矛盾的比例。"
-        },
-        "unit": "%",
-        "higherIsBetter": true
-      },
-      "scores": [
-        {
-          "model": "claude-opus-5-6",
-          "value": 58.9,
-          "kind": "independent",
-          "source": "https://artificialanalysis.ai/evaluations/mlcr-aa",
-          "note": "Effort: max; 60 hard questions, 3 runs each, 3 LLM judges. Listed by the source as \"Default Fallback\""
-        },
-        {
-          "model": "claude-sonnet-5-6",
-          "value": 47.8,
-          "kind": "independent",
-          "source": "https://artificialanalysis.ai/evaluations/mlcr-aa",
-          "note": "Effort: max; 60 hard questions, 3 runs each, 3 LLM judges. Listed by the source as \"Default Fallback\""
-        },
-        {
-          "model": "gpt-6-3-astra",
-          "value": 41.1,
-          "kind": "independent",
-          "source": "https://artificialanalysis.ai/evaluations/mlcr-aa",
-          "note": "Effort: max; 60 hard questions, 3 runs each, 3 LLM judges"
-        },
-        {
-          "model": "gpt-6-2-sol",
-          "value": 37.2,
-          "kind": "independent",
-          "source": "https://artificialanalysis.ai/evaluations/mlcr-aa",
-          "note": "Effort: max; 60 hard questions, 3 runs each, 3 LLM judges"
-        },
-        {
-          "model": "gemini-4-neon",
-          "value": 31.7,
-          "kind": "independent",
-          "source": "https://artificialanalysis.ai/evaluations/mlcr-aa",
-          "note": "Effort: xhigh; 60 hard questions, 3 runs each, 3 LLM judges"
-        },
-        {
-          "model": "kimi-k3-1-pro",
-          "value": 38.3,
-          "kind": "independent",
-          "source": "https://artificialanalysis.ai/evaluations/mlcr-aa",
-          "note": "Effort: max; 60 hard questions, 3 runs each, 3 LLM judges"
-        },
-        {
-          "model": "deepseek-v4-1-flash",
-          "value": 32.2,
-          "kind": "independent",
-          "source": "https://artificialanalysis.ai/evaluations/mlcr-aa",
-          "note": "Effort: max; 60 hard questions, 3 runs each, 3 LLM judges"
         }
-      ]
+      }
     },
     {
       "id": "documents",
@@ -427,61 +117,8 @@
         "measures": {
           "en": "Share of attempts that meet every grading criterion, over 100 professional PDF tasks.",
           "zh": "100 个专业 PDF 任务中，满足全部评分标准的尝试所占比例。"
-        },
-        "unit": "%",
-        "higherIsBetter": true
-      },
-      "scores": [
-        {
-          "model": "claude-opus-5-6",
-          "value": 42.0,
-          "kind": "independent",
-          "source": "https://artificialanalysis.ai/evaluations/gdp-pdf",
-          "note": "Effort: max; Stirrup harness with code execution, 5 attempts per task, LLM judge. Listed by the source as \"Default Fallback\""
-        },
-        {
-          "model": "claude-sonnet-5-6",
-          "value": 39.2,
-          "kind": "independent",
-          "source": "https://artificialanalysis.ai/evaluations/gdp-pdf",
-          "note": "Effort: max; Stirrup harness with code execution, 5 attempts per task, LLM judge. Listed by the source as \"Default Fallback\""
-        },
-        {
-          "model": "gpt-6-3-astra",
-          "value": 47.6,
-          "kind": "independent",
-          "source": "https://artificialanalysis.ai/evaluations/gdp-pdf",
-          "note": "Effort: max; Stirrup harness with code execution, 5 attempts per task, LLM judge"
-        },
-        {
-          "model": "gpt-6-2-sol",
-          "value": 44.8,
-          "kind": "independent",
-          "source": "https://artificialanalysis.ai/evaluations/gdp-pdf",
-          "note": "Effort: max; Stirrup harness with code execution, 5 attempts per task, LLM judge"
-        },
-        {
-          "model": "gemini-4-neon",
-          "value": 41.0,
-          "kind": "independent",
-          "source": "https://artificialanalysis.ai/evaluations/gdp-pdf",
-          "note": "Effort: xhigh; Stirrup harness with code execution, 5 attempts per task, LLM judge"
-        },
-        {
-          "model": "kimi-k3-1-pro",
-          "value": 50.6,
-          "kind": "independent",
-          "source": "https://artificialanalysis.ai/evaluations/gdp-pdf",
-          "note": "Effort: max; Stirrup harness with code execution, 5 attempts per task, LLM judge"
-        },
-        {
-          "model": "deepseek-v4-1-flash",
-          "value": 38.8,
-          "kind": "independent",
-          "source": "https://artificialanalysis.ai/evaluations/gdp-pdf",
-          "note": "Effort: max; Stirrup harness with code execution, 5 attempts per task, LLM judge"
         }
-      ]
+      }
     },
     {
       "id": "cost",
@@ -500,83 +137,8 @@
         "measures": {
           "en": "Weighted average US dollars per task across the index's evaluations. Lower is better.",
           "zh": "该指数各项评测中每个任务的加权平均花费（美元），越低越好。"
-        },
-        "unit": "USD",
-        "higherIsBetter": false
-      },
-      "scores": [
-        {
-          "model": "claude-opus-5-6",
-          "value": 11.54,
-          "kind": "independent",
-          "source": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
-          "note": "Effort: max; weighted average across the index evaluations. List price per 1M tokens (https://artificialanalysis.ai/leaderboards/models): $4 input, $20 output; output speed 124 tokens/s. Listed by the source as \"Default Fallback\""
-        },
-        {
-          "model": "claude-sonnet-5-6",
-          "value": 7.96,
-          "kind": "independent",
-          "source": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
-          "note": "Effort: max; weighted average across the index evaluations. List price per 1M tokens (https://artificialanalysis.ai/leaderboards/models): $2 input, $10 output; output speed 170 tokens/s. Listed by the source as \"Default Fallback\""
-        },
-        {
-          "model": "gpt-6-3-astra",
-          "value": 8.71,
-          "kind": "independent",
-          "source": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
-          "note": "Effort: max; weighted average across the index evaluations. List price per 1M tokens (https://artificialanalysis.ai/leaderboards/models): $8 input, $40 output; output speed 55 tokens/s"
-        },
-        {
-          "model": "gpt-6-2-sol",
-          "value": 1.14,
-          "kind": "independent",
-          "source": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
-          "note": "Effort: max; weighted average across the index evaluations. List price per 1M tokens (https://artificialanalysis.ai/leaderboards/models): $2 input, $10 output; output speed 83 tokens/s"
-        },
-        {
-          "model": "gemini-4-neon",
-          "value": 10.81,
-          "kind": "independent",
-          "source": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
-          "note": "Effort: xhigh; weighted average across the index evaluations. List price per 1M tokens (https://artificialanalysis.ai/leaderboards/models): $3 input, $15 output; output speed 113 tokens/s"
-        },
-        {
-          "model": "kimi-k3-1-pro",
-          "value": 4.55,
-          "kind": "independent",
-          "source": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
-          "note": "Effort: max; weighted average across the index evaluations. List price per 1M tokens (https://artificialanalysis.ai/leaderboards/models): $2 input, $10 output; output speed 35 tokens/s"
-        },
-        {
-          "model": "deepseek-v4-1-flash",
-          "value": 1.17,
-          "kind": "independent",
-          "source": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
-          "note": "Effort: max; weighted average across the index evaluations. List price per 1M tokens (https://artificialanalysis.ai/leaderboards/models): $0.3 input, $1.2 output; output speed 215 tokens/s"
         }
-      ]
-    }
-  ],
-  "caveats": [
-    {
-      "en": "All scores were run by Artificial Analysis, an independent tester, and read on 2026-12-29. Leaderboards change, so check the source for the latest numbers.",
-      "zh": "所有分数均由独立评测机构 Artificial Analysis 测得，读取日期为 2026-12-29。榜单会更新，最新数字请以来源页面为准。"
-    },
-    {
-      "en": "A score belongs to the model plus the harness and settings it ran with. Vendors publish different numbers for the same benchmark: Anthropic reports 73.0% for Claude Opus 5.6 on Terminal-Bench 4.1, and Artificial Analysis measured 73.7% (https://www.anthropic.com/news/claude-opus-5-6).",
-      "zh": "分数属于“模型 + harness + 设置”这个组合，而不只属于模型。同一项测试，厂商公布的数字会不同：Claude Opus 5.6 在 Terminal-Bench 4.1 上，Anthropic 公布 73.0%，Artificial Analysis 测得 73.7%（https://www.anthropic.com/news/claude-opus-5-6）。"
-    },
-    {
-      "en": "Each model ran at a very high effort setting (max, or xhigh for Gemini 4 Neon). That raises cost and does not always raise the score: on FrontierCode-AA 2.0, Claude Opus 5.6 scored 54.3% at low effort and 50.9% at max.",
-      "zh": "各模型都在很高的推理强度下运行（max，Gemini 4 Neon 为 xhigh）。这会增加成本，但分数不一定更高：在 FrontierCode-AA 2.0 上，Claude Opus 5.6 低强度得 54.3%，max 强度得 50.9%。"
-    },
-    {
-      "en": "Compare models within one benchmark, not percentages across benchmarks. Small gaps may be noise, because some tests have few tasks (Terminal-Bench 4.1 has 66).",
-      "zh": "请在同一项测试内比较模型，不要跨测试比较百分比。有些测试题量很少（Terminal-Bench 4.1 只有 66 个任务），小差距可能只是随机波动。"
-    },
-    {
-      "en": "The long-record test uses medical records of up to about 64,000 tokens, so it does not show how a model behaves near a 1-million-token limit. The PDF test mixes text extraction, OCR and image viewing, so it is not a pure vision score. Clicking through a graphical desktop is not covered.",
-      "zh": "长文本测试用的是最多约 6.4 万 token 的病历，不能说明模型在接近 100 万 token 上限时的表现。PDF 测试混合了文本提取、OCR 和看图，并非纯视觉分数。这里也没有涵盖操作图形桌面的能力。"
+      }
     }
   ]
 }

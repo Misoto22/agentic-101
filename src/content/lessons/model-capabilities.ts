@@ -76,14 +76,14 @@ export const modelCapabilities: LessonBody | null = {
       kind: "example",
       title: { en: "Read real scores with care", zh: "阅读真实分数时要注意什么" },
       blocks: [
-        { type: "p", text: { en: "Pick the ability you care about, then compare the models inside that one test. All of these scores were measured by Artificial Analysis, an independent tester. The vendors’ own numbers can differ.", zh: "先选你关心的能力，再在同一项测试里比较各个模型。这里的分数都由独立评测机构 Artificial Analysis 测得，厂商自己公布的数字可能不同。" } },
+        { type: "p", text: { en: "Pick the ability you care about, then compare the models inside that one test. Each link opens the scores measured by Artificial Analysis, an independent tester. The vendors’ own numbers can differ.", zh: "先选你关心的能力，再在同一项测试里比较各个模型。每个链接都会打开独立评测机构 Artificial Analysis 测得的分数，厂商自己公布的数字可能不同。" } },
         { type: "benchmarks" },
         {
           type: "list",
           items: [
             { en: "**Stay inside one test.** Each test counts something different, so 60% in one and 60% in another do not mean the same.", zh: "**只在同一项测试里比较。**每项测试衡量的内容不同，两项测试里的 60% 含义并不相同。" },
             { en: "**Ignore small gaps.** Some tests have fewer than a hundred tasks. A few lucky runs can swap two neighbours.", zh: "**忽略小差距。**有的测试不到一百道题，几次偶然的成功就能让相邻两名互换位置。" },
-            { en: "**Look at the settings.** These runs use very high effort, which means the model may think for longer. That costs more and does not always score higher.", zh: "**查看设置。**这些测试用的推理强度（effort）很高，模型可以想得更久。这样成本更高，分数却不一定更高。" },
+            { en: "**Look at the settings.** Many runs use very high effort, which means the model may think for longer. That costs more and does not always score higher.", zh: "**查看设置。**很多测试用的推理强度（effort）很高，模型可以想得更久。这样成本更高，分数却不一定更高。" },
             { en: "**Check what is missing.** The long-text test stops far below the largest context windows, the PDF test is not a pure test of vision, and using a graphical desktop is not covered.", zh: "**留意没有测到的内容。**长文本测试的长度远低于最大的上下文窗口，PDF 测试也不是单纯的视觉测试，操作图形桌面则完全没有涉及。" },
             { en: "**Read cost the other way round.** For cost per task, lower is better.", zh: "**成本的比较方向相反。**每个任务的成本越低越好。" },
           ],
@@ -118,7 +118,7 @@ export const modelCapabilities: LessonBody | null = {
     },
   ],
   tools: [
-    { name: "Artificial Analysis", url: "https://artificialanalysis.ai", text: { en: "Independent scores, prices and speeds for many models. The scores in this lesson come from here.", zh: "独立测评多家模型的分数、价格和速度，本课的分数就来自这里。" } },
+    { name: "Artificial Analysis", url: "https://artificialanalysis.ai", text: { en: "Independent scores, prices and speeds for many models. This lesson links to its scores.", zh: "独立测评多家模型的分数、价格和速度，本课的分数链接都指向这里。" } },
     { name: "Claude model guide", brand: "claude", url: "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model", text: { en: "Anthropic’s advice on which Claude model to start with for which kind of work.", zh: "Anthropic 官方建议：什么样的工作，适合先从哪个 Claude 模型开始。" } },
   ],
   quiz: [
