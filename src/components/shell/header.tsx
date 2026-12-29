@@ -8,6 +8,7 @@ import { type Locale, localeNames, locales } from "@/i18n/routing";
 import { partTone } from "@/components/art";
 import { Icon, type IconName } from "@/components/icons";
 import { Select } from "@/components/select";
+import { CommandSearch } from "@/components/search/command";
 import { ThemeToggle } from "@/components/theme";
 import { AnimatePresence, motion } from "motion/react";
 import { snap } from "@/components/motion";
@@ -78,6 +79,7 @@ export function Header({ parts }: { parts: NavPart[] }) {
             </motion.div>) : null}</AnimatePresence>
         </nav>
         <div className="ml-auto flex items-center gap-1.5 lg:ml-0">
+          <CommandSearch />
           <LocaleSelect className="hidden w-38 shrink-0 sm:block" />
           <ThemeToggle />
           <Button isIconOnly size="sm" variant="ghost" className="lg:hidden" aria-label={t(open ? "nav.close" : "nav.menu")} aria-expanded={open} aria-controls="mobile-menu" onPress={() => setOpen(!open)}>{open ? <XIcon aria-hidden className="size-5" weight="bold" /> : <ListIcon aria-hidden className="size-5" weight="bold" />}</Button>
