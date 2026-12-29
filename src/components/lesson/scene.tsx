@@ -50,10 +50,10 @@ function Stage({ scene, p, tall }: { scene: S; p: Player; tall: boolean }) {
       })}
       <AnimatePresence>
         {flow.map((f, i) => {
-          const c = link(f.from, f.to), path = along(c, 16), mid = path[8], tone = toneOf(f), icon = f.bad ? "wrong" : cargo[scene.nodes.find((n) => n.id === f.from)!.tone], arrive = begin[i] + TRIP;
-          // An answer on the same road takes the place of the question.
+          const c = link(f.from, f.to), path = along(c, 16), fanOut = flow.some((g) => g !== f && g.from === f.from && g.to !== f.to), fanIn = flow.some((g) => g !== f && g.to === f.to && g.from !== f.from), rest = f.together || flow[i + 1]?.together ? (fanOut ? 10 : fanIn ? 6 : 8) : 8, mid = path[rest], tone = toneOf(f), icon = f.bad ? "wrong" : cargo[scene.nodes.find((n) => n.id === f.from)!.tone], arrive = begin[i] + TRIP;
+          // Things that meet or part share one end, so their labels sit nearer the other. An answer on the same road takes the place of the question.
           const next = flow.findIndex((g, k) => k > i && same(f, g)), gone = next < 0 ? null : begin[next] - 0.1, stay = gone == null ? 0.25 : Math.max(0.3, gone - arrive + 0.1), a = still ? begin[i] : arrive - 0.1;
-          const [s, e] = px([path[7], path[9]]);
+          const [s, e] = px([path[rest - 1], path[rest + 1]]);
           return (
             <motion.div key={`${take}-${i}`} exit={{ opacity: 0, transition: { duration: 0.15 } }}>
               {still ? null : <motion.span aria-hidden className="absolute z-10 flex items-center gap-1.5 rounded-lg border-2 bg-background px-2 py-1 text-xs font-medium whitespace-nowrap" style={{ x: "-50%", y: "-50%", borderColor: tone }}
@@ -62,7 +62,7 @@ function Stage({ scene, p, tall }: { scene: S; p: Player; tall: boolean }) {
                 <span style={{ color: tone }}><Icon name={icon} weight="fill" className="size-4" /></span>{f.label}
               </motion.span>}
               <motion.span className={cn("absolute z-[5] flex items-center gap-1 rounded-full bg-background px-2 py-0.5 text-xs whitespace-nowrap", f.bad && "font-medium text-danger")} style={{ left: `${mid.x}%`, top: `${mid.y}%`, x: "-50%", y: "-50%" }} initial={{ opacity: 0 }} animate={{ opacity: gone == null ? 1 : [0, 1, 1, 0] }} transition={gone == null ? { duration: stay, delay: a } : { duration: still ? TRIP : stay, delay: a, times: [0, 0.2, 0.8, 1] }}>
-                {flow.length > 1 ? <span className="font-mono text-2xs text-muted">{i + 1}</span> : null}{f.bad ? <Icon name="wrong" weight="fill" className="size-3.5" /> : null}{f.label}{size ? <span style={{ color: tone, rotate: `${angle(s, e)}deg` }}><Icon name="right" weight="bold" className="size-3" /></span> : null}
+                {flow.length > 1 && !flow.some((g) => g.together) ? <span className="font-mono text-2xs text-muted">{i + 1}</span> : null}{f.bad ? <Icon name="wrong" weight="fill" className="size-3.5" /> : null}{f.label}{size ? <span style={{ color: tone, rotate: `${angle(s, e)}deg` }}><Icon name="right" weight="bold" className="size-3" /></span> : null}
               </motion.span>
             </motion.div>
           );

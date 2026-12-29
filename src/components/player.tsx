@@ -9,7 +9,9 @@ import { cn } from "@/lib/utils";
 /** Steps through a story while it is on screen. `ms` says how long each step stays. */
 export function usePlayer(ref: RefObject<HTMLElement | null>, ms: number[]) {
   const seen = useInView(ref, { amount: 0.4 }), still = useReducedMotion() ?? false, last = ms.length - 1;
-  const [step, setStep] = useState(0), [playing, setPlaying] = useState(false), started = useRef(false), [take, setTake] = useState(0);
+  const [step, setStep] = useState(0), [playing, setPlaying] = useState(false), started = useRef(false), [take, setTake] = useState(0), [ready, setReady] = useState(false);
+  // The server does not know that a reader wants less motion, so the first page is the same for everyone.
+  useEffect(() => setReady(true), []);
   useEffect(() => { if (seen && !started.current && !still) { started.current = true; setTake(1); setPlaying(true); } }, [seen, still]);
   const wait = ms[step];
   useEffect(() => {
@@ -21,7 +23,7 @@ export function usePlayer(ref: RefObject<HTMLElement | null>, ms: number[]) {
   const replay = () => { started.current = true; setTake((x) => x + 1); setStep(0); setPlaying(true); };
   const toggle = () => { if (playing) setPlaying(false); else if (step === last) replay(); else { started.current = true; setTake((x) => x || 1); setPlaying(true); } };
   // `take` is 0 until the story begins and grows with every replay, so a first step is not over before anyone sees it.
-  return { step, take, begun: take > 0 || still, playing, still, running: playing && seen, wait, go, toggle, replay };
+  return { step, take, begun: take > 0 || (still && ready), playing, still, running: playing && seen, wait, go, toggle, replay };
 }
 export type Player = ReturnType<typeof usePlayer>;
 const pad = (n: number) => `${n}`.padStart(2, "0");
