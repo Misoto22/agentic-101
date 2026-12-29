@@ -25,6 +25,10 @@ infra/tofu.sh apply site.tfplan
 
 CI never runs OpenTofu: read and apply its changes by hand.
 
+Creating the Web Analytics site needs Account Settings Write, which can also change who belongs to the account. To keep that out of the token, add the site in the Cloudflare dashboard (Web Analytics, automatic setup) and import it: `infra/tofu.sh import cloudflare_web_analytics_site.site ACCOUNT_ID/SITE_TAG`.
+
+DNSSEC stays `pending`, and shows up in every plan, until the registry has published the key.
+
 ## Publishing the site
 
 A push to `main` that passes the checks is published by the `deploy` job in `.github/workflows/ci.yml`. The job needs two Actions secrets in the repository:
@@ -33,10 +37,6 @@ A push to `main` that passes the checks is published by the `deploy` job in `.gi
 - `CLOUDFLARE_API_TOKEN`: the token that `private.env` calls `TF_VAR_workers_token`
 
 `infra/deploy.sh` publishes from a local machine, for the first deployment or when CI is unavailable.
-
-Creating the Web Analytics site needs Account Settings Write, which can also change who belongs to the account. To keep that out of the token, add the site in the Cloudflare dashboard (Web Analytics, automatic setup) and import it: `infra/tofu.sh import cloudflare_web_analytics_site.site ACCOUNT_ID/SITE_TAG`.
-
-DNSSEC stays `pending`, and shows up in every plan, until the registry has published the key.
 
 ## After the first deployment
 
