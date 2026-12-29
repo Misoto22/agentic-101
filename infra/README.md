@@ -4,7 +4,7 @@ The site is a folder of files on Cloudflare's network. A small Worker answers on
 
 | Owner | What |
 | --- | --- |
-| wrangler | The Worker and the site's files: `wrangler.jsonc`, published by `deploy.sh` |
+| wrangler | The Worker and the site's files: `wrangler.jsonc`, published by CI on every push to `main` |
 | OpenTofu | Everything around it: the address, the `www` redirect, DNS records, DNSSEC, transport settings, the rule that lets AI crawlers in, and Web Analytics |
 
 The site used to live on Vercel. `vercel.json` is all that is left there: it sends the old address to the new one.
@@ -23,11 +23,20 @@ infra/tofu.sh plan -out=site.tfplan              # read it
 infra/tofu.sh apply site.tfplan
 ```
 
-Nothing applies changes automatically.
+CI never runs OpenTofu: read and apply its changes by hand.
 
 Creating the Web Analytics site needs Account Settings Write, which can also change who belongs to the account. To keep that out of the token, add the site in the Cloudflare dashboard (Web Analytics, automatic setup) and import it: `infra/tofu.sh import cloudflare_web_analytics_site.site ACCOUNT_ID/SITE_TAG`.
 
 DNSSEC stays `pending`, and shows up in every plan, until the registry has published the key.
+
+## Publishing the site
+
+A push to `main` that passes the checks is published by the `deploy` job in `.github/workflows/ci.yml`. The job needs two Actions secrets in the repository:
+
+- `CLOUDFLARE_ACCOUNT_ID`
+- `CLOUDFLARE_API_TOKEN`: the token that `private.env` calls `TF_VAR_workers_token`
+
+`infra/deploy.sh` publishes from a local machine, for the first deployment or when CI is unavailable.
 
 ## After the first deployment
 
@@ -36,4 +45,4 @@ DNSSEC stays `pending`, and shows up in every plan, until the registry has publi
 
 ## What stays out of this repository
 
-This repository is public. The account id, the state bucket, the names of vault items and every credential live in `private.env` and in 1Password. State is encrypted before it leaves the machine.
+This repository is public. The account id, the state bucket, the names of vault items and every credential live in `private.env`, in 1Password and, for the two that CI needs, in GitHub Actions secrets. State is encrypted before it leaves the machine.
