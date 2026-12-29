@@ -25,6 +25,10 @@ infra/tofu.sh apply site.tfplan
 
 Nothing applies changes automatically.
 
+Creating the Web Analytics site needs Account Settings Write, which can also change who belongs to the account. To keep that out of the token, add the site in the Cloudflare dashboard (Web Analytics, automatic setup) and import it: `infra/tofu.sh import cloudflare_web_analytics_site.site ACCOUNT_ID/SITE_TAG`.
+
+DNSSEC stays `pending`, and shows up in every plan, until the registry has published the key.
+
 ## After the first deployment
 
 - Add the domain in Google Search Console and Bing Webmaster Tools, put the TXT values they give into `search_verification`, apply, and submit `/sitemap.xml`.

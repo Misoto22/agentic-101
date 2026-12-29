@@ -85,12 +85,12 @@ resource "cloudflare_zone_setting" "site" {
     always_use_https         = "on"
     automatic_https_rewrites = "on"
     min_tls_version          = "1.2"
-    tls_1_3                  = "zrt"
     http3                    = "on"
-    "0rtt"                   = "on"
-    early_hints              = "on"
-    ipv6                     = "on"
-    brotli                   = "on"
+    # Also turns TLS 1.3 on.
+    "0rtt"      = "on"
+    early_hints = "on"
+    ipv6        = "on"
+    brotli      = "on"
     # These rewrite pages and would only slow them down.
     rocket_loader     = "off"
     email_obfuscation = "off"
