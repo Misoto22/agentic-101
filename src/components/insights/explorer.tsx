@@ -45,7 +45,7 @@ export function Explorer({ data }: { data: ExplorerData }) {
   const cmp = data.others.find((o) => o.id === other)!, here = t(`countries.${data.country as "AU"}`), dirty = level !== "all" || role !== "all" || range.start.compare(min) !== 0 || range.end.compare(max) !== 0;
   return (
     <div className="filtered space-y-14">
-      <div className="top-header z-20 -mx-4 flex flex-wrap items-end gap-3 border-b border-border bg-background px-4 py-3 lg:sticky lg:pt-6">
+      <div className="under-header relative z-20 -mx-4 flex flex-wrap items-end gap-3 border-b border-border bg-background px-4 py-3 lg:sticky lg:top-header lg:pt-6">
         <Select className="w-[calc(50%-0.4rem)] sm:w-38" label={t("insights.level")} value={level} onChange={setLevel} options={[{ id: "all", label: t("insights.allLevels") }, ...LEVELS.map((k, i) => ({ id: `${i}`, label: t(`insights.${k}`) }))]} />
         <Select className="w-[calc(50%-0.4rem)] sm:w-62" label={t("insights.role")} value={role} onChange={setRole} options={[{ id: "all", label: t("insights.allRoles") }, ...data.directions.map((label, i) => ({ id: `${i}`, label }))]} />
         <I18nProvider locale={locale === "zh" ? "zh-CN" : locale === "zh-Hant" ? "zh-HK" : "en-AU"}><Dates label={t("insights.dates")} value={range} onChange={setRange} min={min} max={max} /></I18nProvider>

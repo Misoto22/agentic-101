@@ -104,4 +104,8 @@
   .header-fade { animation: header-fade linear both; animation-timeline: scroll(root); animation-range: 0 3rem; }
   @keyframes header-fade { from { opacity: 0; } }
 }
+/* A sticky row under the floating bar. It also covers the gap up to the bar, so nothing shows between the two. The row needs 2rem of free space above it. */
+@media (width >= 48rem) { .under-header::before { content: ""; position: absolute; inset: -2rem 0 100%; background: var(--background); pointer-events: none; } }
+/* Content fades out below the row and does not stop at a hard edge. */
+.under-header-fade::after { content: ""; position: absolute; inset: 100% 0 auto; height: 1.5rem; background: linear-gradient(var(--background), transparent); pointer-events: none; }
 @media (width >= 48rem) { :root { --header-height: calc(var(--bar-height) + 1.5rem); } }
