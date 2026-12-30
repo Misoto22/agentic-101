@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 import { useActions } from "./actions";
 import { termImage } from "@/lib/picture";
 
-const badge = { page: ["compass", "text-harness"], lesson: ["books", "text-model"], section: ["text", "text-muted"], term: ["idea", "text-data"], action: ["sparkle", "text-human"] } as const satisfies Record<SearchItem["kind"], readonly [IconName, string]>;
+const badge = { page: ["compass", "text-harness"], lesson: ["books", "text-model"], section: ["text", "text-muted"], question: ["chats", "text-tool"], term: ["idea", "text-data"], action: ["sparkle", "text-human"] } as const satisfies Record<SearchItem["kind"], readonly [IconName, string]>;
 const store = new Map<string, Promise<SearchItem[]>>();
 const load = (locale: string) => { let p = store.get(locale); if (!p) { p = fetch(`/api/search/${locale}.json`).then((r) => { if (!r.ok) throw new Error(`search ${r.status}`); return r.json(); }); p.catch(() => store.delete(locale)); store.set(locale, p); } return p; };
 
