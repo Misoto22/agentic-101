@@ -5,6 +5,7 @@ import { data } from "./jobs";
 const sources: Record<string, string[]> = {
   "/learn": ["src/content/course.ts"],
   "/paths": ["src/content/paths.ts", "src/content/orbs.ts", "src/data/paths.json"],
+  "/interview": ["src/content/interview.ts"],
   "/history": ["src/content/history.ts", "src/content/division.ts"],
   "/tools": ["src/content/tool-map.ts"],
   "/reading": ["src/data/reading.json"],
@@ -32,6 +33,6 @@ function history() {
 /** When the content of a page first appeared and last changed, as YYYY-MM-DD. */
 export function datesOf(path: string): Dates | undefined {
   if (path.startsWith("/insights")) return { published: data.collected, modified: data.collected };
-  const lesson = path.match(/^\/learn\/(.+)$/)?.[1], found = (lesson ? [`src/content/lessons/${lesson}.ts`] : sources[path] ?? []).flatMap((f) => history().get(f) ?? []);
+  const lesson = path.match(/^\/learn\/(.+)$/)?.[1], found = (lesson ? [`src/content/lessons/${lesson}.ts`] : sources[path.replace(/^\/interview\/.+/, "/interview")] ?? []).flatMap((f) => history().get(f) ?? []);
   return found.length ? { published: found.map((d) => d.published).sort()[0], modified: found.map((d) => d.modified).sort().at(-1)! } : undefined;
 }

@@ -15,6 +15,7 @@ import { orbs, recipes } from "./orbs";
 import { paths } from "./paths";
 import { eras, history } from "./history";
 import { starts } from "./starts";
+import { interview } from "./interview";
 import type { LocalLesson } from "./types";
 import { attention, run } from "./run";
 
@@ -45,6 +46,10 @@ export function getLesson(slug: string, locale: Locale, hints = false) {
 export const getReading = (locale: Locale, slug?: string) => localize(slug ? reading.filter((r) => r.lessons.includes(slug)) : reading, locale);
 export type Reading = ReturnType<typeof getReading>[number];
 
+export const interviewSlugs = interview.map((q) => q.slug);
+/** Interview questions, with the names of the lessons and directions they belong to. */
+export const getInterview = (locale: Locale) => localize(interview, locale).map((q) => ({ ...q, lessons: localize(course.filter((l) => q.lessons.includes(l.slug)), locale).map((l) => ({ slug: l.slug, title: l.title, icon: l.icon })), roles: localize(paths.filter((p) => q.directions.includes(p.id)), locale).map((p) => ({ id: p.id, name: p.to, icon: p.icon })) }));
+
 /** Everything a page needs to build a reader's route: what they know, what they aim for, and every lesson in course order. */
 export const getPlan = (locale: Locale) => ({
   now: localize(starts, locale),
@@ -69,9 +74,10 @@ const plain = (blocks: LocalLesson["sections"][number]["blocks"]) => blocks.filt
 /** Everything Command K can find: pages, lessons with their text and tools, and the glossary. */
 export function getSearch(locale: Locale): SearchItem[] {
   const words = (slug: string) => { const b = bodies[slug]; return b ? localize({ essence: b.essence, tools: b.tools, sections: b.sections }, locale) : null; };
-  const pages = (["learn", "glossary", "paths", "insights", "history", "tools", "reading", "agents"] as const).map((k) => ({ kind: "page" as const, id: k, title: localize(k === "learn" ? ui.nav.wholeMap : ui.nav[k], locale), text: localize(k === "learn" ? ui.nav.about.learn : ui.nav.about[k], locale), href: `/${k}`, ...(k === "tools" ? { find: toolMap.flatMap((x) => x.tools).map((x) => x.name).join(" ") } : {}) }));
+  const pages = (["learn", "glossary", "paths", "interview", "insights", "history", "tools", "reading", "agents"] as const).map((k) => ({ kind: "page" as const, id: k, title: localize(k === "learn" ? ui.nav.wholeMap : ui.nav[k], locale), text: localize(k === "learn" ? ui.nav.about.learn : ui.nav.about[k], locale), href: `/${k}`, ...(k === "tools" ? { find: toolMap.flatMap((x) => x.tools).map((x) => x.name).join(" ") } : {}) }));
   const lessons = getParts(locale).flatMap((p) => p.lessons.flatMap((l) => { const w = words(l.slug); return [{ kind: "lesson" as const, id: l.slug, title: `${l.no} ${l.title}`, text: l.question, href: `/learn/${l.slug}`, icon: l.icon, find: w ? `${w.essence} ${w.tools.map((x) => x.name).join(" ")}` : "" }, ...l.sections.map((s) => ({ kind: "section" as const, id: `${l.slug}-${s.id}`, title: s.title, text: `${l.no} ${l.title}`, href: `/learn/${l.slug}#${s.id}`, find: plain(w?.sections.find((x) => x.id === s.id)?.blocks ?? []) }))]; }));
-  return [...pages, ...lessons, ...getGlossary(locale).flatMap((g) => g.terms).map((x) => ({ kind: "term" as const, id: x.id, title: x.term, ...(x.also ? { also: x.also } : {}), text: x.text, href: `/glossary#${x.id}`, ...(x.was ? { was: x.was } : {}) }))];
+  const questions = getInterview(locale).map((q) => ({ kind: "question" as const, id: q.slug, title: q.title, text: q.ask, href: `/interview/${q.slug}`, find: q.strong.join(" ") }));
+  return [...pages, ...lessons, ...questions, ...getGlossary(locale).flatMap((g) => g.terms).map((x) => ({ kind: "term" as const, id: x.id, title: x.term, ...(x.also ? { also: x.also } : {}), text: x.text, href: `/glossary#${x.id}`, ...(x.was ? { was: x.was } : {}) }))];
 }
 export type GlossaryEntry = GlossaryGroup["terms"][number];
 export type GlossaryGroup = ReturnType<typeof getGlossary>[number];
