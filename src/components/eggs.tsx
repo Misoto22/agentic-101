@@ -13,16 +13,17 @@ const region = () => regionOf(Intl.DateTimeFormat().resolvedOptions().timeZone);
 
 /**
  * What crosses the header bar on a festival, behind its words so that every link stays readable and clickable.
- * It comes by itself once a visit. The drawings are only downloaded when one is needed.
+ * It comes by itself once a visit. The pictures are only downloaded when one is needed.
  */
 export function RideTrack() {
   const still = useReducedMotion(), locale = useLocale(), [now, setNow] = useState<{ Across: typeof RideAcross; ride: Ride; key: number } | null>(null);
   useEffect(() => {
     if (still) return;
-    const go = (ride: Ride) => void import("./rides").then((m) => setNow({ Across: m.default, ride, key: Date.now() }), () => {});
+    let on = true;
+    const go = (ride: Ride) => void import("./rides").then(async (m) => { await m.ready(ride, region() === "au"); if (on) setNow({ Across: m.default, ride, key: Date.now() }); }).catch(() => {});
     const stop = onHatch((egg) => { if (egg !== "loop") go(egg); }), due = festival(new Date(), region(), locale);
     const wait = due && setTimeout(() => { if (document.visibilityState === "visible" && !seen(due)) go(due); }, 3000);
-    return () => { stop(); clearTimeout(wait); };
+    return () => { on = false; stop(); clearTimeout(wait); };
   }, [still, locale]);
   return now && !still ? <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden max-md:-mx-4 md:rounded-full"><now.Across key={now.key} ride={now.ride} roos={region() === "au"} onDone={() => setNow(null)} /></div> : null;
 }

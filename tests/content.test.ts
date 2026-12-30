@@ -162,6 +162,9 @@ test("every HeroUI component in use has its styles", () => {
 
 test("every picture has its small copy and every page its share cards", () => {
   for (const f of globSync("pictures/*/*.webp")) for (const to of [f, f.replace(/([^/]+)$/, "half/$1")]) assert.ok(existsSync(`public/${to.replace("webp", "avif")}`), `${f}: run node scripts/images.mjs`);
+  for (const f of globSync("public/pictures/{art,map,terms,orbs,places}/*.avif")) assert.ok(existsSync(f.replace("public/", "").replace("avif", "webp")), `${f}: no WebP original for browsers without AVIF`);
+  // <Picture> is what gives those browsers the WebP file.
+  for (const f of globSync("src/**/*.tsx")) assert.ok(!/<img[^>]*\.\.\.\w+Image\(/.test(readFileSync(f, "utf8")), `${f}: draw it with <Picture>`);
   const pages = ["home", "learn", "paths", "history", "insights", "tools", "reading", "glossary", "skills", ...skills.map((s) => `skills-${s.slug}`), "agents", "insights-au", "insights-cn", "insights-hk", "interview", ...interview.map((q) => `interview-${q.slug}`), ...course.map((l) => `learn-${l.slug}`)];
   for (const l of ["en", "zh", "zh-Hant"]) for (const p of pages) assert.ok(existsSync(`public/og/${l}/${p}.jpg`), `${l}/${p}: run node scripts/cards.mjs`);
 });
