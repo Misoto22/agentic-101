@@ -6,13 +6,13 @@ export const starts: { id: string; icon: IconName; who: Text; /** For menus. */ 
   {
     id: "new", icon: "idea", short: { en: "New to code", zh: "没写过代码" }, who: { en: "I have never written code", zh: "我没有编程经验" }, know: { en: "Frontend, API and CLI are just words to me", zh: "听说过前端、API、CLI 等词，但不熟悉" },
     advice: { en: "Take the four basics first, then the ideas behind agents. You can use an agent well long before you can read all the code it writes.", zh: "先通过四节基础课了解软件的构成，再学习 agent 的原理。即使看不懂每一行代码，也可以用好 agent。" },
-    lessons: ["frontend-backend", "command-line", "api-and-sdk", "code-to-production", "model-vs-harness", "how-a-model-works", "prompting", "permissions"],
+    lessons: ["frontend-backend", "command-line", "api-and-sdk", "code-to-production", "model-vs-harness", "how-a-model-works", "prompting", "permissions", "delegate-and-verify"],
     basics: ["frontend-backend", "command-line", "api-and-sdk", "code-to-production"], known: [], codes: false,
   },
   {
     id: "around", icon: "user", short: { en: "Work with engineers", zh: "和工程师共事" }, who: { en: "I work with engineers, but do not write code", zh: "我与工程师共事，但不写代码" }, know: { en: "Product, design, operations, testing", zh: "比如产品、设计、运营、测试" },
     advice: { en: "You know what an app is made of. Fill in the two gaps that agents touch most, then learn to describe work and check it.", zh: "你已大致了解应用的构成。先补上 agent 最常碰到的两块知识，再学怎样把任务说清楚、怎样检查结果。" },
-    lessons: ["command-line", "api-and-sdk", "model-vs-harness", "prompting", "agent-loop", "permissions", "skills", "evals"],
+    lessons: ["command-line", "api-and-sdk", "model-vs-harness", "prompting", "agent-loop", "permissions", "skills", "delegate-and-verify", "evals"],
     basics: ["command-line", "api-and-sdk", "code-to-production"], known: [], codes: false,
   },
   {

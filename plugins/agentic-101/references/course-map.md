@@ -18,6 +18,7 @@ To check a lesson's wording, read it as Markdown by adding `.md` to that address
 | MCP | [mcp](https://agentic101.org/en/learn/mcp) | An MCP client that connects to servers, or a server that offers tools | `.mcp.json` used only by the authors' coding agent |
 | Skills | [skills](https://agentic101.org/en/learn/skills) | Folders with `SKILL.md` that the product loads when a task needs them | Skills for the authors' coding agent |
 | Retrieval | [rag](https://agentic101.org/en/learn/rag) | Documents split, indexed and searched; found passages placed in the request | A search page for people |
+| Browser and computer use | [browser-and-computer-use](https://agentic101.org/en/learn/browser-and-computer-use) | The model gets a screenshot or a page's structure and answers with clicks and typing that code carries out | A scraper or a browser test with fixed steps |
 | Subagents | [subagents](https://agentic101.org/en/learn/subagents) | A model run started by another, with its own context and a result that comes back | Parallel calls with no agent in them |
 | Evals | [evals](https://agentic101.org/en/learn/evals) | A set of cases, a way to grade answers, a score to compare between versions | Unit tests with a fake model, which test the harness |
 | Observability | [observability](https://agentic101.org/en/learn/observability) | Each model call and tool call recorded with input, output, time and tokens | General server logs |

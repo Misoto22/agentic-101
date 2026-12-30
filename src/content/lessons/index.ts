@@ -20,7 +20,9 @@ import { permissions } from "./permissions";
 import { mcp } from "./mcp";
 import { skills } from "./skills";
 import { rag } from "./rag";
+import { browserAndComputerUse } from "./browser-and-computer-use";
 import { subagents } from "./subagents";
+import { delegateAndVerify } from "./delegate-and-verify";
 import { evals } from "./evals";
 import { observability } from "./observability";
 import { costAndLatency } from "./cost-and-latency";
@@ -46,7 +48,9 @@ export const bodies: Record<string, LessonBody | null> = {
   "mcp": mcp,
   "skills": skills,
   "rag": rag,
+  "browser-and-computer-use": browserAndComputerUse,
   "subagents": subagents,
+  "delegate-and-verify": delegateAndVerify,
   "evals": evals,
   "observability": observability,
   "cost-and-latency": costAndLatency,
