@@ -8,6 +8,7 @@ import type { Text } from "./types";
 export const searchTitles: Record<string, Text> = {
   "/learn": { en: "AI agent course: {lessons} illustrated lessons", zh: "AI agent 课程：{lessons} 节图解短课" },
   "/paths": { en: "AI career paths and what to learn first", zh: "转型 AI 岗位的学习路径" },
+  "/interview": { en: "AI agent interview questions with answers", zh: "AI agent 面试题与参考回答" },
   "/history": { en: "A history of AI agents, from Transformers on", zh: "AI agent 发展史：从 Transformer 到今天" },
   "/insights": { en: "AI agent jobs: trends and skills in demand", zh: "AI agent 岗位趋势与能力要求" },
   "/insights/au": { en: "AI job skills in Australia ({year})", zh: "澳大利亚 AI 岗位能力要求（{year}）" },
@@ -48,4 +49,15 @@ export const searchTitles: Record<string, Text> = {
   "/learn/cloud-and-local": { en: "Cloud vs local AI models", zh: "云端模型与本地模型有什么区别？" },
   "/learn/choosing-tools": { en: "How to choose an AI agent framework or tool", zh: "如何选择 agent 框架和工具" },
   "/learn/build-your-own": { en: "Build an AI agent harness in 100 lines", zh: "用 100 行代码编写自己的 agent harness" },
+
+  "/interview/is-the-new-prompt-better": { en: "Interview question: is a new prompt better?", zh: "面试题：评测通过率提升后能否上线" },
+  "/interview/email-that-gives-orders": { en: "Interview question: prompt injection by email", zh: "面试题：怎样防范邮件中的提示词注入" },
+  "/interview/answer-is-in-the-documents": { en: "Interview question: why RAG answers are wrong", zh: "面试题：RAG 回答错误，先改哪里" },
+  "/interview/forgot-the-allergy": { en: "Interview question: an agent forgets a fact", zh: "面试题：上下文压缩后 agent 忘了关键信息" },
+  "/interview/bill-doubled": { en: "Interview question: why agent costs doubled", zh: "面试题：agent 费用翻倍，怎样排查" },
+  "/interview/one-agent-or-five": { en: "Interview question: one agent or multi-agent?", zh: "面试题：单 agent 还是多 agent？" },
+  "/interview/how-much-to-hand-over": { en: "Interview question: when can an agent act alone", zh: "面试题：agent 哪些操作不需要人工审批" },
+  "/interview/model-retires-soon": { en: "Interview question: moving to a new model", zh: "面试题：模型停用前怎样迁移" },
+  "/interview/teach-it-our-products": { en: "Interview question: fine-tuning or RAG?", zh: "面试题：微调还是 RAG？" },
+  "/interview/refund-sent-twice": { en: "Interview question: tool timeouts and retries", zh: "面试题：工具超时重试，怎样避免重复执行" },
 };
