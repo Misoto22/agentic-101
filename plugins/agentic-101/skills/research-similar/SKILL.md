@@ -1,0 +1,95 @@
+---
+name: research-similar
+description: Find mature projects similar to the one the user is starting or improving, check that they are mature with real numbers, read how each one handles memory, the agent loop, context, evals and other parts, and decide which of these the user's project needs. Use when the user asks for similar projects, references, prior art or research before building or changing something.
+argument-hint: "[idea, or part to improve]"
+---
+
+# Research similar projects
+
+The result is a decision for the user's project. A list of links is not enough.
+
+Read `${CLAUDE_PLUGIN_ROOT}/references/evidence.md` and `${CLAUDE_PLUGIN_ROOT}/references/course-map.md` first. What the user asked for: $ARGUMENTS
+
+## 1. Fix the question
+
+- **Existing project** (the current folder has one): do the "Look" part of `${CLAUDE_PLUGIN_ROOT}/skills/review-project/SKILL.md`, unless this conversation has a review already. Do not print that report.
+- **New project:** you need what it does, for whom, and what it must not get wrong. If the user's words do not say, ask once, at most three questions. If they cannot reply, write down what you assume and go on.
+
+Then choose two to four parts from the course map that this project must decide on, and write one question for each. For example: "When a saved fact changes, is the old one replaced, hidden or kept?" The same questions go to every project.
+
+## 2. Search widely
+
+Find 8 to 15 candidates before you judge any. Use at least three different searches:
+
+- GitHub search, sorted by stars, with several wordings of what the project does. With the GitHub CLI: `gh search repos "<words>" --sort stars --limit 20 --json fullName,description,stargazersCount,pushedAt,isArchived`
+- The web: comparisons, "alternatives to" pages, and lists that people maintain
+- Projects that solve the same problem in a different product. A coding agent can be a good reference for the memory of a support agent.
+
+Names that you remember are only search words. Put a project on the list after you have opened its page today.
+
+Search with general words, such as "job search assistant with LLM scoring". Never put the user's project name, code, clients or unpublished plans in a search.
+
+## 3. Check that they are mature
+
+Get the numbers today, from the source. Never write a star count from memory. For each candidate that looks relevant:
+
+```bash
+gh api repos/OWNER/REPO --jq '{full_name, stargazers_count, archived, fork, created_at, pushed_at, license: .license.spdx_id, default_branch}'
+gh api "repos/OWNER/REPO/commits?per_page=100&since=DATE_90_DAYS_AGO" --jq '[.[] | select(.author.type != "Bot") | .author.login] | {commits: length, people: (unique | length)}'
+gh api "repos/OWNER/REPO/releases?per_page=3" --jq '.[] | {tag_name, published_at}'
+gh api "repos/OWNER/REPO/contributors?per_page=5" --jq '.[] | {login, contributions}'
+```
+
+The second command counts up to 100 commits, so report 100 as "100 or more". `pushed_at` also moves when any branch changes, so use the commits to judge activity. Without the GitHub CLI, open the same addresses under `https://api.github.com/` or read the repository page.
+
+A project is **mature** when all of these hold:
+
+1. **Noticed:** 1,000 stars or more. In a narrow field you may go lower. Then say so, and give the number you used.
+2. **Alive:** not archived, not marked as deprecated or moved in its README, and people committed to it in the last 90 days.
+3. **Not brand new:** the first commit or release is at least six months old.
+4. **Tested:** you opened tests of its behaviour, and a CI file that runs them.
+5. **Used:** at least one sign other than stars. For example: package downloads from the registry, dependent projects, issues from many different people that maintainers answer, or a named product built on it. A logo on its own website is a claim by the project, so call it that.
+
+Stars show attention and can be bought. A high count with few issues, one contributor or no releases is a warning, so say it.
+
+Sort the candidates:
+
+- **Mature:** passes all five.
+- **Partly:** has the stars and fails one other point. Name the point.
+- **One idea only:** small or young, and one mechanism is worth reading. Say which one, and why no mature project shows it. At most two, never in the same list as the mature ones, and never a reason to call something common practice.
+- **Left out:** the rest, with the reason in a few words.
+
+If you could not check a point, write "not checked". It does not count as passed. If fewer than three are mature, report the ones there are. Say that the field has few mature projects, and do not fill the list.
+
+## 4. Read the code
+
+Read the two to four best fits. Prefer projects that differ in approach over three that work the same way.
+
+Clone each into a new temporary folder with `git clone --depth 1`, outside the user's project. Do not install or run anything. Note the commit. For each question from step 1, find the code that answers it, follow the evidence rules, and cite `path:line`. A README says what the authors want; the code says what it does.
+
+For a part you do not find, write "Not found" with the words you searched. A project that manages without a part is useful evidence too: look for the reason in its documents.
+
+## 5. Decide
+
+For each part, compare the situation, not the popularity: how many users, how long a session lasts, what a mistake costs, who runs it. A large project may have a part because of a scale that the user does not have.
+
+Give one verdict per part:
+
+- **Do it now:** something fails without it today, or in the first version. Name the failure.
+- **Later, when:** name the event that would make it needed, such as "when a conversation no longer fits".
+- **Not needed:** say why.
+
+## Report
+
+Keep it to about two pages.
+
+1. **In short.** What to do, in three sentences or fewer.
+2. **Projects checked.** One table with the date: project with link, stars, first release or creation, commits and people in the last 90 days, tests and CI, sign of use, verdict. Under it, what was left out and why.
+3. **How they do it.** One table: a row for each question, a column for each project and one for the user's project. Each cell has a short answer and `path:line`. Link each row to its lesson. Give the commits under the table.
+4. **What this means for you.** The verdict for each part, with the project you would follow and what you would do differently.
+5. **First step.** For a new project: the smallest version that is useful, and the first cases to test it with. For an existing one: one change, the files it touches and how to tell that it worked.
+6. **Not checked.** What you skipped or could not confirm.
+
+Before you send it, open every link and number in the tables again in your notes. Remove what you cannot trace to something you read today. Mention the licence if you suggest copying code.
+
+Then offer one next step: study one mechanism in depth with `study-repo`, or start on the first step. Save the report to a file only if the user asks.

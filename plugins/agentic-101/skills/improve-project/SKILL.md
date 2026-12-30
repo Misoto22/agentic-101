@@ -28,7 +28,7 @@ Then test each candidate:
 2. Search the decision records, issues and comments. If the authors chose this on purpose, say so and quote where. Suggest a change only if you can say what is different now.
 3. Describe one concrete input that fails today. If you cannot, drop the candidate or list it as a question.
 
-A part that is missing is not a reason to add it. Do not suggest an agent, memory, retrieval, subagents or fine-tuning because the course has a lesson on it. Say when a simpler design would do.
+A part that is missing is not a reason to add it. Do not suggest an agent, memory, retrieval, subagents or fine-tuning because the course has a lesson on it. Say when a simpler design would do. If the user wants to know how others solved it, use `research-similar`.
 
 ## Report
 
