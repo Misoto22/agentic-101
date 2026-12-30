@@ -3,7 +3,7 @@
   :root {
     --font-sans-stack: var(--font-text), "PingFang SC", "PingFang HK", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
     --font-display-stack: var(--font-text), "PingFang SC", "PingFang HK", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
-    --page-width: 80rem;
+    --page-width: 90rem;
     --font-mono-stack: var(--font-geist-mono), "SFMono-Regular", Menlo, "PingFang SC", monospace;
     --radius: 0.625rem;
     --field-radius: 0.875rem;
