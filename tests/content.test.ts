@@ -14,6 +14,7 @@ import { gateEnd, gateRun } from "../src/lib/gate.ts";
 import { commandsOf, splitTitle } from "../src/lib/code.ts";
 import { compose, readChoice, writeChoice } from "../src/lib/route.ts";
 import { preferred } from "../worker/language.ts";
+import { interviewCases } from "../src/content/interview-cases.ts";
 import { interview } from "../src/content/interview.ts";
 import { waitlist } from "../worker/waitlist.ts";
 import { starts } from "../src/content/starts.ts";
@@ -175,6 +176,8 @@ test("every interview question is complete and points at real lessons, skills an
     walk(q, (t) => assert.ok(t.en.trim() && t.zh.trim(), `${q.slug}: empty text`)); assert.equal(q.rubric.length, 4, q.slug); assert.ok(q.strong.length >= 4, q.slug);
     assert.ok(roles.concepts.some((c: { id: string }) => c.id === q.concept), `${q.slug}: ${q.concept}`); for (const l of q.lessons) assert.ok(slugs.includes(l), `${q.slug}: ${l}`);
   }
+  assert.deepEqual(Object.keys(interviewCases).sort(), interview.map((q) => q.slug).sort());
+  for (const [slug, c] of Object.entries(interviewCases)) { walk(c, (t) => assert.ok(t.en.trim() && t.zh.trim(), `${slug}: empty text`)); assert.ok(c.steps.length >= 2 && c.steps.every((s) => s[s.focus]), `${slug}: a step points at an empty screen`); }
   for (const p of paths) assert.ok(interview.some((q) => q.directions.includes(p.id)), `${p.id}: no question`);
 });
 test("the waiting list takes an address once, removes it, and refuses the rest", async () => {
