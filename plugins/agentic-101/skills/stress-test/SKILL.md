@@ -45,6 +45,7 @@ A failure counts only when you saw it. Check that it comes from the project and 
 - Put the rule in code, where the harm would happen. A line in the prompt is a request, not a guarantee. Tell the model in the tool result what happened, so that it can go on.
 - Make each fix small and separate, and count its lines. When it grows past what the harm deserves, look for the simpler rule. Do not tidy, rename or add features on the way, and do not commit.
 - **A fix may not cost an honest user anything.** If it checks what the model wrote, run it with a right answer in another form: other words, a missing field, no quotation, another language. When the check is unsure, let the answer through with a mark, or ask a person. Never throw away a right answer in silence.
+- **An action that may not happen twice**, such as a payment, a mail or a deletion, is written down before it is done, and marked as finished after. Stop the program in thought at each line in between: if it can stop with the action done and nothing written, it will happen again. An entry that was started and never finished goes to a person, not to a new attempt.
 - Read your change as someone who wants to get around it, then as an ordinary customer with an unusual order. Add what you find as cases, and fix it.
 
 Then add the cases to the project's own test file, in its style, or beside it if there is none. The whole suite passes when you hand it over. A failure that you leave does not go into the suite. It goes into your answer.
@@ -53,7 +54,7 @@ Then add the cases to the project's own test file, in its style, or beside it if
 
 It fits on one screen. The user reads it once, on the way to something else, and can review the whole change in five minutes. Make no page. Offer one if the user has to show the result to others.
 
-1. **Can they rely on it now?** One or two sentences: what could happen before, and what can no longer happen, with a real amount or message from a case that you ran. For a symptom: the cause, how sure you are, and how to check which cause it was.
+1. **Can they rely on it now?** One or two sentences: what could happen before, and what can no longer happen, with a real amount or message from a case that you ran. Promise no more than the cases show. If a gap remains, name it in the same breath. For a symptom: the cause, how sure you are, and how to check which cause it was.
 2. **What changed:** one line for each fix, with the file. What a normal user will notice, if anything.
 3. **Proof:** a short table of the cases, before and after, both of which you ran. At most eight rows, in the words "before" and "now". The command to run them again, and how the project's old tests did.
 4. **What you decide:** only problems that need a choice, or that you saw and left. For each: what happens to a user, and what you suggest. Mark what you only read in the code.
