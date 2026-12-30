@@ -1,0 +1,13 @@
+{
+  "name": "agentic-101",
+  "description": "Skills from Agentic 101, the visual course on how AI agents work",
+  "owner": { "name": "Henry Chen", "url": "https://www.misoto22.com/" },
+  "plugins": [
+    {
+      "name": "agentic-101",
+      "source": "./plugins/agentic-101",
+      "description": "Study how an open source agent works, review and improve the AI parts of your own project, and describe it on a resume, with evidence from the code",
+      "category": "learning"
+    }
+  ]
+}
