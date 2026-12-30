@@ -12,10 +12,10 @@ Read `${CLAUDE_PLUGIN_ROOT}/references/evidence.md` first. For DeepSeek Harness,
 
 Decide from their words, before anything else.
 
-- **Developer.** They name a mechanism, a file, a setting or a technical term, or want to build, change or compare it. They want the mechanism itself, short, with numbers and places that they can check. A story from daily life is in their way.
+- **Developer.** Only when their words show it: they name a file, a function, a setting or an algorithm, say that they write code, or want to build or change it. Asking about "memory", "the loop" or "how it finds things" is not a sign, because everyone uses these words. A developer wants the mechanism itself, short, with numbers and places that they can check. A story from daily life is in their way.
 - **Anyone else.** They ask what it does or how it works in everyday words, are learning, or have to present it. They want to see one example happen.
 
-If it is not clear, answer like for the second, with the places in the code in brackets.
+If it is not clear, take the second. No file names in the text, no blocks of code. Put the places in the code in one line at the end, for whoever wants to check.
 
 ## Understand it
 
@@ -45,10 +45,11 @@ The answer in the chat is the whole result. Make no page unless they want to pre
 1. The finding, in one sentence that a friend would repeat.
 2. The example, step by step, from what the person puts in to what they get back. Leave out no step where something is decided. Say each time whether the AI or a fixed rule decides. A comparison with daily life is welcome only if it makes a step clearer and stays true to the end. Say that the example is made up.
 3. What to do with this: the two or three things that people wrongly expect, worst first, each with what happens and how to avoid it, down to the button or command.
-4. For a whole project: which jobs the AI does and which it does not, which model it uses, who receives the user's data and whether it can run locally. One table, if there are versions or ways to compare.
-5. The whole thing in two sentences, to tell someone else.
+4. For a whole project: which jobs the AI does and which it does not, which model it uses, who receives the user's data and whether it can run locally. 
+5. If the thing can go several ways, one table that covers all of them: the situation, what happens, what to choose.
+6. The whole thing in two sentences, to tell someone else.
 
-**Then the page.** It shows what the text cannot and does not repeat it. Make it when they want to see, learn or present a whole project or a process with several steps. For one small question, offer it in one line instead. Read `${CLAUDE_PLUGIN_ROOT}/references/page.md`, then:
+**Then the page.** It shows what the text cannot and does not repeat it. Make it when they want to see, learn or present a whole project or a process with several steps. A mechanism such as memory counts as a process. For one small question about a single behaviour, offer the page in one line instead. Read `${CLAUDE_PLUGIN_ROOT}/references/page.md`, then:
 
 1. `walk`: the example from start to finish. Include the moment where something surprising happens.
 2. `whatif`: the same case when one part is missing or set differently. The reader should see the result change.
