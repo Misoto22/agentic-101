@@ -28,7 +28,7 @@ export function ArtHero({ art: id, side = "left", children, className, eager = t
   const edge = known[id][side], split = edge.calm < calm;
   return (
     <div style={{ background: edge.color }} className={cn("relative isolate overflow-hidden rounded-panel", edge.dark ? "text-white" : "text-plate-ink", className)}>
-      <div className={cn("-z-10 max-md:relative md:absolute md:inset-y-0", whole ? "max-md:aspect-[3/2]" : "max-md:aspect-2/1", !split && "art-fade", whole ? "md:aspect-[3/2] md:h-full md:max-w-[52%]" : split ? "md:w-[53%]" : "md:w-[60%]", side === "left" ? "md:right-0" : "md:left-0")} data-side={side}><Art id={id} eager={eager} /></div>
+      <div className={cn("-z-10", whole ? "aspect-[3/2] max-lg:relative lg:absolute lg:inset-y-0 lg:h-full lg:max-w-[52%]" : "max-md:relative max-md:aspect-2/1 md:absolute md:inset-y-0", !split && (whole ? "art-fade art-fade-late" : "art-fade"), whole ? "" : split ? "md:w-[53%]" : "md:w-[60%]", whole ? (side === "left" ? "lg:right-0" : "lg:left-0") : side === "left" ? "md:right-0" : "md:left-0")} data-side={side}><Art id={id} eager={eager} /></div>
       {children}
     </div>
   );
@@ -38,8 +38,8 @@ export const partTone = ["text-data", "text-model", "text-harness", "text-tool",
 /** The top of a section page. */
 export function Banner({ art, title, text, side = "left", whole, children }: { art: string; whole?: boolean; title: React.ReactNode; text: string; side?: Side; children?: React.ReactNode }) {
   return (
-    <header><ArtHero art={art} side={side} whole={whole} className="flex flex-col-reverse md:flex-col md:justify-center">
-      <div className={cn("p-6 sm:p-9 md:w-[45%] md:content-center lg:p-12", whole ? "md:min-h-[clamp(15rem,31vw,29rem)]" : "md:min-h-72 lg:min-h-80", side === "right" && "md:ml-auto")}><h1 className="text-3xl sm:text-4xl lg:text-5xl">{title}</h1><p className="mt-4 max-w-xl text-lg">{text}</p>{children}</div>
+    <header><ArtHero art={art} side={side} whole={whole} className={cn("flex flex-col-reverse", whole ? "lg:flex-col lg:justify-center" : "md:flex-col md:justify-center")}>
+      <div className={cn("p-6 sm:p-9", whole ? "xl:p-12 lg:min-h-[clamp(15rem,31vw,29rem)] lg:w-[45%] lg:content-center" : "md:min-h-72 md:w-[45%] md:content-center lg:min-h-80 lg:p-12", side === "right" && (whole ? "lg:ml-auto" : "md:ml-auto"))}><h1 className={cn("text-3xl sm:text-4xl", whole ? "xl:text-5xl" : "lg:text-5xl")}>{title}</h1><p className={cn("mt-4 max-w-xl text-lg", whole && "lg:max-xl:text-base")}>{text}</p>{children}</div>
     </ArtHero></header>
   );
 }
