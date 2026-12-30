@@ -32,7 +32,7 @@ If it is not clear, take the second. No file names in the text, no blocks of cod
 
 The answer in the chat is the whole result. Make no page unless they want to present it. It fits on one screen, and the first sentence answers the question.
 
-1. **The idea to keep:** two or three sentences that a colleague would remember a week later, such as "files that you add are sent whole, everything else only as a ranked list of names". No details yet.
+1. **The idea to keep:** two or three sentences that a colleague would remember a week later, such as "it never deletes a memory, it only stops showing the expired ones". No details yet.
 2. **How it works in use:** what gets in, what is left out, and what decides between them, in three to five short points. After each, the command or setting that controls it.
 3. **What the documents do not tell you:** two or three effects that surprise, each with the case in which it shows and what to do about it. Make these exact.
 4. **Where to look:** the three to five places in the code, as `file:line`, with one half sentence each. Name a constant only if changing it would change what the reader does.
