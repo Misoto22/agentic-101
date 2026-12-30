@@ -16,7 +16,7 @@
 
 ## What you get
 
-- **28 short lessons**, each 6 to 15 minutes, with worked examples, practice and a quiz.
+- **30 short lessons**, each 6 to 15 minutes, with worked examples, practice and a quiz.
 - **Animated scenes** that show what the model, the harness and the tools send each other, one step at a time.
 - **A picture glossary** of 77 terms. Select a marked word in a lesson to see what it means.
 - **Career paths and hiring data** for Australia, mainland China and Hong Kong, so you can see which skills job posts ask for.
@@ -57,7 +57,7 @@
 <img src="pictures/art/part-extend.webp" alt="" width="100%">
 <h3>3. Extend the harness</h3>
 <p>Ways to give an agent more reach without rewriting it.</p>
-<p><a href="https://agentic101.org/en/learn/mcp">MCP</a> · <a href="https://agentic101.org/en/learn/skills">Skills</a> · <a href="https://agentic101.org/en/learn/rag">Retrieval (RAG)</a> · <a href="https://agentic101.org/en/learn/subagents">Subagents</a></p>
+<p><a href="https://agentic101.org/en/learn/mcp">MCP</a> · <a href="https://agentic101.org/en/learn/skills">Skills</a> · <a href="https://agentic101.org/en/learn/rag">Retrieval (RAG)</a> · <a href="https://agentic101.org/en/learn/browser-and-computer-use">Browser and computer use</a> · <a href="https://agentic101.org/en/learn/subagents">Subagents</a></p>
 </td>
 </tr>
 <tr>
@@ -65,7 +65,7 @@
 <img src="pictures/art/part-trust.webp" alt="" width="100%">
 <h3>4. Evaluate, improve, release</h3>
 <p>Measure results, trace each step, improve what falls short and control cost, so that an agent runs steadily.</p>
-<p><a href="https://agentic101.org/en/learn/evals">Evals</a> · <a href="https://agentic101.org/en/learn/observability">Observability</a> · <a href="https://agentic101.org/en/learn/fine-tuning">Fine-tuning</a> · <a href="https://agentic101.org/en/learn/cost-and-latency">Cost and latency</a> · <a href="https://agentic101.org/en/learn/long-running">Long jobs in production</a></p>
+<p><a href="https://agentic101.org/en/learn/delegate-and-verify">Delegate and verify</a> · <a href="https://agentic101.org/en/learn/evals">Evals</a> · <a href="https://agentic101.org/en/learn/observability">Observability</a> · <a href="https://agentic101.org/en/learn/fine-tuning">Fine-tuning</a> · <a href="https://agentic101.org/en/learn/cost-and-latency">Cost and latency</a> · <a href="https://agentic101.org/en/learn/long-running">Long jobs in production</a></p>
 </td>
 <td width="50%" valign="top">
 <img src="pictures/art/part-real.webp" alt="" width="100%">

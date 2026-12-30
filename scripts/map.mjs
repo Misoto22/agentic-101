@@ -1,4 +1,4 @@
-// Cuts the map models out of their flat backdrop, trims them and writes public/map/*.webp plus src/data/map.json (sizes).
+// Cuts the map models out of their flat backdrop, trims them and writes pictures/map/*.webp plus src/data/map.json (sizes).
 // The restaurant has its own script, restaurant.mjs.
 // usage: node scripts/map.mjs <folder with png files>
 import { readdir, readFile, writeFile } from "node:fs/promises";
@@ -23,7 +23,7 @@ await Promise.all((await readdir(from)).filter((f) => f.endsWith(".png") && f !=
     if (a > 0 && a < 1) for (let c = 0; c < 3; c++) data[i * 4 + c] = Math.max(0, Math.min(255, (data[i * 4 + c] - back(x, y, c) * (1 - a)) / a));
     data[i * 4 + 3] = Math.round(a * 255);
   }
-  const out = await sharp(data, { raw: { width: w, height: h, channels: 4 } }).trim({ background: { r: 0, g: 0, b: 0, alpha: 0 }, threshold: 40 }).resize({ width: wide(id), height: wide(id), fit: "inside", withoutEnlargement: true }).webp({ quality: 84, alphaQuality: 90 }).toFile(path.join("public/map", `${id}.webp`));
+  const out = await sharp(data, { raw: { width: w, height: h, channels: 4 } }).trim({ background: { r: 0, g: 0, b: 0, alpha: 0 }, threshold: 40 }).resize({ width: wide(id), height: wide(id), fit: "inside", withoutEnlargement: true }).webp({ quality: 84, alphaQuality: 90 }).toFile(path.join("pictures/map", `${id}.webp`));
   sizes[id] = [out.width, out.height];
 }));
 await writeFile("src/data/map.json", `${JSON.stringify(Object.fromEntries(Object.entries(sizes).sort()))}\n`);

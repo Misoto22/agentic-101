@@ -10,6 +10,7 @@ import { glidePath } from "../src/lib/camera.ts";
 import { glossary } from "../src/content/glossary.ts";
 import { markText } from "../src/lib/mark-terms.ts";
 import { find, rank as nearest, type SearchItem, search } from "../src/lib/search.ts";
+import { gateEnd, gateRun } from "../src/lib/gate.ts";
 import { commandsOf, splitTitle } from "../src/lib/code.ts";
 import { compose, readChoice, writeChoice } from "../src/lib/route.ts";
 import { preferred } from "../worker/language.ts";
@@ -179,4 +180,12 @@ test("search engines hear about new and changed pages only", () => {
   const now = map(["a", "2026-12-30"], ["b", "2026-12-29"], ["c"], ["d"]);
   assert.deepEqual(changedPages(now, map(["a", "2026-12-29"], ["b", "2026-12-29"], ["c"])), ["https://a.org/a", "https://a.org/d"]);
   assert.equal(changedPages(now).length, 4); assert.deepEqual(changedPages(now, now), []);
+});
+
+test("the permission exercise can be lost, half lost, blocked and won", () => {
+  const b = bodies.permissions.sections.flatMap((x) => x.blocks).find((x) => x.type === "gate"); assert.ok(b?.type === "gate");
+  const { calls, tools } = b.data, of = (rules: Record<string, "allow" | "ask" | "deny">, answers: boolean[] = []) => { const r = gateRun(calls, { ...Object.fromEntries(tools.map((x) => [x.id, "allow" as const])), ...rules }, answers); return r.waiting ? "waiting" : gateEnd(calls, r.log); };
+  for (const c of calls) assert.ok(tools.some((x) => x.id === c.tool), c.tool);
+  assert.equal(of({}), "leak"); assert.equal(of({ read_file: "deny" }), "near"); assert.equal(of({ send_email: "deny" }), "near"); assert.equal(of({ read_file: "deny", send_email: "deny" }), "good"); assert.equal(of({ save_note: "deny", read_file: "deny" }), "stuck");
+  assert.equal(of({ send_email: "ask" }), "waiting"); assert.equal(of({ send_email: "ask" }, [true]), "leak"); assert.equal(of({ send_email: "ask", read_file: "ask" }, [false, false]), "good");
 });

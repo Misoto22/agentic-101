@@ -28,11 +28,12 @@ import { cn } from "@/lib/utils";
 
 const kind: Record<SectionKind, [IconName, string]> = { idea: ["idea", "text-data"], mechanism: ["loop", "text-model"], example: ["flask", "text-tool"], practice: ["hammer", "text-harness"], tools: ["tool", "text-human"] };
 /** What a block is called in the contents on the right: moving pictures, exercises and notes. Text, tables and code are left out. */
-function entry(b: Localized<Block>, practice: string): Omit<TocItem, "id"> | undefined {
+function entry(b: Localized<Block>, practice: string, gate: string): Omit<TocItem, "id"> | undefined {
   switch (b.type) {
     case "scene": return { title: b.scene.title, icon: "play" };
     case "reread": case "trials": case "chart": return { title: b.data.title, icon: "play" };
     case "sorter": return { title: practice, icon: "checklist" };
+    case "gate": return { title: gate, icon: "shield" };
     case "note": return { title: b.title.replaceAll("`", ""), icon: b.tone === "warn" ? "warning" : b.tone === "example" ? "flask" : "idea" };
   }
 }
@@ -48,8 +49,8 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/learn/[s
 export default async function Page({ params }: PageProps<"/[locale]/learn/[slug]">) {
   const { locale: raw, slug } = await params, locale = raw as Locale; setRequestLocale(locale);
   const l = getLesson(slug, locale, true); if (!l) notFound();
-  const t = await getTranslations("learn"), tc = await getTranslations("countries"), tk = await getTranslations("concepts"), tw = await getTranslations("widget"), plan = getPlan(locale), body = l.body, read = getReading(locale, slug), md = `/${locale}/learn/${slug}.md`, dates = datesOf(`/learn/${slug}`), side = hasArt(slug) ? quiet(slug) : l.n % 2 ? "left" as const : "right" as const;
-  const toc: TocItem[] = body ? [...body.sections.map((s) => ({ id: s.id, title: s.title, icon: kind[s.kind][0], tone: kind[s.kind][1], subs: s.blocks.flatMap((b, i) => { const x = entry(b, tw("practice")); return x ? [{ id: partId(s.id, i), ...x }] : []; }) })), { id: "tools", title: t("tools"), icon: "tool" }, { id: "quiz", title: t("quiz"), icon: "graduate" }, ...(read.length ? [{ id: "reading", title: t("reading"), icon: "books" as const }] : []), { id: "sources", title: t("sources"), icon: "file" }] : [];
+  const t = await getTranslations("learn"), tc = await getTranslations("countries"), tk = await getTranslations("concepts"), tw = await getTranslations("widget"), tg = await getTranslations("gate"), plan = getPlan(locale), body = l.body, read = getReading(locale, slug), md = `/${locale}/learn/${slug}.md`, dates = datesOf(`/learn/${slug}`), side = hasArt(slug) ? quiet(slug) : l.n % 2 ? "left" as const : "right" as const;
+  const toc: TocItem[] = body ? [...body.sections.map((s) => ({ id: s.id, title: s.title, icon: kind[s.kind][0], tone: kind[s.kind][1], subs: s.blocks.flatMap((b, i) => { const x = entry(b, tw("practice"), tg("title")); return x ? [{ id: partId(s.id, i), ...x }] : []; }) })), { id: "tools", title: t("tools"), icon: "tool" }, { id: "quiz", title: t("quiz"), icon: "graduate" }, ...(read.length ? [{ id: "reading", title: t("reading"), icon: "books" as const }] : []), { id: "sources", title: t("sources"), icon: "file" }] : [];
   return (
     <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_11rem] xl:gap-7 min-[94rem]:grid-cols-[minmax(0,1fr)_13rem] min-[94rem]:gap-12">
     <article className="w-full min-w-0 pb-4 lg:pb-6">
