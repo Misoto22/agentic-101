@@ -16,8 +16,15 @@ function Ripple({ name, h }: Part) {
   return <span className="flex shrink-0" style={{ height: h }}>{Array.from({ length: strips }, (_, i) => <span key={i} className="egg-wave block h-full" style={{ width: one + 1, marginRight: -1, backgroundImage: `url(${src(name)})`, backgroundSize: `${width}px ${h}px`, backgroundPosition: `${-i * one}px 0`, animationDelay: `${i * -0.07}s` }} />)}</span>;
 }
 
-type Scene = { parts: Name[]; draw: ReactNode };
-const team = (name: "kangaroo" | "reindeer"): Scene => ({ parts: [name, "sleigh"], draw: <><Piece name={name} h={42} move="egg-hop" /><Piece name={name} h={42} move="egg-hop" delay={0.25} className="-ml-2" /><Piece name="sleigh" h={48} move="egg-trot" className="-ml-1" /></> });
+/** A kangaroo on the move: 30 frames of one hop side by side (scripts/hop.py), shown one after another. */
+const HOP = 0.55, FRAME = { w: 68, h: 50 };
+const Hopper = ({ delay = 0, className }: { delay?: number; className?: string }) => <span className={cn("block shrink-0 overflow-hidden", className)} style={{ width: FRAME.w, height: FRAME.h }}><img src={src("kangaroo")} alt="" width={FRAME.w * 30} height={FRAME.h} className="egg-frames block max-w-none" style={{ animationDuration: `${HOP}s`, animationDelay: `${-delay * HOP}s` }} /></span>;
+
+/** `pace` in px a second, for legs that touch the ground: at any other speed the feet would slide. */
+type Scene = { parts: Name[]; draw: ReactNode; pace?: number };
+const sleigh = <Piece name="sleigh" h={48} move="egg-trot" className="-ml-1" />;
+const deer: Scene = { parts: ["reindeer", "sleigh"], draw: <><Piece name="reindeer" h={42} move="egg-hop" /><Piece name="reindeer" h={42} move="egg-hop" delay={0.25} className="-ml-2" />{sleigh}</> };
+const roos: Scene = { parts: ["kangaroo", "sleigh"], pace: (FRAME.h * 1.858) / HOP, draw: <><Hopper /><Hopper delay={0.45} className="-ml-3" />{sleigh}</> };
 const scenes: Record<Exclude<Ride, "christmas">, Scene> = {
   newYear: { parts: ["rocket", "firework-a", "firework-b"], draw: <><Piece name="rocket" h={40} move="egg-trot" className="self-center" /><Piece name="firework-a" h={44} move="egg-bloom" className="ml-3 self-center" /><Piece name="firework-b" h={34} move="egg-bloom" delay={0.6} className="ml-1 self-start" /><Piece name="firework-a" h={28} move="egg-bloom" delay={1.1} className="ml-1" /></> },
   lunarNewYear: { parts: ["dragon", "lantern"], draw: <><Ripple name="dragon" h={50} /><Piece name="lantern" h={40} move="egg-swing" className="ml-3 self-start" /><Piece name="lantern" h={32} move="egg-swing" delay={0.5} className="ml-2 self-start" /></> },
@@ -26,16 +33,17 @@ const scenes: Record<Exclude<Ride, "christmas">, Scene> = {
   easter: { parts: ["bunny", "eggcart"], draw: <><Piece name="bunny" h={40} move="egg-hop" /><Piece name="eggcart" h={48} move="egg-trot" className="ml-1" /></> },
   halloween: { parts: ["ghost", "pumpkin", "ghost-robot", "bat"], draw: <><Piece name="ghost" h={46} move="egg-float" /><Piece name="pumpkin" h={30} className="ml-2" /><Piece name="ghost-robot" h={46} move="egg-float" delay={0.7} className="ml-2" /><Piece name="bat" h={24} move="egg-flap" className="ml-3 self-start" /><Piece name="bat" h={17} move="egg-flap" delay={0.13} className="ml-2 self-center" /></> },
 };
-const sceneOf = (ride: Ride, roos?: boolean) => (ride === "christmas" ? team(roos ? "kangaroo" : "reindeer") : scenes[ride]);
+const sceneOf = (ride: Ride, au?: boolean) => (ride === "christmas" ? (au ? roos : deer) : scenes[ride]);
 
 /** Fetches the pictures of a ride, so that nothing sets off half drawn. Fails when one of them does not arrive. */
-export const ready = (ride: Ride, roos?: boolean) => Promise.all(sceneOf(ride, roos).parts.map((name) => { const img = new Image(); img.src = src(name); return img.decode(); }));
+export const ready = (ride: Ride, au?: boolean) => Promise.all(sceneOf(ride, au).parts.map((name) => { const img = new Image(); img.src = src(name); return img.decode(); }));
 
 /** One trip across the box it sits in, from right to left. CSS moves it, so that a trip costs the page no layout and no repaint. */
-export default function RideAcross({ ride, roos, onDone }: { ride: Ride; roos?: boolean; onDone: () => void }) {
+export default function RideAcross({ ride, au, onDone }: { ride: Ride; au?: boolean; onDone: () => void }) {
+  const { draw, pace } = sceneOf(ride, au);
   return (
-    <div onAnimationEnd={(e) => { if (e.target === e.currentTarget) onDone(); }} data-ride={ride} className="egg-ride absolute top-1/2 left-0 -mt-6.5 flex h-13 w-max items-end">
-      {sceneOf(ride, roos).draw}
+    <div ref={(box) => { if (box && pace) box.style.animationDuration = `${(box.parentElement!.clientWidth + box.offsetWidth * 1.1) / pace}s`; }} onAnimationEnd={(e) => { if (e.target === e.currentTarget) onDone(); }} data-ride={ride} className="egg-ride absolute top-1/2 left-0 -mt-6.5 flex h-13 w-max items-end">
+      {draw}
     </div>
   );
 }
