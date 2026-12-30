@@ -27,7 +27,7 @@ export type Scene = {
 };
 /** Things travel one after another. `together` starts one at the same moment as the one before it; `bad` marks a failure. */
 export type Flow = { from: string; to: string; label: Text; together?: true; bad?: true };
-export type SceneCard = { title: Text; by: Tone; chat?: { by: "human" | "model"; text: Text }[]; rows?: { name: Text; value: Text; mark?: "bad" | "good" }[]; verdict?: { good: boolean; text: Text }; table?: { head: Text[]; rows: { cells: Text[]; mark?: "bad" | "good" }[] }; bars?: { name: Text; value: number; shown: Text; mark?: "bad" | "good" }[] };
+export type SceneCard = { title: Text; by: Tone; chat?: { by: "human" | "model"; /** Named where it is not simply the reader and the model. */ who?: Text; text: Text }[]; rows?: { name: Text; value: Text; mark?: "bad" | "good" }[]; verdict?: { good: boolean; text: Text }; table?: { head: Text[]; rows: { cells: Text[]; mark?: "bad" | "good" }[] }; bars?: { name: Text; value: number; shown: Text; mark?: "bad" | "good" }[] };
 /** Every call reads the whole pile again. `k` is thousands of tokens; `mine` marks the reader's own words. */
 export type RereadData = { title: Text; pieces: { label: Text; k: number; tone: Tone; call: number; mine?: true }[]; steps: { title: Text; text: Text; call: number; find?: true }[] };
 /** One task per customer, tried many times. `runs` has 1 for a trial that ended as it should and 0 for one that did not. */
