@@ -4,3 +4,7 @@ export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.NODE_ENV
 export const languageLinks = (path: string, locale: string) => ({ canonical: `/${locale}${path}`, languages: { en: `/en${path}`, "zh-Hans": `/zh${path}`, "zh-Hant": `/zh-Hant${path}`, "x-default": `/en${path}` } });
 /** Who makes this site. Shown in the footer. */
 export const author = { name: "Henry Chen", links: [{ id: "github", url: "https://github.com/Misoto22" }, { id: "website", url: "https://www.misoto22.com/" }] } as const;
+/** The public repository: code, course text and issues. */
+export const repoUrl = "https://github.com/Misoto22/agentic-101";
+/** A new issue about one page, with its address filled in. */
+export const issueUrl = (title: string, body: string) => `${repoUrl}/issues/new?${new URLSearchParams({ title, body })}`;

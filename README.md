@@ -109,6 +109,7 @@ pnpm start      # the built site in a local copy of the Workers runtime
 | `pictures` | Originals of the illustrations. `node scripts/images.mjs` makes the files in `public/pictures` from them. |
 | `scripts` | Tools that prepare pictures, share cards, icons and data. `export.mjs` is part of the build. |
 | `worker` | The Cloudflare Worker: sends visitors to their language, answers unknown addresses, and serves MCP |
+| `examples` | Code that readers can run, taken from the lessons |
 | `infra` | OpenTofu for the domain and everything else at Cloudflare |
 
 </details>

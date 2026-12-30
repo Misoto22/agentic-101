@@ -21,7 +21,7 @@ import { DoneButton, Quiz } from "@/components/lesson/quiz";
 import { TocAside, TocInline, type TocItem } from "@/components/lesson/toc";
 import { ReadingList } from "@/components/reading-list";
 import { conceptShare, countries } from "@/lib/jobs";
-import { siteUrl } from "@/lib/site";
+import { issueUrl, siteUrl } from "@/lib/site";
 import { cardOf, courseId, crumbs, JsonLd, languageTag, maker, pageMeta, pageUrl } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
@@ -80,7 +80,8 @@ export default async function Page({ params }: PageProps<"/[locale]/learn/[slug]
             <section className="mt-14" aria-labelledby="sources"><h2 id="sources" className="mb-4 text-3xl">{t("sources")}</h2><Sources items={body.sources} /></section>
           </>
         ) : <p className="panel mt-10 p-6 text-muted">{t("writing")}</p>}
-        <div className="mt-14 flex justify-center"><DoneButton slug={slug} /></div>
+        <div className="mt-14 flex flex-col items-center gap-3"><DoneButton slug={slug} />
+          <a href={issueUrl(t("mistakeTitle", { lesson: `${l.no} ${l.meta.title}` }), t("mistakeBody", { url: pageUrl(locale, `/learn/${slug}`) }))} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm text-muted hover:text-foreground"><Icon name="flag" className="size-4.5" />{t("mistake")}</a></div>
         <NextLinks plan={plan} slug={slug} prev={l.prev} next={l.next} />
     </article>
     <TocAside items={toc} />

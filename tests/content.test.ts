@@ -60,6 +60,10 @@ test("a code frame names its language, its file and its commands truthfully", ()
     if (b.lang === "bash") assert.ok(!/[├└]/.test(b.code), `${s}: "${b.title.en}" is a folder tree, not commands`);
   }
 });
+test("the example folder holds exactly the code of its lesson", () => {
+  const code = new Map(flat(bodies["build-your-own"].sections.flatMap((x) => x.blocks)).flatMap((b) => (b.type === "code" ? [[splitTitle(b.title.en as string)[0], b.code]] : [])));
+  for (const f of ["harness.py", "cart.py", "test_cart.py", "test_harness.py"]) assert.equal(readFileSync(`examples/cart-agent/${f}`, "utf8"), `${code.get(f)}\n`, f);
+});
 test("pictures of a pile and of trials agree with their own numbers", () => {
   for (const s of slugs) for (const b of bodies[s].sections.flatMap((x) => x.blocks)) {
     if (b.type === "reread") { const calls = b.data.pieces.map((x) => x.call), last = Math.max(...calls); assert.deepEqual(calls, [...calls].sort((x, y) => x - y), `${s}: pieces are not in the order they arrive`); for (const st of b.data.steps) assert.ok(st.call >= 1 && st.call <= last, `${s}: no call ${st.call}`); assert.ok(b.data.pieces.some((x) => x.mine), s); }
