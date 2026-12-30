@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import type { GlossaryEntry } from "@/content";
 import { Link } from "@/i18n/navigation";
 import { Inline } from "@/components/lesson/inline";
+import { Picture } from "@/components/picture";
 import { termImage } from "@/lib/picture";
 
 const store = new Map<string, Promise<Record<string, GlossaryEntry>>>();
@@ -27,7 +28,7 @@ export function Term({ id, children }: { id: string; children: string }) {
 function TermCard({ entry: e, onLeave }: { entry: GlossaryEntry; onLeave: () => void }) {
   const t = useTranslations("glossary");
   return (
-    <div><img {...termImage(e.id, "20rem")} alt="" className="aspect-[16/10] w-full object-cover" />
+    <div><Picture {...termImage(e.id, "20rem")} alt="" className="aspect-[16/10] w-full object-cover" />
       <div className="p-5"><p className="text-xl font-semibold">{e.term}{e.also ? <span lang="en" className="ml-2 text-sm font-normal text-muted">{e.also}</span> : null}</p><p className="mt-1.5 leading-relaxed"><Inline text={e.text} /></p>
         {e.was ? <p className="mt-3 border-l-2 border-harness/60 pl-3 text-sm text-muted"><span className="font-medium text-harness">{t("was")}</span> {e.was}</p> : null}
         <p className="mt-4 text-sm"><Link href={`/learn/${e.lesson.slug}`} onClick={onLeave} className="prose-link">{t("lesson", { no: e.lesson.no, title: e.lesson.title })}</Link></p></div>
