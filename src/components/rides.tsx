@@ -14,7 +14,7 @@ const Piece = ({ name, h, className, move, delay = 0 }: Part & { move?: string }
 /** A long picture cut into upright strips that rise and fall one after another, so that the body ripples. */
 function Ripple({ name, h }: Part) {
   const strips = 28, width = Math.round((h * ratios[name]) / strips) * strips, one = width / strips;
-  return <span className="flex shrink-0" style={{ height: h }}>{Array.from({ length: strips }, (_, i) => <span key={i} className="egg-wave block h-full" style={{ width: one + 0.5, marginRight: -0.5, backgroundImage: `url(${src(name)})`, backgroundSize: `${width}px ${h}px`, backgroundPosition: `${-i * one}px 0`, animationDelay: `${i * -0.07}s` }} />)}</span>;
+  return <span className="flex shrink-0" style={{ height: h }}>{Array.from({ length: strips }, (_, i) => <span key={i} className="egg-wave block h-full" style={{ width: one + 1, marginRight: -1, backgroundImage: `url(${src(name)})`, backgroundSize: `${width}px ${h}px`, backgroundPosition: `${-i * one}px 0`, animationDelay: `${i * -0.07}s` }} />)}</span>;
 }
 
 type Scene = { parts: Name[]; draw: ReactNode };
