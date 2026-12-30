@@ -20,6 +20,7 @@ import { waitlist } from "../worker/waitlist.ts";
 import { skills } from "../src/content/skills.ts";
 import { starts } from "../src/content/starts.ts";
 import { islands, outposts } from "../src/content/world.ts";
+import { searchSummaries } from "../src/content/search-summaries.ts";
 import { searchTitles } from "../src/content/search-titles.ts";
 import { changedPages } from "../scripts/changed-pages.mjs";
 import { toolMap } from "../src/content/tool-map.ts";
@@ -196,9 +197,13 @@ test("benchmarks link to their scores and do not copy them", () => {
   for (const d of json("benchmarks").dimensions) { assert.match(d.benchmark.url, /^https:/, d.id); assert.ok(!("scores" in d), `${d.id}: scores belong to the site that measured them`); }
 });
 test("titles for search results belong to real pages, differ and are not cut off", () => {
-  const pages = ["/learn", "/paths", "/history", "/insights", "/insights/au", "/insights/cn", "/insights/hk", "/tools", "/reading", "/glossary", "/skills", ...skills.map((s) => `/skills/${s.slug}`), "/agents", ...slugs.map((s) => `/learn/${s}`)];
+  const pages = ["/learn", "/paths", "/history", "/insights", "/insights/au", "/insights/cn", "/insights/hk", "/tools", "/reading", "/glossary", "/skills", ...skills.map((s) => `/skills/${s.slug}`), "/agents", ...slugs.map((s) => `/learn/${s}`), "/interview", ...interview.map((q) => `/interview/${q.slug}`)];
+  assert.deepEqual(pages.filter((p) => !searchTitles[p]), [], "no title for search results");
   for (const [path, t] of Object.entries(searchTitles)) { assert.ok(pages.includes(path), path); assert.ok(t.en.length <= 50 && t.zh.length <= 32, `${path}: too long`); }
   for (const l of ["en", "zh"] as const) { const all = Object.values(searchTitles).map((t) => t[l]); assert.equal(new Set(all).size, all.length, l); }
+  // Search results show about 160 letters, or half as many Chinese characters.
+  for (const [path, t] of Object.entries(searchSummaries)) { assert.ok(pages.includes(path), path); assert.ok(t.en.length <= 165 && t.zh.length <= 85, `${path}: summary too long`); }
+  for (const q of interview) assert.ok(searchSummaries[`/interview/${q.slug}`], `${q.slug}: the question itself is too long for a search result`);
 });
 test("search engines hear about new and changed pages only", () => {
   const map = (...pages: [string, string?][]) => pages.map(([u, d]) => `<url>\n<loc>https://a.org/${u}</loc>${d ? `\n<lastmod>${d}</lastmod>` : ""}\n</url>`).join("\n");

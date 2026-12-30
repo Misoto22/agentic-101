@@ -75,21 +75,25 @@ export function Header({ parts, plan }: { parts: NavPart[]; plan: Plan }) {
     <header className="sticky top-0 z-40 px-4 max-md:bg-background sm:px-8 md:py-3">
       {/* Page content fades out behind the bar, so nothing shows above it or stops at a hard edge. */}
       <div aria-hidden className="header-fade pointer-events-none absolute inset-x-0 top-0 -z-10 h-[calc(100%+1.5rem)] max-md:hidden" />
-      <div className="relative isolate mx-auto flex h-bar max-w-[calc(var(--container-page)-4rem)] items-center gap-2 md:rounded-full md:bg-surface-secondary/80 md:pr-3 md:pl-5 md:inset-ring md:inset-ring-border md:backdrop-blur-lg">
+      {/* The blurred plate, what crosses it and the words are three layers side by side. With the blur around all of them, the browser had to redo the whole bar for every step of a ride, and it flickered. */}
+      <div className="relative isolate mx-auto h-bar max-w-[calc(var(--container-page)-4rem)]">
+        <div aria-hidden className="absolute inset-0 -z-20 rounded-full bg-surface-secondary/80 inset-ring inset-ring-border backdrop-blur-lg max-md:hidden" />
         <RideTrack />
-        <Link href="/" onClick={(e) => { if (fifth(e.timeStamp)) hatch("loop"); }} className="flex items-center gap-2.5 font-semibold whitespace-nowrap"><span className="relative"><Mark /><LoopRun /></span><span>{t("site.name")}</span></Link>
-        <nav ref={bar} aria-label={t("nav.main")} className="mx-auto hidden lg:block" onPointerLeave={(e) => { if (e.pointerType === "mouse") later(null, 180); }} onKeyDown={(e) => { if (e.key === "Escape" && menu) { bar.current?.querySelector<HTMLElement>(`[data-group="${menu}"]`)?.focus(); close(); } }} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) close(); }}>
-          <ul className="relative isolate flex items-center gap-1">{groups.map((g) => <li key={g.id}><button type="button" data-group={g.id} data-on={active(g) || undefined} aria-expanded={menu === g.id} aria-controls="nav-panel" onPointerEnter={(e) => { if (e.pointerType === "mouse") later(g.id, menu ? 0 : 90); }} onClick={() => { clearTimeout(timer.current); setMenu(g.id); }} className={cn("relative flex cursor-pointer items-center gap-1.5 rounded-full px-4 py-1.5 text-sm whitespace-nowrap text-muted transition-colors hover:text-foreground", (active(g) || menu === g.id) && "font-medium text-foreground")}>{t(`nav.groups.${g.id}`)}<Icon name="right" weight="bold" className={cn("size-3 rotate-90 transition-transform duration-200", menu === g.id && "-rotate-90")} /></button></li>)}<Glide on={groups.find(active)?.id} className="-z-10 rounded-full bg-surface-tertiary" /></ul>
-          <AnimatePresence>{shown ? (
-            <motion.div id="nav-panel" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.16 }} className="absolute top-full left-1/2 -translate-x-1/2 pt-1" onPointerEnter={() => clearTimeout(timer.current)}>
-              <div className={cn("rounded-3xl border border-border bg-background p-3 shadow-(--menu-shadow)", shown.id === "learn" ? "w-[46rem]" : "w-[25rem]")}><Entries group={shown} parts={parts} onPick={close} />{shown.id === "learn" ? <CourseLinks onPick={close} /> : null}</div>
-            </motion.div>) : null}</AnimatePresence>
-        </nav>
-        <div className="ml-auto flex items-center gap-1.5 lg:ml-0">
-          <CommandSearch plan={plan} />
-          <LocaleSelect className="hidden w-38 shrink-0 sm:block" />
-          <ThemeToggle />
-          <Button isIconOnly size="sm" variant="ghost" className="lg:hidden" aria-label={t(open ? "nav.close" : "nav.menu")} aria-expanded={open} aria-controls="mobile-menu" onPress={() => setOpen(!open)}>{open ? <XIcon aria-hidden className="size-5" weight="bold" /> : <ListIcon aria-hidden className="size-5" weight="bold" />}</Button>
+        <div className="relative flex h-full items-center gap-2 will-change-transform md:pr-3 md:pl-5">
+          <Link href="/" onClick={(e) => { if (fifth(e.timeStamp)) hatch("loop"); }} className="flex items-center gap-2.5 font-semibold whitespace-nowrap"><span className="relative"><Mark /><LoopRun /></span><span>{t("site.name")}</span></Link>
+          <nav ref={bar} aria-label={t("nav.main")} className="mx-auto hidden lg:block" onPointerLeave={(e) => { if (e.pointerType === "mouse") later(null, 180); }} onKeyDown={(e) => { if (e.key === "Escape" && menu) { bar.current?.querySelector<HTMLElement>(`[data-group="${menu}"]`)?.focus(); close(); } }} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) close(); }}>
+            <ul className="relative isolate flex items-center gap-1">{groups.map((g) => <li key={g.id}><button type="button" data-group={g.id} data-on={active(g) || undefined} aria-expanded={menu === g.id} aria-controls="nav-panel" onPointerEnter={(e) => { if (e.pointerType === "mouse") later(g.id, menu ? 0 : 90); }} onClick={() => { clearTimeout(timer.current); setMenu(g.id); }} className={cn("relative flex cursor-pointer items-center gap-1.5 rounded-full px-4 py-1.5 text-sm whitespace-nowrap text-muted transition-colors hover:text-foreground", (active(g) || menu === g.id) && "font-medium text-foreground")}>{t(`nav.groups.${g.id}`)}<Icon name="right" weight="bold" className={cn("size-3 rotate-90 transition-transform duration-200", menu === g.id && "-rotate-90")} /></button></li>)}<Glide on={groups.find(active)?.id} className="-z-10 rounded-full bg-surface-tertiary" /></ul>
+            <AnimatePresence>{shown ? (
+              <motion.div id="nav-panel" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.16 }} className="absolute top-full left-1/2 -translate-x-1/2 pt-1" onPointerEnter={() => clearTimeout(timer.current)}>
+                <div className={cn("rounded-3xl border border-border bg-background p-3 shadow-(--menu-shadow)", shown.id === "learn" ? "w-[46rem]" : "w-[25rem]")}><Entries group={shown} parts={parts} onPick={close} />{shown.id === "learn" ? <CourseLinks onPick={close} /> : null}</div>
+              </motion.div>) : null}</AnimatePresence>
+          </nav>
+          <div className="ml-auto flex items-center gap-1.5 lg:ml-0">
+            <CommandSearch plan={plan} />
+            <LocaleSelect className="hidden w-38 shrink-0 sm:block" />
+            <ThemeToggle />
+            <Button isIconOnly size="sm" variant="ghost" className="lg:hidden" aria-label={t(open ? "nav.close" : "nav.menu")} aria-expanded={open} aria-controls="mobile-menu" onPress={() => setOpen(!open)}>{open ? <XIcon aria-hidden className="size-5" weight="bold" /> : <ListIcon aria-hidden className="size-5" weight="bold" />}</Button>
+          </div>
         </div>
       </div>
       <AnimatePresence>{open ? <MobileMenu parts={parts} onClose={() => setOpen(false)} /> : null}</AnimatePresence>

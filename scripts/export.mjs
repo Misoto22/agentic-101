@@ -13,6 +13,7 @@ rmSync("out/md", { recursive: true });
 // The Worker answers unknown addresses in the reader's language, so the English-only fallback is not needed.
 for (const f of ["404.html", "_not-found", "_not-found.html", "_not-found.txt"]) rmSync(`out/${f}`, { recursive: true, force: true });
 
+// The .txt files under each language are what Next.js loads when a reader follows a link. They repeat the pages, so search engines leave them out.
 const year = "public, max-age=31536000, immutable";
 writeFileSync("out/_headers", `/*
   X-Content-Type-Options: nosniff
@@ -33,5 +34,5 @@ writeFileSync("out/_headers", `/*
 /*.md
   Content-Type: text/markdown; charset=utf-8
   X-Robots-Tag: noindex
-`);
+${["en", "zh", "zh-Hant"].map((l) => `/${l}.txt\n  X-Robots-Tag: noindex\n/${l}/*.txt\n  X-Robots-Tag: noindex\n`).join("")}`);
 console.log("out/ is ready, pictures at", print);

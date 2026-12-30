@@ -129,6 +129,8 @@
 @media (width >= 48rem) { :root { --header-height: calc(var(--bar-height) + 1.5rem); } }
 
 /* What crosses the bar on a festival (components/rides.tsx). It is never drawn when the reader asks for less motion. */
+.egg-ride { animation: egg-ride 8s linear both; }
+@keyframes egg-ride { from { transform: translateX(100cqw); } to { transform: translateX(-110%); } }
 .egg-trot { animation: egg-bob 0.4s ease-in-out infinite alternate; }
 @keyframes egg-bob { from { transform: translateY(-1.5px); } to { transform: translateY(1.5px); } }
 .egg-hop { animation: egg-hop 0.5s cubic-bezier(0.3, 0, 0.6, 1) infinite alternate; }

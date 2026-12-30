@@ -1,5 +1,4 @@
 "use client";
-import { motion } from "motion/react";
 import type { ReactNode } from "react";
 import ratios from "@/data/eggs.json";
 import type { Ride } from "@/lib/eggs";
@@ -32,11 +31,11 @@ const sceneOf = (ride: Ride, roos?: boolean) => (ride === "christmas" ? team(roo
 /** Fetches the pictures of a ride, so that nothing sets off half drawn. Fails when one of them does not arrive. */
 export const ready = (ride: Ride, roos?: boolean) => Promise.all(sceneOf(ride, roos).parts.map((name) => { const img = new Image(); img.src = src(name); return img.decode(); }));
 
-/** One trip across the box it sits in, from right to left. */
+/** One trip across the box it sits in, from right to left. CSS moves it, so that a trip costs the page no layout and no repaint. */
 export default function RideAcross({ ride, roos, onDone }: { ride: Ride; roos?: boolean; onDone: () => void }) {
   return (
-    <motion.div initial={{ left: "100%", x: "0%" }} animate={{ left: "0%", x: "-110%" }} transition={{ duration: 8, ease: "linear" }} onAnimationComplete={onDone} data-ride={ride} className="absolute top-1/2 -mt-6.5 flex h-13 w-max items-end">
+    <div onAnimationEnd={(e) => { if (e.target === e.currentTarget) onDone(); }} data-ride={ride} className="egg-ride absolute top-1/2 left-0 -mt-6.5 flex h-13 w-max items-end">
       {sceneOf(ride, roos).draw}
-    </motion.div>
+    </div>
   );
 }
