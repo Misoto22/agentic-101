@@ -22,13 +22,13 @@ export function Art({ id, className, eager }: { id: string; className?: string; 
  * A title that lives inside its illustration. The panel takes the colour found along one edge of the
  * picture, and the picture fades into it there, so words and scene share one surface.
  */
-export function ArtHero({ art: id, side = "left", children, className, eager = true, icon = "map", plate = 3 }: { art: string; side?: Side; children: React.ReactNode; className?: string; eager?: boolean; icon?: IconName; plate?: number }) {
+export function ArtHero({ art: id, side = "left", children, className, eager = true, icon = "map", plate = 3, whole }: { /** Shows the picture uncut, for a subject that fills it from top to bottom. */ whole?: boolean; art: string; side?: Side; children: React.ReactNode; className?: string; eager?: boolean; icon?: IconName; plate?: number }) {
   // No picture yet: the same panel in the part's colour, with the lesson's own symbol cropped large.
   if (!known[id]) return <div className={cn("relative isolate overflow-hidden rounded-panel text-plate-ink", plates[plate % plates.length], className)}><Icon name={icon} weight="fill" className={cn("absolute -z-10 opacity-15 max-md:-right-10 max-md:-bottom-10 max-md:size-56", side === "right" ? "md:-bottom-20 md:-left-16 md:size-112" : "md:-right-16 md:-bottom-20 md:size-112")} />{children}</div>;
   const edge = known[id][side], split = edge.calm < calm;
   return (
     <div style={{ background: edge.color }} className={cn("relative isolate overflow-hidden rounded-panel", edge.dark ? "text-white" : "text-plate-ink", className)}>
-      <div className={cn("-z-10 max-md:relative max-md:aspect-2/1 md:absolute md:inset-y-0", !split && "art-fade", split ? "md:w-[53%]" : "md:w-[60%]", side === "left" ? "md:right-0" : "md:left-0")} data-side={side}><Art id={id} eager={eager} /></div>
+      <div className={cn("-z-10 max-md:relative md:absolute md:inset-y-0", whole ? "max-md:aspect-[3/2]" : "max-md:aspect-2/1", !split && "art-fade", whole ? "md:aspect-[3/2] md:h-full md:max-w-[52%]" : split ? "md:w-[53%]" : "md:w-[60%]", side === "left" ? "md:right-0" : "md:left-0")} data-side={side}><Art id={id} eager={eager} /></div>
       {children}
     </div>
   );
@@ -36,10 +36,10 @@ export function ArtHero({ art: id, side = "left", children, className, eager = t
 /** One colour per part of the course, used for its icon tiles everywhere. */
 export const partTone = ["text-data", "text-model", "text-harness", "text-tool", "text-human", "text-data"];
 /** The top of a section page. */
-export function Banner({ art, title, text, side = "left", children }: { art: string; title: React.ReactNode; text: string; side?: Side; children?: React.ReactNode }) {
+export function Banner({ art, title, text, side = "left", whole, children }: { art: string; whole?: boolean; title: React.ReactNode; text: string; side?: Side; children?: React.ReactNode }) {
   return (
-    <header><ArtHero art={art} side={side} className="flex flex-col-reverse md:flex-col md:justify-center">
-      <div className={cn("p-6 sm:p-9 md:min-h-72 md:w-[45%] md:content-center lg:min-h-80 lg:p-12", side === "right" && "md:ml-auto")}><h1 className="text-3xl sm:text-4xl lg:text-5xl">{title}</h1><p className="mt-4 max-w-xl text-lg">{text}</p>{children}</div>
+    <header><ArtHero art={art} side={side} whole={whole} className="flex flex-col-reverse md:flex-col md:justify-center">
+      <div className={cn("p-6 sm:p-9 md:w-[45%] md:content-center lg:p-12", whole ? "md:min-h-[clamp(15rem,31vw,29rem)]" : "md:min-h-72 lg:min-h-80", side === "right" && "md:ml-auto")}><h1 className="text-3xl sm:text-4xl lg:text-5xl">{title}</h1><p className="mt-4 max-w-xl text-lg">{text}</p>{children}</div>
     </ArtHero></header>
   );
 }
@@ -54,6 +54,6 @@ export function PartBanner({ id, title, text, no, side, plate, icon, eager }: { 
   );
 }
 /** Chinese has no spaces. This marks where a title may break, so a line never ends inside a word such as 项目. */
-export const Words = ({ text }: { text: string }) => <span className="keep-words">{[...new Intl.Segmenter("zh", { granularity: "word" }).segment(text)].map((x, i) => <Fragment key={i}>{i && x.isWordLike && !/^[了着过的地得吗呢吧]$/.test(x.segment) ? <wbr /> : null}{x.segment}</Fragment>)}</span>;
+export const Words = ({ text }: { text: string }) => !/\p{Script=Han}/u.test(text) ? text : <span className="keep-words">{[...new Intl.Segmenter("zh", { granularity: "word" }).segment(text)].map((x, i) => <Fragment key={i}>{i && x.isWordLike && !/^[了着过的地得吗呢吧错]$/.test(x.segment) ? <wbr /> : null}{x.segment}</Fragment>)}</span>;
 /** A title that may break after a comma or a list mark, never inside a word such as 后端. */
 export const Phrases = ({ text }: { text: string }) => text.split(/(?<=[、，：,] ?)(?=\S)|(?=（)/).map((x, i) => <span key={i} className="inline-block whitespace-pre-wrap">{x}</span>);

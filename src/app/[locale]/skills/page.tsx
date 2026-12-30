@@ -14,7 +14,7 @@ export default async function Page({ params }: PageProps<"/[locale]/skills">) {
   const locale = (await params).locale as Locale; setRequestLocale(locale); const t = await getTranslations("skills"), tl = await getTranslations("learn"), items = getSkills(locale);
   return (
     <div className="mx-auto max-w-page px-4 py-4 sm:px-8 lg:py-6">
-      <Banner side="right" art={pick("page-skills", "skills")} title={<Words text={t("title")} />} text={t("lead")} />
+      <Banner whole side="right" art={pick("page-skills", "skills")} title={<Words text={t("title")} />} text={t("lead")} />
       <section className="mt-14" aria-labelledby="skills"><h2 id="skills" className="text-3xl">{t("listTitle")}</h2><p className="mt-2 max-w-measure text-muted">{t("listText")}</p>
         <ul className="mt-10 grid gap-x-10 gap-y-14 *:min-w-0 lg:grid-cols-2">{items.map((s) => (
           <li key={s.slug}><Link href={`/skills/${s.slug}`} className="group flex h-full flex-col">
