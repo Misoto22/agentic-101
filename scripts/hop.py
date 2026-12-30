@@ -1,10 +1,13 @@
-"""Turns the one kangaroo picture into a hop: the picture is taken apart into body, legs and arm, every part gets joints,
-and each frame poses them the way a real kangaroo moves. It lands with the feet in front, crouches, pushes off with the
-legs stretched out behind, and folds them forward again in the air, while the tail swings against the legs.
+"""Turns one picture of an animal into a run. The picture is taken apart into body, legs and arm, every part gets joints,
+and each frame poses them the way the real animal moves.
 
-usage: python3 scripts/hop.py <cut-out kangaroo with alpha, 960 x 960> <out.png>   (scripts/eggs.mjs calls it)
-The frames stand side by side in the output. The feet stay planted when the ground passes by STRIDE in one hop, which is
-1.858 times the height of a frame. src/components/rides.tsx sets its speed from that.
+A kangaroo lands with its feet in front, crouches, pushes off with the legs stretched out behind, and folds them forward
+again in the air, while the tail swings against the legs. A reindeer and a rabbit bound: they push off with the hind legs,
+fly stretched out, land on the front legs and gather the hind legs under the body.
+
+usage: python3 scripts/hop.py <kangaroo|reindeer|bunny> <cut-out with alpha, 960 x 960> <out.png>   (scripts/eggs.mjs calls it)
+The frames stand side by side in the output. The feet stay planted when the ground passes by `stride` in one hop, which
+the script prints as a share of the frame's height. src/components/rides.tsx sets its speed from that.
 """
 import sys
 import numpy as np
@@ -32,22 +35,21 @@ def mask(size, poly, blur=1.2):
     m = Image.new("L", (size[0] * 4, size[1] * 4)); ImageDraw.Draw(m).polygon([(x * 4, y * 4) for x, y in poly], fill=255)
     return np.asarray(m.resize(size, Image.LANCZOS).filter(ImageFilter.GaussianBlur(blur))).astype(float) / 255
 
-def parts(im):
-    a = np.asarray(im).astype(float) / 255; rgb, al = a[..., :3], a[..., 3]; h, w = al.shape; yy, xx = np.mgrid[:h, :w]
-    leg, arm = mask((w, h), LEG), mask((w, h), ARM)
-    body = al * (1 - np.clip(mask((w, h), LEG, 3) * 2.2, 0, 1)) * (1 - np.clip(mask((w, h), ARM, 2) * 2, 0, 1))
-    # What the leg and the arm covered: the belly line goes on under them, and the colour comes from around the hole.
-    below = np.interp(xx[0], [340, 372, 455, 500, 523, 560], [512, 530, 530, 524, 508, 462])
-    shape = (yy < below[None]) & (xx > 335) & (xx < 562) & (al > .5)
-    body[(xx > 430) & (xx < 530) & (yy > below[None])] = 0
-    col, wt = rgb * body[..., None], body.copy(); fill, got = np.zeros_like(rgb), np.zeros_like(al)
+def parts(im, limbs, line, inside, clear):
+    """The body without its limbs, then each limb. `line` is the lower edge of the body, which goes on under the limbs:
+    what they covered above it inside `inside` gets the colour around the hole, and what is left below it goes."""
+    a = np.asarray(im).astype(float) / 255; rgb, al = a[..., :3], a[..., 3]; h, w = al.shape; yy, xx = np.mgrid[:h, :w]; body = al.copy()
+    for poly, blur, much in limbs: body *= 1 - np.clip(mask((w, h), poly, blur) * much, 0, 1)
+    below = np.interp(xx[0], *zip(*line))[None]; shape = (yy < below) & (xx > inside[0]) & (xx < inside[1]) & (al > .5)
+    body[(xx > clear[0]) & (xx < clear[1]) & (yy > below)] = 0
+    wt = body * ((rgb[..., 2] < rgb[..., 0]) & (rgb[..., 0] - rgb[..., 1] < .42)); col = rgb * wt[..., None]   # fur only, no harness
+    fill, got = np.zeros_like(rgb), np.zeros_like(al)
     for r in (3, 8, 18, 40, 80):
         b = lambda x: np.asarray(Image.fromarray((x * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(r))).astype(float) / 255
         d = b(wt); c = np.stack([b(col[..., i]) for i in range(3)], -1); ok = (d > .06) & (got == 0)
         fill[ok] = c[ok] / d[ok][:, None]; got[ok] = 1
-    hole = shape & (body < .98)
-    out = np.where(hole[..., None], rgb * body[..., None] + fill * (1 - body[..., None]), rgb)
-    return (out, np.where(shape, 1, body)), (rgb, al * leg), (rgb, al * arm)
+    hole = shape & (body < .98); out = np.where(hole[..., None], rgb * body[..., None] + fill * (1 - body[..., None]), rgb)
+    return [points(out, np.where(shape, 1, body))] + [points(rgb, al * mask((w, h), poly)) for poly, *_ in limbs]
 
 def points(rgb, al):
     h, w = al.shape; im = Image.fromarray((np.dstack([rgb * al[..., None], al]) * 255).clip(0, 255).astype("uint8"), "RGBA").resize((w * 3, h * 3), Image.BICUBIC)
@@ -115,14 +117,69 @@ def pose_body(p, t):
 def place(q, t): return turn(q, HIP, -torso(t)) - HIP + (HIP_X, GROUND - hip(t))
 def pose_arm(p, t): return place(turn(p, SHOULDER, arm_(t)), t)
 
-def main(src, out):
-    body, leg, arm = (points(*x) for x in parts(Image.open(src).convert("RGBA"))); far = leg[1] * (.74, .62, .56, 1); w, h = CELL
-    sheet = Image.new("RGBA", (w * N, h))
+def kangaroo(im):
+    body, leg, arm = parts(im, [(LEG, 3, 2.2), (ARM, 2, 2)], [(340, 512), (372, 530), (455, 530), (500, 524), (523, 508), (560, 462)], (335, 562), (430, 530))
+    far = leg[1] * FAR
+    return CELL, STRIDE, lambda t: [(pose_leg(leg[0], t - .025, (-16, -7)), far), (pose_body(body[0], t), body[1]), (pose_leg(leg[0], t), leg[1]), (pose_arm(arm[0], t), arm[1])]
+
+FAR = (.74, .62, .56, 1)          # the legs on the far side are in the shade
+PUSH, FRONT, DUTY = 0., .5, .24   # when the hind and the front feet land, and how long they stay down
+
+def bounder(limbs, line, inside, clear, front, hind, cell, at, height, reach, lift, pitch, lag, head, extra):
+    """`front` and `hind` are (pivot, sole) in the picture, `at` puts the hind pivot in the frame, `height` is how far it is
+    above the ground, `reach` how far the feet land ahead of their pivot. `head` and `extra` are (pivot, weight, angle)."""
+    middle = (front[0] + hind[0]) / 2; ground = at[1] + height; rise = curve(lift); tilt = curve(pitch)
+    move = lambda p, t: turn(p, middle, -tilt(t)) - hind[0] + (at[0], at[1] - rise(t))
+    air = {"hind": [(.24, reach, None), (.35, 1.3 * reach, -46), (.5, 1.1 * reach, -66), (.66, .1 * reach, -48), (.82, -1.05 * reach, -30), (.93, -1.25 * reach, -12), (1., -reach, None)],
+           "front": [(.74, reach, None), (.85, .95 * reach, -34), (1.02, -.1 * reach, -52), (1.2, -1.25 * reach, -58), (1.36, -1.4 * reach, -34), (1.5, -reach, None)]}
+    def foot(which, t):
+        """The sole, seen from the pivot, for a body that is at its place at time t."""
+        pivot, land = (hind[0], PUSH) if which == "hind" else (front[0], FRONT); u = (t - land) % 1; under = lambda s: ground - move(pivot, s)[1]
+        if u <= DUTY: return np.array([reach * (2 * u / DUTY - 1), under(t)])
+        keys = [(k - land, x, under(k) if y is None else under(k) + y) for k, x, y in air[which]]; ks, xs, ys = map(np.array, zip(*keys)); v = 2 * reach / DUTY
+        def through(vs, ends):
+            m = np.gradient(vs, ks); m[0], m[-1] = ends; i = min(np.searchsorted(ks, u, "right") - 1, len(ks) - 2); d = ks[i + 1] - ks[i]; q = (u - ks[i]) / d
+            return (2 * q**3 - 3 * q**2 + 1) * vs[i] + (q**3 - 2 * q**2 + q) * d * m[i] + (3 * q**2 - 2 * q**3) * vs[i + 1] + (q**3 - q**2) * d * m[i + 1]
+        return np.array([through(xs, (v, v)), through(ys, (-150, 150))])
+    def pose(p, which, t, late, shift=(0, 0)):
+        """The leg turns and stretches from its pivot, so that the sole is where it has to be."""
+        pivot, sole = hind if which == "hind" else front; to = foot(which, t - late); d = sole - pivot; l = np.linalg.norm(d); e, n = d / l, np.array([-d[1], d[0]]) / l
+        m = np.linalg.norm(to); k = np.clip(m / l, .72, 1.18); f = to / m; g = np.array([-f[1], f[0]]); a, b = (p - pivot) @ e, (p - pivot) @ n; s, w = smooth(.1 * l, .8 * l, a), smooth(-.12 * l, .42 * l, a)[:, None]
+        q = move(pivot, t) + (a + (k - 1) * np.where(a > .75 * l, .75 * l, np.maximum(a, 0)) / .75)[:, None] * f + (b * (1 + (1 - k) * .3 * s))[:, None] * g
+        return q * w + move(p, t) * (1 - w) + shift   # the hip and the shoulder stay with the body
+    def shape(p, t):
+        q = p
+        for pivot, weight, angle in (*extra, head): q = q + (turn(q, pivot, angle(t)) - q) * weight(p)[:, None]
+        return move(q, t)
+    def frames(im):
+        body, fl, hl = parts(im, limbs, line, inside, clear); dark = lambda x: x[1] * FAR
+        return cell, 2 * reach / DUTY, lambda t: [(pose(fl[0], "front", t, lag, (-12, -6)), dark(fl)), (pose(hl[0], "hind", t, lag, (-12, -6)), dark(hl)), (shape(body[0], t), body[1]), (pose(fl[0], "front", t, 0), fl[1]), (pose(hl[0], "hind", t, 0), hl[1])]
+    return frames
+
+V = lambda *a: np.array(a, float)
+bound = lambda up, down: [(0, -down), (.12, -1.6 * down), (.24, 0), (.37, up), (.5, 0), (.62, -1.3 * down), (.74, -.2 * down), (.87, .45 * up)]
+reindeer = bounder(
+    limbs=[([(345, 552), (372, 540), (398, 534), (420, 545), (428, 566), (418, 592), (398, 612), (384, 628), (354, 658), (338, 676), (318, 690), (300, 684), (276, 664), (258, 644), (258, 624), (280, 604), (298, 590)], 6, 1.6),
+           ([(558, 560), (570, 536), (594, 526), (612, 534), (630, 548), (640, 560), (664, 574), (690, 590), (712, 606), (720, 624), (708, 656), (692, 684), (666, 688), (646, 675), (622, 656), (598, 640), (578, 616), (562, 592)], 6, 1.6)],
+    line=[(350, 552), (366, 590), (400, 614), (440, 621), (458, 630), (492, 630), (500, 618), (540, 613), (580, 604), (606, 584), (622, 552)], inside=(348, 622), clear=(255, 730),
+    front=(V(386, 566), V(294, 658)), hind=(V(596, 570), V(688, 648)), cell=(600, 500), at=(410, 352), height=126, reach=84, lift=bound(34, 9), pitch=[(0, -4), (.2, 5), (.36, 8), (.52, -1), (.74, -8), (.88, -7)], lag=.07,
+    head=(V(420, 520), lambda p: 1 - smooth(350, 450, p[:, 0] + .25 * (p[:, 1] - 450)), curve([(0, -3), (.25, 4), (.5, 1), (.75, -5)])),
+    extra=[(V(600, 492), lambda p: (p[:, 0] > 575) * (1 - smooth(478, 512, p[:, 1])), curve([(0, 10), (.3, -14), (.6, 12), (.85, -4)]))])
+bunny = bounder(
+    limbs=[([(290, 652), (296, 630), (318, 610), (345, 596), (372, 589), (402, 592), (430, 594), (446, 606), (444, 626), (426, 648), (398, 668), (362, 687), (330, 702), (302, 692), (292, 674)], 3, 1.8),
+           ([(545, 565), (551, 532), (573, 505), (600, 495), (632, 500), (656, 519), (678, 545), (700, 575), (727, 606), (748, 638), (757, 670), (740, 706), (702, 716), (672, 698), (645, 669), (620, 646), (586, 646), (558, 626), (546, 596)], 3, 2)],
+    line=[(328, 592), (342, 598), (350, 591), (384, 588), (424, 630), (466, 656), (470, 674), (524, 674), (530, 661), (580, 656), (612, 640), (640, 598), (656, 548), (670, 522)], inside=(325, 670), clear=(200, 760),
+    front=(V(424, 608), V(306, 676)), hind=(V(606, 562), V(716, 690)), cell=(640, 560), at=(442, 374), height=150, reach=92, lift=bound(58, 12), pitch=[(0, -5), (.2, 8), (.36, 12), (.52, -2), (.74, -12), (.88, -9)], lag=.03,
+    head=(V(470, 520), lambda p: 1 - smooth(400, 500, p[:, 0] + .3 * (p[:, 1] - 450)), curve([(0, -3), (.25, 5), (.5, 1), (.75, -6)])),
+    extra=[(V(440, 392), lambda p: smooth(10, 110, (p - (440, 392)) @ (.8, -.6)) * ((p - (440, 392)) @ (.6, .8) < 95), curve([(0, 12), (.2, -10), (.45, 4), (.62, 16), (.85, -8)]))])
+
+def main(animal, src, out):
+    (w, h), stride, at = globals()[animal](Image.open(src).convert("RGBA")); sheet = Image.new("RGBA", (w * N, h))
     for i in range(N):
-        t = i / N; c = np.zeros((h * UP, w * UP, 4))
-        draw(c, pose_leg(leg[0], t - .025, (-16, -7)), far); draw(c, pose_body(body[0], t), body[1]); draw(c, pose_leg(leg[0], t), leg[1]); draw(c, pose_arm(arm[0], t), arm[1])
+        c = np.zeros((h * UP, w * UP, 4))
+        for pts, px in at(i / N): draw(c, pts, px)
         a = c[..., 3:]; im = Image.fromarray((np.dstack([c[..., :3] / np.maximum(a, 1e-4), a]).clip(0, 1) * 255).astype("uint8"), "RGBA")
         sheet.paste(im.resize((w, h), Image.LANCZOS), (w * i, 0))
-    sheet.save(out); print(f"{N} frames of {w} x {h}, stride {STRIDE:.0f}")
+    sheet.save(out); print(f"{animal}: {N} frames of {w} x {h}, stride {stride / h:.3f} of the height")
 
-if __name__ == "__main__": main(*sys.argv[1:3])
+if __name__ == "__main__": main(*sys.argv[1:4])
