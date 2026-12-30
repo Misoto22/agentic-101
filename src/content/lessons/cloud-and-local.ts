@@ -34,10 +34,17 @@ export const cloudAndLocal: LessonBody | null = {
         { type: "p", text: { en: "Model names often include a size. “31B” means 31 billion weights. To run well, they should all fit in fast memory: the memory of your graphics card, or the shared memory of a Mac.", zh: "模型名字里常带着大小。“31B”就是 310 亿个权重。要运行流畅，这些数字最好全部装进高速内存，也就是显卡的显存，或者 Mac 的统一内存。" } },
         { type: "p", text: { en: "**Quantisation** stores each weight with fewer bits. It is like rounding 3.14159 to 3.1. The file shrinks, and answers may get a little worse.", zh: "**量化**就是用更少的位数来存每个权重，好比把 3.14159 记成 3.1。文件变小了，回答质量可能会下降一些。" } },
         {
-          type: "code",
-          lang: "markdown",
-          title: { en: "Size of a 31B model", zh: "31B 模型的大小" },
-          code: "memory for weights = number of weights x bits per weight / 8\n\n16-bit:  31 billion x 16 / 8 = 62 GB\n 4-bit:  31 billion x  4 / 8 = 15.5 GB",
+          type: "chart",
+          data: {
+            title: { en: "Does a 31B model fit?", zh: "31B 模型装得下吗？" },
+            rows: [{ label: { en: "16 bits per weight", zh: "每个权重 16 位" }, tone: "data" }, { label: { en: "4 bits per weight", zh: "每个权重 4 位" }, tone: "data" }, { label: { en: "4 bits, plus other parts", zh: "4 位，加上其他部分" }, tone: "data" }],
+            steps: [
+              { title: { en: "Full size", zh: "完整大小" }, text: { en: "Each weight takes 16 bits, or 2 bytes. 31 billion of them fill 62 GB.", zh: "每个权重占 16 位，也就是 2 个字节，310 亿个就要 62 GB。" }, axis: { en: "Memory, in GB", zh: "内存，GB" }, max: 68, bars: [{ to: 62, shown: { en: "62 GB", zh: "62 GB" } }, null, null] },
+              { title: { en: "Fewer bits", zh: "减少位数" }, text: { en: "With 4 bits per weight, the same model needs a quarter of that: 15.5 GB.", zh: "每个权重只用 4 位，同一个模型只需要四分之一：15.5 GB。" }, axis: { en: "Memory, in GB", zh: "内存，GB" }, max: 68, bars: [{ to: 62, shown: { en: "62 GB", zh: "62 GB" } }, { to: 15.5, shown: { en: "15.5 GB", zh: "15.5 GB" }, mark: "good" }, null] },
+              { title: { en: "A computer with 16 GB", zh: "16 GB 内存的电脑" }, text: { en: "The weights alone seem to fit, but a running model needs about 17.5 GB, and the conversation comes on top.", zh: "光看权重似乎装得下，但运行时约需 17.5 GB，对话内容还要另占内存。" }, axis: { en: "Memory, in GB", zh: "内存，GB" }, max: 68, bars: [{ to: 62, shown: { en: "62 GB", zh: "62 GB" }, mark: "bad" }, { to: 15.5, shown: { en: "15.5 GB", zh: "15.5 GB" } }, { to: 17.5, shown: { en: "17.5 GB", zh: "17.5 GB" }, mark: "bad" }], limit: { at: 16, label: { en: "16 GB", zh: "16 GB" } } },
+              { title: { en: "A computer with 32 GB", zh: "32 GB 内存的电脑" }, text: { en: "Now there is room for the model and for a conversation.", zh: "这样模型和对话内容都有空间了。" }, axis: { en: "Memory, in GB", zh: "内存，GB" }, max: 68, bars: [{ to: 62, shown: { en: "62 GB", zh: "62 GB" }, mark: "bad" }, { to: 15.5, shown: { en: "15.5 GB", zh: "15.5 GB" } }, { to: 17.5, shown: { en: "17.5 GB", zh: "17.5 GB" }, mark: "good" }], limit: { at: 32, label: { en: "32 GB", zh: "32 GB" } } },
+            ],
+          },
         },
         { type: "p", text: { en: "Real use needs more. Google's guide for Gemma 4 31B says about 17.5 GB at 4 bits, because it adds 20% for other parts. The conversation needs memory too, and a longer one needs more. A computer with 16 GB is too small for this model. One with 32 GB is a realistic start.", zh: "实际占用会更多。Google 给 Gemma 4 31B 的 4 位估算约为 17.5 GB，因为另外加了 20% 给其他部分。对话内容也要占内存，对话越长占得越多。所以 16 GB 内存的电脑无法运行它，32 GB 才比较现实。" } },
         {
@@ -46,7 +53,7 @@ export const cloudAndLocal: LessonBody | null = {
           rows: [
             [{ en: "Memory", zh: "内存" }, { en: "The model does not load, or part of it runs on the slow processor", zh: "模型加载不了，或者有一部分落到较慢的 CPU 上" }, { en: "A smaller model or fewer bits", zh: "换小一点的模型，或用更低的位数" }],
             [{ en: "Speed", zh: "速度" }, { en: "Words appear slowly, since the weights must be read again for every new piece of text", zh: "文字输出很慢，因为每写出一小段文字，都要重新读一遍权重" }, { en: "Faster memory, or a “mixture of experts” model, which uses only some of its weights each time", zh: "用更快的内存，或选“混合专家”模型，它每次只用到一部分权重" }],
-            [{ en: "Context", zh: "上下文" }, { en: "It forgets the start of a long task", zh: "任务较长时，它会忘记开头" }, { en: "Raise the context setting, if memory allows", zh: "内存够的话，把上下文长度调大" }],
+            [{ en: "Context", zh: "上下文" }, { en: "The start of a long task no longer fits, so the model cannot see it", zh: "任务较长时，开头的内容放不下，模型就看不到了" }, { en: "Raise the context setting, if memory allows", zh: "内存够的话，把上下文长度调大" }],
           ],
         },
         { type: "note", tone: "warn", title: { en: "Look at the file size, not only the name", zh: "除了名字，还要看文件大小" }, text: { en: "Qwen4-35B-A3B sounds like a 17.5 GB model at 4 bits. Its Ollama download is 37 GB, partly because it carries about 20 billion extra parameters outside the “35B”.", zh: "按名字算，Qwen4-35B-A3B 的 4 位版本应该是 17.5 GB，但在 Ollama 上要下载 37 GB。原因之一是，它还有约 200 亿个参数没有算进“35B”里。" } },
@@ -78,7 +85,7 @@ export const cloudAndLocal: LessonBody | null = {
                 text: { en: "The job is to choose one tag. The router reads its rules first.", zh: "任务只是选一个标签。分派程序先对照自己的规则。" },
                 on: ["inbox", "router"],
                 flow: [{ from: "inbox", to: "router", label: { en: "message 1", zh: "留言一" } }],
-                panel: { title: { en: "Router log", zh: "分派记录" }, code: { en: 'job:     tag\ntext:    "Do these run small?"\nprivate: no\nchoice:  local (simple, frequent)', zh: '任务：打标签\n内容：“这款鞋偏小吗？”\n隐私：无\n选择：本地（简单、高频）' } },
+                card: { title: { en: "Message 1", zh: "留言一" }, by: "harness", chat: [{ by: "human", text: { en: "Do these run small?", zh: "这款鞋偏小吗？" } }], rows: [{ name: { en: "Job", zh: "任务" }, value: { en: "add a tag", zh: "打标签" } }, { name: { en: "Private data?", zh: "含隐私？" }, value: { en: "no", zh: "无" } }, { name: { en: "Goes to", zh: "去向" }, value: { en: "local: simple and frequent", zh: "本地：简单、高频" }, mark: "good" }] },
               },
               { title: { en: "The local model tags it", zh: "本地模型打标签" }, text: { en: "It returns one word. There are many such messages, and a small model is enough.", zh: "它只返回一个词。这样的留言很多，小模型就够用。" }, on: ["router", "local"], flow: [{ from: "router", to: "local", label: { en: "message 1", zh: "留言一" } }, { from: "local", to: "router", label: { en: "“size”", zh: "“尺码”" } }] },
               {
@@ -86,14 +93,14 @@ export const cloudAndLocal: LessonBody | null = {
                 text: { en: "This one contains a phone number. The rule for private text comes before every other rule.", zh: "这条里有电话号码。隐私规则排在所有规则的最前面。" },
                 on: ["inbox", "router", "local"],
                 flow: [{ from: "inbox", to: "router", label: { en: "message 2", zh: "留言二" } }, { from: "router", to: "local", label: { en: "message 2", zh: "留言二" } }],
-                panel: { title: { en: "Router log", zh: "分派记录" }, code: { en: 'job:     summarise\ntext:    "Call me on [number], my parcel is late"\nprivate: yes\nchoice:  local (must not leave)', zh: '任务：写摘要\n内容：“快递迟到了，请打 [号码] 找我”\n隐私：有\n选择：本地（不能外传）' } },
+                card: { title: { en: "Message 2", zh: "留言二" }, by: "harness", chat: [{ by: "human", text: { en: "Call me on [number], my parcel is late", zh: "快递迟到了，请打 [号码] 找我" } }], rows: [{ name: { en: "Job", zh: "任务" }, value: { en: "summarise", zh: "写摘要" } }, { name: { en: "Private data?", zh: "含隐私？" }, value: { en: "yes", zh: "有" }, mark: "bad" }, { name: { en: "Goes to", zh: "去向" }, value: { en: "local: must not leave", zh: "本地：不能外传" }, mark: "good" }] },
               },
               {
                 title: { en: "A hard job", zh: "一项复杂的工作" },
                 text: { en: "Find why the shop's stock count is wrong, across many files. No customer data is needed, so it goes to the cloud.", zh: "库存数字有误，需要查阅很多文件才能找到原因。这项工作用不到客户资料，于是交给云端。" },
                 on: ["router", "cloud"],
                 flow: [{ from: "router", to: "cloud", label: { en: "task 3", zh: "任务三" } }],
-                panel: { title: { en: "Router log", zh: "分派记录" }, code: { en: "job:     debug\nneeds:   many steps, many files\nprivate: no\nchoice:  cloud (hard)", zh: "任务：排查错误\n需要：很多步骤、很多文件\n隐私：无\n选择：云端（难）" } },
+                card: { title: { en: "Job 3", zh: "任务三" }, by: "harness", rows: [{ name: { en: "Job", zh: "任务" }, value: { en: "find a stock error", zh: "排查库存错误" } }, { name: { en: "Needs", zh: "需要" }, value: { en: "many steps, many files", zh: "很多步骤、很多文件" } }, { name: { en: "Private data?", zh: "含隐私？" }, value: { en: "no", zh: "无" } }, { name: { en: "Goes to", zh: "去向" }, value: { en: "cloud: hard", zh: "云端：难" }, mark: "good" }] },
               },
               { title: { en: "When nobody is sure", zh: "无法确定的时候" }, text: { en: "The local model gives a tag that is not on the list. If the text is private, the router asks a person. It does not quietly send it to the cloud.", zh: "如果本地模型给出了清单以外的标签，而内容又涉及隐私，分派程序会转给人处理，不会悄悄发到云端。" }, on: ["local", "router", "person"], flow: [{ from: "local", to: "router", label: { en: "unknown tag", zh: "未知标签" } }, { from: "router", to: "person", label: { en: "please check", zh: "请人确认" } }] },
             ],
@@ -128,13 +135,15 @@ export const cloudAndLocal: LessonBody | null = {
           },
         },
         { type: "p", text: { en: "[Ollama](https://ollama.com) is a program that downloads and runs models. It offers the same request format as OpenAI's API, so many existing libraries can talk to it. First run `ollama pull gemma4:12b`, a download of about 8 GB.", zh: "[Ollama](https://ollama.com) 是一个下载并运行模型的程序。它支持 OpenAI API 的请求格式，所以很多现成的库都能直接连接它。先运行 `ollama pull gemma4:12b`，大约要下载 8 GB。" } },
-        {
-          type: "code",
-          lang: "python",
-          title: { en: "router.py", zh: "router.py" },
-          code: 'import re\n\nfrom anthropic import Anthropic\nfrom openai import OpenAI\n\n# Same machine. Ollama ignores the key, but the library needs one.\nlocal = OpenAI(base_url="http://localhost:11434/v1/", api_key="ollama")\ncloud = Anthropic()  # Reads ANTHROPIC_API_KEY.\n\nHARD_JOBS = {"debug", "plan", "research"}\nPRIVATE = re.compile(r"[\\w.+-]+@[\\w-]+\\.\\w+|\\+?\\d[\\d -]{6,}\\d")  # email, phone\n\ndef choose(job, text):\n    if PRIVATE.search(text):\n        return "local"  # This rule always comes first.\n    return "cloud" if job in HARD_JOBS else "local"\n\ndef ask_local(prompt):\n    reply = local.chat.completions.create(\n        model="gemma4:12b",\n        messages=[{"role": "user", "content": prompt}],\n    )\n    return reply.choices[0].message.content\n\ndef ask_cloud(prompt):\n    reply = cloud.messages.create(\n        model="claude-opus-5-6",\n        max_tokens=4096,\n        messages=[{"role": "user", "content": prompt}],\n    )\n    return "".join(b.text for b in reply.content if b.type == "text")\n\ndef run(job, text):\n    ask = ask_local if choose(job, text) == "local" else ask_cloud\n    return ask(f"Job: {job}\\n\\n{text}")\n\nprint(run("tag as size, delivery or refund", "Do these run small?"))',
-        },
-        { type: "p", text: { en: "The two calls look almost the same. Only the address, the model name and the shape of the reply differ. The pattern catches emails and phone numbers, but not names or street addresses. For real private data, make “local” the default and list what may leave.", zh: "两种调用几乎一样，差别只在地址、模型名和返回结果的结构。这里的正则能找出邮箱和电话，却认不出姓名和住址。处理真正的隐私数据时，应该默认走本地，再列出哪些内容允许外发。" } },
+        { type: "fold", title: { en: "The code: router.py", zh: "代码：router.py" }, blocks: [
+          {
+            type: "code",
+            lang: "python",
+            title: { en: "router.py", zh: "router.py" },
+            code: 'import re\n\nfrom anthropic import Anthropic\nfrom openai import OpenAI\n\n# Same machine. Ollama ignores the key, but the library needs one.\nlocal = OpenAI(base_url="http://localhost:11434/v1/", api_key="ollama")\ncloud = Anthropic()  # Reads ANTHROPIC_API_KEY.\n\nHARD_JOBS = {"debug", "plan", "research"}\nPRIVATE = re.compile(r"[\\w.+-]+@[\\w-]+\\.\\w+|\\+?\\d[\\d -]{6,}\\d")  # email, phone\n\ndef choose(job, text):\n    if PRIVATE.search(text):\n        return "local"  # This rule always comes first.\n    return "cloud" if job in HARD_JOBS else "local"\n\ndef ask_local(prompt):\n    reply = local.chat.completions.create(\n        model="gemma4:12b",\n        messages=[{"role": "user", "content": prompt}],\n    )\n    return reply.choices[0].message.content\n\ndef ask_cloud(prompt):\n    reply = cloud.messages.create(\n        model="claude-opus-5-6",\n        max_tokens=4096,\n        messages=[{"role": "user", "content": prompt}],\n    )\n    return "".join(b.text for b in reply.content if b.type == "text")\n\ndef run(job, text):\n    ask = ask_local if choose(job, text) == "local" else ask_cloud\n    return ask(f"Job: {job}\\n\\n{text}")\n\nprint(run("tag as size, delivery or refund", "Do these run small?"))',
+          },
+          { type: "p", text: { en: "The two calls look almost the same. Only the address, the model name and the shape of the reply differ. The pattern catches emails and phone numbers, but not names or street addresses. For real private data, make “local” the default and list what may leave.", zh: "两种调用几乎一样，差别只在地址、模型名和返回结果的结构。这里的正则能找出邮箱和电话，却认不出姓名和住址。处理真正的隐私数据时，应该默认走本地，再列出哪些内容允许外发。" } },
+        ] },
       ],
     },
     {

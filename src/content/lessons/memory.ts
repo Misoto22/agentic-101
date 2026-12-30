@@ -56,7 +56,7 @@ export const memory: LessonBody | null = {
                 text: { en: "It judges that this will matter later and writes a request, like any other tool call.", zh: "它判断这项信息以后还会用到，于是写下一个请求，与其他工具调用相同。" },
                 on: ["model", "harness"],
                 flow: [{ from: "model", to: "harness", label: { en: "save this", zh: "请保存" } }],
-                panel: { title: { en: "Request to write", zh: "写入请求" }, code: { en: '{\n  "name": "memory",\n  "input": {\n    "command": "create",\n    "path": "/memories/travel.md",\n    "file_text": "- Seat: window\\n- Meals: vegetarian"\n  }\n}', zh: '{\n  "name": "memory",\n  "input": {\n    "command": "create",\n    "path": "/memories/travel.md",\n    "file_text": "- 座位：靠窗\\n- 餐食：素食"\n  }\n}' } },
+                card: { title: { en: "Request to write", zh: "写入请求" }, by: "model", rows: [{ name: { en: "Tool", zh: "工具" }, value: { en: "memory", zh: "memory" } }, { name: { en: "File", zh: "文件" }, value: { en: "travel.md", zh: "travel.md" } }, { name: { en: "Seat", zh: "座位" }, value: { en: "window", zh: "靠窗" } }, { name: { en: "Meals", zh: "餐食" }, value: { en: "vegetarian", zh: "素食" } }] },
               },
               { title: { en: "The harness writes the file", zh: "Harness 写入文件" }, text: { en: "It checks the path and saves the text on a disk you control.", zh: "它检查路径，然后把文字存到由你管理的磁盘上。" }, on: ["harness", "files"], flow: [{ from: "harness", to: "files", label: { en: "travel.md", zh: "travel.md" } }] },
               { title: { en: "Thursday: a new chat", zh: "周四：新的对话" }, text: { en: "The conversation is empty again. The file is still there.", zh: "对话又是空的，但文件还在。" }, on: ["you", "harness", "files"], flow: [{ from: "you", to: "harness", label: { en: "fly to Tokyo", zh: "订东京机票" } }] },
@@ -65,7 +65,7 @@ export const memory: LessonBody | null = {
                 text: { en: "The harness shows the model a short list of memories. The model asks to open the one about travel.", zh: "harness 给模型看一份简短的记忆目录，模型请求打开与旅行有关的那份。" },
                 on: ["harness", "files", "model"],
                 flow: [{ from: "files", to: "harness", label: { en: "list", zh: "目录" } }, { from: "harness", to: "model", label: { en: "list", zh: "目录" } }, { from: "model", to: "harness", label: { en: "open travel.md", zh: "看 travel.md" } }],
-                panel: { title: { en: "The list", zh: "目录" }, code: { en: "/memories/travel.md    seat and meal preferences\n/memories/work.md      office address, working hours\n/memories/family.md    birthdays", zh: "/memories/travel.md    座位和餐食偏好\n/memories/work.md      公司地址、上班时间\n/memories/family.md    家人生日" } },
+                card: { title: { en: "The list", zh: "目录" }, by: "data", table: { head: [{ en: "File", zh: "文件" }, { en: "What is in it", zh: "内容" }], rows: [{ cells: [{ en: "travel.md", zh: "travel.md" }, { en: "seat and meals", zh: "座位和餐食偏好" }], mark: "good" }, { cells: [{ en: "work.md", zh: "work.md" }, { en: "office, hours", zh: "公司地址、上班时间" }] }, { cells: [{ en: "family.md", zh: "family.md" }, { en: "birthdays", zh: "家人生日" }] }] } },
               },
               { title: { en: "Load", zh: "载入" }, text: { en: "The text of one file enters the conversation. Only now can the model use it.", zh: "这一份文件的内容进入对话。这时，模型才能使用它。" }, on: ["files", "harness", "model", "chat"], flow: [{ from: "files", to: "harness", label: { en: "2 lines", zh: "两行文字" } }, { from: "harness", to: "chat", label: { en: "2 lines", zh: "两行文字" } }, { from: "harness", to: "model", label: { en: "2 lines", zh: "两行文字" } }] },
               { title: { en: "It “remembers”", zh: "它“记得”了" }, text: { en: "The reply has a window seat and a vegetarian meal. The model itself is the same as on Monday.", zh: "它给出靠窗的座位和素食餐。模型本身和周一时完全相同。" }, on: ["model", "harness", "you"], flow: [{ from: "model", to: "harness", label: { en: "seat 23A", zh: "23A，素食" } }, { from: "harness", to: "you", label: { en: "seat 23A", zh: "23A，素食" } }] },
@@ -137,7 +137,7 @@ export const memory: LessonBody | null = {
       ],
     },
     {
-      id: "memory-in-a-database",
+      id: "memory-in-a-database", advanced: true,
       kind: "example",
       title: { en: "Memory in a database", zh: "存在数据库里的记忆" },
       blocks: [
@@ -174,35 +174,36 @@ export const memory: LessonBody | null = {
                 text: { en: "The harness asks only for rows that belong to user 42. Other customers' rows never leave the database.", zh: "harness 只查询属于 42 号用户的行，其他客户的内容不会被取出。" },
                 on: ["harness", "memories"],
                 flow: [{ from: "memories", to: "harness", label: { en: "2 rows", zh: "两行记忆" } }],
-                panel: { title: { en: "Rows that came back", zh: "查询结果" }, code: { en: "user_id  topic  fact        updated\n42       meals  vegetarian  2026-12-07\n42       seat   window      2026-12-07", zh: "user_id  topic  fact    updated\n42       餐食   吃素    2026-12-07\n42       座位   靠窗    2026-12-07" } },
+                card: { title: { en: "Rows that came back", zh: "查询结果" }, by: "data", table: { head: [{ en: "User", zh: "用户" }, { en: "Topic", zh: "主题" }, { en: "Fact", zh: "事实" }, { en: "Saved", zh: "保存日期" }], rows: [{ cells: [{ en: "42", zh: "42" }, { en: "meals", zh: "餐食" }, { en: "vegetarian", zh: "吃素" }, { en: "2026-12-07", zh: "2026-12-07" }] }, { cells: [{ en: "42", zh: "42" }, { en: "seat", zh: "座位" }, { en: "window", zh: "靠窗" }, { en: "2026-12-07", zh: "2026-12-07" }] }] } },
               },
               {
                 title: { en: "Load them as text", zh: "转成文字载入" },
                 text: { en: "The model cannot see the table. The harness turns the rows into lines of text and sends them with your message.", zh: "模型看不到数据库里的表。harness 把这些行转成文字，和你的消息一起发给它。" },
                 on: ["harness", "model"],
                 flow: [{ from: "harness", to: "model", label: { en: "facts + message", zh: "记忆和消息" } }],
-                panel: { title: { en: "What the model receives", zh: "模型收到的内容" }, code: { en: "[memory]  - meals: vegetarian (saved 2026-12-07)\n          - seat: window (saved 2026-12-07)\n[user]    Book a flight to Osaka. By the way,\n          I eat fish again.", zh: "[记忆]  - 餐食：吃素（2026-12-07 保存）\n        - 座位：靠窗（2026-12-07 保存）\n[用户]  订一张去大阪的机票。\n        对了，我又开始吃鱼了。" } },
+                card: { title: { en: "What the model receives", zh: "模型收到的内容" }, by: "harness", chat: [{ by: "human", text: { en: "Book a flight to Osaka. By the way, I eat fish again.", zh: "订一张去大阪的机票。对了，我又开始吃鱼了。" } }], rows: [{ name: { en: "Memory: meals", zh: "记忆：餐食" }, value: { en: "vegetarian", zh: "吃素" } }, { name: { en: "Memory: seat", zh: "记忆：座位" }, value: { en: "window", zh: "靠窗" } }] },
               },
               {
                 title: { en: "The model asks for a change", zh: "模型请求修改" },
                 text: { en: "It names the topic and the new fact. It does not say whose memory this is: the harness knows that from your sign-in.", zh: "它写明主题和新的事实，但不写这是谁的记忆。这一点由 harness 根据你的登录信息确定。" },
                 on: ["model", "harness"],
                 flow: [{ from: "model", to: "harness", label: { en: "change meals", zh: "修改餐食" } }],
-                panel: { title: { en: "Request to write", zh: "写入请求" }, code: { en: '{\n  "name": "remember",\n  "input": {\n    "topic": "meals",\n    "fact": "eats fish, no meat"\n  }\n}', zh: '{\n  "name": "remember",\n  "input": {\n    "topic": "餐食",\n    "fact": "吃鱼，不吃肉"\n  }\n}' } },
+                card: { title: { en: "Request to write", zh: "写入请求" }, by: "model", rows: [{ name: { en: "Tool", zh: "工具" }, value: { en: "remember", zh: "remember" } }, { name: { en: "Topic", zh: "主题" }, value: { en: "meals", zh: "餐食" } }, { name: { en: "Fact", zh: "事实" }, value: { en: "eats fish, no meat", zh: "吃鱼，不吃肉" } }] },
               },
               {
                 title: { en: "Replace the row", zh: "替换原来的行" },
                 text: { en: "Each user has one row per topic, so the new fact replaces the old one. No contradiction stays behind.", zh: "每位用户的每个主题只有一行，所以新的事实会替换旧的，不会留下互相矛盾的内容。" },
                 on: ["harness", "memories"],
                 flow: [{ from: "harness", to: "memories", label: { en: "new fact", zh: "新的事实" } }],
-                panel: { title: { en: "The table afterwards", zh: "修改后的表" }, code: { en: "user_id  topic  fact                updated\n42       meals  eats fish, no meat  2026-12-30\n42       seat   window              2026-12-07", zh: "user_id  topic  fact          updated\n42       餐食   吃鱼，不吃肉  2026-12-30\n42       座位   靠窗          2026-12-07" } },
+                card: { title: { en: "The table afterwards", zh: "修改后的表" }, by: "data", table: { head: [{ en: "User", zh: "用户" }, { en: "Topic", zh: "主题" }, { en: "Fact", zh: "事实" }, { en: "Saved", zh: "保存日期" }], rows: [{ cells: [{ en: "42", zh: "42" }, { en: "meals", zh: "餐食" }, { en: "eats fish, no meat", zh: "吃鱼，不吃肉" }, { en: "2026-12-30", zh: "2026-12-30" }], mark: "good" }, { cells: [{ en: "42", zh: "42" }, { en: "seat", zh: "座位" }, { en: "window", zh: "靠窗" }, { en: "2026-12-07", zh: "2026-12-07" }] }] } },
               },
               { title: { en: "Next month, another chat", zh: "下个月，又一个新对话" }, text: { en: "The two rows are loaded again. The messages of the old chat stay in their table, unless you reopen that chat.", zh: "这两行会再次载入。旧对话的消息仍留在消息表里，除非你重新打开那个对话。" }, on: ["memories", "harness", "model"], flow: [{ from: "memories", to: "harness", label: { en: "2 rows", zh: "两行记忆" } }, { from: "harness", to: "model", label: { en: "2 lines", zh: "两行文字" } }] },
             ],
           },
         },
-        { type: "p", text: { en: "This version runs with Python alone. SQLite is a small database that lives in one file. Run it twice: the facts are still there, and user 77 never appears in the answer for user 42.", zh: "下面的版本只需要 Python 就能运行。SQLite 是一个小型数据库，整个库就是一个文件。运行两次可以看到：事实仍然保留，查询 42 号用户时也不会出现 77 号用户的内容。" } },
-        { type: "code", lang: "python", title: { en: "memory_db.py", zh: "memory_db.py" }, code: `import sqlite3
+        { type: "fold", title: { en: "The code: memory_db.py", zh: "代码：memory_db.py" }, blocks: [
+          { type: "p", text: { en: "This version runs with Python alone. SQLite is a small database that lives in one file. Run it twice: the facts are still there, and user 77 never appears in the answer for user 42.", zh: "这个版本只需要 Python 就能运行。SQLite 是一个小型数据库，整个库就是一个文件。运行两次可以看到：事实仍然保留，查询 42 号用户时也不会出现 77 号用户的内容。" } },
+          { type: "code", lang: "python", title: { en: "memory_db.py", zh: "memory_db.py" }, code: `import sqlite3
 
 db = sqlite3.connect("memory.db")
 db.execute("""CREATE TABLE IF NOT EXISTS memories (
@@ -233,7 +234,8 @@ remember(42, "meals", "vegetarian", "user said so")
 remember(77, "seat", "aisle", "user said so")
 remember(42, "meals", "eats fish, no meat", "user said so")
 print(recall(42))` },
-        { type: "p", text: { en: "`recall` loads everything a user has, up to 20 rows. When a user has far more, search first and load only what fits the question. [Retrieval (RAG)](/learn/rag) explains keyword search and search by meaning. And when a user asks you to delete a memory, remove every copy, including any search index built from it.", zh: "`recall` 会载入一位用户的全部记忆，最多 20 行。内容多得多时，就要先搜索，只载入与当前问题有关的部分，关键词搜索和按含义搜索见[检索增强（RAG）](/learn/rag)一课。另外，用户要求删除记忆时，每一份副本都要删掉，包括由它生成的搜索索引。" } },
+        ] },
+        { type: "p", text: { en: "Loading everything works while a user has a few rows. When a user has far more, search first and load only what fits the question. [Retrieval (RAG)](/learn/rag) explains keyword search and search by meaning. And when a user asks you to delete a memory, remove every copy, including any search index built from it.", zh: "一位用户只有几行记忆时，可以全部载入。内容多得多时，就要先搜索，只载入与当前问题有关的部分，关键词搜索和按含义搜索见[检索增强（RAG）](/learn/rag)一课。另外，用户要求删除记忆时，每一份副本都要删掉，包括由它生成的搜索索引。" } },
         { type: "note", tone: "warn", title: { en: "Never let the model choose the user", zh: "不要让模型决定查询哪个用户" }, text: { en: "The user number comes from the sign-in, and code adds it to every query. If the model could fill it in, one wrong or tricked request would show another customer's memories. PostgreSQL can add a second check with row security, which limits the rows each database role may read or change.", zh: "用户编号来自登录信息，由代码加进每一次查询。如果让模型来填，一次出错或受骗的请求就可能泄露其他客户的记忆。PostgreSQL 还可以用行级安全（row security）再加一道检查，限制每个数据库角色能读写哪些行。" } },
       ],
     },

@@ -52,7 +52,7 @@ export const agentLoop: LessonBody | null = {
                 text: { en: "The stop reason is `tool_use`. The loop takes this as “run it and come back”.", zh: "停止原因是 `tool_use`。循环据此执行工具，然后再次调用模型。" },
                 on: ["model", "check"],
                 flow: [{ from: "model", to: "check", label: { en: "tool_use", zh: "tool_use" } }],
-                panel: { title: { en: "Reply 1", zh: "第 1 次回复" }, code: '{\n  "stop_reason": "tool_use",\n  "content": [{\n    "type": "tool_use",\n    "id": "toolu_01",\n    "name": "run_tests",\n    "input": { "file": "cart.test.ts" }\n  }]\n}' },
+                card: { title: { en: "Reply 1", zh: "第 1 次回复" }, by: "model", rows: [{ name: { en: "Stop reason", zh: "停止原因" }, value: { en: "tool_use", zh: "tool_use" } }, { name: { en: "Tool", zh: "工具" }, value: { en: "run_tests", zh: "run_tests" } }, { name: { en: "File", zh: "文件" }, value: { en: "cart.test.ts", zh: "cart.test.ts" } }, { name: { en: "id", zh: "id" }, value: { en: "toolu_01", zh: "toolu_01" } }] },
               },
               { title: { en: "The tool runs", zh: "执行工具" }, text: { en: "Your code starts the test. The model is not running at this moment.", zh: "你的代码运行测试。这段时间里，模型并没有在工作。" }, on: ["check", "tools"], flow: [{ from: "check", to: "tools", label: { en: "run_tests", zh: "run_tests" } }] },
               {
@@ -60,7 +60,7 @@ export const agentLoop: LessonBody | null = {
                 text: { en: "The request and its result are added, so the next call can see both.", zh: "请求和结果都加进列表，下一次调用就能看到它们。" },
                 on: ["tools", "messages"],
                 flow: [{ from: "tools", to: "messages", label: { en: "test output", zh: "测试输出" } }],
-                panel: { title: { en: "The list now", zh: "现在的列表" }, code: 'user       Fix the failing test\nassistant  tool_use   run_tests\nuser       tool_result\n           FAIL expected 90, got 100' },
+                card: { title: { en: "The list now", zh: "现在的列表" }, by: "data", rows: [{ name: { en: "1. You", zh: "1. 你" }, value: { en: "Fix the failing test", zh: "修好失败的测试" } }, { name: { en: "2. Model", zh: "2. 模型" }, value: { en: "Please run run_tests", zh: "请执行 run_tests" } }, { name: { en: "3. Tool result", zh: "3. 工具结果" }, value: { en: "Expected 90, got 100", zh: "应为 90，实际为 100" }, mark: "bad" }] },
               },
               { title: { en: "Round again", zh: "再执行一轮" }, text: { en: "With the error in view, the model asks for an edit that also runs the test. This time it passes.", zh: "看到报错后，模型请求修改代码并重新运行测试。这一次通过了。" }, on: ["messages", "model", "check", "tools"], flow: [{ from: "messages", to: "model", label: { en: "3 messages", zh: "3 条消息" } }, { from: "model", to: "check", label: { en: "tool_use", zh: "tool_use" } }, { from: "check", to: "tools", label: { en: "edit_and_test", zh: "改代码并测试" } }, { from: "tools", to: "messages", label: { en: "PASS", zh: "测试通过" } }] },
               { title: { en: "The model is done", zh: "模型完成回复" }, text: { en: "It replies without a tool request. The stop reason is `end_turn`, so the loop ends and returns the text.", zh: "这次回复里没有工具请求，停止原因是 `end_turn`。循环结束，并返回文字。" }, on: ["model", "check", "answer"], flow: [{ from: "model", to: "check", label: { en: "end_turn", zh: "end_turn" } }, { from: "check", to: "answer", label: { en: "final text", zh: "最后的回答" } }] },
@@ -137,7 +137,27 @@ def run_agent(task, max_steps=10):
       title: { en: "When it does not stop", zh: "循环不停止时怎么办" },
       blocks: [
         { type: "p", text: { en: "A model can repeat an action that will never work. Nothing crashes, so without a limit the loop simply continues. Each step also sends a longer list than the one before, so late steps usually cost more than early ones.", zh: "模型有时会反复尝试一个不可能成功的操作。程序没有崩溃，所以如果没有上限，循环会一直执行下去。而且每一步发送的列表都比上一步长，越往后费用通常越高。" } },
-        { type: "code", lang: "bash", title: { en: "Log of a stuck run", zh: "一次卡住的运行日志" }, code: "step 4  run_tests(cart.test.ts)  ERROR database not running\nstep 5  run_tests(cart.test.ts)  ERROR database not running\nstep 6  run_tests(cart.test.ts)  ERROR database not running\nstop    same call failed 3 times" },
+        {
+          type: "scene",
+          scene: {
+            title: { en: "The same failure, again and again", zh: "同样的失败，一次又一次" },
+            cols: 4,
+            rows: 1,
+            nodes: [
+              { id: "model", label: { en: "Model", zh: "模型" }, icon: "brain", tone: "model", col: 1, row: 1 },
+              { id: "loop", label: { en: "Loop", zh: "循环" }, icon: "loop", tone: "harness", col: 2, row: 1 },
+              { id: "db", label: { en: "Database", zh: "数据库" }, icon: "database", tone: "data", col: 3, row: 1 },
+              { id: "you", label: { en: "You", zh: "你" }, icon: "user", tone: "human", col: 4, row: 1 },
+            ],
+            edges: [["model", "loop"], ["loop", "db"], ["loop", "you"]],
+            steps: [
+              { title: { en: "Step 4: it fails", zh: "第 4 步：失败" }, text: { en: "The test needs a database, and the database is switched off. The error goes back to the model.", zh: "测试需要数据库，而数据库没有启动。错误信息返回给模型。" }, on: ["model", "loop", "db"], flow: [{ from: "model", to: "loop", label: { en: "run the test", zh: "运行测试" } }, { from: "loop", to: "db", label: { en: "connect", zh: "连接" } }, { from: "db", to: "loop", label: { en: "no answer", zh: "没有回应" }, bad: true }], card: { title: { en: "What has happened so far", zh: "目前的情况" }, by: "harness", rows: [{ name: { en: "Step 4", zh: "第 4 步" }, value: { en: "database not running", zh: "数据库没有启动" }, mark: "bad" }] } },
+              { title: { en: "Step 5: it tries the same thing", zh: "第 5 步：还是同样的做法" }, text: { en: "Nothing has changed, so the result cannot change either. The program has not crashed, so nothing stops it.", zh: "什么都没有变，结果也就不会变。程序没有崩溃，所以没有什么会让它停下。" }, on: ["model", "loop", "db"], flow: [{ from: "model", to: "loop", label: { en: "run the test", zh: "运行测试" } }, { from: "loop", to: "db", label: { en: "connect", zh: "连接" } }, { from: "db", to: "loop", label: { en: "no answer", zh: "没有回应" }, bad: true }], card: { title: { en: "What has happened so far", zh: "目前的情况" }, by: "harness", rows: [{ name: { en: "Step 4", zh: "第 4 步" }, value: { en: "database not running", zh: "数据库没有启动" }, mark: "bad" }, { name: { en: "Step 5", zh: "第 5 步" }, value: { en: "database not running", zh: "数据库没有启动" }, mark: "bad" }] } },
+              { title: { en: "Step 6: and again", zh: "第 6 步：又来一次" }, text: { en: "Every step also sends the whole list again, so each useless try costs a little more than the last.", zh: "每一步还要把整个列表重新发送一遍，所以每次无用的尝试都比上一次更贵。" }, on: ["model", "loop", "db"], flow: [{ from: "model", to: "loop", label: { en: "run the test", zh: "运行测试" } }, { from: "loop", to: "db", label: { en: "connect", zh: "连接" } }, { from: "db", to: "loop", label: { en: "no answer", zh: "没有回应" }, bad: true }], card: { title: { en: "What has happened so far", zh: "目前的情况" }, by: "harness", rows: [{ name: { en: "Step 4", zh: "第 4 步" }, value: { en: "database not running", zh: "数据库没有启动" }, mark: "bad" }, { name: { en: "Step 5", zh: "第 5 步" }, value: { en: "database not running", zh: "数据库没有启动" }, mark: "bad" }, { name: { en: "Step 6", zh: "第 6 步" }, value: { en: "database not running", zh: "数据库没有启动" }, mark: "bad" }] } },
+              { title: { en: "The brake works", zh: "限制生效" }, text: { en: "The harness counts. Three identical failures in a row, and it stops and asks you.", zh: "harness 一直在计数。连续三次完全相同的失败之后，它停下来找你。" }, on: ["loop", "you"], flow: [{ from: "loop", to: "you", label: { en: "please help", zh: "请帮忙" } }], card: { title: { en: "What you see", zh: "你看到的" }, by: "harness", rows: [{ name: { en: "Stopped after", zh: "停止原因" }, value: { en: "3 identical failures", zh: "连续 3 次相同的失败" } }], verdict: { good: false, text: { en: "The database is not running. Please start it.", zh: "数据库没有启动，请先启动它。" } } } },
+            ],
+          },
+        },
         {
           type: "table",
           head: [{ en: "Brake", zh: "限制方式" }, { en: "What it catches", zh: "能拦住什么" }],

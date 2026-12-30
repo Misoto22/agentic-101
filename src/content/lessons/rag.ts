@@ -52,7 +52,7 @@ export const rag: LessonBody | null = {
                 text: { en: "Long files are cut into passages. Each one keeps a note of where it came from.", zh: "把长文件切分成段落，每段都标明出处。" },
                 on: ["docs", "chunks"],
                 flow: [{ from: "docs", to: "chunks", label: { en: "passages", zh: "段落" } }],
-                panel: { title: { en: "One chunk", zh: "一个文本块" }, code: { en: '{\n  "id": "returns-2",\n  "source": "returns.md",\n  "title": "Return period",\n  "text": "Shoes and clothing can be returned\\n           within 30 days of delivery."\n}', zh: '{\n  "id": "returns-2",\n  "source": "returns.md",\n  "title": "退货期限",\n  "text": "鞋类和服装可在送达后 30 天内退货。"\n}' } },
+                card: { title: { en: "One chunk", zh: "一个文本块" }, by: "data", rows: [{ name: { en: "File", zh: "文件" }, value: { en: "returns.md", zh: "returns.md" } }, { name: { en: "Title", zh: "标题" }, value: { en: "Return period", zh: "退货期限" } }, { name: { en: "Text", zh: "正文" }, value: { en: "Shoes and clothing can be returned within 30 days of delivery.", zh: "鞋类和服装可在送达后 30 天内退货。" } }] },
               },
               {
                 title: { en: "Embed", zh: "向量化" },
@@ -68,14 +68,14 @@ export const rag: LessonBody | null = {
                 text: { en: "The index returns the passages whose numbers are closest to the question.", zh: "索引返回数字上离问题最近的几段文字。" },
                 on: ["harness", "index"],
                 flow: [{ from: "index", to: "harness", label: { en: "best passages", zh: "最近的段落" } }],
-                panel: { title: { en: "Search result (example scores)", zh: "搜索结果（示例分数）" }, code: "0.86  returns-2    returns.md   Return period\n0.71  returns-5    returns.md   How to send it back\n0.44  shipping-1   shipping.md  Delivery times" },
+                card: { title: { en: "Closest passages (example scores)", zh: "最接近的段落（示例分数）" }, by: "data", bars: [{ name: { en: "Return period", zh: "退货期限" }, value: 86, shown: { en: "0.86", zh: "0.86" } }, { name: { en: "How to send it back", zh: "怎样寄回" }, value: 71, shown: { en: "0.71", zh: "0.71" } }, { name: { en: "Delivery times", zh: "配送时间" }, value: 44, shown: { en: "0.44", zh: "0.44" } }] },
               },
               {
                 title: { en: "Build the message", zh: "组装消息" },
                 text: { en: "The harness puts the passages, their sources and the question into one message.", zh: "harness 把这几段文字、出处和问题放进同一条消息。" },
                 on: ["harness", "model"],
                 flow: [{ from: "harness", to: "model", label: { en: "text + question", zh: "资料和问题" } }],
-                panel: { title: { en: "What the model receives", zh: "模型收到的内容" }, code: { en: "Answer from the passages below. Name the source.\nIf they do not contain the answer, say so.\n\n[1] returns.md: Shoes and clothing can be returned\n    within 30 days of delivery.\n[2] returns.md: Use the label in the box.\n\nQuestion: Can I send shoes back after 20 days?", zh: "请依据下面的资料回答，并注明出处。\n如果资料里没有答案，就直接说明。\n\n[1] returns.md：鞋类和服装可在送达后 30 天内退货。\n[2] returns.md：请使用盒内的退货标签。\n\n问题：鞋子买了 20 天还能退吗？" } },
+                card: { title: { en: "What the model receives", zh: "模型收到的内容" }, by: "harness", rows: [{ name: { en: "Instruction", zh: "说明" }, value: { en: "Answer from these passages and name the source. If the answer is not there, say so.", zh: "依据这些资料回答并注明出处。资料里没有答案，就直接说明。" } }, { name: { en: "[1] returns.md", zh: "[1] returns.md" }, value: { en: "Return within 30 days of delivery.", zh: "送达后 30 天内可退货。" } }, { name: { en: "[2] returns.md", zh: "[2] returns.md" }, value: { en: "Use the label in the box.", zh: "请使用盒内的退货标签。" } }, { name: { en: "Question", zh: "问题" }, value: { en: "Can I send shoes back after 20 days?", zh: "鞋子买了 20 天还能退吗？" } }] },
               },
               { title: { en: "Answer with a source", zh: "带出处回答" }, text: { en: "The reader can open `returns.md` and check the claim.", zh: "读者可以打开 `returns.md`，自己核对。" }, on: ["model", "harness", "you"], flow: [{ from: "model", to: "harness", label: { en: "answer + source", zh: "答案和出处" } }, { from: "harness", to: "you", label: { en: "“Yes” [1]", zh: "“可以”[1]" } }] },
             ],
@@ -109,9 +109,23 @@ export const rag: LessonBody | null = {
       kind: "example",
       title: { en: "The smallest version that runs", zh: "能运行的最小版本" },
       blocks: [
-        { type: "p", text: { en: "This program keeps the same shape: passages, a score, the best matches, a message with sources. To run without any service, it counts shared words where a real system might compare embeddings.", zh: "这个程序保留了同样的结构：文本块、打分、选出最匹配的几段、组装带出处的消息。为了不依赖任何服务，它用相同单词的数量来打分，真实系统可以在这里换成向量比较。" } },
-        { type: "code", lang: "python", title: { en: "mini_rag.py", zh: "mini_rag.py" }, code: 'import re\n\nCHUNKS = [\n    ("returns.md", "Shoes and clothing can be returned within 30 days of delivery."),\n    ("returns.md", "To send an item back, use the label in the box."),\n    ("shipping.md", "Delivery takes 2 to 4 working days."),\n    ("sizes.md", "Our running shoes are small. Choose one size up."),\n]\n\nSTOP = {"a", "an", "the", "i", "to", "of", "in", "is", "are", "can", "and", "be", "my"}\n\ndef words(text):\n    return set(re.findall(r"[a-z0-9]+", text.lower())) - STOP\n\ndef search(question, k=2):\n    q = words(question)\n    scored = [(len(q & words(text)), source, text) for source, text in CHUNKS]\n    scored.sort(key=lambda row: row[0], reverse=True)\n    return [row for row in scored[:k] if row[0] > 0]\n\ndef build_message(question):\n    found = search(question)\n    if not found:\n        return None  # Say "I could not find this" and skip the guess.\n    passages = "\\n".join(f"[{i}] {s}: {t}" for i, (_, s, t) in enumerate(found, 1))\n    return f"Answer from these passages. Name the source.\\n{passages}\\n\\nQuestion: {question}"\n\nprint(build_message("Can shoes be returned after 20 days?"))\nprint(build_message("Where is my parcel?"))' },
-        { type: "p", text: { en: "The first question finds the right rule. The second prints `None`, although `shipping.md` is about parcels: no word is shared. Embeddings help with exactly this gap.", zh: "第一个问题找到了正确的规则。第二个输出 `None`，虽然 `shipping.md` 讲的是包裹配送，但两者没有相同的单词。向量可以弥补这个不足。" } },
+        { type: "p", text: { en: "A very small search keeps the same shape: passages, a score, the best matches. This one gives a point for every word that the question and a passage share. A real system might compare embeddings here.", zh: "一个很小的搜索也有同样的结构：文本块、打分、选出最匹配的几段。这里的打分办法是，问题和段落每有一个相同的词，就得一分。真实系统可以在这里换成向量比较。" } },
+        {
+          type: "chart",
+          data: {
+            title: { en: "Search by counting shared words", zh: "用相同的词来搜索" },
+            rows: [{ label: { en: "Shoes can be returned within 30 days.", zh: "鞋类 30 天内可以退货。" }, sub: { en: "returns.md", zh: "returns.md" }, tone: "data" }, { label: { en: "To send an item back, use the label.", zh: "寄回商品时，请使用随附的标签。" }, sub: { en: "returns.md", zh: "returns.md" }, tone: "data" }, { label: { en: "Delivery takes 2 to 4 working days.", zh: "配送需要 2 到 4 天。" }, sub: { en: "shipping.md", zh: "shipping.md" }, tone: "data" }, { label: { en: "Running shoes are small. Go one size up.", zh: "鞋类普遍偏小，建议选大一码。" }, sub: { en: "sizes.md", zh: "sizes.md" }, tone: "data" }],
+            steps: [
+              { title: { en: "A question about returns", zh: "一个关于退货的问题" }, text: { en: "“Can shoes be returned within 20 days?” Four words also stand in the first passage: shoes, returned, within and days. It wins.", zh: "“鞋类 20 天内能退货吗？”第一段里也有“鞋类”“天”“内”“退货”四个词，得分最高。" }, axis: { en: "Words shared with the question", zh: "与问题相同的词数" }, max: 4, bars: [{ to: 4, shown: { en: "4", zh: "4" }, mark: "good" }, { to: 0, shown: { en: "0", zh: "0" } }, { to: 1, shown: { en: "1", zh: "1" } }, { to: 1, shown: { en: "1", zh: "1" } }] },
+              { title: { en: "The best two go to the model", zh: "得分最高的两段交给模型" }, text: { en: "The program sends the passages with the highest scores, their file names and the question.", zh: "程序把得分最高的段落、文件名和问题一起发给模型。" }, axis: { en: "Words shared with the question", zh: "与问题相同的词数" }, max: 4, bars: [{ to: 4, shown: { en: "sent", zh: "发送" }, mark: "good" }, null, { to: 1, shown: { en: "sent", zh: "发送" } }, null] },
+              { title: { en: "A question that finds nothing", zh: "一个搜不到结果的问题" }, text: { en: "“Where is my parcel?” The third passage is about exactly this, but it never says “parcel”. Every score is 0, so the program answers “I could not find this”.", zh: "“我的包裹在哪儿？”第三段讲的正是这件事，却没有出现“包裹”这个词。所有得分都是 0，程序只能回答“没有找到”。" }, axis: { en: "Words shared with the question", zh: "与问题相同的词数" }, max: 4, bars: [{ to: 0, shown: { en: "0", zh: "0" } }, { to: 0, shown: { en: "0", zh: "0" } }, { to: 0, shown: { en: "0", zh: "0" }, mark: "bad" }, { to: 0, shown: { en: "0", zh: "0" } }] },
+            ],
+          },
+        },
+        { type: "fold", title: { en: "Run it yourself: mini_rag.py", zh: "自己运行：mini_rag.py" }, blocks: [
+          { type: "code", lang: "python", title: { en: "mini_rag.py", zh: "mini_rag.py" }, code: 'import re\n\nCHUNKS = [\n    ("returns.md", "Shoes and clothing can be returned within 30 days of delivery."),\n    ("returns.md", "To send an item back, use the label in the box."),\n    ("shipping.md", "Delivery takes 2 to 4 working days."),\n    ("sizes.md", "Our running shoes are small. Choose one size up."),\n]\n\nSTOP = {"a", "an", "the", "i", "to", "of", "in", "is", "are", "can", "and", "be", "my"}\n\ndef words(text):\n    return set(re.findall(r"[a-z0-9]+", text.lower())) - STOP\n\ndef search(question, k=2):\n    q = words(question)\n    scored = [(len(q & words(text)), source, text) for source, text in CHUNKS]\n    scored.sort(key=lambda row: row[0], reverse=True)\n    return [row for row in scored[:k] if row[0] > 0]\n\ndef build_message(question):\n    found = search(question)\n    if not found:\n        return None  # Say "I could not find this" and skip the guess.\n    passages = "\\n".join(f"[{i}] {s}: {t}" for i, (_, s, t) in enumerate(found, 1))\n    return f"Answer from these passages. Name the source.\\n{passages}\\n\\nQuestion: {question}"\n\nprint(build_message("Can shoes be returned after 20 days?"))\nprint(build_message("Where is my parcel?"))' },
+        ] },
+        { type: "p", text: { en: "The second question fails only because the words differ. Embeddings help with exactly this gap: they compare meaning.", zh: "第二个问题搜不到，只是因为用词不同。向量比较的是含义，正好可以弥补这个不足。" } },
       ],
     },
     {

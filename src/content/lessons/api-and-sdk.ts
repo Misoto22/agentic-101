@@ -56,7 +56,7 @@ export const apiAndSdk: LessonBody = {
                 title: { en: "No key: 401", zh: "没带密钥：401" },
                 text: { en: "The courier does not know who is asking, so it refuses. **401** means “show me who you are”.", zh: "快递公司不知道是谁在询问，所以拒绝了请求。**401** 的意思是“请先证明你是谁”。" },
                 on: ["key", "api", "agent"],
-                flow: [{ from: "key", to: "api", label: { en: "no key", zh: "没有密钥" } }, { from: "api", to: "agent", label: { en: "401", zh: "401" } }],
+                flow: [{ from: "key", to: "api", label: { en: "no key", zh: "没有密钥" }, bad: true }, { from: "api", to: "agent", label: { en: "401", zh: "401" }, bad: true }],
                 panel: { title: { en: "Response 1", zh: "响应 1" }, code: { en: '401 Unauthorized\n\n{ "error": "Missing API key" }', zh: '401 Unauthorized\n\n{ "error": "缺少 API 密钥" }' } },
               },
               {
@@ -77,14 +77,14 @@ export const apiAndSdk: LessonBody = {
                 title: { en: "Wrong number: 404", zh: "编号写错：404" },
                 text: { en: "The agent types the letter O instead of a zero. The key is fine, the question is clear, but there is no such parcel. That is **404**, “not found”.", zh: "Agent 把数字 0 写成了字母 O。密钥有效，问题也清楚，但没有这个包裹。这就是 **404**，“找不到”。" },
                 on: ["agent", "api", "database"],
-                flow: [{ from: "agent", to: "api", label: { en: "parcel A1O42?", zh: "A1O42 呢？" } }, { from: "database", to: "api", label: { en: "nothing", zh: "查无此件" } }, { from: "api", to: "agent", label: { en: "404", zh: "404" } }],
+                flow: [{ from: "agent", to: "api", label: { en: "parcel A1O42?", zh: "A1O42 呢？" } }, { from: "database", to: "api", label: { en: "nothing", zh: "查无此件" }, bad: true }, { from: "api", to: "agent", label: { en: "404", zh: "404" }, bad: true }],
                 panel: { title: { en: "Response 3", zh: "响应 3" }, code: { en: '404 Not Found\n\n{ "error": "No parcel A1O42" }', zh: '404 Not Found\n\n{ "error": "没有包裹 A1O42" }' } },
               },
               {
                 title: { en: "Too many asks: 429", zh: "请求太频繁：429" },
                 text: { en: "The agent asks again and again. **429** means “slow down”. A well-made program waits before it tries again.", zh: "Agent 反复发出请求。**429** 的意思是“请放慢速度”。设计良好的程序会先等待，再重试。" },
                 on: ["agent", "api"],
-                flow: [{ from: "agent", to: "api", label: { en: "and now?", zh: "现在呢？" } }, { from: "api", to: "agent", label: { en: "429", zh: "429" } }],
+                flow: [{ from: "agent", to: "api", label: { en: "and now?", zh: "现在呢？" } }, { from: "api", to: "agent", label: { en: "429", zh: "429" }, bad: true }],
                 panel: { title: { en: "Response 4", zh: "响应 4" }, code: "429 Too Many Requests\nRetry-After: 30" },
               },
               {
@@ -202,7 +202,7 @@ for block in message.content:
             { en: "**If it leaks, replace it at once.** Turn the old key off in the service's settings. Deleting the message or the file is not enough, because someone may have copied it.", zh: "**泄露后立即更换。** 到服务的设置页停用旧密钥。只删除消息或文件不够，因为可能已经有人复制了它。" },
           ],
         },
-        { type: "code", lang: "markdown", title: { en: "A safe way to ask an agent", zh: "向 agent 提出要求的安全写法" }, code: `Connect our order page to the courier's tracking API.
+        { type: "code", lang: "text", title: { en: "A safe way to ask an agent", zh: "向 agent 提出要求的安全写法" }, code: `Connect our order page to the courier's tracking API.
 
 The key is in the environment variable COURIER_API_KEY.
 Read it in the backend only. Never print it, never write it

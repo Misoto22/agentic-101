@@ -73,7 +73,7 @@ export const prompting: LessonBody | null = {
                 text: { en: "The model reads it all together. Because the project file mentions time zones, it has a good first place to look.", zh: "模型一次读完全部内容。项目文件里提到了时区，它就知道应该先从哪里查起。" },
                 on: ["harness", "model"],
                 flow: [{ from: "harness", to: "model", label: { en: "all of it", zh: "全部内容" } }],
-                panel: { title: { en: "What the model receives", zh: "模型收到的内容" }, code: { en: "[tools]    run_tests, read_file, edit_file ...\n[system]   You help people change code ...\n[message]  CLAUDE.md: Dates are stored in UTC ...\n[message]  The dates on invoices are wrong", zh: "[工具]  run_tests、read_file、edit_file……\n[系统]  你帮助用户修改他们项目里的代码……\n[消息]  CLAUDE.md：日期按 UTC 存储……\n[消息]  发票上的日期不对" } },
+                card: { title: { en: "What the model receives", zh: "模型收到的内容" }, by: "harness", rows: [{ name: { en: "Tools", zh: "工具" }, value: { en: "run_tests, read_file, edit_file", zh: "run_tests, read_file, edit_file" } }, { name: { en: "System", zh: "系统" }, value: { en: "You help people change code...", zh: "你帮助用户修改代码……" } }, { name: { en: "CLAUDE.md", zh: "CLAUDE.md" }, value: { en: "Dates are stored in UTC...", zh: "日期按 UTC 存储……" } }, { name: { en: "You", zh: "你" }, value: { en: "The dates on invoices are wrong", zh: "发票上的日期不对" } }] },
               },
             ],
           },
@@ -87,10 +87,10 @@ export const prompting: LessonBody | null = {
       title: { en: "The same task, written twice", zh: "同一个任务，两种写法" },
       blocks: [
         { type: "p", text: { en: "Here is a request to a coding agent, before and after. The project is invented. The first version forces the agent to guess which dates, wrong in what way, and when to stop.", zh: "下面是交给编程 agent 的一个任务，改写前和改写后。项目是虚构的。第一种写法中，是哪些日期、错在哪里、做到什么程度算完成，都要由 agent 猜测。" } },
-        { type: "code", lang: "markdown", title: { en: "Before", zh: "改写前" }, code: "The dates on invoices are wrong, please fix." },
+        { type: "code", lang: "text", title: { en: "Before", zh: "改写前" }, code: "The dates on invoices are wrong, please fix." },
         {
           type: "code",
-          lang: "markdown",
+          lang: "text",
           title: { en: "After", zh: "改写后" },
           code: `Goal: invoices must show the date in the customer's time zone.
 
@@ -129,12 +129,34 @@ Report: the cause in two sentences, then the files you changed.`,
       title: { en: "When a program reads the answer", zh: "由程序读取结果时" },
       blocks: [
         { type: "p", text: { en: "A person can read an answer in any layout. A program cannot. Suppose every customer email must become a support ticket. “Reply in JSON” in the prompt usually works, and one day a field is missing and the next step breaks. JSON is a common text format for data, made of names and values.", zh: "人可以看懂任何版式的结果，程序不行。假设每封客户邮件都要变成一张工单。在提示词里写“用 JSON 回答”，多数时候有效，但只要有一次缺少某个字段，后面的步骤就会出错。JSON 是一种常见的数据文本格式，由名称和对应的值组成。" } },
-        { type: "p", text: { en: "**Structured outputs** solve this in the API. You send a **schema**, a description of the fields and their types, and the reply follows it. In Python you can write the schema as a class.", zh: "**结构化输出**（structured outputs）在 API 这一层解决这个问题。你随请求发去一份 **schema**，也就是对字段和类型的描述，返回的内容会符合它。在 Python 中，可以用一个类来写 schema。" } },
+        { type: "p", text: { en: "**Structured outputs** solve this in the API. You send a **schema**, a description of the fields and their types, and the reply follows it.", zh: "**结构化输出**（structured outputs）在 API 这一层解决这个问题。你随请求发去一份 **schema**，也就是对字段和类型的描述，返回的内容会符合它。" } },
         {
-          type: "code",
-          lang: "python",
-          title: { en: "ticket.py", zh: "ticket.py" },
-          code: `from typing import Literal
+          type: "scene",
+          scene: {
+            title: { en: "From an email to a form", zh: "从邮件到表单" },
+            cols: 3,
+            rows: 1,
+            nodes: [
+              { id: "mail", label: { en: "Email", zh: "客户邮件" }, icon: "message", tone: "human", col: 1, row: 1 },
+              { id: "model", label: { en: "Model", zh: "模型" }, icon: "brain", tone: "model", col: 2, row: 1 },
+              { id: "program", label: { en: "Program", zh: "程序" }, icon: "code", tone: "harness", col: 3, row: 1 },
+            ],
+            edges: [["mail", "model"], ["model", "program"]],
+            steps: [
+              { title: { en: "An email arrives", zh: "收到邮件" }, text: { en: "The customer writes freely. The program needs three things from it: the topic, the order number and a summary.", zh: "客户想怎么写就怎么写。程序需要从中得到三项内容：主题、订单号和摘要。" }, on: ["mail", "model"], flow: [{ from: "mail", to: "model", label: { en: "email", zh: "邮件" } }], card: { title: { en: "Email 1", zh: "第一封邮件" }, by: "human", chat: [{ by: "human", text: { en: "Hi, order A1042 arrived with a broken lid. Can I get a new one?", zh: "你好，订单 A1042 收到了，但盖子是坏的。能换一个新的吗？" } }] } },
+              { title: { en: "“Please reply in JSON” is only a request", zh: "“请用 JSON 回答”只是一句要求" }, text: { en: "Without a schema, one reply in many may leave out a field. The next step then has nothing to work with.", zh: "没有 schema 时，偶尔会有一次回答漏掉某个字段，下一步就无法继续。" }, on: ["model", "program"], flow: [{ from: "model", to: "program", label: { en: "incomplete", zh: "不完整" }, bad: true }], card: { title: { en: "Without a schema", zh: "没有 schema" }, by: "model", rows: [{ name: { en: "topic", zh: "主题 topic" }, value: { en: "delivery", zh: "delivery" } }, { name: { en: "order_id", zh: "订单号 order_id" }, value: { en: "missing", zh: "缺失" }, mark: "bad" }, { name: { en: "summary", zh: "摘要 summary" }, value: { en: "Lid is broken", zh: "盖子损坏" } }], verdict: { good: false, text: { en: "The program stops", zh: "程序中断" } } } },
+              { title: { en: "A schema is a form to fill in", zh: "schema 就像一张要填写的表单" }, text: { en: "The form names each field and says what may go in it. The API makes the reply follow the form.", zh: "表单写明有哪些字段、每个字段能填什么。API 会让回答符合这张表单。" }, on: ["model"], card: { title: { en: "The empty form", zh: "空白表单" }, by: "harness", rows: [{ name: { en: "topic", zh: "主题 topic" }, value: { en: "billing, delivery or other", zh: "billing、delivery 或 other" } }, { name: { en: "order_id", zh: "订单号 order_id" }, value: { en: "text, or “not given”", zh: "文字，或“没有提供”" } }, { name: { en: "summary", zh: "摘要 summary" }, value: { en: "text", zh: "文字" } }] } },
+              { title: { en: "Every field is there", zh: "字段齐全" }, text: { en: "The model fills in the form, and the program can open a ticket without a person.", zh: "模型填好表单，程序不需要人工就能建立工单。" }, on: ["model", "program"], flow: [{ from: "model", to: "program", label: { en: "full form", zh: "完整表单" } }], card: { title: { en: "Ticket 1", zh: "工单一" }, by: "model", rows: [{ name: { en: "topic", zh: "主题 topic" }, value: { en: "delivery", zh: "delivery" }, mark: "good" }, { name: { en: "order_id", zh: "订单号 order_id" }, value: { en: "A1042", zh: "A1042" }, mark: "good" }, { name: { en: "summary", zh: "摘要 summary" }, value: { en: "Lid is broken, wants a new one", zh: "盖子损坏，希望换新" }, mark: "good" }] } },
+              { title: { en: "No order number in the email", zh: "邮件里没有订单号" }, text: { en: "The form allows “not given”, so the model can be honest. If it had to fill in something, it might invent a number.", zh: "表单允许填“没有提供”，模型就能如实填写。如果必须填一个，它可能会编造订单号。" }, on: ["mail", "model", "program"], flow: [{ from: "mail", to: "model", label: { en: "email", zh: "邮件" } }, { from: "model", to: "program", label: { en: "full form", zh: "完整表单" } }], card: { title: { en: "Email 2 and its ticket", zh: "第二封邮件和工单" }, by: "model", chat: [{ by: "human", text: { en: "I was charged twice!", zh: "你们多收了我一次钱！" } }], rows: [{ name: { en: "topic", zh: "主题 topic" }, value: { en: "billing", zh: "billing" } }, { name: { en: "order_id", zh: "订单号 order_id" }, value: { en: "not given", zh: "没有提供" }, mark: "good" }, { name: { en: "summary", zh: "摘要 summary" }, value: { en: "Charged twice", zh: "被重复扣款" } }] } },
+            ],
+          },
+        },
+        { type: "fold", title: { en: "The same form as code", zh: "这张表单的代码" }, blocks: [
+          {
+            type: "code",
+            lang: "python",
+            title: { en: "ticket.py", zh: "ticket.py" },
+            code: `from typing import Literal
 
 from anthropic import Anthropic
 from pydantic import BaseModel
@@ -159,15 +181,16 @@ if response.stop_reason != "end_turn":
     raise RuntimeError(f"No usable ticket: {response.stop_reason}")
 ticket = response.parsed_output
 print(ticket.topic, ticket.order_id)`,
-        },
-        {
-          type: "list",
-          items: [
-            { en: "`Literal` gives a closed list, so the topic is one of three words your code knows.", zh: "`Literal` 给出一份固定的选项，所以 topic 只会是代码认识的三个词之一。" },
-            { en: "`None` gives the model an honest way to say “not in the email”. Without it, the model may invent an order number.", zh: "允许 `None`，模型就能如实表示“邮件里没有”。如果不允许，它可能会编造一个订单号。" },
-            { en: "Check `stop_reason`, the field that says why the model stopped. A refusal or a length limit can end the reply early. If the JSON is cut short, `parse()` itself raises an error, so catch that too.", zh: "要检查 `stop_reason`，它说明模型为什么停下。拒绝回答或达到长度上限，都可能让回答提前结束。如果 JSON 被截断，`parse()` 自己就会报错，这个错误也要处理。" },
-          ],
-        },
+          },
+          {
+            type: "list",
+            items: [
+              { en: "`Literal` gives a closed list, so the topic is one of three words your code knows.", zh: "`Literal` 给出一份固定的选项，所以 topic 只会是代码认识的三个词之一。" },
+              { en: "`None` gives the model an honest way to say “not in the email”. Without it, the model may invent an order number.", zh: "允许 `None`，模型就能如实表示“邮件里没有”。如果不允许，它可能会编造一个订单号。" },
+              { en: "Check `stop_reason`, the field that says why the model stopped. A refusal or a length limit can end the reply early. If the JSON is cut short, `parse()` itself raises an error, so catch that too.", zh: "要检查 `stop_reason`，它说明模型为什么停下。拒绝回答或达到长度上限，都可能让回答提前结束。如果 JSON 被截断，`parse()` 自己就会报错，这个错误也要处理。" },
+            ],
+          },
+        ] },
         { type: "p", text: { en: "The schema fixes the shape. It does not make the content true. A ticket can have every field and still name the wrong topic.", zh: "schema 只规定结构，不保证内容正确。一张工单可能字段齐全，主题却分错了类。" } },
       ],
     },
@@ -216,18 +239,7 @@ print(ticket.topic, ticket.order_id)`,
       title: { en: "Improve it with cases, not by feel", zh: "用测试用例改进，不凭感觉" },
       blocks: [
         { type: "p", text: { en: "You change a sentence, try one email, and the answer looks nicer. That tells you very little. The same change may have broken five other emails. Treat a prompt like code: keep cases, run all of them, compare.", zh: "你改了一句话，用一封邮件测试，回答看起来更好了。这说明不了多少问题，因为同一处改动可能让另外五封邮件的结果变差。应该像对待代码一样对待提示词：准备测试用例，全部运行一遍，再做比较。" } },
-        {
-          type: "list",
-          ordered: true,
-          items: [
-            { en: "Collect 20 or so real inputs. Include awkward ones: two questions in one email, no order number, an angry customer. Remove personal details first.", zh: "收集 20 个左右的真实输入，包括难处理的情况：一封邮件问两件事、没有写订单号、顾客情绪激动。先去掉个人信息。" },
-            { en: "Write down the right result for each, before you see the model's answer.", zh: "在看到模型的回答之前，写下每个用例的正确结果。" },
-            { en: "Start with a short prompt and run every case. Read the failures.", zh: "从一份简短的提示词开始，运行所有用例，仔细阅读失败的结果。" },
-            { en: "Fix one cause at a time. Often a missing fact is the cause, so add the fact, not a warning.", zh: "一次只解决一个原因。常见的原因是缺少某个事实，这时应该补充事实，不要添加警告。" },
-            { en: "Run all cases again, several times each, since answers vary. Keep the change only if the total improves.", zh: "重新运行所有用例，每个运行几遍，因为回答会有波动。总体结果变好才保留改动。" },
-            { en: "Finish with cases you never looked at while editing. They show whether the prompt works beyond your own list.", zh: "最后用修改过程中没有看过的用例再测一次，确认提示词在这份清单之外也有效。" },
-          ],
-        },
+        { type: "p", text: { en: "Here a prompt that sorts customer emails was changed in one place. Both versions ran on the same 20 emails, with the right results written down beforehand.", zh: "下面的例子里，一份给客户邮件分类的提示词改了一处。新旧两版都用同样的 20 封邮件测试，正确结果事先已经写好。" } },
         {
           type: "table",
           head: [{ en: "20 emails, 3 runs each (example numbers)", zh: "20 封邮件，每封 3 遍（示例数字）" }, { en: "Old prompt", zh: "旧提示词" }, { en: "New prompt", zh: "新提示词" }],
@@ -237,7 +249,7 @@ print(ticket.topic, ticket.order_id)`,
             [{ en: "Two questions, both answered", zh: "一封问两件事，均已回答" }, { en: "6 of 6", zh: "6 次中 6 次" }, { en: "3 of 6", zh: "6 次中 3 次" }],
           ],
         },
-        { type: "p", text: { en: "The new prompt is better in two rows and worse in the third. By feel, you would have shipped it. With cases, you know exactly what to repair first.", zh: "新提示词有两行变好，第三行却变差了。只凭感觉，你可能已经上线；有了测试用例，你就知道应该先修复哪里。" } },
+        { type: "p", text: { en: "The new prompt is better in two rows and worse in the third. By feel, you would have shipped it. With cases, you know exactly what to repair first. Often the cause is a missing fact, so add the fact, not a warning. Before you keep the change, try some emails you did not look at while editing.", zh: "新提示词有两行变好，第三行却变差了。只凭感觉，你可能已经上线；有了测试用例，你就知道应该先修复哪里。常见的原因是缺少某个事实，这时应该补充事实，不要添加警告。保留改动之前，再用几封修改时没有看过的邮件测一次。" } },
         { type: "p", text: { en: "What you have just built is a small **eval**, a repeatable test for a model or an agent. [Evals](/learn/evals) explains how to grade the results, and [how to raise the score step by step](/learn/evals#one-change-at-a-time) without fitting the prompt to your own cases.", zh: "准备用例、反复运行、比较结果，这样一套测试就是一个小型**评测（eval）**。[评测](/learn/evals)一课会讲怎样给结果打分，以及[怎样逐步提高分数](/learn/evals#one-change-at-a-time)，又不让提示词只适应手头这几个用例。" } },
       ],
     },

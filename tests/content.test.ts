@@ -10,6 +10,7 @@ import { glidePath } from "../src/lib/camera.ts";
 import { glossary } from "../src/content/glossary.ts";
 import { markText } from "../src/lib/mark-terms.ts";
 import { find, rank as nearest, type SearchItem, search } from "../src/lib/search.ts";
+import { commandsOf, splitTitle } from "../src/lib/code.ts";
 import { compose, readChoice, writeChoice } from "../src/lib/route.ts";
 import { preferred } from "../worker/language.ts";
 import { starts } from "../src/content/starts.ts";
@@ -47,6 +48,28 @@ test("scenes stay on their grid and move only along drawn links", () => {
     for (const n of nodes) assert.ok(n.col >= 1 && n.col <= cols && n.row >= 1 && n.row <= rows, `${s}: ${n.id} is off the grid`);
     const linked = new Set(edges.flatMap(([a, z]) => [`${a}>${z}`, `${z}>${a}`]));
     for (const st of steps) { for (const o of st.on) assert.ok(ids.has(o), `${s}: unknown node ${o}`); for (const f of st.flow ?? []) assert.ok(linked.has(`${f.from}>${f.to}`), `${s}: no link ${f.from} to ${f.to}`); }
+  }
+});
+const flat = (b: Block[]): Block[] => b.flatMap((x) => (x.type === "fold" ? flat(x.blocks) : [x]));
+test("a code frame names its language, its file and its commands truthfully", () => {
+  assert.deepEqual(splitTitle("harness.py (100 lines)"), ["harness.py", " (100 lines)"]); assert.deepEqual(splitTitle(".claude/settings.json"), [".claude/settings.json", ""]); assert.deepEqual(splitTitle("Step 1: loop"), ["", "Step 1: loop"]);
+  assert.equal(commandsOf("$ python a.py\nok\n\n$ python b.py"), "python a.py\npython b.py");
+  for (const s of slugs) for (const b of flat(bodies[s].sections.flatMap((x) => x.blocks))) {
+    if (b.type !== "code") continue;
+    assert.equal(b.lang === "console", /^\$ /m.test(b.code), `${s}: "${b.title.en}" is a console exactly when commands start with "$ "`);
+    if (b.lang === "bash") assert.ok(!/[├└]/.test(b.code), `${s}: "${b.title.en}" is a folder tree, not commands`);
+  }
+});
+test("pictures of a pile and of trials agree with their own numbers", () => {
+  for (const s of slugs) for (const b of bodies[s].sections.flatMap((x) => x.blocks)) {
+    if (b.type === "reread") { const calls = b.data.pieces.map((x) => x.call), last = Math.max(...calls); assert.deepEqual(calls, [...calls].sort((x, y) => x - y), `${s}: pieces are not in the order they arrive`); for (const st of b.data.steps) assert.ok(st.call >= 1 && st.call <= last, `${s}: no call ${st.call}`); assert.ok(b.data.pieces.some((x) => x.mine), s); }
+    if (b.type === "trials") { const n = b.data.tasks[0].runs.length; assert.equal(n, 10, `${s}: the row has room for ten`); for (const t of b.data.tasks) assert.match(t.runs, /^[01]{10}$/, s); for (const st of b.data.steps) assert.ok(st.shown <= n, s); }
+  }
+});
+test("charts and tables have a value for every row and column", () => {
+  for (const s of slugs) for (const b of bodies[s].sections.flatMap((x) => x.blocks)) {
+    if (b.type === "chart") for (const st of b.data.steps) { assert.equal(st.bars.length, b.data.rows.length, `${s}: "${st.title.en}" has a bar for each row`); for (const x of st.bars) if (x) assert.ok((x.from ?? 0) <= x.to && x.to <= st.max, `${s}: "${st.title.en}" has a bar outside the scale`); assert.ok(!st.limit || st.limit.at <= st.max, s); }
+    if (b.type === "scene") for (const st of b.scene.steps) { assert.ok(!(st.card && st.panel), `${s}: "${st.title.en}" has a card and a panel`); if (st.card?.table) for (const r of st.card.table.rows) assert.equal(r.cells.length, st.card.table.head.length, `${s}: "${st.card.title.en}" has a full row`); }
   }
 });
 test("brands, art and lesson links exist", () => {

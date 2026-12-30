@@ -341,8 +341,8 @@
    "context-window"
   ],
   "why": {
-   "en": "API developers adding controlled forgetting to a long conversation.",
-   "zh": "要在长对话里加入可控遗忘的 API 开发者。"
+   "en": "API developers whose conversations outgrow the context window.",
+   "zh": "对话长到上下文窗口放不下的 API 开发者。"
   },
   "takeaway": {
    "en": "Compaction swaps older turns for a summary; the real design choices are when it runs and which recent turns stay word for word.",

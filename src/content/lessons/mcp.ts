@@ -60,7 +60,7 @@ export const mcp: LessonBody | null = {
             { term: { en: "Server", zh: "Server（服务端）" }, icon: "server", text: { en: "A program that offers tools. It can run on your own computer or on the internet.", zh: "提供工具的程序，可以运行在你自己的电脑上，也可以运行在网上。" } },
           ],
         },
-        { type: "p", text: { en: "Follow one question: “Where is order A1042?” Notice that the model never talks to the server. The panels leave out the `_meta` field, which carries the protocol version and client details in every real request.", zh: "以一个问题为例：“订单 A1042 到哪了？”请留意，模型始终没有直接和 server 通信。面板里省略了 `_meta` 字段，真实请求每次都会用它带上协议版本和客户端信息。" } },
+        { type: "p", text: { en: "Follow one question: “Where is order A1042?” Notice that the model never talks to the server. Step 4 shows the message itself. It leaves out the `_meta` field, which carries the protocol version and client details in every real request.", zh: "以一个问题为例：“订单 A1042 到哪了？”请留意，模型始终没有直接和 server 通信。第 4 步展示了消息原文，其中省略了 `_meta` 字段，真实请求每次都会用它带上协议版本和客户端信息。" } },
         {
           type: "scene",
           scene: {
@@ -82,7 +82,7 @@ export const mcp: LessonBody | null = {
                 text: { en: "Before any question, the client asks the server for its tools. Each tool has a name, a description and a schema: a precise description of the input it accepts.", zh: "用户还没提问，client 就先向 server 请求工具清单。每个工具都有名字、说明和 schema，schema 精确描述了它接受什么输入。" },
                 on: ["client", "server"],
                 flow: [{ from: "client", to: "server", label: { en: "tools/list", zh: "列出工具" } }],
-                panel: { title: { en: "Answer to tools/list", zh: "tools/list 的回答" }, code: '{\n  "jsonrpc": "2.0",\n  "id": 1,\n  "result": {\n    "resultType": "complete",\n    "tools": [{\n      "name": "get_order",\n      "description": "Look up one order by its number",\n      "inputSchema": {\n        "type": "object",\n        "properties": { "order_id": { "type": "string" } },\n        "required": ["order_id"]\n      }\n    }],\n    "ttlMs": 300000,\n    "cacheScope": "public"\n  }\n}' },
+                card: { title: { en: "The server’s tool list", zh: "server 的工具清单" }, by: "tool", rows: [{ name: { en: "Tool", zh: "工具" }, value: { en: "get_order", zh: "get_order" } }, { name: { en: "What it does", zh: "用途" }, value: { en: "Look up one order by its number", zh: "按编号查询一个订单" } }, { name: { en: "Needs", zh: "需要填写" }, value: { en: "order_id, a piece of text", zh: "order_id，一段文字" } }, { name: { en: "Good for", zh: "有效时间" }, value: { en: "5 minutes, then ask again", zh: "5 分钟，之后重新询问" } }] },
               },
               { title: { en: "The model gets the list", zh: "模型看到清单" }, text: { en: "You ask your question. The harness sends it to the model together with the tool descriptions.", zh: "你提出问题，harness 把问题和工具说明一起发给模型。" }, on: ["you", "harness", "model"], flow: [{ from: "you", to: "harness", label: { en: "question", zh: "问题" } }, { from: "harness", to: "model", label: { en: "question + tools", zh: "问题和工具" } }] },
               {
@@ -90,7 +90,7 @@ export const mcp: LessonBody | null = {
                 text: { en: "This is ordinary tool calling. The model does not need to know that MCP exists.", zh: "这就是普通的工具调用，模型不需要知道 MCP 的存在。" },
                 on: ["model", "harness"],
                 flow: [{ from: "model", to: "harness", label: { en: "tool request", zh: "工具请求" } }],
-                panel: { title: { en: "What the model returns", zh: "模型返回的内容" }, code: '{\n  "type": "tool_use",\n  "name": "get_order",\n  "input": { "order_id": "A1042" }\n}' },
+                card: { title: { en: "What the model returns", zh: "模型返回的内容" }, by: "model", rows: [{ name: { en: "Tool", zh: "工具" }, value: { en: "get_order", zh: "get_order" } }, { name: { en: "order_id", zh: "order_id" }, value: { en: "A1042", zh: "A1042" } }] },
               },
               {
                 title: { en: "The client passes it on", zh: "Client 转发请求" },
@@ -105,7 +105,7 @@ export const mcp: LessonBody | null = {
                 text: { en: "The client receives a standard answer, and the harness adds its text to the conversation.", zh: "client 收到格式统一的回答，harness 再把其中的文字加进对话。" },
                 on: ["server", "client", "harness"],
                 flow: [{ from: "server", to: "client", label: { en: "result", zh: "结果" } }, { from: "client", to: "harness", label: { en: "result", zh: "结果" } }],
-                panel: { title: { en: "The MCP answer", zh: "MCP 回答" }, code: '{\n  "jsonrpc": "2.0",\n  "id": 2,\n  "result": {\n    "resultType": "complete",\n    "content": [\n      { "type": "text",\n        "text": "A1042: shipped, arrives Friday" }\n    ],\n    "isError": false\n  }\n}' },
+                card: { title: { en: "The MCP answer", zh: "MCP 回答" }, by: "tool", rows: [{ name: { en: "For request", zh: "对应请求" }, value: { en: "2", zh: "2" } }, { name: { en: "Order", zh: "订单" }, value: { en: "A1042", zh: "A1042" } }], verdict: { good: true, text: { en: "Shipped, arrives Friday", zh: "已发货，周五送达" } } },
               },
               { title: { en: "You get the answer", zh: "你得到答案" }, text: { en: "The model reads the result and writes a sentence for you.", zh: "模型读完结果，写成一句话回答你。" }, on: ["model", "harness", "you"], flow: [{ from: "model", to: "harness", label: { en: "answer", zh: "答案" } }, { from: "harness", to: "you", label: { en: "“On Friday”", zh: "“周五到”" } }] },
             ],
