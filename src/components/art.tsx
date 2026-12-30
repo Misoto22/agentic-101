@@ -46,7 +46,7 @@ export function PartBanner({ id, title, text, no, side, plate, icon, eager }: { 
   const art = `part-${id}`, edge = known[art]?.[side];
   return (
     <div style={edge && { background: edge.color }} className={cn("relative isolate overflow-hidden rounded-panel text-plate-ink", edge ? edge.dark && "text-white" : plates[plate % plates.length])}>
-      {edge ? <img {...artImage(art, "(min-width: 90rem) 86rem, 100vw")} alt="" loading={eager ? "eager" : "lazy"} className={cn("-z-10 block w-full object-cover max-md:aspect-[8/5] md:aspect-[3/1]", side === "left" ? "object-right" : "object-left")} /> : <Icon name={icon} weight="fill" className={cn("absolute -bottom-16 -z-10 size-80 opacity-15", side === "left" ? "-right-6" : "-left-6")} />}
+      {edge ? <img {...artImage(art, "(min-width: 94rem) 90rem, 100vw")} alt="" loading={eager ? "eager" : "lazy"} className={cn("-z-10 block w-full object-cover max-md:aspect-[8/5] md:aspect-[3/1]", side === "left" ? "object-right" : "object-left")} /> : <Icon name={icon} weight="fill" className={cn("absolute -bottom-16 -z-10 size-80 opacity-15", side === "left" ? "-right-6" : "-left-6")} />}
       <div className={cn("p-6 sm:p-8 md:flex md:w-1/2 md:flex-col md:justify-center lg:p-12", edge ? "md:absolute md:inset-y-0" : "md:min-h-72", side === "left" ? "md:left-0" : "md:right-0", side === "right" && !edge && "md:ml-auto")}><h2 id={`h-${id}`} className="flex items-baseline gap-4 text-3xl sm:text-4xl"><span className="tabular-nums opacity-60">{no}</span>{title}</h2><p className="mt-3 max-w-md text-lg">{text}</p></div>
     </div>
   );

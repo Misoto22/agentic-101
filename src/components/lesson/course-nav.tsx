@@ -60,7 +60,7 @@ function Tree({ parts: every, plan, onPick }: { parts: LocalPart[]; plan: Plan; 
 export function CourseFrame({ parts, plan, children }: { parts: LocalPart[]; plan: Plan; children: React.ReactNode }) {
   if (usePathname() === "/learn") return <div className="mx-auto max-w-page px-4 sm:px-8">{children}</div>;
   return (
-    <div className="mx-auto grid max-w-page px-4 sm:px-8 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-12 xl:grid-cols-[15rem_minmax(0,1fr)] xl:gap-8">
+    <div className="mx-auto grid max-w-page px-4 sm:px-8 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-12 xl:grid-cols-[15rem_minmax(0,1fr)] xl:gap-8 min-[90rem]:gap-12">
       <aside className="quiet-scroll sticky top-header hidden h-[calc(100dvh-var(--header-height))] overflow-y-auto -ml-3 py-6 pr-2 pl-3 lg:block"><Tree parts={parts} plan={plan} /></aside>
       <div className="min-w-0">{children}</div>
     </div>
