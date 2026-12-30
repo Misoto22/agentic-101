@@ -164,6 +164,9 @@
   --font-mono: var(--font-mono-stack);
   --font-display: var(--font-display-stack);
   --container-page: var(--page-width);
+  /* A lesson with its own contents on the right: wide enough that the text keeps the width it has without them. */
+  --container-lesson: 93.5rem;
+  --breakpoint-toc: 90rem;
   --color-sea: var(--sea);
   --color-sea-ink: var(--sea-ink);
   --color-sun: var(--sun);
