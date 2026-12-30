@@ -26,7 +26,7 @@ Search with general words and several wordings, in the user's language too, beca
 
 ## 3. Check before you recommend
 
-For each open source project that you might recommend, open its GitHub page or `gh api repos/OWNER/REPO` and look at stars, last commit, releases, licence, and whether the README says that it moved or stopped. For the ones you recommend, open the code or the documents where the hard moment is handled. Do not install or run anything. If a command is refused, do not try it again in another form: use the web page, or write "not checked".
+For each open source project that you might recommend, open its GitHub page or `gh api repos/OWNER/REPO` and look at stars, last commit, releases, licence, and whether the README says that it moved or stopped. For the ones you recommend, open the code or the documents where the hard moment is handled. Do not install or run any of these projects. If a command is refused, do not try it again in another form: use the web page, or write "not checked".
 
 - **Recommend** what has 1,000 stars or more, commits in the last 90 days, a first release at least six months ago, and a sign of real use other than stars.
 - A smaller project appears only when nothing mature shows the idea. At most one, called small, for one idea and never to depend on. Projects with a few stars or none are left out without a word.
