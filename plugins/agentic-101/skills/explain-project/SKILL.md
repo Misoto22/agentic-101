@@ -18,7 +18,8 @@ After five minutes on the page, a person who has never seen the code can say wha
    - Who decides the next step, the AI or fixed code? Many projects that call themselves agents are fixed.
    - Where can the AI be wrong, and what catches it?
    - What do people wrongly believe about this project? Look where the documents and the code differ, and at what the name of a part promises.
-4. Pick the example that brings out the surprising part. A case that goes smoothly teaches little. Take it from everyday life: a reader who works in a shop or a school must know every word in it. Not Kubernetes, but Excel or a driving licence.
+4. Check each sentence of the form "when this happens, that follows" once more in the code, from the button or command that a person uses, with the settings that are on by default. Something the code can do is often not what happens by default. Say which one you mean, and count the items of a list again before you give their number.
+5. Pick the example that brings out the surprising part. A case that goes smoothly teaches little. Take it from everyday life: a reader who works in a shop or a school must know every word in it. Not Kubernetes, but Excel or a driving licence.
 
 ## The page
 
