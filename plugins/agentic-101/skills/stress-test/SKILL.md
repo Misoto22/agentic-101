@@ -1,6 +1,6 @@
 ---
 name: stress-test
-description: Find out how the user's own agent or AI feature fails by playing real failure cases against it with a scripted model, then fix the worst one and show the same cases before and after. Use when the user wants to improve, harden, debug or test an agent, prompt, tool or AI feature that they own.
+description: Find out how the user's own agent or AI feature fails by playing real failure cases against it with a scripted model, then fix the failures one by one and show the same cases before and after. Use when the user wants to improve, harden, debug or test an agent, prompt, tool or AI feature that they own.
 argument-hint: "[worry or path]"
 ---
 
@@ -34,11 +34,15 @@ Replace the model with one that plays back scripted replies, and outside service
 
 A case counts as a failure only when you saw it fail. Check that the failure comes from the project and not from your stand-in.
 
-## 3. Fix the worst one
+## 3. Fix, worst first, until the serious ones are gone
 
-Choose by harm to the user, then by how likely it is. Make the smallest change in code that prevents it. A line in the prompt is a request, not a guarantee. Run every case again, and the project's own tests. If an ordinary case breaks, the fix is wrong.
+Order the failures by harm to the user, then by how likely they are. Take the first, make the smallest change in code that prevents it, and run every case again together with the project's own tests. If an ordinary case breaks, the fix is wrong. Then take the next one.
 
-Leave the other failures in place, and list them in order. Do not commit.
+A line in the prompt is a request, not a guarantee. Prevent harm in code, and tell the model in the tool result what happened, so that it can go on.
+
+Stop when no case is left in which the user loses work, money, data or control. Leave a failure open when the fix would need a design decision, and say which decision. If the user asked for one fix only, still fix the others that cost a few lines each, in separate steps that are easy to undo. Do not commit.
+
+Read your change once more as a reviewer: which new situation does it get wrong? Add that as a case.
 
 ## The page
 
@@ -46,4 +50,6 @@ Leave the other failures in place, and list them in order. Do not commit.
 2. `runs`: all cases before and after, with names in everyday words. These are real results, so failures that you did not fix stay red.
 3. `decide`: the next failures to fix now, later, and what looks like a gap but is fine.
 
-In the chat, say what failed, what you changed and in which file, and offer to fix the next one.
+## The answer in the chat
+
+Say what a user would have lost, how many cases failed before and after, each change in one line with its file, and what you left open with the reason. Give the command that runs the cases again.

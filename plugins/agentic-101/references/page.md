@@ -1,6 +1,6 @@
-# The page
+# The answer and the page
 
-The result of a skill is a page that a person can watch and click, not a report to scroll through. The design is done. You write only the content.
+A skill gives two things. The **answer in the chat** is complete by itself: a reader who never opens the page can act on it. The **page** does what text cannot: play one case step by step, change a condition and see the result, compare before and after. The design of the page is done. You write only its content.
 
 ## Make it
 
@@ -40,7 +40,7 @@ A `show` has one or two of these. `mark` is `good`, `bad` or `gone` (crossed out
 { chat: [{ by: "person", who: "Lin", text: "..." }],
   form: [{ name: "Refund", value: "$40", mark: "bad" }],
   list: [{ text: "Lives in Perth", note: "still found", mark: "bad" }],
-  bars: [{ name: "Perth", value: 82, shown: "0.82", mark: "bad" }] }
+  bars: [{ name: "Perth", value: 0.82, shown: "0.82", mark: "bad" }], max: 1 }   // max: the end of the scale
 ```
 
 | `type` | For | Fields |
@@ -57,4 +57,10 @@ A `show` has one or two of these. `mark` is `good`, `bad` or `gone` (crossed out
 
 ## Then answer in the chat
 
-At most five short lines: the finding, the one thing worth doing about it, the path of the page, and what you did not check. Do not repeat the page.
+Write the answer that the user asked for, whole and ready to use. Text to copy, a table structure, steps or a list of gaps belong here in full, even if the page shows them too. Never send the reader to the page for something they need.
+
+- Begin with the finding in one or two sentences, told with the same example as the page.
+- Cover what the user would ask next. Think of what someone in their place has to decide or do tomorrow.
+- Plain words, short paragraphs, one table at most where things are compared. No file names or line numbers, except for files that you changed. They are on the page under the evidence.
+- Then one line with the path of the page and what it lets them try.
+- Last, what you did not check, in one or two sentences.

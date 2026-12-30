@@ -27,4 +27,8 @@ After five minutes on the page, a person who has never seen the code can say wha
 3. `whatif`: the same case when one part is missing or set differently. The reader should see the result change.
 4. `quiz`: one question that can be answered only by someone who understood the walk.
 
-In the chat, offer one next step: another mechanism, or `stress-test` if the project is theirs.
+## The answer in the chat
+
+Besides the example and the surprise, cover these when the question is about the whole project: which model it uses and where it comes from, who receives the user's data and whether it can run locally, what the AI does and what fixed rules do, what a person still has to check, and one comparison from daily life that makes it stick. For one mechanism: what happens, what people wrongly expect, how to get the behaviour they want with the shortest working code, and which version or service it applies to.
+
+End with a version that the reader could tell a friend in three sentences. Then offer one next step: another mechanism, or `stress-test` if the project is theirs.

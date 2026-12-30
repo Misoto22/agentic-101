@@ -24,7 +24,7 @@ Be strict. A chain of fixed calls is not an agent, keyword search is not RAG, an
 
 ## 3. Choose one thing to build
 
-The best addition has high demand, is missing or half done, fits what the project is for, and can be finished in a weekend. Say what to build, the first three steps, and which sentence it would add to the resume. One, not five.
+The best first addition has high demand, is missing or half done, fits what the project is for, and can be finished in a weekend. Say what to build, the first three steps, and which sentence it would add to the resume. Name the next two in one line each, with how to close them.
 
 ## 4. Write the resume text
 
@@ -37,4 +37,11 @@ Three or four lines. Each says what was built, the hard part, and why it matters
 3. `paper`: the resume text, in the language that the job needs.
 4. Two `quiz` sections: questions that an interviewer would ask about these lines. The wrong options are answers that sound good and would not survive a follow-up question.
 
-In the chat, ask for the one or two facts that would strengthen the text most.
+## The answer in the chat
+
+1. The verdict: how close the project is to this kind of job, and what is missing, with the share of posts behind it.
+2. The resume text in full, ready to copy, in the language that the job needs, with what to leave out and why.
+3. The gaps in order of demand, each with how to close it. The first one with its steps and the resume line it earns.
+4. How to describe the user's own part truthfully, also when they built on someone else's project or let an AI write code.
+5. What is usual for a resume in that country, such as length, and whether to state work rights. Look it up if you are not sure.
+6. The one or two facts from the user that would strengthen the text most.

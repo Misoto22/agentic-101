@@ -6,7 +6,7 @@
 :root{--bg:#fbfaf7;--card:#fff;--ink:#1b1b1f;--soft:#63636b;--line:#e6e3dc;--fill:#f2efe8;--person:#c2297a;--model:#1668dc;--code:#c9401f;--tool:#0b7f4f;--data:#a26400;--good:#0b7f4f;--bad:#c92a2a;color-scheme:light dark}
 @media(prefers-color-scheme:dark){:root{--bg:#121214;--card:#1b1b1f;--ink:#f3f3f5;--soft:#a5a5ae;--line:#303036;--fill:#26262b;--person:#f27ab5;--model:#6ea8ff;--code:#ff8463;--tool:#4fc58d;--data:#e8ae45;--good:#4fc58d;--bad:#ff7b7b}}
 *{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding:0 20px 96px}
-main,header,footer{max-width:1080px;margin:0 auto}header{padding:64px 0 8px}h1{font-size:clamp(32px,5.4vw,54px);line-height:1.14;letter-spacing:-.02em;text-wrap:balance}
+main,header,footer{max-width:1080px;margin:0 auto}header{padding:64px 0 8px}h1{font-size:clamp(32px,5.4vw,54px);line-height:1.14;letter-spacing:-.02em;text-wrap:balance;word-break:auto-phrase;overflow-wrap:anywhere}h2,h3{word-break:auto-phrase}
 .lead{font-size:clamp(18px,2.2vw,22px);color:var(--soft);margin-top:16px;max-width:40em;text-wrap:pretty}h2{font-size:clamp(24px,3vw,32px);line-height:1.25;letter-spacing:-.01em;text-wrap:balance}h2+p{color:var(--soft);margin-top:6px;max-width:44em}
 section{margin-top:72px}.card{background:var(--card);border:1px solid var(--line);border-radius:24px}.body{margin-top:24px}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--model);outline-offset:3px}a{color:var(--model)}
@@ -37,7 +37,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}button
 .paper{padding:34px 38px}.paper h3{font-size:23px}.paper li{margin-top:12px}.paper ul{padding-left:20px}.mk{display:grid;gap:18px;padding:28px}
 .copy{border:1px solid var(--line);border-radius:99px;padding:8px 18px;font-weight:600;margin-top:22px}
 details{margin-top:72px;border-top:1px solid var(--line);padding-top:20px;color:var(--soft);font-size:15px}summary{cursor:pointer;font-weight:600}details li{margin-top:7px}code{font:14px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}footer{margin-top:28px;font-size:14px;color:var(--soft)}
-@media(max-width:760px){.stage,.if,.two,.cols{grid-template-columns:1fr}.if .pick{border-right:0;border-bottom:1px solid var(--line)}.line{overflow-x:auto;grid-auto-columns:minmax(84px,1fr);padding:26px 10px 18px}.stop i{width:48px;height:48px;font-size:23px}.stop:not(:first-child)::before{top:23px}.say,.show{padding:22px}.proj{grid-template-columns:1fr}.paper{padding:24px}section{margin-top:56px}header{padding-top:40px}}
+@media(max-width:760px){.stage,.if,.two,.cols{grid-template-columns:1fr}.if .pick{border-right:0;border-bottom:1px solid var(--line)}.line{padding:24px 6px 16px}.stop{font-size:12px;padding:0 1px}.stop i{width:42px;height:42px;font-size:20px;border-radius:14px}.stop:not(:first-child)::before{top:20px}.say,.show{padding:22px}.proj{grid-template-columns:1fr}.paper{padding:24px}section{margin-top:56px}header{padding-top:40px}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -56,14 +56,14 @@ details{margin-top:72px;border-top:1px solid var(--line);padding-top:20px;color:
     ...(s.chat || []).map((m) => by(el("div", "bub" + (m.by === "person" ? " me" : ""), m.who && el("small", "", m.who), m.text), m.by)),
     ...(s.form || []).map((r) => el("div", "row" + mood(r.mark), el("small", "", r.name), el("b", "", marks[r.mark] && el("span", "mark", marks[r.mark]), r.value))),
     ...(s.list || []).map((r) => el("div", "row text" + mood(r.mark), marks[r.mark] && el("span", "mark", marks[r.mark]), el("span", "t", r.text), r.note && el("small", "", r.note))),
-    ...(s.bars ? s.bars.map((b, i) => bar(b, i, Math.max(...s.bars.map((x) => x.value)))) : []),
+    ...(s.bars ? s.bars.map((b, i) => bar(b, i, s.max || Math.max(...s.bars.map((x) => x.value)))) : []),
   ].map(nth);
   const make = {
     walk(s) {
       const stops = s.stops.map((x) => by(el("div", "stop", el("i", "", x.icon), x.name), x.by)), say = el("div", "say"), view = el("div", "show"), still = matchMedia("(prefers-reduced-motion:reduce)").matches; let at = 0, timer = 0;
       const line = el("div", "line", stops), draw = () => {
         const st = s.steps[at], k = s.stops.findIndex((x) => x.id === st.at), seen = new Set(s.steps.slice(0, at).map((x) => x.at));
-        stops.forEach((n, i) => { n.classList.toggle("on", i === k); n.classList.toggle("past", i !== k && seen.has(s.stops[i].id)); }); if (line.scrollWidth > line.clientWidth) line.scrollTo({ left: stops[k].offsetLeft - line.clientWidth / 2 + 42, behavior: still ? "auto" : "smooth" });
+        stops.forEach((n, i) => { n.classList.toggle("on", i === k); n.classList.toggle("past", i !== k && seen.has(s.stops[i].id)); });
         const b = el("button", "", "←"), p = el("button", "", timer ? W.pause : at === s.steps.length - 1 ? W.again : W.play), n = el("button", "go", W.next + " →"); b.setAttribute("aria-label", W.back); b.disabled = !at; n.hidden = at === s.steps.length - 1;
         b.onclick = () => go(at - 1); n.onclick = () => go(at + 1); p.onclick = () => { if (timer) stop(); else { if (at === s.steps.length - 1) at = 0; play(); } draw(); };
         say.replaceChildren(el("div", "", tag(s.stops[k].by)), el("h3", "", st.title), el("p", "", st.text), el("div", "ctl", b, p, n, el("span", "", `${at + 1} / ${s.steps.length}`))); view.replaceChildren(...show(st.show));

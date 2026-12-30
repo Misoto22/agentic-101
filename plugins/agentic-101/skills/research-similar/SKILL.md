@@ -19,7 +19,7 @@ Then choose two to four parts from the course map that this project must decide 
 
 ## 2. Search widely
 
-Find 8 to 15 candidates before you judge any. Use at least three different searches:
+Find 8 to 15 candidates before you judge any. Three good searches are enough:
 
 - GitHub search, sorted by stars, with several wordings of what the project does. With the GitHub CLI: `gh search repos "<words>" --sort stars --limit 20 --json fullName,description,stargazersCount,pushedAt,isArchived`
 - The web: comparisons, "alternatives to" pages, and lists that people maintain
@@ -31,7 +31,7 @@ Search with general words, such as "job search assistant with LLM scoring". Neve
 
 ## 3. Check that they are mature
 
-Get the numbers today, from the source. Never write a star count from memory. For each candidate that looks relevant:
+Get the numbers today, from the source. Never write a star count from memory. Check the four to six that fit best. Do not spend more than one try on a number: if a command is refused or fails, open the project's page on GitHub, and if that does not show it, write "not checked".
 
 ```bash
 gh api repos/OWNER/REPO --jq '{full_name, stargazers_count, archived, fork, created_at, pushed_at, license: .license.spdx_id, default_branch}'
@@ -63,7 +63,7 @@ Sort the candidates:
 
 - **Mature:** passes all five.
 - **Partly:** has the stars and fails one other point. Name the point.
-- **Not fully checked:** nothing failed, but you could not check a point. Name the point and what blocked you. Try a second way to check it before you use this label.
+- **Not fully checked:** nothing failed, but you could not check a point. Name the point.
 - **One idea only:** small or young, and one mechanism is worth reading. Say which one, and why no mature project shows it. At most two, never in the same list as the mature ones, and never a reason to call something common practice.
 - **Left out:** the rest, with the reason in a few words.
 
@@ -96,4 +96,15 @@ Before you write it, compare each number with its source again.
 3. `decide`: your verdict for each part, with the failure or the event behind it.
 4. `walk`: the first version you suggest for the user's project, on the same case.
 
-Put the licence in the chat if copying code could come up, together with anything that you could not check. Then offer to build the first version, or to explain one of the projects with `explain-project`.
+## The answer in the chat
+
+A person should be able to start building from it.
+
+1. Which project to follow for which part, and what to watch out for in each. Name the closest match to the whole idea, even if it is small, and say that it is small.
+2. The first version: what it includes, what it leaves out, and the order of the work.
+3. The data it stores, as a table structure with the fields, and what must never be stored there.
+4. What happens from the first message to the last, in steps, with the safety rule that must be code and not a prompt.
+5. Five or six cases to test it with, including the one from the page.
+6. Stars and date for the projects you name, the licence where copying could come up, and what you could not check.
+
+Then offer to build the first version.
