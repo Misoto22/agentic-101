@@ -10,7 +10,10 @@ General career advice is easy to get. The result here is something the user can 
 
 Read `${CLAUDE_PLUGIN_ROOT}/references/evidence.md` first. What the user asked for: $ARGUMENTS
 
-Take the user at their word when they say that the project is theirs. If the public history shows other authors, or it is a course project, say so in one sentence near the top and write the entry so that it is true as it stands: "Implemented the agent of the X course, then added …", or for a well-known project only the parts that they name, with [ ] for those they have not named yet. Never write the core of someone else's project as the user's work and leave it to them to delete it.
+Take the user at their word when they say that the project is theirs. Two cases need more:
+
+- **A course project.** Say so in one sentence near the top and write the entry so that it is true as it stands: "Implemented the agent of the X course, then added …".
+- **The public history shows other authors, and the user has not said what they did.** Then you know nothing that they did, so there is no finished entry and no opening sentence. Do not guess a contribution, not even with a blank in it: tests they wrote, checks they passed and lessons they learned are guesses too. In place of the entry, ask which part they did, with two or three questions that are quick to answer, such as the link to a pull request. Show the shape of an entry with every claim as a blank: "[what you changed] in [project], so that [what works now]". The jobs, the gap and the project to build next stay in the answer.
 
 Write nothing in a resume that the user has not done. A review, a plan or a risk that you found is not their work. It belongs under what to build next.
 
@@ -44,8 +47,9 @@ Make no page and change no files. It fits on two screens. Short and easy to reme
 
 1. **The verdict** in three lines: kinds of jobs to apply for now, kinds for later, kinds that this project does not help with. For someone who changes careers, count what they bring from their old field. Then the one gap that costs most, with its share of posts.
 2. **Open now:** the jobs in one table. Role and employer with link, place, what fits, what is missing or could end it. The date on which you opened them.
-3. **The resume entry** for the first of them, and the two opening sentences. Then what to change for the second.
+3. **The resume entry** for the first of them, and the two opening sentences. Then what to change for the second. If you do not know what the user did, the questions take its place.
+   Every condition or doubt about a line stands in that line, because people copy the entry without the text around it.
 4. **The one thing to build next:** the gap that most of these postings share. What to build on this project, how to know that it works, and the bullet that it would earn. Think bigger than logging: something that an interviewer remembers, small enough for one or two weekends.
-5. **Three questions they will ask** about this entry, with honest answers that point to the code. One of them is about its weakest spot.
+5. **Three questions they will ask** about this project, with honest answers that point to the code. One of them is about its weakest spot.
 6. **For this country**, two lines with a source: length and form of a resume, and work rights or sponsorship for people from abroad.
 7. What you could not check, and an offer: to build the missing piece, or to adapt the text to another job.
