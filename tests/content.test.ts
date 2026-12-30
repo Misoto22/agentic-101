@@ -17,6 +17,7 @@ import { preferred } from "../worker/language.ts";
 import { interviewCases } from "../src/content/interview-cases.ts";
 import { interview } from "../src/content/interview.ts";
 import { waitlist } from "../worker/waitlist.ts";
+import { skills } from "../src/content/skills.ts";
 import { starts } from "../src/content/starts.ts";
 import { islands, outposts } from "../src/content/world.ts";
 import { searchTitles } from "../src/content/search-titles.ts";
@@ -161,7 +162,7 @@ test("every HeroUI component in use has its styles", () => {
 
 test("every picture has its small copy and every page its share cards", () => {
   for (const f of globSync("pictures/*/*.webp")) for (const to of [f, f.replace(/([^/]+)$/, "half/$1")]) assert.ok(existsSync(`public/${to.replace("webp", "avif")}`), `${f}: run node scripts/images.mjs`);
-  const pages = ["home", "learn", "paths", "history", "insights", "tools", "reading", "glossary", "agents", "insights-au", "insights-cn", "insights-hk", "interview", ...interview.map((q) => `interview-${q.slug}`), ...course.map((l) => `learn-${l.slug}`)];
+  const pages = ["home", "learn", "paths", "history", "insights", "tools", "reading", "glossary", "skills", ...skills.map((s) => `skills-${s.slug}`), "agents", "insights-au", "insights-cn", "insights-hk", "interview", ...interview.map((q) => `interview-${q.slug}`), ...course.map((l) => `learn-${l.slug}`)];
   for (const l of ["en", "zh", "zh-Hant"]) for (const p of pages) assert.ok(existsSync(`public/og/${l}/${p}.jpg`), `${l}/${p}: run node scripts/cards.mjs`);
 });
 
@@ -192,7 +193,7 @@ test("benchmarks link to their scores and do not copy them", () => {
   for (const d of json("benchmarks").dimensions) { assert.match(d.benchmark.url, /^https:/, d.id); assert.ok(!("scores" in d), `${d.id}: scores belong to the site that measured them`); }
 });
 test("titles for search results belong to real pages, differ and are not cut off", () => {
-  const pages = ["/learn", "/paths", "/history", "/insights", "/insights/au", "/insights/cn", "/insights/hk", "/tools", "/reading", "/glossary", "/agents", ...slugs.map((s) => `/learn/${s}`)];
+  const pages = ["/learn", "/paths", "/history", "/insights", "/insights/au", "/insights/cn", "/insights/hk", "/tools", "/reading", "/glossary", "/skills", ...skills.map((s) => `/skills/${s.slug}`), "/agents", ...slugs.map((s) => `/learn/${s}`)];
   for (const [path, t] of Object.entries(searchTitles)) { assert.ok(pages.includes(path), path); assert.ok(t.en.length <= 50 && t.zh.length <= 32, `${path}: too long`); }
   for (const l of ["en", "zh"] as const) { const all = Object.values(searchTitles).map((t) => t[l]); assert.equal(new Set(all).size, all.length, l); }
 });
@@ -210,8 +211,12 @@ test("the plugin names real lessons, and its marketplace entry matches it", () =
     for (const [, slug] of text.matchAll(/agentic101\.org\/en\/learn\/([a-z-]+)/g)) assert.ok(slugs.includes(slug), `${f}: ${slug}`);
     for (const [, path] of text.matchAll(/\$\{CLAUDE_PLUGIN_ROOT\}\/([\w./-]+)/g)) assert.ok(existsSync(`${root}/${path}`), `${f}: ${path}`);
   }
-  const page = readFileSync("src/app/[locale]/agents/page.tsx", "utf8");
-  for (const f of globSync(`${root}/skills/*/SKILL.md`)) { const name = f.split("/").at(-2)!; assert.match(readFileSync(f, "utf8"), new RegExp(`^---\nname: ${name}\n`), f); assert.ok(page.includes(`"${name}"`), `${name} is not on the page`); }
+  const files = globSync(`${root}/skills/*/SKILL.md`);
+  for (const f of files) assert.match(readFileSync(f, "utf8"), new RegExp(`^---
+name: ${f.split("/").at(-2)}
+`), f);
+  assert.deepEqual(files.map((f) => f.split("/").at(-2)).sort(), skills.map((s) => s.slug).sort(), "every skill has a page");
+  for (const s of skills) { walk(s, (t) => assert.ok(t.en.trim() && t.zh.trim(), `${s.slug}: empty text`)); assert.equal(s.changed.length, 3, s.slug); for (const l of s.lessons) assert.ok(slugs.includes(l), `${s.slug}: ${l}`); }
 });
 
 test("the permission exercise can be lost, half lost, blocked and won", () => {

@@ -21,6 +21,8 @@ Start Claude Code in the folder of the project you want to look at.
 | `improve-project` | Get a few ranked improvements, each with a first step and a way to measure it | `/agentic-101:improve-project make answers more reliable` |
 | `write-resume` | Describe the project on a resume with claims that the code supports | `/agentic-101:write-resume AI engineer` |
 
+See what each skill changes, with the same question asked with and without it: [agentic101.org/en/skills](https://agentic101.org/en/skills).
+
 You can also ask in your own words, in any language. Claude picks the skill that fits.
 
 ## Learn from an open source project

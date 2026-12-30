@@ -21,7 +21,7 @@ const fromLeft = new Set(["delegate-and-verify", "browser-and-computer-use"]);
 const words = (s) => s.replace(/浏览器|瀏覽器/g, "<span style=\"white-space:nowrap\">$&</span>");
 /** The illustration a page opens with, or the course map. An interview question borrows its first lesson's. */
 function picture(path) {
-  const [, a, b] = path.split("/"), lesson = a === "interview" ? (interview.find((q) => q.slug === b)?.lessons[0] ?? "evals") : b, id = lesson && art[lesson] ? lesson : `page-${a}`;
+  const [, a, b] = path.split("/"), lesson = a === "interview" ? (interview.find((q) => q.slug === b)?.lessons[0] ?? "evals") : a === "skills" ? "skills" : b, id = lesson && art[lesson] ? lesson : `page-${a}`;
   return art[id] ? { src: `pictures/art/${id}.webp`, ...art[id].left, side: "left", at: fromLeft.has(id) ? "left" : "right" } : { src: "public/og.jpg", color: "#bfdaf4", dark: false };
 }
 const html = ({ lang, title, text, name, pic }) => `<!doctype html><html lang="${lang}"><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=block"><style>
