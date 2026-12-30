@@ -1,7 +1,7 @@
 import { FileMdIcon } from "@phosphor-icons/react/dist/ssr";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { getLesson, getParts, getPlan, getReading, slugs } from "@/content";
+import { getInterview, getLesson, getParts, getPlan, getReading, slugs } from "@/content";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { Flag, TechIcon } from "@/components/brand";
@@ -49,7 +49,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/learn/[s
 export default async function Page({ params }: PageProps<"/[locale]/learn/[slug]">) {
   const { locale: raw, slug } = await params, locale = raw as Locale; setRequestLocale(locale);
   const l = getLesson(slug, locale, true); if (!l) notFound();
-  const t = await getTranslations("learn"), tc = await getTranslations("countries"), tk = await getTranslations("concepts"), tw = await getTranslations("widget"), tg = await getTranslations("gate"), plan = getPlan(locale), body = l.body, read = getReading(locale, slug), md = `/${locale}/learn/${slug}.md`, dates = datesOf(`/learn/${slug}`), side = hasArt(slug) ? quiet(slug) : l.n % 2 ? "left" as const : "right" as const;
+  const t = await getTranslations("learn"), tc = await getTranslations("countries"), tk = await getTranslations("concepts"), tw = await getTranslations("widget"), tg = await getTranslations("gate"), ti = await getTranslations("interview"), questions = getInterview(locale).filter((q) => q.lessons.some((x) => x.slug === slug)), plan = getPlan(locale), body = l.body, read = getReading(locale, slug), md = `/${locale}/learn/${slug}.md`, dates = datesOf(`/learn/${slug}`), side = hasArt(slug) ? quiet(slug) : l.n % 2 ? "left" as const : "right" as const;
   const toc: TocItem[] = body ? [...body.sections.map((s) => ({ id: s.id, title: s.title, icon: kind[s.kind][0], tone: kind[s.kind][1], subs: s.blocks.flatMap((b, i) => { const x = entry(b, tw("practice"), tg("title")); return x ? [{ id: partId(s.id, i), ...x }] : []; }) })), { id: "tools", title: t("tools"), icon: "tool" }, { id: "quiz", title: t("quiz"), icon: "graduate" }, ...(read.length ? [{ id: "reading", title: t("reading"), icon: "books" as const }] : []), { id: "sources", title: t("sources"), icon: "file" }] : [];
   return (
     <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_11rem] xl:gap-7 min-[94rem]:grid-cols-[minmax(0,1fr)_13rem] min-[94rem]:gap-12">
@@ -77,7 +77,7 @@ export default async function Page({ params }: PageProps<"/[locale]/learn/[slug]
             ) : null}
             <section className="mt-14" aria-labelledby="tools"><h2 id="tools" className="text-3xl">{t("tools")}</h2><p className="mt-1 mb-5 text-muted">{t("toolsNote")}</p>
               <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{body.tools.map((x) => <li key={x.name}><a href={x.url} className="panel flex h-full gap-3.5 p-4 transition-colors hover:border-foreground/40"><TechIcon id={x.brand} label={x.name} className="size-10" /><span><span className="block font-medium">{x.name}</span><span className="block text-sm text-muted">{x.text}</span></span></a></li>)}</ul></section>
-            <section className="mt-14" aria-labelledby="quiz"><h2 id="quiz" className="text-3xl">{t("quiz")}</h2><p className="mt-1 mb-5 text-muted">{t("quizNote", { n: body.quiz.length })}</p><Quiz items={body.quiz} /></section>
+            <section className="mt-14" aria-labelledby="quiz"><h2 id="quiz" className="text-3xl">{t("quiz")}</h2><p className="mt-1 mb-5 text-muted">{t("quizNote", { n: body.quiz.length })}</p><Quiz items={body.quiz} />{questions.length ? <div className="mt-6"><p className="text-sm font-medium">{ti("practise")}</p><ul className="mt-1">{questions.map((q) => <li key={q.slug}><Link href={`/interview/${q.slug}`} className="flex items-center gap-2.5 border-b border-border py-2.5 hover:text-link"><Icon name="chats" weight="fill" className="size-5 shrink-0 text-tool" />{q.title}</Link></li>)}</ul></div> : null}</section>
             {read.length ? <section className="mt-14" aria-labelledby="reading"><h2 id="reading" className="mb-5 text-3xl">{t("reading")}</h2><ReadingList items={read.slice(0, 3)} /></section> : null}
             <section className="mt-14" aria-labelledby="sources"><h2 id="sources" className="mb-4 text-3xl">{t("sources")}</h2><Sources items={body.sources} /></section>
           </>

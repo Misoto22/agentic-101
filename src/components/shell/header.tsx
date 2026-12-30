@@ -19,8 +19,8 @@ import { cn } from "@/lib/utils";
 /** Three groups. Every page of the site sits in exactly one of them. */
 const groups = [
   { id: "learn", items: [] },
-  { id: "industry", items: [["paths", "compass", "text-harness"], ["insights", "chart", "text-model"], ["history", "hourglass", "text-human"]] },
-  { id: "library", items: [["glossary", "text", "text-human"], ["tools", "tool", "text-tool"], ["reading", "books", "text-data"], ["agents", "robot", "text-model"]] },
+  { id: "industry", items: [["paths", "compass", "text-harness"], ["interview", "chats", "text-tool"], ["insights", "chart", "text-model"]] },
+  { id: "library", items: [["glossary", "text", "text-human"], ["tools", "tool", "text-tool"], ["reading", "books", "text-data"], ["history", "hourglass", "text-harness"], ["agents", "robot", "text-model"]] },
 ] as const satisfies readonly { id: string; items: readonly (readonly [string, IconName, string])[] }[];
 type Group = (typeof groups)[number];
 export type NavPart = { id: string; icon: IconName; title: string; text: string };

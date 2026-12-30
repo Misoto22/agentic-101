@@ -8,15 +8,16 @@ import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { promisify } from "node:util";
 import sharp from "sharp";
+import { interview } from "../src/content/interview.ts";
 
 const [base = "http://localhost:3000", only = ""] = process.argv.slice(2), run = promisify(execFile);
 const chrome = process.env.CHROME ?? (process.platform === "darwin" ? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" : "google-chrome");
 const art = JSON.parse(readFileSync("src/data/art.json", "utf8")), work = mkdtempSync(join(tmpdir(), "cards-")), file = (p) => pathToFileURL(resolve(p)).href;
 const urls = [...(await (await fetch(`${base}/sitemap.xml`)).text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname).filter((p) => p.includes(only));
 
-/** The illustration a page opens with, or the course map. */
+/** The illustration a page opens with, or the course map. An interview question borrows its first lesson's. */
 function picture(path) {
-  const [, a, b] = path.split("/"), id = b && art[b] ? b : `page-${a}`;
+  const [, a, b] = path.split("/"), lesson = a === "interview" ? (interview.find((q) => q.slug === b)?.lessons[0] ?? "evals") : b, id = lesson && art[lesson] ? lesson : `page-${a}`;
   return art[id] ? { src: `pictures/art/${id}.webp`, ...art[id].left, side: "left" } : { src: "public/og.jpg", color: "#bfdaf4", dark: false };
 }
 const html = ({ lang, title, text, name, pic }) => `<!doctype html><html lang="${lang}"><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=block"><style>
