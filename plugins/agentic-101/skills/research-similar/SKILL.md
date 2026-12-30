@@ -1,18 +1,18 @@
 ---
 name: research-similar
-description: Find mature projects similar to the one the user is starting or improving, check that they are mature with real numbers, read how each one handles memory, the agent loop, context, evals and other parts, and decide which of these the user's project needs. Use when the user asks for similar projects, references, prior art or research before building or changing something.
+description: Find mature projects similar to the one the user is starting or improving, check that they are mature with real numbers, see how each one handles the user's own case, and decide what to build first. Use when the user asks for similar projects, references, prior art or research before building or changing something.
 argument-hint: "[idea, or part to improve]"
 ---
 
 # Research similar projects
 
-The result is a decision for the user's project. A list of links is not enough.
+The result is a decision for the user's project, on a page that shows how mature projects handle the user's own case. A list of links is not enough.
 
-Read `${CLAUDE_PLUGIN_ROOT}/references/evidence.md` and `${CLAUDE_PLUGIN_ROOT}/references/course-map.md` first. What the user asked for: $ARGUMENTS
+Read `${CLAUDE_PLUGIN_ROOT}/references/page.md`, `${CLAUDE_PLUGIN_ROOT}/references/evidence.md` and `${CLAUDE_PLUGIN_ROOT}/references/course-map.md` first. What the user asked for: $ARGUMENTS
 
 ## 1. Fix the question
 
-- **Existing project** (the current folder has one): do the "Look" part of `${CLAUDE_PLUGIN_ROOT}/skills/review-project/SKILL.md`, unless this conversation has a review already. Do not print that report.
+- **Existing project** (the current folder has one): read where it calls a model and how it handles the part in question.
 - **New project:** you need what it does, for whom, and what it must not get wrong. If the user's words do not say, ask once, at most three questions. If they cannot reply, write down what you assume and go on.
 
 Then choose two to four parts from the course map that this project must decide on, and write one question for each. For example: "When a saved fact changes, is the old one replaced, hidden or kept?" The same questions go to every project.
@@ -87,17 +87,13 @@ Give one verdict per part:
 - **Later, when:** name the event that would make it needed, such as "when a conversation no longer fits".
 - **Not needed:** say why.
 
-## Report
+## The page
 
-Keep it to about two pages.
+Before you write it, compare each number with its source again.
 
-1. **In short.** What to do, in three sentences or fewer.
-2. **Projects checked.** One table with the date: project with link, stars, first release or creation, commits and people in the last 90 days, tests and CI, sign of use, verdict. Under it, what was left out and why.
-3. **How they do it.** One table: a row for each question, a column for each project and one for the user's project. Each cell has a short answer and `path:line`. Link each row to its lesson. Give the commits under the table.
-4. **What this means for you.** The verdict for each part, with the project you would follow and what you would do differently.
-5. **First step.** For a new project: the smallest version that is useful, and the first cases to test it with. For an existing one: one change, the files it touches and how to tell that it worked.
-6. **Not checked.** What you skipped or could not confirm.
+1. `whatif`: one concrete case from the user's idea, handled by each project, one click each. `normalName` is the first project. The reader sees that the same moment ends differently, such as an old address that is replaced in one and still found in another. This is the main section.
+2. `projects`: the ones you read, then those you left out with the reason. In `why`, say in a few words what it is good for and one sign that it is alive.
+3. `decide`: your verdict for each part, with the failure or the event behind it.
+4. `walk`: the first version you suggest for the user's project, on the same case.
 
-Before you send it, compare each number and each `path:line` in the tables with what you read. Correct or remove what does not match. Mention the licence if you suggest copying code.
-
-Then offer one next step: study one mechanism in depth with `study-repo`, or start on the first step. Save the report to a file only if the user asks.
+Put the licence in the chat if copying code could come up, together with anything that you could not check. Then offer to build the first version, or to explain one of the projects with `explain-project`.
