@@ -14,8 +14,11 @@ import { ThemeToggle } from "@/components/theme";
 import { AnimatePresence, motion } from "motion/react";
 import { languageChanged, smooth } from "@/lib/transition";
 import { Glide } from "@/components/glide";
+import { EggNote, LoopRun, RideTrack } from "@/components/eggs";
+import { clickCounter, hatch } from "@/lib/eggs";
 import { cn } from "@/lib/utils";
 
+const fifth = clickCounter();
 /** Three groups. Every page of the site sits in exactly one of them. */
 const groups = [
   { id: "learn", items: [] },
@@ -72,8 +75,9 @@ export function Header({ parts, plan }: { parts: NavPart[]; plan: Plan }) {
     <header className="sticky top-0 z-40 px-4 max-md:bg-background sm:px-8 md:py-3">
       {/* Page content fades out behind the bar, so nothing shows above it or stops at a hard edge. */}
       <div aria-hidden className="header-fade pointer-events-none absolute inset-x-0 top-0 -z-10 h-[calc(100%+1.5rem)] max-md:hidden" />
-      <div className="relative mx-auto flex h-bar max-w-[calc(var(--container-page)-4rem)] items-center gap-2 md:rounded-full md:bg-surface-secondary/80 md:pr-3 md:pl-5 md:inset-ring md:inset-ring-border md:backdrop-blur-lg">
-        <Link href="/" className="flex items-center gap-2.5 font-semibold whitespace-nowrap"><Mark /><span>{t("site.name")}</span></Link>
+      <div className="relative isolate mx-auto flex h-bar max-w-[calc(var(--container-page)-4rem)] items-center gap-2 md:rounded-full md:bg-surface-secondary/80 md:pr-3 md:pl-5 md:inset-ring md:inset-ring-border md:backdrop-blur-lg">
+        <RideTrack />
+        <Link href="/" onClick={(e) => { if (fifth(e.timeStamp)) hatch("loop"); }} className="flex items-center gap-2.5 font-semibold whitespace-nowrap"><span className="relative"><Mark /><LoopRun /></span><span>{t("site.name")}</span></Link>
         <nav ref={bar} aria-label={t("nav.main")} className="mx-auto hidden lg:block" onPointerLeave={(e) => { if (e.pointerType === "mouse") later(null, 180); }} onKeyDown={(e) => { if (e.key === "Escape" && menu) { bar.current?.querySelector<HTMLElement>(`[data-group="${menu}"]`)?.focus(); close(); } }} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) close(); }}>
           <ul className="relative isolate flex items-center gap-1">{groups.map((g) => <li key={g.id}><button type="button" data-group={g.id} data-on={active(g) || undefined} aria-expanded={menu === g.id} aria-controls="nav-panel" onPointerEnter={(e) => { if (e.pointerType === "mouse") later(g.id, menu ? 0 : 90); }} onClick={() => { clearTimeout(timer.current); setMenu(g.id); }} className={cn("relative flex cursor-pointer items-center gap-1.5 rounded-full px-4 py-1.5 text-sm whitespace-nowrap text-muted transition-colors hover:text-foreground", (active(g) || menu === g.id) && "font-medium text-foreground")}>{t(`nav.groups.${g.id}`)}<Icon name="right" weight="bold" className={cn("size-3 rotate-90 transition-transform duration-200", menu === g.id && "-rotate-90")} /></button></li>)}<Glide on={groups.find(active)?.id} className="-z-10 rounded-full bg-surface-tertiary" /></ul>
           <AnimatePresence>{shown ? (
@@ -89,6 +93,7 @@ export function Header({ parts, plan }: { parts: NavPart[]; plan: Plan }) {
         </div>
       </div>
       <AnimatePresence>{open ? <MobileMenu parts={parts} onClose={() => setOpen(false)} /> : null}</AnimatePresence>
+      <EggNote />
     </header>
   );
 }
