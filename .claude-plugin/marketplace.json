@@ -6,7 +6,7 @@
     {
       "name": "agentic-101",
       "source": "./plugins/agentic-101",
-      "description": "See how any AI project works, find open AI jobs that fit yours, and compare how mature open source projects solve the same problem",
+      "description": "See how any AI project works: one example from start to end, what the AI decides, and what people get wrong about it",
       "category": "learning"
     }
   ]

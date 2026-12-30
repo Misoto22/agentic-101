@@ -56,4 +56,4 @@ They need no special form. Explain the mechanism as you would to a colleague who
 
 A sentence with "only", "always", "never", "all" or "every", on the page or in the chat, needs its own look in the code. Then compare the titles of the page with the answer in the chat: they may not contradict each other.
 
-Then offer one next step: another mechanism, or `compare-projects` to see how mature projects do the same.
+Then offer one next step, such as another mechanism.

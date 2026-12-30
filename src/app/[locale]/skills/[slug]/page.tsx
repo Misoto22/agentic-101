@@ -37,7 +37,7 @@ export default async function Page({ params }: PageProps<"/[locale]/skills/[slug
           <h3 className="mt-8 text-xl font-semibold">{t("howTitle")}</h3><p className="mt-1.5 max-w-measure text-muted">{t("how")}</p></div>
       </section>
       <section className="mt-20"><h2 className="text-3xl">{t("lessons")}</h2><ul className="mt-6 grid gap-x-5 gap-y-8 *:min-w-0 sm:grid-cols-3">{s.lessons.map((l) => <li key={l.slug}><Link href={`/learn/${l.slug}`} className="group block"><span className="block aspect-[3/2] overflow-hidden rounded-panel"><Art id={l.slug} className="transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none" /></span><span className="mt-3 block text-lg font-semibold group-hover:text-link">{l.title}</span></Link></li>)}</ul></section>
-      <p className="mt-16 text-lg">{t("next")} <Link href={`/skills/${next.slug}`} className="prose-link font-semibold">{next.title}</Link></p>
+      {next !== s && <p className="mt-16 text-lg">{t("next")} <Link href={`/skills/${next.slug}`} className="prose-link font-semibold">{next.title}</Link></p>}
     </div>
   );
 }
