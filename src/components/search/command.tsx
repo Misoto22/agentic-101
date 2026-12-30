@@ -10,6 +10,7 @@ import { Inline } from "@/components/lesson/inline";
 import { cn } from "@/lib/utils";
 import { useActions } from "./actions";
 import { termImage } from "@/lib/picture";
+import { called, hatch } from "@/lib/eggs";
 
 const badge = { page: ["compass", "text-harness"], lesson: ["books", "text-model"], section: ["text", "text-muted"], question: ["chats", "text-tool"], term: ["idea", "text-data"], action: ["sparkle", "text-human"] } as const satisfies Record<SearchItem["kind"], readonly [IconName, string]>;
 const store = new Map<string, Promise<SearchItem[]>>();
@@ -17,13 +18,13 @@ const load = (locale: string) => { let p = store.get(locale); if (!p) { p = fetc
 
 /** Search over the whole site, opened with Command K, Control K or "/". A glossary word explains itself on the spot. */
 export function CommandSearch({ className, plan }: { className?: string; plan: Plan }) {
-  const t = useTranslations("search"), locale = useLocale(), router = useRouter(), box = useRef<HTMLDialogElement>(null), list = useRef<HTMLUListElement>(null);
+  const t = useTranslations("search"), egg = useTranslations("eggs"), locale = useLocale(), router = useRouter(), box = useRef<HTMLDialogElement>(null), list = useRef<HTMLUListElement>(null);
   const [open, setOpen] = useState(false), [items, setItems] = useState<SearchItem[] | null>(null), [failed, setFailed] = useState(false), [query, setQuery] = useState(""), [at, setAt] = useState(0), [mac, setMac] = useState(true), q = useDeferredValue(query.trim());
   const actions = useActions(plan, items);
   const found = useMemo(() => {
-    if (!items) return []; if (q) return [...find([...items, ...actions.fixed], q), ...actions.ask(q)];
+    if (!items) return []; if (q) return [...called(q).map((r): SearchItem => ({ kind: "action", id: `ride-${r}`, icon: "sparkle", title: egg(`rides.${r}`), text: egg("callNote"), href: "", run: () => hatch(r) })), ...find([...items, ...actions.fixed], q), ...actions.ask(q)];
     return [...actions.fixed.filter((x) => x.id !== "language" && !x.id.startsWith("route-") && !x.id.startsWith("lang-")), ...items.filter((x) => x.kind === "page"), ...items.filter((x) => x.kind === "term" && ["harness", "agent", "token", "orchestrator"].includes(x.id))];
-  }, [items, q, actions]);
+  }, [items, q, actions, egg]);
   // Matches stay in order of relevance, but one kind is never split in two.
   const groups = useMemo(() => [...new Set(found.map((x) => x.kind))].map((k) => ({ kind: k, rows: found.filter((x) => x.kind === k) })), [found]), rows = groups.flatMap((g) => g.rows), now = rows[Math.min(at, rows.length - 1)];
   const show = () => { setOpen(true); setFailed(false); setQuery(""); setAt(0); load(locale).then(setItems, () => setFailed(true)); };

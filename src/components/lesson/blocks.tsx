@@ -7,6 +7,7 @@ import { Icon } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { Chart } from "./chart";
 import { CodeFrame } from "./code-frame";
+import { Gate } from "./gate";
 import { Inline } from "./inline";
 import { ScenePlayer } from "./scene";
 import { Reread } from "./reread";
@@ -34,6 +35,7 @@ export async function BlockView({ block: b }: { block: Localized<Block> }) {
     case "reread": return <Reread data={b.data} />;
     case "trials": return <Trials data={b.data} />;
     case "chart": return <Chart data={b.data} />;
+    case "gate": return <Gate data={b.data} />;
     case "fold": return <details className="group panel overflow-hidden"><summary className="flex cursor-pointer list-none items-center gap-2.5 px-5 py-4 font-medium [&::-webkit-details-marker]:hidden"><Icon name="right" weight="bold" className="size-4 text-muted transition-transform group-open:rotate-90" />{b.title}</summary><div className="space-y-5 border-t border-border p-4 sm:p-5">{b.blocks.map((x, i) => <BlockView key={i} block={x} />)}</div></details>;
     case "benchmarks": return <Benchmarks data={localize(benchmarks, (await getLocale()) as Locale)} />;
   }

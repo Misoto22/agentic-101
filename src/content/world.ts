@@ -12,9 +12,9 @@ export const islands: (Place & { spots: Spot[] })[] = [
     { slug: "anatomy-of-a-harness", x: 19, y: 34, w: 17 }, { slug: "prompting", x: 35, y: 23, w: 14 }, { slug: "agent-loop", x: 53, y: 28, w: 23 }, { slug: "tool-calling", x: 76, y: 28, w: 17 },
     { slug: "context-window", x: 84, y: 45, w: 15 }, { slug: "memory", x: 65, y: 49, w: 14 }, { slug: "forgetting", x: 46, y: 47, w: 14 }, { slug: "permissions", x: 30, y: 56, w: 18 }] },
   { id: "extend", model: "isle-extend", x: 2369, y: 400, w: 780, tall: [440, 2500, 780], spots: [
-    { slug: "mcp", x: 23, y: 44, w: 27 }, { slug: "skills", x: 45, y: 27, w: 21 }, { slug: "rag", x: 72, y: 33, w: 18 }, { slug: "subagents", x: 57, y: 54, w: 24 }] },
+    { slug: "mcp", x: 23, y: 44, w: 27 }, { slug: "skills", x: 45, y: 27, w: 21 }, { slug: "rag", x: 69, y: 27, w: 17 }, { slug: "browser-and-computer-use", x: 77, y: 50, w: 18 }, { slug: "subagents", x: 50, y: 56, w: 24 }] },
   { id: "trust", model: "isle-trust", x: 2737, y: 1000, w: 680, tall: [870, 3080, 690], spots: [
-    { slug: "evals", x: 31, y: 32, w: 26 }, { slug: "observability", x: 53, y: 23, w: 16 }, { slug: "fine-tuning", x: 79, y: 36, w: 20 }, { slug: "cost-and-latency", x: 65, y: 57, w: 22 }, { slug: "long-running", x: 36, y: 56, w: 26 }] },
+    { slug: "delegate-and-verify", x: 20, y: 44, w: 20 }, { slug: "evals", x: 37, y: 27, w: 22 }, { slug: "observability", x: 58, y: 23, w: 15 }, { slug: "fine-tuning", x: 79, y: 36, w: 20 }, { slug: "cost-and-latency", x: 65, y: 57, w: 22 }, { slug: "long-running", x: 40, y: 58, w: 25 }] },
   { id: "real", model: "isle-real", x: 2070, y: 1335, w: 610, tall: [400, 3650, 680], spots: [
     { slug: "claude-code-dissected", x: 25, y: 41, w: 26 }, { slug: "cloud-and-local", x: 47, y: 25, w: 24 }, { slug: "choosing-tools", x: 73, y: 34, w: 23 }, { slug: "build-your-own", x: 57, y: 57, w: 30 }] },
 ];

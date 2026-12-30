@@ -167,7 +167,7 @@ export const interview: InterviewQuestion[] = [
     rubric: [{ en: "Compared results by type of claim", zh: "按理赔类型比较结果" }, { en: "Released in steps with stop limits", zh: "逐步发布，并设定停止条件" }, { en: "Planned for claims already under way", zh: "安排了进行中的理赔" }, { en: "Had a fallback after the retirement date", zh: "准备了停用日期之后的备用方案" }],
   },
   {
-    slug: "how-much-to-hand-over", concept: "human-review", lessons: ["permissions", "evals"], directions: ["product", "design", "quality"],
+    slug: "how-much-to-hand-over", concept: "human-review", lessons: ["permissions", "delegate-and-verify", "evals"], directions: ["product", "design", "quality"],
     title: { en: "How much should the agent decide alone?", zh: "哪些事可以让 agent 自己决定？" },
     ask: { en: "You are the product manager of a refund agent. Today a person approves every refund. The support lead wants full automation, and finance wants none. In the last month, people agreed with the agent's proposal in 96% of 3,000 cases. What do you propose?", zh: "你负责一个退款 agent 的产品。目前每笔退款都由人审批。客服主管希望全部自动处理，财务则完全不同意。上个月有 3,000 个案例，人工认可了其中 96% 的 agent 建议。你会提出什么方案？" },
     looks: { en: "Whether you set limits by risk, question the 96%, and give both sides something they can check.", zh: "能否按风险划分权限，对 96% 提出疑问，并让双方都有可以核对的依据。" },

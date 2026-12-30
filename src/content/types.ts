@@ -40,6 +40,14 @@ export type ContextData = { limit: number; segments: { id: string; label: Text; 
 export type PartsData = { center: Text; parts: { id: string; icon: IconName; label: Text; does: Text; without: Text }[] };
 export type VectorData = { docs: { label: Text; x: number; y: number }[]; queries: { label: Text; x: number; y: number }[] };
 
+export type GateRule = "allow" | "ask" | "deny";
+/** The reader sets a rule for each tool; then a fooled agent makes these calls in order. `trap` marks what the hidden order wants: the data has left once every trap call ran. */
+export type GateData = {
+  prompt: Text; task: Text; tools: { id: string; label: Text; icon: IconName }[];
+  calls: { tool: string; asks: Text; /** Shown with the question, when the rule is to ask. */ detail: Text; ran: Text; stopped: Text; trap?: true }[];
+  ends: Record<"leak" | "near" | "stuck" | "good", { title: Text; text: Text }>;
+};
+
 export type StoryPlace = "hall" | "door" | "kitchen" | "stove" | "store";
 /** One order in a restaurant, next to the same order in an app. */
 export type StoryData = {
@@ -66,6 +74,7 @@ export type Block =
   | { type: "reread"; data: RereadData }
   | { type: "trials"; data: TrialsData }
   | { type: "chart"; data: ChartData }
+  | { type: "gate"; data: GateData }
   /** Closed until the reader opens it: code that only some readers want. */
   | { type: "fold"; title: Text; blocks: Block[] }
   | { type: "benchmarks" };
