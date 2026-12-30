@@ -10,3 +10,5 @@ export const repoUrl = "https://github.com/Misoto22/agentic-101";
 export const issueUrl = (title: string, body: string) => `${repoUrl}/issues/new?${new URLSearchParams({ title, body })}`;
 export const pluginUrl = `${repoUrl}/tree/main/plugins/agentic-101`;
 export const installPlugin = `claude plugin marketplace add ${repoUrl.replace("https://github.com/", "")}\nclaude plugin install agentic-101@agentic-101`;
+/** How to install Claude Code. */
+export const claudeCodeUrl = "https://code.claude.com/docs/en/setup";
