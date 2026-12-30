@@ -6,7 +6,7 @@ This repository holds two kinds of work, and some material that belongs to other
 |---|---|---|
 | Code | Everything not listed below, and the code samples inside the lessons | [MIT](LICENSE) |
 | Course text | The words in `src/content` and `src/messages` | [CC BY-SA 4.0](LICENSE-CONTENT) |
-| Illustrations, share cards and screenshots | `pictures`, `public/pictures/{art,eggs,map,orbs,places,terms}`, `public/og`, `public/og.jpg`, `docs/readme` | [CC BY-SA 4.0](LICENSE-CONTENT) |
+| Illustrations, share cards and screenshots | `pictures`, `plugins/agentic-101/page/cast`, `public/pictures/{art,cast,eggs,map,orbs,places,terms}`, `public/og`, `public/og.jpg`, `docs/readme` | [CC BY-SA 4.0](LICENSE-CONTENT) |
 | Job market counts | `src/data/roles.json`, `src/data/paths.json`, and `mix` in `src/data/trends.json` | [CC BY-SA 4.0](LICENSE-CONTENT) |
 
 The Traditional Chinese text is converted from the Simplified Chinese and has the same terms.

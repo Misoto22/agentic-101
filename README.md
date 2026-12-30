@@ -84,6 +84,13 @@ The course is also an MCP server. In Claude Code:
 claude mcp add --transport http agentic-101 https://agentic101.org/mcp
 ```
 
+The course has a plugin for Claude Code as well. Its [skill](https://agentic101.org/en/skills) shows how any AI project works, with one example from start to end:
+
+```bash
+claude plugin marketplace add Misoto22/agentic-101
+claude plugin install agentic-101@agentic-101
+```
+
 Every lesson is available as Markdown too. Start from [llms.txt](https://agentic101.org/llms.txt).
 
 ## Run it yourself
@@ -110,6 +117,7 @@ pnpm start      # the built site in a local copy of the Workers runtime
 | `scripts` | Tools that prepare pictures, share cards, icons and data. `export.mjs` is part of the build. |
 | `worker` | The Cloudflare Worker: sends visitors to their language, answers unknown addresses, and serves MCP |
 | `examples` | Code that readers can run, taken from the lessons |
+| `plugins` | The Claude Code plugin. `.claude-plugin/marketplace.json` offers it for installation. |
 | `infra` | OpenTofu for the domain and everything else at Cloudflare |
 
 </details>

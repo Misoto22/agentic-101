@@ -15,14 +15,14 @@ import { useProgress } from "./progress";
 import { RouteSelect, useRoute } from "./route";
 import { useActive } from "./toc";
 
-/** Sections of the open lesson, with a bar that slides to the one being read. They give way to `TocAside` where that fits. They do not unfold: on the way to the next lesson that would push the whole list up. */
+/** Sections of the open lesson, with a fill that slides to the one being read. They give way to `TocAside` where that fits. They do not unfold: on the way to the next lesson that would push the whole list up. */
 function Sections({ items, onPick }: { items: { id: string; title: string }[]; onPick?: () => void }) {
   const active = useActive(items);
   return (
-    <ol className="relative xl:hidden">
+    <ol className="relative isolate xl:hidden">
       <li aria-hidden className="h-1.5" />
-      {items.map((s) => <li key={s.id} data-on={active === s.id || undefined} className="ml-6 border-l border-border"><a href={`#${s.id}`} onClick={onPick} aria-current={active === s.id ? "location" : undefined} className={cn("block py-1 pr-1 pl-3.5 text-xs leading-relaxed text-muted transition-colors hover:text-foreground", active === s.id && "font-medium text-foreground")}>{s.title}</a></li>)}
-      <Glide on={active} className="-ml-px max-w-0.75 scale-y-75 rounded-full bg-accent" />
+      {items.map((s) => <li key={s.id} data-on={active === s.id || undefined} className="ml-6"><a href={`#${s.id}`} onClick={onPick} aria-current={active === s.id ? "location" : undefined} className={cn("block py-1 pr-1 pl-3.5 text-xs leading-relaxed text-muted transition-colors hover:text-foreground", active === s.id && "font-medium text-foreground")}>{s.title}</a></li>)}
+      <Glide on={active} className="-z-10 rounded-lg bg-surface-tertiary" />
       <li aria-hidden className="h-2" />
     </ol>
   );

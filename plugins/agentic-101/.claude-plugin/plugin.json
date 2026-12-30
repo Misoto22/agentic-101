@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "agentic-101",
+  "displayName": "Agentic 101",
+  "version": "0.1.0",
+  "description": "See how any AI project works: one example from start to end, what the AI decides, and what people get wrong about it",
+  "author": { "name": "Henry Chen", "url": "https://www.misoto22.com/" },
+  "homepage": "https://agentic101.org/en/skills",
+  "repository": "https://github.com/Misoto22/agentic-101",
+  "license": "MIT",
+  "keywords": ["learning", "agents", "harness", "code-reading"]
+}

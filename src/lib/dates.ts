@@ -9,6 +9,7 @@ const sources: Record<string, string[]> = {
   "/history": ["src/content/history.ts", "src/content/division.ts"],
   "/tools": ["src/content/tool-map.ts"],
   "/reading": ["src/data/reading.json"],
+  "/skills": ["src/content/skills.ts"],
   "/glossary": ["src/content/glossary.ts"],
 };
 type Dates = { published: string; modified: string };
@@ -33,6 +34,6 @@ function history() {
 /** When the content of a page first appeared and last changed, as YYYY-MM-DD. */
 export function datesOf(path: string): Dates | undefined {
   if (path.startsWith("/insights")) return { published: data.collected, modified: data.collected };
-  const lesson = path.match(/^\/learn\/(.+)$/)?.[1], found = (lesson ? [`src/content/lessons/${lesson}.ts`] : sources[path.replace(/^\/interview\/.+/, "/interview")] ?? []).flatMap((f) => history().get(f) ?? []);
+  const lesson = path.match(/^\/learn\/(.+)$/)?.[1], found = (lesson ? [`src/content/lessons/${lesson}.ts`] : sources[path.replace(/^\/(interview|skills)\/.+/, "/$1")] ?? []).flatMap((f) => history().get(f) ?? []);
   return found.length ? { published: found.map((d) => d.published).sort()[0], modified: found.map((d) => d.modified).sort().at(-1)! } : undefined;
 }

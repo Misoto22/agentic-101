@@ -17,7 +17,9 @@ export const searchTitles: Record<string, Text> = {
   "/tools": { en: "AI agent tools, layer by layer", zh: "AI agent 工具地图：每个产品属于哪一层" },
   "/reading": { en: "Recommended articles on AI agents", zh: "AI agent 推荐阅读" },
   "/glossary": { en: "AI agent glossary: {terms} terms in plain words", zh: "AI agent 词汇表：{terms} 个术语的通俗解释" },
-  "/agents": { en: "MCP server, Markdown and data for agents", zh: "给 agent 用的 MCP 服务、Markdown 和数据" },
+  "/skills": { en: "A Claude Code skill to understand AI projects", zh: "Claude Code skill：看懂 AI 项目" },
+  "/skills/explain-project": { en: "Skill: see how any AI project works", zh: "Skill：看懂一个 AI 项目怎么工作" },
+  "/agents": { en: "An MCP server and Markdown for AI agents", zh: "给 agent 用的 MCP 服务和 Markdown" },
 
   "/learn/frontend-backend": { en: "Frontend, backend and database explained", zh: "前端、后端、数据库分别是什么？" },
   "/learn/command-line": { en: "What is the command line, and why agents use it", zh: "命令行是什么？为什么 agent 常用 CLI" },

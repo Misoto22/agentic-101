@@ -84,6 +84,7 @@
   .art-fade[data-side="left"] { mask-image: linear-gradient(to right, transparent, #000 34%); }
   .art-fade[data-side="right"] { mask-image: linear-gradient(to left, transparent, #000 34%); }
 }
+@media (48rem <= width < 64rem) { .art-fade-late[data-side] { mask-image: linear-gradient(to top, transparent, #000 26%); } }
 /* Switching theme opens a circle from the button; switching language fades. HeroUI turns page snapshots off, so they come back for the change. */
 :root[data-change] { view-transition-name: root; }
 [data-change="theme"]::view-transition-old(root) { animation: none; mix-blend-mode: normal; }

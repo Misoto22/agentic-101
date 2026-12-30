@@ -17,6 +17,7 @@ import { preferred } from "../worker/language.ts";
 import { interviewCases } from "../src/content/interview-cases.ts";
 import { interview } from "../src/content/interview.ts";
 import { waitlist } from "../worker/waitlist.ts";
+import { skills } from "../src/content/skills.ts";
 import { starts } from "../src/content/starts.ts";
 import { islands, outposts } from "../src/content/world.ts";
 import { searchSummaries } from "../src/content/search-summaries.ts";
@@ -165,7 +166,7 @@ test("every picture has its small copy and every page its share cards", () => {
   for (const f of globSync("public/pictures/{art,map,terms,orbs,places}/*.avif")) assert.ok(existsSync(f.replace("public/", "").replace("avif", "webp")), `${f}: no WebP original for browsers without AVIF`);
   // <Picture> is what gives those browsers the WebP file.
   for (const f of globSync("src/**/*.tsx")) assert.ok(!/<img[^>]*\.\.\.\w+Image\(/.test(readFileSync(f, "utf8")), `${f}: draw it with <Picture>`);
-  const pages = ["home", "learn", "paths", "history", "insights", "tools", "reading", "glossary", "agents", "insights-au", "insights-cn", "insights-hk", "interview", ...interview.map((q) => `interview-${q.slug}`), ...course.map((l) => `learn-${l.slug}`)];
+  const pages = ["home", "learn", "paths", "history", "insights", "tools", "reading", "glossary", "skills", ...skills.map((s) => `skills-${s.slug}`), "agents", "insights-au", "insights-cn", "insights-hk", "interview", ...interview.map((q) => `interview-${q.slug}`), ...course.map((l) => `learn-${l.slug}`)];
   for (const l of ["en", "zh", "zh-Hant"]) for (const p of pages) assert.ok(existsSync(`public/og/${l}/${p}.jpg`), `${l}/${p}: run node scripts/cards.mjs`);
 });
 
@@ -196,7 +197,7 @@ test("benchmarks link to their scores and do not copy them", () => {
   for (const d of json("benchmarks").dimensions) { assert.match(d.benchmark.url, /^https:/, d.id); assert.ok(!("scores" in d), `${d.id}: scores belong to the site that measured them`); }
 });
 test("titles for search results belong to real pages, differ and are not cut off", () => {
-  const pages = ["/learn", "/paths", "/history", "/insights", "/insights/au", "/insights/cn", "/insights/hk", "/tools", "/reading", "/glossary", "/agents", ...slugs.map((s) => `/learn/${s}`), "/interview", ...interview.map((q) => `/interview/${q.slug}`)];
+  const pages = ["/learn", "/paths", "/history", "/insights", "/insights/au", "/insights/cn", "/insights/hk", "/tools", "/reading", "/glossary", "/skills", ...skills.map((s) => `/skills/${s.slug}`), "/agents", ...slugs.map((s) => `/learn/${s}`), "/interview", ...interview.map((q) => `/interview/${q.slug}`)];
   assert.deepEqual(pages.filter((p) => !searchTitles[p]), [], "no title for search results");
   for (const [path, t] of Object.entries(searchTitles)) { assert.ok(pages.includes(path), path); assert.ok(t.en.length <= 50 && t.zh.length <= 32, `${path}: too long`); }
   for (const l of ["en", "zh"] as const) { const all = Object.values(searchTitles).map((t) => t[l]); assert.equal(new Set(all).size, all.length, l); }
@@ -209,6 +210,21 @@ test("search engines hear about new and changed pages only", () => {
   const now = map(["a", "2026-12-30"], ["b", "2026-12-29"], ["c"], ["d"]);
   assert.deepEqual(changedPages(now, map(["a", "2026-12-29"], ["b", "2026-12-29"], ["c"])), ["https://a.org/a", "https://a.org/d"]);
   assert.equal(changedPages(now).length, 4); assert.deepEqual(changedPages(now, now), []);
+});
+test("the plugin names real lessons, and its marketplace entry matches it", () => {
+  const root = "plugins/agentic-101", manifest = JSON.parse(readFileSync(`${root}/.claude-plugin/plugin.json`, "utf8")), market = JSON.parse(readFileSync(".claude-plugin/marketplace.json", "utf8"));
+  assert.deepEqual(market.plugins.map((p: { name: string; source: string }) => [p.name, p.source]), [[manifest.name, `./${root}`]]);
+  for (const f of globSync(`${root}/**/*.md`)) {
+    const text = readFileSync(f, "utf8");
+    for (const [, slug] of text.matchAll(/agentic101\.org\/en\/learn\/([a-z-]+)/g)) assert.ok(slugs.includes(slug), `${f}: ${slug}`);
+    for (const [, path] of text.matchAll(/\$\{CLAUDE_PLUGIN_ROOT\}\/([\w./-]+)/g)) assert.ok(existsSync(`${root}/${path}`), `${f}: ${path}`);
+  }
+  const files = globSync(`${root}/skills/*/SKILL.md`);
+  for (const f of files) assert.match(readFileSync(f, "utf8"), new RegExp(`^---
+name: ${f.split("/").at(-2)}
+`), f);
+  assert.deepEqual(files.map((f) => f.split("/").at(-2)).sort(), skills.map((s) => s.slug).sort(), "every skill has a page");
+  for (const s of skills) { walk(s, (t) => assert.ok(t.en.trim() && t.zh.trim(), `${s.slug}: empty text`)); assert.equal(s.points.length, 3, s.slug); for (const x of s.demo.sections) if (x.type === "walk") for (const p of x.steps) assert.ok(x.stops.some((o) => o.id === p.at), `${s.slug}: ${p.at}`); for (const l of s.lessons) assert.ok(slugs.includes(l), `${s.slug}: ${l}`); }
 });
 
 test("the permission exercise can be lost, half lost, blocked and won", () => {
