@@ -1,12 +1,13 @@
 "use client";
 import { useTranslations } from "next-intl";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { usePathname } from "@/i18n/navigation";
 import { Flag } from "@/components/brand";
 import { Picture } from "@/components/picture";
 import { mapImage, placeImage } from "@/lib/picture";
 import { cn } from "@/lib/utils";
+import { useStill } from "@/lib/still";
 
 const parts = ["back", "front", "pass"] as const;
 const file = (id: string, part: (typeof parts)[number]) => placeImage(`${id.toLowerCase()}-${part}`);
@@ -22,7 +23,7 @@ const ready = (id: string) => Promise.all(parts.map((p) => { const img = new Ima
  * It sits in the layout, because it has to outlive the page it leaves.
  */
 export function PlaceHead({ places }: { places: { id: string; note: string }[] }) {
-  const t = useTranslations(), path = usePathname(), still = useReducedMotion(), now = places.find((p) => path === `/insights/${p.id.toLowerCase()}`)?.id;
+  const t = useTranslations(), path = usePathname(), still = useStill(), now = places.find((p) => path === `/insights/${p.id.toLowerCase()}`)?.id;
   const [shown, setShown] = useState(now), up = shown === now;
   useEffect(() => {
     if (!now || shown === now) return;

@@ -1,10 +1,10 @@
 "use client";
-import { useReducedMotion } from "motion/react";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { Burst } from "@/components/burst";
 import { festival, onHatch, regionOf, type Ride } from "@/lib/eggs";
 import { cn } from "@/lib/utils";
+import { useStill } from "@/lib/still";
 import type RideAcross from "./rides";
 
 /** Marks this visit as having had this ride. True when it had it already, or when nothing can be stored. */
@@ -16,7 +16,7 @@ const region = () => regionOf(Intl.DateTimeFormat().resolvedOptions().timeZone);
  * It comes by itself once a visit. The pictures are only downloaded when one is needed.
  */
 export function RideTrack() {
-  const still = useReducedMotion(), locale = useLocale(), [now, setNow] = useState<{ Across: typeof RideAcross; ride: Ride; key: number } | null>(null);
+  const still = useStill(), locale = useLocale(), [now, setNow] = useState<{ Across: typeof RideAcross; ride: Ride; key: number } | null>(null);
   useEffect(() => {
     if (still) return;
     let on = true;
@@ -29,7 +29,7 @@ export function RideTrack() {
 }
 /** Laid over the site mark. The dot leaves its place and runs the loop a few times. */
 export function LoopRun() {
-  const still = useReducedMotion(), [run, setRun] = useState(0), timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const still = useStill(), [run, setRun] = useState(0), timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => { const stop = onHatch((egg) => { if (egg !== "loop") return; setRun((n) => n + 1); clearTimeout(timer.current); timer.current = setTimeout(() => setRun(0), 2700); }); return () => { stop(); clearTimeout(timer.current); }; }, []);
   if (!run || still) return null;
   return (
@@ -42,7 +42,7 @@ export function LoopRun() {
 }
 /** The one line an egg may say. */
 export function EggNote() {
-  const t = useTranslations("eggs"), still = useReducedMotion(), [said, setSaid] = useState<"" | "loop" | "parked">(""), [on, setOn] = useState(false), timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const t = useTranslations("eggs"), still = useStill(), [said, setSaid] = useState<"" | "loop" | "parked">(""), [on, setOn] = useState(false), timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => { const stop = onHatch((egg) => { if (egg !== "loop" && !still) return; setSaid(egg === "loop" ? "loop" : "parked"); setOn(true); clearTimeout(timer.current); timer.current = setTimeout(() => setOn(false), 5000); }); return () => { stop(); clearTimeout(timer.current); }; }, [still]);
   return <p role="status" className={cn("pointer-events-none fixed bottom-8 left-1/2 z-50 w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-3xl bg-foreground px-5 py-2.5 text-center text-sm font-medium text-background shadow-(--menu-shadow) transition-[opacity,transform] duration-300", !on && "translate-y-2 opacity-0")}>{said && t(said)}</p>;
 }
