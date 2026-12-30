@@ -15,7 +15,7 @@ This runs the user's code. Use it only on a project that is theirs, and never ag
 ## 1. What did they ask?
 
 - **"What is wrong?"** Look and report. Change nothing in the product.
-- **One symptom, such as "it sent the mail twice":** find every cause that can lead to it. Fix them all, and say how to tell from logs or data which one really happened. Mention other serious problems in one line each.
+- **One symptom, such as "it sent the mail twice":** find the few causes that can lead to it in normal use, and say how the user can tell which one it was from what they already know, such as whether the two mails came seconds or a day apart. Fix only these, with as little code as possible: no new options, files, locks or rules for cases that they did not have. Rare causes and other problems get one sentence each, unfixed.
 - **"Make it safe", "fix the worst", "can I go live?":** the user wants to stop worrying. Fix everything that can lose money, leak or mix up someone's data, act without consent or destroy work, as long as each fix is small and has one sensible answer. If the worst problem has several doors, close all of them. Leave out only what needs a decision from the user, and name that decision.
 
 ## 2. Write the cases first
@@ -43,7 +43,7 @@ A failure counts only when you saw it. Check that it comes from the project and 
 ## 4. Fix it
 
 - Put the rule in code, where the harm would happen. A line in the prompt is a request, not a guarantee. Tell the model in the tool result what happened, so that it can go on.
-- Make each fix small and separate. Do not tidy, rename or add features on the way, and do not commit.
+- Make each fix small and separate, and count its lines. When it grows past what the harm deserves, look for the simpler rule. Do not tidy, rename or add features on the way, and do not commit.
 - **A fix may not cost an honest user anything.** If it checks what the model wrote, run it with a right answer in another form: other words, a missing field, no quotation, another language. When the check is unsure, let the answer through with a mark, or ask a person. Never throw away a right answer in silence.
 - Read your change as someone who wants to get around it, then as an ordinary customer with an unusual order. Add what you find as cases, and fix it.
 
@@ -51,10 +51,10 @@ Then add the cases to the project's own test file, in its style, or beside it if
 
 ## The answer in the chat
 
-It fits on one screen and a half. Make no page. Offer one if the user has to show the result to others.
+It fits on one screen. The user reads it once, on the way to something else, and can review the whole change in five minutes. Make no page. Offer one if the user has to show the result to others.
 
-1. **Can they rely on it now?** One or two sentences: what could happen before, and what can no longer happen. For a symptom: the cause, how sure you are, and how to check which cause it was.
+1. **Can they rely on it now?** One or two sentences: what could happen before, and what can no longer happen, with a real amount or message from a case that you ran. For a symptom: the cause, how sure you are, and how to check which cause it was.
 2. **What changed:** one line for each fix, with the file. What a normal user will notice, if anything.
-3. **Proof:** a short table of the cases, before and after, both of which you ran. The command to run them again, and how the project's old tests did.
+3. **Proof:** a short table of the cases, before and after, both of which you ran. At most eight rows, in the words "before" and "now". The command to run them again, and how the project's old tests did.
 4. **What you decide:** only problems that need a choice, or that you saw and left. For each: what happens to a user, and what you suggest. Mark what you only read in the code.
-5. What the test does not show. A scripted model proves what the program does, not how good the real model is.
+5. What the test does not show: a scripted model proves what the program does, not how good the real model is. Give one or two inputs to try with the real one, and what should come back.
