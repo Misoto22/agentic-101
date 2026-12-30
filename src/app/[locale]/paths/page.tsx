@@ -1,7 +1,7 @@
 import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { buttonVariants } from "@heroui/styles";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { getOrbs, getParts, getPaths, getRecipes, getPlan } from "@/content";
+import { getInterview, getOrbs, getParts, getPaths, getRecipes, getPlan } from "@/content";
 import data from "@/data/paths.json";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
@@ -18,7 +18,7 @@ const tones = ["text-model", "text-harness", "text-tool", "text-data", "text-hum
 export async function generateMetadata({ params }: PageProps<"/[locale]/paths">) { const locale = (await params).locale as Locale, t = await getTranslations({ locale, namespace: "paths" }); return pageMeta(locale, "/paths", { title: t("title"), description: t("lead") }); }
 export default async function Page({ params }: PageProps<"/[locale]/paths">) {
   const locale = (await params).locale as Locale; setRequestLocale(locale);
-  const t = await getTranslations("paths"), tc = await getTranslations("countries"), lessons = new Map(getParts(locale).flatMap((p) => p.lessons).map((l) => [l.slug, l])), plan = getPlan(locale), tcon = await getTranslations("concepts"), tr = await getTranslations("route"), orbs = getOrbs(locale), recipes = getRecipes(locale), titles = Object.values(data.designEngineerTitles).reduce((a, b) => a + b, 0);
+  const t = await getTranslations("paths"), tc = await getTranslations("countries"), lessons = new Map(getParts(locale).flatMap((p) => p.lessons).map((l) => [l.slug, l])), plan = getPlan(locale), tcon = await getTranslations("concepts"), tr = await getTranslations("route"), ti = await getTranslations("interview"), questions = getInterview(locale), orbs = getOrbs(locale), recipes = getRecipes(locale), titles = Object.values(data.designEngineerTitles).reduce((a, b) => a + b, 0);
   return (
     <div className="mx-auto max-w-page px-4 py-6 sm:px-8 lg:py-8">
       <Banner art={pick("page-paths", "permissions")} title={t("title")} text={t("lead")} />
@@ -46,6 +46,7 @@ export default async function Page({ params }: PageProps<"/[locale]/paths">) {
                   {p.learn.map((s, k) => { const l = lessons.get(s)!; return <li key={s}><Link href={`/learn/${s}`} className="flex items-center gap-3 border-t border-border py-2 hover:text-link"><span className="w-5 text-sm text-muted tabular-nums">{k + 1}</span><Icon name={l.icon} weight="fill" className={cn("size-5 shrink-0", tones[i])} /><span className="min-w-0 flex-1 font-medium">{l.title}</span></Link></li>; })}
                 </ol>
                 <p className="mt-5 flex flex-wrap gap-x-4 gap-y-1.5 text-sm text-muted"><span className="font-medium text-foreground">{tr("more")}</span>{p.more.map((s) => <Link key={s} href={`/learn/${s}`} className="hover:text-link">{lessons.get(s)!.title}</Link>)}</p>
+                <p className="mt-5 text-sm font-medium">{ti("practise")}</p><ul className="mt-1.5 space-y-1.5 text-sm">{questions.filter((q) => q.directions.includes(p.id)).slice(0, 3).map((q) => <li key={q.slug}><Link href={`/interview/${q.slug}`} className="flex items-center gap-2 hover:text-link"><Icon name="chats" weight="fill" className={cn("size-4 shrink-0", tones[i])} />{q.title}</Link></li>)}</ul>
                 <FollowRoute plan={plan} aim={p.id} className={cn(buttonVariants({ variant: "primary" }), "mt-5")}>{tr("follow")}</FollowRoute>
                 <div className="mt-6 flex flex-wrap items-end gap-x-8 gap-y-3">
                   <p><span className="block text-3xl font-semibold tracking-tight tabular-nums">{ai}%</span><span className="text-sm text-muted">{t("ai")}</span></p>

@@ -13,6 +13,8 @@ import { find, rank as nearest, type SearchItem, search } from "../src/lib/searc
 import { commandsOf, splitTitle } from "../src/lib/code.ts";
 import { compose, readChoice, writeChoice } from "../src/lib/route.ts";
 import { preferred } from "../worker/language.ts";
+import { interview } from "../src/content/interview.ts";
+import { waitlist } from "../worker/waitlist.ts";
 import { starts } from "../src/content/starts.ts";
 import { islands, outposts } from "../src/content/world.ts";
 import { searchTitles } from "../src/content/search-titles.ts";
@@ -157,7 +159,7 @@ test("every HeroUI component in use has its styles", () => {
 
 test("every picture has its small copy and every page its share cards", () => {
   for (const f of globSync("pictures/*/*.webp")) for (const to of [f, f.replace(/([^/]+)$/, "half/$1")]) assert.ok(existsSync(`public/${to.replace("webp", "avif")}`), `${f}: run node scripts/images.mjs`);
-  const pages = ["home", "learn", "paths", "history", "insights", "tools", "reading", "glossary", "agents", "insights-au", "insights-cn", "insights-hk", ...course.map((l) => `learn-${l.slug}`)];
+  const pages = ["home", "learn", "paths", "history", "insights", "tools", "reading", "glossary", "agents", "insights-au", "insights-cn", "insights-hk", "interview", ...interview.map((q) => `interview-${q.slug}`), ...course.map((l) => `learn-${l.slug}`)];
   for (const l of ["en", "zh", "zh-Hant"]) for (const p of pages) assert.ok(existsSync(`public/og/${l}/${p}.jpg`), `${l}/${p}: run node scripts/cards.mjs`);
 });
 
@@ -165,6 +167,22 @@ test("the Worker picks the reader's language", () => {
   const ask = (language: string, cookie = "") => preferred(new Request("https://example.org/", { headers: { "accept-language": language, cookie } }));
   assert.equal(ask("zh-CN,zh;q=0.9,en;q=0.8"), "zh"); assert.equal(ask("zh-TW,zh;q=0.9"), "zh-Hant"); assert.equal(ask("zh-Hant-HK"), "zh-Hant"); assert.equal(ask("zh-Hans-HK"), "zh");
   assert.equal(ask("fr-FR,fr;q=0.9,zh;q=0.5,en;q=0.7"), "en"); assert.equal(ask("de"), "en"); assert.equal(ask(""), "en"); assert.equal(ask("en", "a=1; NEXT_LOCALE=zh"), "zh"); assert.equal(ask("en", "NEXT_LOCALE=xx"), "en");
+});
+test("every interview question is complete and points at real lessons, skills and directions", () => {
+  assert.equal(new Set(interview.map((q) => q.slug)).size, interview.length);
+  for (const q of interview) {
+    walk(q, (t) => assert.ok(t.en.trim() && t.zh.trim(), `${q.slug}: empty text`)); assert.equal(q.rubric.length, 4, q.slug); assert.ok(q.strong.length >= 4, q.slug);
+    assert.ok(roles.concepts.some((c: { id: string }) => c.id === q.concept), `${q.slug}: ${q.concept}`); for (const l of q.lessons) assert.ok(slugs.includes(l), `${q.slug}: ${l}`);
+  }
+  for (const p of paths) assert.ok(interview.some((q) => q.directions.includes(p.id)), `${p.id}: no question`);
+});
+test("the waiting list takes an address once, removes it, and refuses the rest", async () => {
+  const kept = new Map<string, unknown[]>(), env = (success = true) => ({ WAITLIST_LIMIT: { limit: async () => ({ success }) }, DB: { prepare: (sql: string) => ({ bind: (...v: unknown[]) => ({ run: async () => { const k = v[0] as string; if (sql.startsWith("DELETE")) kept.delete(k); else if (!kept.has(k)) kept.set(k, v); } }) }) } });
+  const send = (method: string, email: unknown, headers = {}, ok = true) => waitlist(new Request("https://example.org/api/waitlist", { method, headers: { origin: "https://example.org", "content-type": "application/json", "cf-ipcountry": "AU", "content-length": "60", ...headers }, body: JSON.stringify({ email, locale: "zh" }) }), env(ok)).then((r) => r.status);
+  assert.equal(await send("POST", " Me@Example.org "), 204); assert.equal(await send("POST", "me@example.org"), 204); assert.deepEqual([...kept.values()], [["me@example.org", "zh", "AU"]]);
+  for (const bad of ["", "me", "me@x", "a b@example.org", 5, `${"a".repeat(250)}@example.org`]) assert.equal(await send("POST", bad), 400, String(bad));
+  assert.equal(await send("POST", "you@example.org", { origin: "https://elsewhere.org" }), 403); assert.equal(await send("POST", "you@example.org", { "content-type": "text/plain" }), 403); assert.equal(await send("POST", "you@example.org", {}, false), 429); assert.equal(await send("POST", "you@example.org", { "content-length": "5000" }), 400);
+  assert.equal(await send("PUT", "you@example.org"), 405); assert.equal(await send("DELETE", "me@example.org"), 204); assert.equal(kept.size, 0);
 });
 test("benchmarks link to their scores and do not copy them", () => {
   for (const d of json("benchmarks").dimensions) { assert.match(d.benchmark.url, /^https:/, d.id); assert.ok(!("scores" in d), `${d.id}: scores belong to the site that measured them`); }

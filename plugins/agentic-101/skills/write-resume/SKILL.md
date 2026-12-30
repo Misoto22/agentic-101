@@ -43,6 +43,6 @@ Do not wait to be useful: give a first version from what the code proves in the 
 1. **Resume text**, ready to copy, in the language of the target resume.
 2. **Evidence.** One row per bullet: the claim, `path:line`, and "proved by code" or "you confirm".
 3. **Before you send it.** What still needs the user's answer, and claims you left out on purpose with the reason.
-4. **Be ready for.** For each bullet, one question an interviewer is likely to ask, where the answer is in the code, and the lesson to read again.
+4. **Be ready for.** For each bullet, one question an interviewer is likely to ask, where the answer is in the code, and the lesson to read again. For general practice, link the course's [interview questions](https://agentic101.org/en/interview).
 
 If a bullet rests on something the user cannot explain yet, say so and offer to study that part together before it goes on the resume.

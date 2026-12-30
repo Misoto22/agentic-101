@@ -38,6 +38,16 @@ A push to `main` that passes the checks is published by the `deploy` job in `.gi
 
 `infra/deploy.sh` publishes from a local machine, for the first deployment or when CI is unavailable.
 
+## The waiting list
+
+`/api/waitlist` keeps addresses in the D1 database `agentic-101`. The Worker only needs the binding in `wrangler.jsonc`, so the CI token has no D1 permission. A new file in `worker/migrations` must be applied by hand before the code that needs it is published: `pnpm exec wrangler d1 migrations apply agentic-101 --remote`. To count the list by country:
+
+```bash
+pnpm exec wrangler d1 execute agentic-101 --remote --command "SELECT country, count(*) FROM waitlist GROUP BY country"
+```
+
+Nothing here sends mail. The domain's DNS says so too (`main.tf`), so change that before writing to the list.
+
 ## After the first deployment
 
 - Add the domain in Google Search Console and Bing Webmaster Tools, put the TXT values they give into `search_verification`, apply, and submit `/sitemap.xml`.
