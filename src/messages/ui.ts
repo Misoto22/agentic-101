@@ -64,6 +64,12 @@ export const ui = {
     should: { en: "Should happen", zh: "正确做法" }, refund: { en: "refund", zh: "退款" }, refuse: { en: "no refund", zh: "不退款" }, says: { en: "The agent says", zh: "Agent 说" }, done: { en: "“All done”", zh: "“已办好”" }, books: { en: "The shop's records", zh: "店里的记录" }, paid: { en: "refunded", zh: "已退款" }, unpaid: { en: "not refunded", zh: "没有退款" },
     right: { en: "right", zh: "做对" }, wrong: { en: "wrong", zh: "做错" }, trial: { en: "Trial {n}: {what}, {ok}", zh: "第 {n} 次：{what}，{ok}" }, rate: { en: "{n} of {total} right", zh: "{total} 次对 {n} 次" }, row: { en: "Three such customers in a row: {n}%", zh: "连续三位都办对：{n}%" },
   },
+  gate: {
+    title: { en: "Set the rules yourself", zh: "自己设置权限规则" }, task: { en: "The task:", zh: "任务：" }, allow: { en: "Allow", zh: "允许" }, ask: { en: "Ask", zh: "询问" }, deny: { en: "Deny", zh: "拒绝" },
+    run: { en: "Run the agent", zh: "运行 agent" }, rerun: { en: "Run again", zh: "再次运行" }, hint: { en: "At first everything is allowed. Run it once as it is, then change the rules.", zh: "初始设置是全部允许。先直接运行一次，再修改规则。" }, change: { en: "Change a rule above and run it again.", zh: "修改上面的规则，再运行一次。" },
+    ran: { en: "Ran", zh: "已执行" }, approved: { en: "You approved it", zh: "你已批准" }, refused: { en: "You refused it", zh: "你已拒绝" }, denied: { en: "Stopped by your rule", zh: "被规则拦截" },
+    approve: { en: "The agent asks for your approval", zh: "Agent 请求你批准" }, yes: { en: "Approve", zh: "批准" }, no: { en: "Refuse", zh: "拒绝" }, asked: { en: "Questions you had to answer: {n}", zh: "需要你回答的次数：{n}" },
+  },
   widget: {
     practice: { en: "Quick practice", zh: "练一练" }, drag: { en: "Drag to turn the space", zh: "左右拖动可以旋转" },
     sortDone: { en: "All sorted. {right} of {total} right the first time.", zh: "全部完成，首次选对 {right} / {total} 个。" }, solved: { en: "{n} of {total} sorted", zh: "已答对 {n} / {total}" }, again: { en: "Not this one. Pick again.", zh: "不正确，请重新选择。" }, reset: { en: "Start again", zh: "重新开始" }, temperature: { en: "Temperature", zh: "温度（temperature）" }, sample: { en: "Pick the next token", zh: "抽取下一个 token" }, picked: { en: "Picked", zh: "抽中" }, prompt: { en: "Prompt", zh: "提示" },

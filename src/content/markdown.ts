@@ -23,6 +23,7 @@ export function block(b: Localized<Block>): string {
     case "reread": return `**${b.data.title}**\n\n${b.data.steps.map((s, i) => `${i + 1}. **${s.title}** ${s.text}`).join("\n")}\n\n${b.data.pieces.map((x) => `- ${x.label}: ${x.k}k`).join("\n")}`;
     case "trials": return `**${b.data.title}**\n\n${b.data.steps.map((s, i) => `${i + 1}. **${s.title}** ${s.text}`).join("\n")}\n\n${b.data.tasks.map((x) => `- ${x.who} (${x.fact}): ${x.ask} ${[...x.runs].filter((r) => r === "1").length}/${x.runs.length}`).join("\n")}`;
     case "chart": return `**${b.data.title}**\n\n${b.data.steps.map((s, i) => `${i + 1}. **${s.title}** ${s.text}\n${s.axis}\n${s.bars.flatMap((x, k) => (x ? [`   - ${b.data.rows[k].label}: ${x.shown}`] : [])).join("\n")}`).join("\n")}`;
+    case "gate": return `**${b.data.prompt}**\n\n${b.data.task}\n\n${b.data.tools.map((x) => `- \`${x.id}\`: ${x.label}`).join("\n")}\n\n${b.data.calls.map((x, i) => `${i + 1}. ${x.asks} (\`${x.tool}\`): ${x.ran} / ${x.stopped}`).join("\n")}\n\n${Object.values(b.data.ends).map((x) => `- **${x.title}** ${x.text}`).join("\n")}`;
     case "fold": return `**${b.title}**\n\n${b.blocks.map(block).join("\n\n")}`;
     case "vectors": return b.data.docs.map((x) => `- ${x.label}`).join("\n");
     case "benchmarks": return "Data: /api/benchmarks.json";
