@@ -20,7 +20,7 @@ function Pick({ value, onChange, options, label }: { value: string; onChange: (v
 }
 /** A hover and focus tooltip whose trigger fills its box, so it can wrap cells and rows. */
 export function Tip({ children, tip, label, className }: { children: ReactNode; tip: ReactNode; /** What the trigger says to a screen reader when it holds only a drawing. */ label?: string; className?: string }) {
-  return <Tooltip variant="panel" contentClassName="max-w-72" content={tip}><div role="button" tabIndex={0} aria-label={label} className={cn("block w-full rounded-2xl", className)}>{children}</div></Tooltip>;
+  return <Tooltip variant="panel" sideOffset={2.5} contentClassName="max-w-72" content={tip}><div role="button" tabIndex={0} aria-label={label} className={cn("block w-full rounded-2xl", className)}>{children}</div></Tooltip>;
 }
 
 /** Monthly averages, then a centred three-month mean. The window narrows at both ends, so the last point is the real last month. */

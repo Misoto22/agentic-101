@@ -19,7 +19,7 @@ export function Term({ id, children }: { id: string; children: string }) {
   return (
     <Popover open={open} onOpenChange={(to) => { setFailed(false); setOpen(to); }}>
       <PopoverTrigger className="term" onPointerEnter={() => void load(locale).catch(() => {})}>{children}</PopoverTrigger>
-      <PopoverContent label={children} className="w-[min(22rem,calc(100vw-2rem))] rounded-3xl border border-border bg-background p-0 shadow-(--menu-shadow)">
+      <PopoverContent label={children} sideOffset={7.5} className="w-[min(22rem,calc(100vw-2rem))] rounded-3xl border border-border bg-background p-0 text-sm shadow-(--menu-shadow)">
         {entry ? <TermCard entry={entry} onLeave={() => setOpen(false)} /> : <p className="grid h-40 place-items-center px-6 text-center text-sm text-muted" role="status">{failed ? t("failed") : t("loading")}</p>}
       </PopoverContent>
     </Popover>

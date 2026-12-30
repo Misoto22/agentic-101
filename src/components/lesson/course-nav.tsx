@@ -77,7 +77,7 @@ export function CourseDrawer({ parts, plan }: { parts: LocalPart[]; plan: Plan }
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild><Button size="sm" variant="secondary" className="shrink-0 lg:hidden"><SidebarSimpleIcon aria-hidden className="size-4" /><span className="max-sm:sr-only">{t("learn.contents")}</span></Button></SheetTrigger>
-      <SheetContent side="start" title={t("learn.contents")} closeLabel={t("nav.close")}><Tree plan={plan} parts={memo} onPick={() => setOpen(false)} /></SheetContent>
+      <SheetContent side="start" className="[&:not(:lang(zh))]:[--heading-tracking:-0.03em] max-sm:w-80" title={t("learn.contents")} closeLabel={t("nav.close")}><div className="py-0.75 text-muted"><Tree plan={plan} parts={memo} onPick={() => setOpen(false)} /></div></SheetContent>
     </Sheet>
   );
 }

@@ -30,7 +30,7 @@ export default async function Layout({ children, params }: LayoutProps<"/[locale
   return (
     <html data-look="capsule" data-scroll-behavior="smooth" lang={languageTag[locale]} suppressHydrationWarning className={`${sans.variable} ${mono.variable}`}>
       <body>
-        <NextIntlClientProvider><ThemeProvider><MotionRoot><TooltipProvider delayDuration={120}>
+        <NextIntlClientProvider><ThemeProvider><MotionRoot><TooltipProvider delayDuration={1500} skipDelayDuration={500}>
           <a href="#main" className="sr-only z-50 rounded bg-accent px-3 py-2 text-accent-foreground focus:not-sr-only focus:fixed focus:top-2 focus:left-2">{t("skip")}</a>
           <Header plan={getPlan(locale as Locale)} parts={getParts(locale as Locale).map(({ id, icon, title, text }) => ({ id, icon, title, text }))} /><main id="main">{children}</main><Footer />
         </TooltipProvider></MotionRoot></ThemeProvider></NextIntlClientProvider>
