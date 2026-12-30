@@ -16,6 +16,7 @@ import { paths } from "./paths";
 import { eras, history } from "./history";
 import { starts } from "./starts";
 import { interview } from "./interview";
+import { interviewCases } from "./interview-cases";
 import type { LocalLesson } from "./types";
 import { attention, run } from "./run";
 
@@ -49,6 +50,8 @@ export type Reading = ReturnType<typeof getReading>[number];
 export const interviewSlugs = interview.map((q) => q.slug);
 /** Interview questions, with the names of the lessons and directions they belong to. */
 export const getInterview = (locale: Locale) => localize(interview, locale).map((q) => ({ ...q, lessons: localize(course.filter((l) => q.lessons.includes(l.slug)), locale).map((l) => ({ slug: l.slug, title: l.title, icon: l.icon })), roles: localize(paths.filter((p) => q.directions.includes(p.id)), locale).map((p) => ({ id: p.id, name: p.to, icon: p.icon })) }));
+
+export const getInterviewCase = (slug: string, locale: Locale) => localize(interviewCases[slug], locale);
 
 /** Everything a page needs to build a reader's route: what they know, what they aim for, and every lesson in course order. */
 export const getPlan = (locale: Locale) => ({
