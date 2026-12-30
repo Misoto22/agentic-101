@@ -4,7 +4,7 @@ import type { Localized } from "@/lib/localize";
 import type { getLesson } from "./index";
 
 const cell = (s: string) => s.replaceAll("|", "\\|").replaceAll("\n", " ");
-const card = (c: NonNullable<Localized<Scene>["steps"][number]["card"]>) => [`   ${c.title}`, ...(c.chat ?? []).map((x) => `   > ${x.text}`), ...(c.rows ?? []).map((x) => `   - ${x.name}: ${x.value}`), ...(c.verdict ? [`   - ${c.verdict.text}`] : [])].join("\n");
+const card = (c: NonNullable<Localized<Scene>["steps"][number]["card"]>) => [`   ${c.title}`, ...(c.chat ?? []).map((x) => `   > ${x.text}`), ...(c.rows ?? []).map((x) => `   - ${x.name}: ${x.value}`), ...(c.bars ?? []).map((x) => `   - ${x.name}: ${x.shown}`), ...(c.table ? [`   - ${c.table.head.join(" | ")}`, ...c.table.rows.map((r) => `   - ${r.cells.join(" | ")}`)] : []), ...(c.verdict ? [`   - ${c.verdict.text}`] : [])].join("\n");
 /** The same content without pictures: animations become numbered steps with their data. */
 export function block(b: Localized<Block>): string {
   switch (b.type) {
@@ -22,6 +22,7 @@ export function block(b: Localized<Block>): string {
     case "story": return b.data.steps.map((x, i) => `${i + 1}. **${x.title}** ${x.text}${x.log ? ` (\`${x.log}\`)` : ""}`).join("\n");
     case "reread": return `**${b.data.title}**\n\n${b.data.steps.map((s, i) => `${i + 1}. **${s.title}** ${s.text}`).join("\n")}\n\n${b.data.pieces.map((x) => `- ${x.label}: ${x.k}k`).join("\n")}`;
     case "trials": return `**${b.data.title}**\n\n${b.data.steps.map((s, i) => `${i + 1}. **${s.title}** ${s.text}`).join("\n")}\n\n${b.data.tasks.map((x) => `- ${x.who} (${x.fact}): ${x.ask} ${[...x.runs].filter((r) => r === "1").length}/${x.runs.length}`).join("\n")}`;
+    case "chart": return `**${b.data.title}**\n\n${b.data.steps.map((s, i) => `${i + 1}. **${s.title}** ${s.text}\n${s.axis}\n${s.bars.flatMap((x, k) => (x ? [`   - ${b.data.rows[k].label}: ${x.shown}`] : [])).join("\n")}`).join("\n")}`;
     case "fold": return `**${b.title}**\n\n${b.blocks.map(block).join("\n\n")}`;
     case "vectors": return b.data.docs.map((x) => `- ${x.label}`).join("\n");
     case "benchmarks": return "Data: /api/benchmarks.json";

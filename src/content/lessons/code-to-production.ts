@@ -31,12 +31,34 @@ export const codeToProduction: LessonBody = {
       title: { en: "Tests: checks that run themselves", zh: "测试：自动运行的检查" },
       blocks: [
         { type: "p", text: { en: "A shop promises free shipping from $50. You could check that by hand after every change: fill the cart, look at the total. An **automated test** is a small piece of code that does this for you and says pass or fail.", zh: "一家网店承诺满 50 元包邮。每次改完代码，你都可以手动检查：往购物车里放东西，核对总价。**自动化测试**就是替你做这件事的一小段代码，最后告诉你通过还是失败。" } },
-        { type: "code", lang: "python", title: { en: "Two tests for the shipping rule", zh: "包邮规则的两个测试" }, code: `def test_order_of_50_ships_free():
+        {
+          type: "scene",
+          scene: {
+            title: { en: "Two tests watch one rule", zh: "两个测试守住一条规则" },
+            cols: 3,
+            rows: 1,
+            nodes: [
+              { id: "tests", label: { en: "Tests", zh: "测试" }, icon: "check", tone: "tool", col: 1, row: 1 },
+              { id: "shop", label: { en: "Shop code", zh: "网店代码" }, icon: "code", tone: "harness", col: 2, row: 1 },
+              { id: "result", label: { en: "Result", zh: "结果" }, icon: "flag", tone: "data", col: 3, row: 1 },
+            ],
+            edges: [["tests", "shop"], ["shop", "result"]],
+            steps: [
+              { title: { en: "A cart of $49", zh: "49 元的购物车" }, text: { en: "The first test puts $49 in a cart. Below the limit, shipping must cost $6, and it does.", zh: "第一个测试往购物车里放 49 元的商品。没有满 50 元，运费应该是 6 元，结果也是 6 元。" }, on: ["tests", "shop", "result"], flow: [{ from: "tests", to: "shop", label: { en: "$49", zh: "49 元" } }, { from: "shop", to: "result", label: { en: "$6", zh: "6 元" } }], card: { title: { en: "Test 1", zh: "测试一" }, by: "tool", rows: [{ name: { en: "Cart", zh: "购物车" }, value: { en: "$49", zh: "49 元" } }, { name: { en: "Shipping should be", zh: "运费应为" }, value: { en: "$6", zh: "6 元" } }, { name: { en: "Shipping is", zh: "实际运费" }, value: { en: "$6", zh: "6 元" }, mark: "good" }], verdict: { good: true, text: { en: "Pass", zh: "通过" } } } },
+              { title: { en: "A cart of exactly $50", zh: "正好 50 元的购物车" }, text: { en: "The second test checks the edge of the rule. An order of exactly $50 must ship free.", zh: "第二个测试检查规则的边界：正好 50 元的订单必须包邮。" }, on: ["tests", "shop", "result"], flow: [{ from: "tests", to: "shop", label: { en: "$50", zh: "50 元" } }, { from: "shop", to: "result", label: { en: "$0", zh: "0 元" } }], card: { title: { en: "Test 2", zh: "测试二" }, by: "tool", rows: [{ name: { en: "Cart", zh: "购物车" }, value: { en: "$50", zh: "50 元" } }, { name: { en: "Shipping should be", zh: "运费应为" }, value: { en: "$0", zh: "0 元" } }, { name: { en: "Shipping is", zh: "实际运费" }, value: { en: "$0", zh: "0 元" }, mark: "good" }], verdict: { good: true, text: { en: "Pass", zh: "通过" } } } },
+              { title: { en: "A year later, somebody changes the code", zh: "一年后，有人改了代码" }, text: { en: "A small mistake turns “from $50” into “above $50”. Nobody notices it by reading.", zh: "一处小错误把“满 50 元”变成了“超过 50 元”。只看代码，没有人发现。" }, on: ["shop"], card: { title: { en: "The rule in the code", zh: "代码里的规则" }, by: "harness", rows: [{ name: { en: "Before", zh: "改前" }, value: { en: "free from $50", zh: "满 50 元包邮" } }, { name: { en: "After", zh: "改后" }, value: { en: "free above $50", zh: "超过 50 元包邮" }, mark: "bad" }] } },
+              { title: { en: "The test catches it", zh: "测试发现了错误" }, text: { en: "The same two carts run again by themselves. The second one fails and names the broken rule.", zh: "同样的两个购物车自动再跑一遍。第二个没有通过，并指出是哪条规则出了错。" }, on: ["tests", "shop", "result"], flow: [{ from: "tests", to: "shop", label: { en: "$50", zh: "50 元" } }, { from: "shop", to: "result", label: { en: "$6", zh: "6 元" }, bad: true }], card: { title: { en: "Test 2", zh: "测试二" }, by: "tool", rows: [{ name: { en: "Cart", zh: "购物车" }, value: { en: "$50", zh: "50 元" } }, { name: { en: "Shipping should be", zh: "运费应为" }, value: { en: "$0", zh: "0 元" } }, { name: { en: "Shipping is", zh: "实际运费" }, value: { en: "$6", zh: "6 元" }, mark: "bad" }], verdict: { good: false, text: { en: "Fail: an order of 50 ships free", zh: "失败：50 元的订单应该包邮" } } } },
+            ],
+          },
+        },
+        { type: "fold", title: { en: "The same two tests as code", zh: "这两个测试的代码" }, blocks: [
+          { type: "code", lang: "python", title: { en: "Two tests for the shipping rule", zh: "包邮规则的两个测试" }, code: `def test_order_of_50_ships_free():
     assert shipping_cost(order_total=50) == 0
 
 def test_order_of_49_pays_shipping():
     assert shipping_cost(order_total=49) == 6` },
-        { type: "p", text: { en: "Read `assert` as “this must be true”. The first test says: for an order of 50, shipping must cost 0. If someone breaks the rule next year, the test fails and names the rule.", zh: "`assert` 可以读作“这句话必须成立”。第一个测试说的是：订单金额为 50 时，运费必须是 0。如果明年有人改错了规则，测试就会失败，并指出是哪一条。" } },
+          { type: "p", text: { en: "Read `assert` as “this must be true”. Its first line says: for an order of 50, shipping must cost 0.", zh: "`assert` 可以读作“这句话必须成立”。第一处说的是：订单金额为 50 时，运费必须是 0。" } },
+        ] },
         { type: "p", text: { en: "Tests only help if they run. **CI**, short for continuous integration, is the habit of joining small changes often and checking each one automatically. In practice, a server watches the repository. When someone adds commits, it runs the checks and shows a green tick or a red cross on the pull request.", zh: "测试只有运行了才有用。**CI** 全称 continuous integration，持续集成，指的是频繁地合入小改动，并且每次都自动检查。实际做法是由一台服务器监视仓库，有新的提交就运行检查，再在拉取请求上标出绿勾或红叉。" } },
         { type: "note", tone: "warn", title: { en: "Green does not mean correct", zh: "绿勾不代表没有问题" }, text: { en: "Tests check what somebody thought of. If no test covers an order of exactly $50, a mistake there stays green. An agent can also write a test that agrees with its own mistake.", zh: "测试只能检查有人想到过的情况。如果没有测试覆盖正好 50 元的订单，那里出了错，结果仍然是绿勾。Agent 写的测试，也可能与它自己的错误一致。" } },
       ],
@@ -95,8 +117,8 @@ def test_order_of_49_pays_shipping():
                 title: { en: "CI finds a mistake", zh: "CI 发现错误" },
                 text: { en: "The checks run by themselves. An order of exactly 50 still pays for shipping, so one test fails and the result goes back.", zh: "检查自动开始。正好 50 元的订单仍然收了运费，所以有一个测试失败，结果返回给 agent。" },
                 on: ["branch", "ci", "agent"],
-                flow: [{ from: "branch", to: "ci", label: { en: "check this", zh: "请检查" } }, { from: "ci", to: "branch", label: { en: "1 failed", zh: "1 项失败" } }, { from: "branch", to: "agent", label: { en: "red cross", zh: "红叉" } }],
-                panel: { title: { en: "CI result", zh: "CI 结果" }, code: { en: "FAIL  test_order_of_50_ships_free\n      expected 0, got 6\nPASS  test_order_of_49_pays_shipping", zh: "失败  test_order_of_50_ships_free\n      应为 0，实际为 6\n通过  test_order_of_49_pays_shipping" } },
+                flow: [{ from: "branch", to: "ci", label: { en: "check this", zh: "请检查" } }, { from: "ci", to: "branch", label: { en: "1 failed", zh: "1 项失败" }, bad: true }, { from: "branch", to: "agent", label: { en: "red cross", zh: "红叉" }, bad: true }],
+                card: { title: { en: "CI result", zh: "CI 结果" }, by: "tool", table: { head: [{ en: "Order", zh: "订单" }, { en: "Shipping should be", zh: "运费应为" }, { en: "Shipping is", zh: "实际运费" }], rows: [{ cells: [{ en: "$49", zh: "49 元" }, { en: "$6", zh: "6 元" }, { en: "$6", zh: "6 元" }], mark: "good" }, { cells: [{ en: "$50", zh: "50 元" }, { en: "$0", zh: "0 元" }, { en: "$6", zh: "6 元" }], mark: "bad" }] }, verdict: { good: false, text: { en: "1 of 2 tests failed", zh: "2 个测试中有 1 个失败" } } },
               },
               {
                 title: { en: "The agent repairs it", zh: "Agent 修正错误" },
@@ -116,7 +138,7 @@ def test_order_of_49_pays_shipping():
                 text: { en: "You read the description, look at the list of changed files and press merge. The change joins `main`.", zh: "你读了说明，看过改动的文件清单，点击合并。改动进入 `main`。" },
                 on: ["you", "main"],
                 flow: [{ from: "you", to: "main", label: { en: "merge", zh: "合并" } }],
-                panel: { title: { en: "Pull request", zh: "拉取请求" }, code: { en: "Free shipping from $50\n\nChecks    all passed\nFiles     2 changed\nCommits   2\nApproved  by you", zh: "满 50 元包邮\n\n检查    全部通过\n文件    改动 2 个\n提交    2 次\n批准人  你" } },
+                card: { title: { en: "Pull request", zh: "拉取请求" }, by: "human", rows: [{ name: { en: "Title", zh: "标题" }, value: { en: "Free shipping from $50", zh: "满 50 元包邮" } }, { name: { en: "Files", zh: "文件" }, value: { en: "2 changed", zh: "改动 2 个" } }, { name: { en: "Commits", zh: "提交" }, value: { en: "2", zh: "2 次" } }, { name: { en: "Approved by", zh: "批准人" }, value: { en: "you", zh: "你" } }], verdict: { good: true, text: { en: "All checks passed", zh: "检查全部通过" } } },
               },
               {
                 title: { en: "Build and go live", zh: "构建并上线" },

@@ -55,7 +55,7 @@ export const anatomyOfAHarness: LessonBody | null = {
                 text: { en: "The harness gathers the instructions, the request, the tool list and saved notes into one message.", zh: "harness 把说明、请求、工具清单和以前保存的笔记合并成一份内容。" },
                 on: ["memory", "context", "loop"],
                 flow: [{ from: "memory", to: "context", label: { en: "saved notes", zh: "以前的笔记" } }, { from: "loop", to: "context", label: { en: "request", zh: "请求" } }],
-                panel: { title: { en: "Assembled context", zh: "组装后的内容" }, code: { en: "[instructions] You handle refunds for a shop.\n[memory]       Refunds over $100 need a manager.\n[tools]        get_order, get_policy, refund\n[user]         Refund order 1042 if the\n               policy allows it.", zh: "[说明] 你负责处理店铺的退款。\n[记忆] 超过 100 美元的退款需要经理批准。\n[工具] get_order, get_policy, refund\n[用户] 如果符合规定，就给订单 1042 退款。" } },
+                card: { title: { en: "Assembled context", zh: "组装后的内容" }, by: "harness", rows: [{ name: { en: "Instructions", zh: "说明" }, value: { en: "You handle refunds for a shop.", zh: "你负责处理店铺的退款。" } }, { name: { en: "Memory", zh: "记忆" }, value: { en: "Refunds over $100 need a manager.", zh: "超过 100 美元的退款需要经理批准。" } }, { name: { en: "Tools", zh: "工具" }, value: { en: "get_order, get_policy, refund", zh: "get_order, get_policy, refund" } }, { name: { en: "User", zh: "用户" }, value: { en: "Refund order 1042 if the policy allows it.", zh: "如果符合规定，就给订单 1042 退款。" } }] },
               },
               { title: { en: "Ask the model", zh: "询问模型" }, text: { en: "The model reads all of it and chooses the next action. After checking the order and the policy in earlier turns, it asks for the refund.", zh: "模型读完全部内容，决定下一步。前几轮它已经查过订单和规定，现在它请求退款。" }, on: ["context", "model"], flow: [{ from: "context", to: "model", label: { en: "context", zh: "上下文" } }, { from: "model", to: "context", label: { en: "wants refund", zh: "请求退款" } }] },
               {
@@ -63,7 +63,7 @@ export const anatomyOfAHarness: LessonBody | null = {
                 text: { en: "The loop hands the request to a check written in code. The model cannot talk its way past it.", zh: "循环把请求交给一段用代码写的检查。模型无法靠说辞绕过它。" },
                 on: ["loop", "permission"],
                 flow: [{ from: "loop", to: "permission", label: { en: "refund $49", zh: "退 49 美元" } }],
-                panel: { title: { en: "Permission check", zh: "权限检查" }, code: 'tool:    refund\ninput:   { "order": 1042, "amount": 49 }\nrule:    amount <= 100  -> allow\nresult:  ALLOWED' },
+                card: { title: { en: "Permission check", zh: "权限检查" }, by: "harness", rows: [{ name: { en: "Request", zh: "请求" }, value: { en: "Refund order 1042", zh: "给订单 1042 退款" } }, { name: { en: "Amount", zh: "金额" }, value: { en: "$49", zh: "49 美元" } }, { name: { en: "Allowed without a manager", zh: "无需经理批准的上限" }, value: { en: "up to $100", zh: "100 美元" } }], verdict: { good: true, text: { en: "Allowed", zh: "放行" } } },
               },
               { title: { en: "Run the tool", zh: "执行工具" }, text: { en: "Only now does money move. The result comes back as text.", zh: "到这一步，钱才会退给顾客。结果以文字形式返回。" }, on: ["permission", "tools"], flow: [{ from: "permission", to: "tools", label: { en: "run refund", zh: "执行退款" } }, { from: "tools", to: "permission", label: { en: "done", zh: "已完成" } }] },
               {
@@ -71,7 +71,7 @@ export const anatomyOfAHarness: LessonBody | null = {
                 text: { en: "Each step is recorded, so tomorrow you can see who asked, what was allowed and what happened.", zh: "每一步都有记录。明天你仍能查到是谁提出要求、放行了什么、结果如何。" },
                 on: ["loop", "logs"],
                 flow: [{ from: "loop", to: "logs", label: { en: "record", zh: "写记录" } }],
-                panel: { title: { en: "Log", zh: "日志" }, code: "10:02:11 model   1,840 tokens in, 62 out\n10:02:11 allow   refund order=1042 amount=49\n10:02:12 tool    refund ok 480ms\n10:02:12 turn    4 finished" },
+                card: { title: { en: "Log", zh: "日志" }, by: "data", table: { head: [{ en: "Time", zh: "时间" }, { en: "What happened", zh: "发生了什么" }], rows: [{ cells: [{ en: "10:02:11", zh: "10:02:11" }, { en: "Model asked for a refund", zh: "模型请求退款" }] }, { cells: [{ en: "10:02:11", zh: "10:02:11" }, { en: "Allowed: order 1042, $49", zh: "放行：订单 1042，49 美元" }] }, { cells: [{ en: "10:02:12", zh: "10:02:12" }, { en: "Refund done in 0.48 s", zh: "退款完成，用时 0.48 秒" }] }, { cells: [{ en: "10:02:12", zh: "10:02:12" }, { en: "Turn 4 finished", zh: "第 4 轮结束" }] }] } },
               },
               { title: { en: "Go round again", zh: "再执行一轮" }, text: { en: "The result joins the context and the loop repeats. If the context gets too long, the harness shortens it. When the model asks for no more tools, the loop ends.", zh: "结果加进上下文，循环继续。上下文太长时，harness 会把它缩短。模型不再请求工具时，循环就结束。" }, on: ["loop", "context"], flow: [{ from: "loop", to: "context", label: { en: "result", zh: "结果" } }] },
             ],

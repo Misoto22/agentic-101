@@ -52,7 +52,7 @@ export const longRunning: LessonBody | null = {
                 text: { en: "Worker A collects, groups with the model's help, and writes the report. It saves after each step before starting the next.", zh: "Worker A 收集评价，借助模型分组，再写出报告。每完成一步，先保存，再开始下一步。" },
                 on: ["a", "model", "store"],
                 flow: [{ from: "a", to: "model", label: { en: "reviews", zh: "评价" } }, { from: "model", to: "a", label: { en: "report", zh: "报告" } }, { from: "a", to: "store", label: { en: "step 3 done", zh: "第 3 步完成" } }],
-                panel: { title: { en: "Saved so far", zh: "已经存下的" }, code: { en: "job  step     status  result\n12   collect  done    120 reviews\n12   group    done    3 topics\n12   write    done    report.md", zh: "任务  步骤     状态    结果\n12    collect  完成    120 条评价\n12    group    完成    3 个主题\n12    write    完成    report.md" } },
+                card: { title: { en: "Saved so far for job 12", zh: "任务 12 已经存下的" }, by: "data", table: { head: [{ en: "Step", zh: "步骤" }, { en: "Status", zh: "状态" }, { en: "Result", zh: "结果" }], rows: [{ cells: [{ en: "1. Collect", zh: "1. 收集" }, { en: "done", zh: "完成" }, { en: "120 reviews", zh: "120 条评价" }] }, { cells: [{ en: "2. Group", zh: "2. 分组" }, { en: "done", zh: "完成" }, { en: "3 topics", zh: "3 个主题" }] }, { cells: [{ en: "3. Write", zh: "3. 撰写" }, { en: "done", zh: "完成" }, { en: "the report", zh: "报告" }] }, { cells: [{ en: "4. Email", zh: "4. 发邮件" }, { en: "not yet", zh: "未开始" }, { en: "none", zh: "无" }] }] } },
               },
               { title: { en: "The server restarts", zh: "服务器重启" }, text: { en: "Worker A is gone, with everything it held in memory. The checkpoints are in a database, so they are still there.", zh: "Worker A 停止运行，内存里的内容也随之消失。检查点存在数据库里，仍然保留。" }, on: ["store"] },
               { title: { en: "The job comes back", zh: "任务重新出现" }, text: { en: "Nobody reported the job as finished. After a set time the queue shows it again, and Worker B takes it.", zh: "没有收到任务完成的报告。过了设定的时间，队列让任务重新出现，由 Worker B 领取。" }, on: ["queue", "b"], flow: [{ from: "queue", to: "b", label: { en: "job 12 again", zh: "又是任务 12" } }] },
@@ -76,12 +76,36 @@ export const longRunning: LessonBody | null = {
       kind: "example",
       title: { en: "Crash it yourself", zh: "亲自模拟一次崩溃" },
       blocks: [
-        { type: "p", text: { en: "This runs with Python alone. SQLite is a small database that lives in one file. The steps are fake, so you need no model and no email account. The word `crash` stops the program in the worst place: email sent, checkpoint not saved.", zh: "这段代码只需要 Python。SQLite 是一个小型数据库，整个库就是一个文件。各个步骤都是模拟的，所以不需要模型，也不需要邮箱。加上 `crash`，程序会停在最不利的位置：邮件已发出，检查点没有保存。" } },
+        { type: "p", text: { en: "One moment is worse than all the others: the email is sent, and the checkpoint is not saved yet. Watch what a key changes there. Then open the program below and crash it yourself.", zh: "有一个时刻比其他时候都糟糕：邮件已经发出，检查点还没有保存。看看 key 在这时起什么作用，然后可以展开下面的程序，亲自让它崩溃一次。" } },
         {
-          type: "code",
-          lang: "python",
-          title: { en: "job.py", zh: "job.py" },
-          code: `import sqlite3, sys
+          type: "scene",
+          scene: {
+            title: { en: "The worst moment to crash", zh: "最糟糕的崩溃时刻" },
+            cols: 3,
+            rows: 2,
+            nodes: [
+              { id: "worker", label: { en: "Worker", zh: "Worker" }, icon: "robot", tone: "harness", col: 1, row: 1 },
+              { id: "mail", label: { en: "Mail service", zh: "邮件服务" }, icon: "message", tone: "tool", col: 3, row: 1 },
+              { id: "store", label: { en: "Checkpoints", zh: "检查点" }, icon: "database", tone: "data", col: 1, row: 2 },
+              { id: "boss", label: { en: "Your boss", zh: "你的老板" }, icon: "user", tone: "human", col: 3, row: 2 },
+            ],
+            edges: [["worker", "mail"], ["worker", "store"], ["mail", "boss"]],
+            steps: [
+              { title: { en: "The email goes out with a key", zh: "邮件带着 key 发出" }, text: { en: "Three steps are saved. Step 4 sends the report. The key is made from the job and the step, so it is the same on every try.", zh: "前三步都已保存，第 4 步发送报告。key 由任务和步骤组成，所以每次尝试都一样。" }, on: ["worker", "mail", "boss"], flow: [{ from: "worker", to: "mail", label: { en: "email + key", zh: "邮件和 key" } }, { from: "mail", to: "boss", label: { en: "report", zh: "报告" } }], card: { title: { en: "The email", zh: "这封邮件" }, by: "harness", rows: [{ name: { en: "Key", zh: "key" }, value: { en: "reviews-2026-12:email", zh: "reviews-2026-12:email" } }, { name: { en: "Emails delivered", zh: "送达的邮件" }, value: { en: "1", zh: "1 封" } }] } },
+              { title: { en: "It crashes before it can save", zh: "还没保存就崩溃了" }, text: { en: "The email is gone, but the checkpoint for step 4 was never written.", zh: "邮件已经发出，第 4 步的检查点却没有写下来。" }, on: ["worker", "store"], flow: [{ from: "worker", to: "store", label: { en: "never saved", zh: "没有存上" }, bad: true }], card: { title: { en: "Checkpoints", zh: "检查点" }, by: "data", rows: [{ name: { en: "Steps 1 to 3", zh: "第 1 至 3 步" }, value: { en: "done", zh: "完成" }, mark: "good" }, { name: { en: "Step 4: email", zh: "第 4 步：发邮件" }, value: { en: "nothing saved", zh: "没有记录" }, mark: "bad" }] } },
+              { title: { en: "It starts again", zh: "重新启动" }, text: { en: "The worker reads the checkpoints and skips steps 1 to 3. Step 4 looks unfinished, so it will run again.", zh: "worker 读取检查点，跳过前三步。第 4 步看起来没有完成，所以会再执行一次。" }, on: ["store", "worker"], flow: [{ from: "store", to: "worker", label: { en: "steps 1-3 done", zh: "前 3 步已完成" } }], card: { title: { en: "What it believes", zh: "它看到的情况" }, by: "harness", rows: [{ name: { en: "Steps 1 to 3", zh: "第 1 至 3 步" }, value: { en: "skip", zh: "跳过" } }, { name: { en: "Step 4: email", zh: "第 4 步：发邮件" }, value: { en: "to do", zh: "待执行" }, mark: "bad" }] } },
+              { title: { en: "Same key, no second email", zh: "key 相同，不会发第二封" }, text: { en: "The mail service has seen this key before. It ignores the copy, and the worker can save step 4.", zh: "邮件服务见过这个 key，于是忽略重复的请求，worker 可以保存第 4 步。" }, on: ["worker", "mail", "store"], flow: [{ from: "worker", to: "mail", label: { en: "same key", zh: "同一个 key" } }, { from: "mail", to: "worker", label: { en: "already sent", zh: "已经发过" } }, { from: "worker", to: "store", label: { en: "step 4 done", zh: "第 4 步完成" } }], card: { title: { en: "The email", zh: "这封邮件" }, by: "tool", rows: [{ name: { en: "Key", zh: "key" }, value: { en: "seen before", zh: "见过" } }, { name: { en: "Emails delivered", zh: "送达的邮件" }, value: { en: "1", zh: "1 封" }, mark: "good" }] } },
+              { title: { en: "What if the key were new each time?", zh: "如果每次的 key 都不同" }, text: { en: "A key made from the clock is different on the second try. The service cannot tell that it is the same email, and your boss gets it twice.", zh: "如果用当前时间做 key，第二次就不一样了。邮件服务认不出这是同一封，你的老板会收到两封。" }, on: ["worker", "mail", "boss"], flow: [{ from: "worker", to: "mail", label: { en: "a new key", zh: "新的 key" }, bad: true }, { from: "mail", to: "boss", label: { en: "report again", zh: "又一份报告" }, bad: true }], card: { title: { en: "The email", zh: "这封邮件" }, by: "tool", rows: [{ name: { en: "Key", zh: "key" }, value: { en: "never seen", zh: "没见过" }, mark: "bad" }, { name: { en: "Emails delivered", zh: "送达的邮件" }, value: { en: "2", zh: "2 封" }, mark: "bad" }] } },
+            ],
+          },
+        },
+        { type: "fold", title: { en: "Crash it yourself: job.py", zh: "亲自模拟：job.py" }, blocks: [
+          { type: "p", text: { en: "This runs with Python alone. SQLite is a small database that lives in one file. The steps are fake, so you need no model and no email account. The word `crash` stops the program in the worst place: email sent, checkpoint not saved.", zh: "这段代码只需要 Python。SQLite 是一个小型数据库，整个库就是一个文件。各个步骤都是模拟的，所以不需要模型，也不需要邮箱。加上 `crash`，程序会停在最不利的位置：邮件已发出，检查点没有保存。" } },
+          {
+            type: "code",
+            lang: "python",
+            title: { en: "job.py", zh: "job.py" },
+            code: `import sqlite3, sys
 
 STEPS = ["collect", "group", "write", "email"]
 JOB = "reviews-2026-12"
@@ -119,12 +143,12 @@ for step in STEPS:
         db.execute("INSERT INTO done VALUES (?, ?, ?)", (JOB, step, results[step]))
 
 print("emails sent:", mail.execute("SELECT COUNT(*) FROM sent").fetchone()[0])`,
-        },
-        {
-          type: "code",
-          lang: "console",
-          title: { en: "Run it twice", zh: "运行两次" },
-          code: `$ python3 job.py crash
+          },
+          {
+            type: "code",
+            lang: "console",
+            title: { en: "Run it twice", zh: "运行两次" },
+            code: `$ python3 job.py crash
 run  collect -> 120 reviews
 run  group -> 3 topics from 120 reviews
 run  write -> Report on 3 topics from 120 reviews
@@ -137,9 +161,10 @@ skip group
 skip write
 run  email -> already sent, ignored
 emails sent: 1`,
-        },
-        { type: "p", text: { en: "The email step ran twice and one email exists. Now change the key to something new on each run, for example by adding `time.time()`. Delete both `.db` files, run it twice again, and you will count two emails.", zh: "发邮件这一步运行了两次，邮件只有一封。现在把 key 改成每次都不同，例如加上 `time.time()`，删除两个 `.db` 文件，再运行两次，就会得到两封邮件。" } },
-        { type: "p", text: { en: "Saving is safe here because SQLite writes a **transaction** completely or not at all, even if the power fails halfway. A plain text file gives no such promise.", zh: "这里的保存之所以可靠，是因为 SQLite 的一个**事务**（transaction）要么全部写入，要么完全不写，中途断电也一样。普通的文本文件没有这种保证。" } },
+          },
+          { type: "p", text: { en: "The email step ran twice and one email exists. Now change the key to something new on each run, for example by adding `time.time()`. Delete both `.db` files, run it twice again, and you will count two emails.", zh: "发邮件这一步运行了两次，邮件只有一封。现在把 key 改成每次都不同，例如加上 `time.time()`，删除两个 `.db` 文件，再运行两次，就会得到两封邮件。" } },
+          { type: "p", text: { en: "Saving is safe here because SQLite writes a **transaction** completely or not at all, even if the power fails halfway. A plain text file gives no such promise.", zh: "这里的保存之所以可靠，是因为 SQLite 的一个**事务**（transaction）要么全部写入，要么完全不写，中途断电也一样。普通的文本文件没有这种保证。" } },
+        ] },
       ],
     },
     {

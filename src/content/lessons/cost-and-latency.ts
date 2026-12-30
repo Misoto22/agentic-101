@@ -30,10 +30,16 @@ export const costAndLatency: LessonBody | null = {
       blocks: [
         { type: "p", text: { en: "Take simple numbers. The first call reads 10,000 tokens: instructions, tools and your request. Each turn then adds 2,000 tokens: 500 the model wrote and 1,500 of tool results. So the calls read 10,000, then 12,000, then 14,000, and so on. You pay for the sum.", zh: "以简单的数字为例。第一次调用读 10,000 个 token：说明、工具和你的请求。之后每一轮增加 2,000 个：模型写的 500 个，加上工具结果 1,500 个。于是每次调用依次读 10,000、12,000、14,000……你付的是它们的总和。" } },
         {
-          type: "code",
-          lang: "python",
-          title: { en: "Add it up", zh: "计算总和" },
-          code: 'def tokens_read(turns, start=10_000, added=2_000):\n    return sum(start + added * i for i in range(turns))\n\ntokens_read(10)   #   190,000\ntokens_read(20)   #   580,000   about 3.1 times as many\ntokens_read(40)   # 1,960,000   about 3.4 times as many again',
+          type: "chart",
+          data: {
+            title: { en: "Twice the turns, three times the reading", zh: "轮数翻倍，读取量变成三倍" },
+            rows: [{ label: { en: "10 turns", zh: "10 轮" }, tone: "model" }, { label: { en: "20 turns", zh: "20 轮" }, tone: "model" }, { label: { en: "40 turns", zh: "40 轮" }, tone: "model" }],
+            steps: [
+              { title: { en: "A short job", zh: "一个短任务" }, text: { en: "Ten turns. The first call reads 10,000 tokens and the last one 28,000.", zh: "十轮。第一次调用读 10,000 个 token，最后一次读 28,000 个。" }, axis: { en: "Tokens read in the whole job", zh: "整个任务读取的 token 总数" }, max: 2000000, bars: [{ to: 190000, shown: { en: "190,000", zh: "190,000" } }, null, null] },
+              { title: { en: "Twice as long", zh: "长度翻倍" }, text: { en: "Twenty turns read about 3.1 times as much, because the later calls are the long ones.", zh: "二十轮的读取量约为 3.1 倍，因为越往后的调用越长。" }, axis: { en: "Tokens read in the whole job", zh: "整个任务读取的 token 总数" }, max: 2000000, bars: [{ to: 190000, shown: { en: "190,000", zh: "190,000" } }, { to: 580000, shown: { en: "580,000", zh: "580,000" } }, null] },
+              { title: { en: "Twice as long again", zh: "再翻一倍" }, text: { en: "Four times the turns of the short job, more than ten times the reading. This is why long jobs need the methods below.", zh: "轮数是短任务的四倍，读取量超过十倍。所以长任务需要用到下面的方法。" }, axis: { en: "Tokens read in the whole job", zh: "整个任务读取的 token 总数" }, max: 2000000, bars: [{ to: 190000, shown: { en: "190,000", zh: "190,000" } }, { to: 580000, shown: { en: "580,000", zh: "580,000" } }, { to: 1960000, shown: { en: "1,960,000", zh: "1,960,000" }, mark: "bad" }] },
+            ],
+          },
         },
         { type: "p", text: { en: "Most of those tokens are the same text, read again and again. **Prompt caching** makes use of that. The provider keeps its work on the beginning of your prompt for a short time. If the next call starts with exactly the same text, that part is read from the cache at a much lower price, and faster.", zh: "这些 token 大部分是同一段文字，被反复读取。**提示词缓存**（prompt caching）利用了这一点：服务商把处理过的开头部分短暂保留下来。下一次调用的开头如果完全相同，这部分就直接从缓存读取，价格低得多，速度也更快。" } },
         {
@@ -54,21 +60,21 @@ export const costAndLatency: LessonBody | null = {
                 text: { en: "The model reads all 10,000 tokens, and the work is saved. On Claude, saving costs a little more than a normal read.", zh: "模型读完全部 10,000 个 token，并把处理结果存下来。在 Claude 上，写入缓存比普通读取稍贵一点。" },
                 on: ["harness", "model", "cache"],
                 flow: [{ from: "harness", to: "model", label: { en: "10,000 tokens", zh: "1 万个" } }, { from: "model", to: "cache", label: { en: "save", zh: "存入" } }],
-                panel: { title: { en: "Usage of call 1", zh: "第 1 次的用量" }, code: '{\n  "cache_creation_input_tokens": 10000,\n  "cache_read_input_tokens": 0,\n  "output_tokens": 500\n}' },
+                card: { title: { en: "What is charged for, in tokens", zh: "计费的 token" }, by: "model", bars: [{ name: { en: "Read at the full price", zh: "按原价或更高价处理" }, value: 10000, shown: { en: "10,000", zh: "10,000" } }, { name: { en: "Read from the cache, cheap", zh: "从缓存读取，便宜" }, value: 0, shown: { en: "0", zh: "0" } }, { name: { en: "Written by the model", zh: "模型写出" }, value: 500, shown: { en: "500", zh: "500" } }] },
               },
               {
                 title: { en: "Call 2: the beginning matches", zh: "第 2 次：开头一致" },
                 text: { en: "The first 10,000 tokens are the same, so they come from the cache. Only 2,000 are new.", zh: "前 10,000 个 token 完全相同，从缓存里读，新的只有 2,000 个。" },
                 on: ["harness", "model", "cache"],
                 flow: [{ from: "harness", to: "model", label: { en: "12,000 tokens", zh: "1.2 万" } }, { from: "cache", to: "model", label: { en: "10,000 reused", zh: "复用 1 万" }, together: true }],
-                panel: { title: { en: "Usage of call 2", zh: "第 2 次的用量" }, code: '{\n  "cache_creation_input_tokens": 2000,\n  "cache_read_input_tokens": 10000,\n  "output_tokens": 500\n}' },
+                card: { title: { en: "What is charged for, in tokens", zh: "计费的 token" }, by: "model", bars: [{ name: { en: "Read at the full price", zh: "按原价或更高价处理" }, value: 2000, shown: { en: "2,000", zh: "2,000" } }, { name: { en: "Read from the cache, cheap", zh: "从缓存读取，便宜" }, value: 10000, shown: { en: "10,000", zh: "10,000" }, mark: "good" }, { name: { en: "Written by the model", zh: "模型写出" }, value: 500, shown: { en: "500", zh: "500" } }] },
               },
               {
                 title: { en: "Call 3: someone put the time at the top", zh: "第 3 次：有人在开头加了时间" },
                 text: { en: "The first line changed, so nothing after it matches. All 14,000 tokens are processed again at the higher saving price.", zh: "第一行变了，后面的内容就都无法匹配。14,000 个 token 要重新处理，并按较高的写入价付费。" },
                 on: ["harness", "model", "cache"],
                 flow: [{ from: "harness", to: "model", label: { en: "“It is 10:03…”", zh: "加了时间" } }],
-                panel: { title: { en: "Usage of call 3", zh: "第 3 次的用量" }, code: '{\n  "cache_creation_input_tokens": 14000,\n  "cache_read_input_tokens": 0,\n  "output_tokens": 500\n}' },
+                card: { title: { en: "What is charged for, in tokens", zh: "计费的 token" }, by: "model", bars: [{ name: { en: "Read at the full price", zh: "按原价或更高价处理" }, value: 14000, shown: { en: "14,000", zh: "14,000" }, mark: "bad" }, { name: { en: "Read from the cache, cheap", zh: "从缓存读取，便宜" }, value: 0, shown: { en: "0", zh: "0" } }, { name: { en: "Written by the model", zh: "模型写出" }, value: 500, shown: { en: "500", zh: "500" } }] },
               },
               { title: { en: "The fix: changing text goes last", zh: "改法：会变的内容放最后" }, text: { en: "Put tools and instructions first and leave them alone. Add new messages at the end. Now every call can reuse the one before.", zh: "工具和说明放在最前面并保持不变，新消息都加在末尾。这样每次调用都能复用上一次的内容。" }, on: ["harness", "model", "cache"], flow: [{ from: "cache", to: "model", label: { en: "reused again", zh: "又能复用" } }] },
             ],

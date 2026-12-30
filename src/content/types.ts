@@ -27,11 +27,13 @@ export type Scene = {
 };
 /** Things travel one after another. `together` starts one at the same moment as the one before it; `bad` marks a failure. */
 export type Flow = { from: string; to: string; label: Text; together?: true; bad?: true };
-export type SceneCard = { title: Text; by: Tone; chat?: { by: "human" | "model"; text: Text }[]; rows?: { name: Text; value: Text; mark?: "bad" | "good" }[]; verdict?: { good: boolean; text: Text } };
+export type SceneCard = { title: Text; by: Tone; chat?: { by: "human" | "model"; text: Text }[]; rows?: { name: Text; value: Text; mark?: "bad" | "good" }[]; verdict?: { good: boolean; text: Text }; table?: { head: Text[]; rows: { cells: Text[]; mark?: "bad" | "good" }[] }; bars?: { name: Text; value: number; shown: Text; mark?: "bad" | "good" }[] };
 /** Every call reads the whole pile again. `k` is thousands of tokens; `mine` marks the reader's own words. */
 export type RereadData = { title: Text; pieces: { label: Text; k: number; tone: Tone; call: number; mine?: true }[]; steps: { title: Text; text: Text; call: number; find?: true }[] };
 /** One task per customer, tried many times. `runs` has 1 for a trial that ended as it should and 0 for one that did not. */
 export type TrialsData = { title: Text; tasks: { who: Text; ask: Text; fact: Text; refund: boolean; runs: string }[]; steps: { title: Text; text: Text; shown: number; rates?: true }[] };
+/** Bars on one scale. Each step gives every row a bar, or null where there is nothing yet. A bar with a `from` is a stretch of time. */
+export type ChartData = { title: Text; note?: Text; rows: { label: Text; sub?: Text; tone: Tone }[]; steps: { title: Text; text: Text; axis: Text; max: number; bars: ({ from?: number; to: number; shown: Text; mark?: "bad" | "good" } | null)[]; limit?: { at: number; label: Text } }[] };
 export type SorterData = { prompt: Text; bins: { id: string; label: Text; tone: Tone }[]; items: { label: Text; bin: string; why: Text; brand?: string; icon?: IconName }[] };
 export type TokenData = { prompts: { text: Text; options: { token: Text; weight: number }[] }[] };
 export type ContextData = { limit: number; segments: { id: string; label: Text; tone: Tone; base: number; perTurn: number; compactTo?: number }[] };
@@ -63,6 +65,7 @@ export type Block =
   | { type: "story"; data: StoryData }
   | { type: "reread"; data: RereadData }
   | { type: "trials"; data: TrialsData }
+  | { type: "chart"; data: ChartData }
   /** Closed until the reader opens it: code that only some readers want. */
   | { type: "fold"; title: Text; blocks: Block[] }
   | { type: "benchmarks" };

@@ -96,14 +96,39 @@ export const toolCalling: LessonBody | null = {
     {
       id: "your-side-of-the-call",
       kind: "example",
-      title: { en: "The harness side in code", zh: "Harness 这一侧的代码" },
+      title: { en: "The harness side: several requests", zh: "Harness 这一侧：同时处理多个请求" },
       blocks: [
-        { type: "p", text: { en: "This function takes one model reply and runs every tool request in it. An exception becomes a result the model can read. `ORDERS` stands in for a real database.", zh: "这个函数接收模型的一次回复，执行里面的每个工具请求。出现异常时，把它变成模型能读懂的结果。`ORDERS` 代替真正的数据库。" } },
+        { type: "p", text: { en: "**Parallel calls.** If the customer asks about two orders, the model may put two requests in one reply. You choose whether to run them one after another or at the same time. Either way, return one result for each request, all together in the next `user` message. The `id` shows which is which.", zh: "**并行调用。** 如果顾客问的是两个订单，模型可能在一次回复里写两个请求。先后执行还是同时执行，由你决定。无论哪种，每个请求都要有一条结果，并且全部放进紧接着的同一条 `user` 消息里，用 `id` 区分对应关系。" } },
         {
-          type: "code",
-          lang: "python",
-          title: { en: "tools.py", zh: "tools.py" },
-          code: `import json
+          type: "scene",
+          scene: {
+            title: { en: "Two requests at once", zh: "同时发出两个请求" },
+            cols: 3,
+            rows: 2,
+            nodes: [
+              { id: "customer", label: { en: "Customer", zh: "顾客" }, icon: "user", tone: "human", col: 1, row: 1 },
+              { id: "model", label: { en: "Model", zh: "模型" }, icon: "brain", tone: "model", col: 1, row: 2 },
+              { id: "harness", label: { en: "Harness", zh: "Harness" }, icon: "harness", tone: "harness", col: 2, row: 1 },
+              { id: "a", label: { en: "Order A-1042", zh: "A-1042" }, icon: "package", tone: "tool", col: 3, row: 1 },
+              { id: "b", label: { en: "Order A-1077", zh: "A-1077" }, icon: "package", tone: "tool", col: 3, row: 2 },
+            ],
+            edges: [["customer", "harness"], ["harness", "model"], ["harness", "a"], ["harness", "b"]],
+            steps: [
+              { title: { en: "One message, two requests", zh: "一次回复，两个请求" }, text: { en: "The customer asks about two orders. The model writes both requests in one reply, each with its own `id`.", zh: "顾客问的是两个订单。模型在一次回复里写了两个请求，各有自己的 `id`。" }, on: ["model", "harness"], flow: [{ from: "model", to: "harness", label: { en: "2 requests", zh: "两个请求" } }], card: { title: { en: "The model’s reply", zh: "模型的回复" }, by: "model", table: { head: [{ en: "id", zh: "id" }, { en: "Asks for", zh: "查询" }], rows: [{ cells: [{ en: "toolu_03", zh: "toolu_03" }, { en: "A-1042", zh: "A-1042" }] }, { cells: [{ en: "toolu_04", zh: "toolu_04" }, { en: "A-1077", zh: "A-1077" }] }] } } },
+              { title: { en: "Both run at the same time", zh: "两个查询同时进行" }, text: { en: "Neither lookup needs the other, so nobody has to wait.", zh: "两个查询互不依赖，谁也不用等谁。" }, on: ["harness", "a", "b"], flow: [{ from: "harness", to: "a", label: { en: "look up", zh: "查询" } }, { from: "harness", to: "b", label: { en: "look up", zh: "查询" }, together: true }], card: { title: { en: "Running now", zh: "正在执行" }, by: "harness", rows: [{ name: { en: "toolu_03", zh: "toolu_03" }, value: { en: "A-1042", zh: "A-1042" } }, { name: { en: "toolu_04", zh: "toolu_04" }, value: { en: "A-1077", zh: "A-1077" } }] } },
+              { title: { en: "One of them is quicker", zh: "有一个先查完" }, text: { en: "The answers can come back in any order. The `id` says which request each one belongs to.", zh: "结果返回的先后顺序不固定，靠 `id` 就能知道各自对应哪个请求。" }, on: ["a", "b", "harness"], flow: [{ from: "b", to: "harness", label: { en: "packing", zh: "正在打包" } }, { from: "a", to: "harness", label: { en: "shipped", zh: "已发货" } }], card: { title: { en: "Results so far", zh: "收到的结果" }, by: "tool", rows: [{ name: { en: "toolu_04", zh: "toolu_04" }, value: { en: "packing, not shipped yet", zh: "正在打包，尚未发货" } }, { name: { en: "toolu_03", zh: "toolu_03" }, value: { en: "shipped, expected Friday", zh: "已发货，预计周五送达" } }] } },
+              { title: { en: "Both results in one message", zh: "两条结果放进同一条消息" }, text: { en: "The harness waits for both, then sends them back together.", zh: "harness 等两条结果都到齐，再一起发回给模型。" }, on: ["harness", "model"], flow: [{ from: "harness", to: "model", label: { en: "2 results", zh: "两条结果" } }], card: { title: { en: "The next user message", zh: "紧接着的 user 消息" }, by: "harness", table: { head: [{ en: "id", zh: "id" }, { en: "Result", zh: "结果" }], rows: [{ cells: [{ en: "toolu_03", zh: "toolu_03" }, { en: "shipped, expected Friday", zh: "已发货，预计周五" }] }, { cells: [{ en: "toolu_04", zh: "toolu_04" }, { en: "packing", zh: "正在打包" }] }] } } },
+            ],
+          },
+        },
+        { type: "p", text: { en: "Running calls at the same time is safe for independent lookups. If two calls change the same thing, such as an address and a shipment, run them in order.", zh: "互不相关的查询可以放心同时执行。如果两个调用会改动同一件事，例如修改地址和发货，就要按顺序执行。" } },
+        { type: "fold", title: { en: "The harness side as code: tools.py", zh: "Harness 这一侧的代码：tools.py" }, blocks: [
+          { type: "p", text: { en: "This function takes one model reply and runs every tool request in it. An exception becomes a result the model can read. `ORDERS` stands in for a real database.", zh: "这个函数接收模型的一次回复，执行里面的每个工具请求。出现异常时，把它变成模型能读懂的结果。`ORDERS` 代替真正的数据库。" } },
+          {
+            type: "code",
+            lang: "python",
+            title: { en: "tools.py", zh: "tools.py" },
+            code: `import json
 
 ORDERS = {"A-1042": {"status": "shipped", "expected": "Friday"}}
 
@@ -128,18 +153,8 @@ def run_tools(reply):
             result["is_error"] = True
         results.append(result)
     return {"role": "user", "content": results}`,
-        },
-        { type: "p", text: { en: "**Parallel calls.** If the customer asks about two orders, the model may put two requests in one reply. You choose whether to run them one after another or at the same time. Either way, return one result for each request, all together in the next `user` message. The `id` shows which is which.", zh: "**并行调用。** 如果顾客问的是两个订单，模型可能在一次回复里写两个请求。先后执行还是同时执行，由你决定。无论哪种，每个请求都要有一条结果，并且全部放进紧接着的同一条 `user` 消息里，用 `id` 区分对应关系。" } },
-        { type: "code", lang: "json", title: { en: "Two results, one message", zh: "两条结果，放在一条消息里" }, code: `{
-  "role": "user",
-  "content": [
-    { "type": "tool_result", "tool_use_id": "toolu_03",
-      "content": "A-1042: shipped, expected Friday" },
-    { "type": "tool_result", "tool_use_id": "toolu_04",
-      "content": "A-1077: packing, not shipped yet" }
-  ]
-}` },
-        { type: "p", text: { en: "Running calls at the same time is safe for independent lookups. If two calls change the same thing, such as an address and a shipment, run them in order.", zh: "互不相关的查询可以放心同时执行。如果两个调用会改动同一件事，例如修改地址和发货，就要按顺序执行。" } },
+          },
+        ] },
       ],
     },
     {

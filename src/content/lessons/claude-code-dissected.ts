@@ -91,14 +91,14 @@ export const claudeCodeDissected: LessonBody | null = {
                 text: { en: "A built-in subagent called Explore reads many files in its own context window. One short answer returns.", zh: "名叫 Explore 的内置子 agent 在自己的上下文窗口里读了很多文件，只带回一段简短的答案。" },
                 on: ["cc", "explore"],
                 flow: [{ from: "cc", to: "explore", label: { en: "find the code", zh: "找代码" } }, { from: "explore", to: "cc", label: { en: "one file name", zh: "一个文件名" } }],
-                panel: { title: { en: "The tool call the model wrote", zh: "模型写下的工具调用" }, code: '{\n  "name": "Agent",\n  "input": {\n    "subagent_type": "Explore",\n    "description": "Find cart total code",\n    "prompt": "Where is the discount\n      applied to the cart total?"\n  }\n}' },
+                card: { title: { en: "The tool call the model wrote", zh: "模型写下的工具调用" }, by: "model", rows: [{ name: { en: "Tool", zh: "工具" }, value: { en: "Agent", zh: "Agent" } }, { name: { en: "Which one", zh: "选用哪个" }, value: { en: "Explore", zh: "Explore" } }, { name: { en: "Question", zh: "任务" }, value: { en: "Where is the discount applied to the cart total?", zh: "购物车总价的折扣是在哪里计算的？" } }] },
               },
               {
                 title: { en: "Permission, then the edit", zh: "先过权限，再改文件" },
                 text: { en: "The model asks for a change. In Manual mode the harness shows it to you and waits. You say yes, and the file is changed.", zh: "模型请求修改。Manual 模式下，harness 向你展示改动，并等待答复。你同意之后，文件才被改动。" },
                 on: ["model", "cc", "you", "project"],
                 flow: [{ from: "model", to: "cc", label: { en: "edit request", zh: "修改请求" } }, { from: "you", to: "cc", label: { en: "yes", zh: "同意" } }, { from: "cc", to: "project", label: { en: "change file", zh: "改文件" } }],
-                panel: { title: { en: "The edit you approved", zh: "你批准的改动" }, code: '{\n  "name": "Edit",\n  "input": {\n    "file_path": "/shop/src/cart.ts",\n    "old_string": "Math.ceil(total * rate)",\n    "new_string": "Math.round(total * rate)"\n  }\n}' },
+                card: { title: { en: "The edit you approved", zh: "你批准的改动" }, by: "human", rows: [{ name: { en: "File", zh: "文件" }, value: { en: "src/cart.ts", zh: "src/cart.ts" } }, { name: { en: "Before", zh: "改前" }, value: { en: "Math.ceil(total * rate)", zh: "Math.ceil(total * rate)" }, mark: "bad" }, { name: { en: "After", zh: "改后" }, value: { en: "Math.round(total * rate)", zh: "Math.round(total * rate)" }, mark: "good" }] },
               },
               {
                 title: { en: "Your hook runs", zh: "你的 hook 运行" },
