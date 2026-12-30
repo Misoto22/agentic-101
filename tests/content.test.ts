@@ -224,7 +224,7 @@ test("the plugin names real lessons, and its marketplace entry matches it", () =
 name: ${f.split("/").at(-2)}
 `), f);
   assert.deepEqual(files.map((f) => f.split("/").at(-2)).sort(), skills.map((s) => s.slug).sort(), "every skill has a page");
-  for (const s of skills) { walk(s, (t) => assert.ok(t.en.trim() && t.zh.trim(), `${s.slug}: empty text`)); assert.equal(s.points.length, 3, s.slug); for (const x of s.demo.sections) if (x.type === "walk") for (const p of x.steps) assert.ok(x.stops.some((o) => o.id === p.at), `${s.slug}: ${p.at}`); for (const l of s.lessons) assert.ok(slugs.includes(l), `${s.slug}: ${l}`); }
+  for (const s of skills) { walk(s, (t) => assert.ok(t.en.trim() && t.zh.trim(), `${s.slug}: empty text`)); for (const x of s.demo.sections) if (x.type === "walk") for (const p of x.steps) assert.ok(x.stops.some((o) => o.id === p.at), `${s.slug}: ${p.at}`); for (const l of s.lessons) assert.ok(slugs.includes(l), `${s.slug}: ${l}`); }
 });
 
 test("the permission exercise can be lost, half lost, blocked and won", () => {

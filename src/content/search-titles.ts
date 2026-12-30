@@ -18,7 +18,7 @@ export const searchTitles: Record<string, Text> = {
   "/reading": { en: "Recommended articles on AI agents", zh: "AI agent 推荐阅读" },
   "/glossary": { en: "AI agent glossary: {terms} terms in plain words", zh: "AI agent 词汇表：{terms} 个术语的通俗解释" },
   "/skills": { en: "A Claude Code skill to understand AI projects", zh: "Claude Code skill：看懂 AI 项目" },
-  "/skills/explain-project": { en: "Skill: see how any AI project works", zh: "Skill：看懂一个 AI 项目怎么工作" },
+  "/skills/explain-project": { en: "Let Claude explain any AI project to you", zh: "让 Claude 给你讲懂一个 AI 项目" },
   "/agents": { en: "An MCP server and Markdown for AI agents", zh: "给 agent 用的 MCP 服务和 Markdown" },
 
   "/learn/frontend-backend": { en: "Frontend, backend and database explained", zh: "前端、后端、数据库分别是什么？" },
