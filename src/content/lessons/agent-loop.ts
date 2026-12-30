@@ -132,6 +132,48 @@ def run_agent(task, max_steps=10):
       ],
     },
     {
+      id: "a-plan",
+      kind: "practice",
+      title: { en: "Keep a plan for longer jobs", zh: "为较长的任务列计划" },
+      blocks: [
+        { type: "p", text: { en: "“Fix this test” takes a few turns. “Organise Friday lunch for eight” has several parts, and new results keep pushing your request further back in the list. A part can then be forgotten. One remedy is a **plan**: a short list of steps that the model writes first and updates as it works.", zh: "“修好这个测试”几轮就能完成。“安排周五八个人的午餐”却包含好几件事，而且新的结果不断加进来，你最初的要求离得越来越远，其中一件事就可能被漏掉。一种办法是列**计划**：模型先写下一份简短的步骤清单，边做边更新。" } },
+        { type: "p", text: { en: "The plan is usually one more tool. The model calls it to save the list, and the harness puts the current list back in front of the model.", zh: "计划通常就是多加一个工具：模型调用它来保存清单，harness 再把最新的清单放回模型眼前。" } },
+        {
+          type: "scene",
+          scene: {
+            title: { en: "“Organise Friday lunch for eight”", zh: "“安排周五八个人的午餐”" },
+            cols: 3,
+            rows: 2,
+            nodes: [
+              { id: "you", label: { en: "You", zh: "你" }, icon: "user", tone: "human", col: 1, row: 1 },
+              { id: "model", label: { en: "Model", zh: "模型" }, icon: "brain", tone: "model", col: 2, row: 1 },
+              { id: "plan", label: { en: "Plan", zh: "计划" }, icon: "checklist", tone: "data", col: 3, row: 1 },
+              { id: "world", label: { en: "Mail, booking", zh: "邮件与订位" }, icon: "tool", tone: "tool", col: 2, row: 2 },
+            ],
+            edges: [["you", "model"], ["model", "plan"], ["model", "world"]],
+            steps: [
+              { title: { en: "Write the steps first", zh: "先写下步骤" }, text: { en: "Before it does anything, the model saves four steps. You can read them and correct them while a change is still cheap.", zh: "动手之前，模型先保存四个步骤。你可以在这时检查和修改，此时改动的代价最小。" }, on: ["you", "model", "plan"], flow: [{ from: "you", to: "model", label: { en: "lunch for 8", zh: "八人午餐" } }, { from: "model", to: "plan", label: { en: "4 steps", zh: "4 个步骤" } }], card: { title: { en: "The plan now", zh: "现在的计划" }, by: "data", rows: [{ name: { en: "1. Ask about diets", zh: "1. 询问忌口" }, value: { en: "to do", zh: "待办" } }, { name: { en: "2. Find a table for 8", zh: "2. 找 8 人桌" }, value: { en: "to do", zh: "待办" } }, { name: { en: "3. Book it", zh: "3. 订位" }, value: { en: "to do", zh: "待办" } }, { name: { en: "4. Send the invitation", zh: "4. 发出邀请" }, value: { en: "to do", zh: "待办" } }] } },
+              { title: { en: "Work and tick off", zh: "做完一步，标记一步" }, text: { en: "The replies arrive. The model marks the step as done and starts the next one.", zh: "收到大家的回复后，模型把这一步标为完成，开始下一步。" }, on: ["model", "world", "plan"], flow: [{ from: "model", to: "world", label: { en: "any diets?", zh: "有忌口吗" } }, { from: "world", to: "model", label: { en: "2 vegetarians", zh: "2 人吃素" } }, { from: "model", to: "plan", label: { en: "step 1 done", zh: "完成第 1 步" } }], card: { title: { en: "The plan now", zh: "现在的计划" }, by: "data", rows: [{ name: { en: "1. Ask about diets", zh: "1. 询问忌口" }, value: { en: "done", zh: "已完成" }, mark: "good" }, { name: { en: "2. Find a table for 8", zh: "2. 找 8 人桌" }, value: { en: "doing now", zh: "进行中" } }, { name: { en: "3. Book it", zh: "3. 订位" }, value: { en: "to do", zh: "待办" } }, { name: { en: "4. Send the invitation", zh: "4. 发出邀请" }, value: { en: "to do", zh: "待办" } }] } },
+              { title: { en: "Change the plan", zh: "修改计划" }, text: { en: "The restaurant has to know about the vegetarians. Nobody could see this at the start, so the model adds a step.", zh: "餐厅需要知道有人吃素。这件事开始时无法预料，所以模型加了一步。" }, on: ["model", "plan"], flow: [{ from: "model", to: "plan", label: { en: "add step 5", zh: "增加第 5 步" } }], card: { title: { en: "The plan now", zh: "现在的计划" }, by: "data", rows: [{ name: { en: "1. Ask about diets", zh: "1. 询问忌口" }, value: { en: "done", zh: "已完成" }, mark: "good" }, { name: { en: "2. Find a table for 8", zh: "2. 找 8 人桌" }, value: { en: "done", zh: "已完成" }, mark: "good" }, { name: { en: "3. Book it", zh: "3. 订位" }, value: { en: "doing now", zh: "进行中" } }, { name: { en: "4. Send the invitation", zh: "4. 发出邀请" }, value: { en: "to do", zh: "待办" } }, { name: { en: "5. Tell the restaurant: 2 vegetarians", zh: "5. 告诉餐厅有 2 人吃素" }, value: { en: "to do", zh: "待办" } }] } },
+              { title: { en: "It is about to finish", zh: "准备结束" }, text: { en: "The table is booked and the invitation is sent. That looks complete, but the harness finds an open step and sends the model back.", zh: "位子订好了，邀请也发了，看起来已经完成。但 harness 发现还有一步没做，让模型继续。" }, on: ["model", "plan"], flow: [{ from: "plan", to: "model", label: { en: "step 5 is open", zh: "第 5 步未做" }, bad: true }], card: { title: { en: "The plan now", zh: "现在的计划" }, by: "data", rows: [{ name: { en: "1. Ask about diets", zh: "1. 询问忌口" }, value: { en: "done", zh: "已完成" }, mark: "good" }, { name: { en: "2. Find a table for 8", zh: "2. 找 8 人桌" }, value: { en: "done", zh: "已完成" }, mark: "good" }, { name: { en: "3. Book it", zh: "3. 订位" }, value: { en: "done", zh: "已完成" }, mark: "good" }, { name: { en: "4. Send the invitation", zh: "4. 发出邀请" }, value: { en: "done", zh: "已完成" }, mark: "good" }, { name: { en: "5. Tell the restaurant: 2 vegetarians", zh: "5. 告诉餐厅有 2 人吃素" }, value: { en: "not done", zh: "未完成" }, mark: "bad" }] } },
+              { title: { en: "Now it is done", zh: "这次真的完成了" }, text: { en: "The model writes to the restaurant, ticks the last step and answers you.", zh: "模型联系餐厅，标记最后一步，然后回复你。" }, on: ["model", "world", "plan", "you"], flow: [{ from: "model", to: "world", label: { en: "2 vegetarians", zh: "2 人吃素" } }, { from: "model", to: "plan", label: { en: "all done", zh: "全部完成" } }, { from: "model", to: "you", label: { en: "lunch is set", zh: "已安排好" } }] },
+            ],
+          },
+        },
+        {
+          type: "table",
+          head: [{ en: "The task", zh: "任务" }, { en: "Is a plan worth it?", zh: "需要计划吗？" }],
+          rows: [
+            [{ en: "One question or one small change", zh: "一个问题，或一处小改动" }, { en: "No. Writing the list takes longer than the work", zh: "不需要。写清单比做事还费时间" }],
+            [{ en: "Several parts that all have to be finished", zh: "包含几件事，每一件都要做完" }, { en: "Yes. An open step is easy to see", zh: "需要。哪一步没做，一眼就能看到" }],
+            [{ en: "Steps that are hard to undo", zh: "有难以撤销的步骤" }, { en: "Yes, and approve it before the work starts", zh: "需要，而且动手前要先由你批准" }],
+            [{ en: "Work that goes on for hours", zh: "要持续几小时的工作" }, { en: "Yes, saved in a file. See [Long jobs in production](/learn/long-running)", zh: "需要，并保存到文件里，见[长任务与上线](/learn/long-running)" }],
+          ],
+        },
+        { type: "note", tone: "key", title: { en: "Newer models need the list less", zh: "较新的模型不太依赖清单" }, text: { en: "Newer Claude models keep track of many steps without a written list, so Claude Code no longer gives them its list tools by default. A plan is still useful to you: you can approve it, follow the progress and check what is left.", zh: "较新的 Claude 模型不写清单也能跟住多个步骤，所以 Claude Code 默认不再为它们提供清单工具。但计划对你仍然有用：你可以先批准，再了解进度，并检查还剩什么。" } },
+      ],
+    },
+    {
       id: "when-it-does-not-stop",
       kind: "practice",
       title: { en: "When it does not stop", zh: "循环不停止时怎么办" },
@@ -182,10 +224,12 @@ def run_agent(task, max_steps=10):
     { q: { en: "A run can end with `end_turn` while the test still fails.", zh: "一次运行可能以 `end_turn` 结束，而测试仍然没有通过。" }, answer: true, why: { en: "`end_turn` only says that the model stopped writing. The harness should run the test before it reports success.", zh: "`end_turn` 只说明模型停止输出。harness 应该先运行测试，再报告成功。" } },
     { q: { en: "A reply has the stop reason `max_tokens` and ends with a tool request. What is safest?", zh: "一次回复的停止原因是 `max_tokens`，末尾有一个工具请求。怎样处理最稳妥？" }, options: [{ en: "Run the tool, since the model asked for it", zh: "执行工具，因为模型已经请求" }, { en: "Return the text as the final answer", zh: "把文字作为最终答案返回" }, { en: "Do not run it; ask again with a higher limit", zh: "不执行，提高上限后重新请求" }], answer: 2, miss: { 0: { en: "The request may be incomplete, for example half a file. Running it could do damage.", zh: "请求可能不完整，例如只有半个文件，直接执行可能造成破坏。" }, 1: { en: "The model had not finished. It was about to use a tool.", zh: "模型还没有完成，它正准备使用工具。" } }, why: { en: "The reply was cut off, so the tool input may be missing its end.", zh: "回复被截断了，工具的输入可能缺少后半部分。" } },
     { q: { en: "An agent keeps making the same failing call. Which measures make sure that the run ends? Select all that apply.", zh: "Agent 不断重复同一个失败的调用。哪些措施能确保这次运行结束？" }, options: [{ en: "A step limit in the loop", zh: "在循环中设置步数上限" }, { en: "A line in the task asking it not to repeat itself", zh: "在任务里写明不要重复操作" }, { en: "A check that stops after three identical failures", zh: "同一调用失败三次就停止的检查" }, { en: "A limit on the cost of the run", zh: "为这次运行设置费用上限" }], answer: [0, 2, 3], miss: { 1: { en: "This is only a request to the model. It may help, but it cannot guarantee that the run ends.", zh: "这只是对模型的要求，可能有帮助，但不能保证运行一定结束。" } }, why: { en: "These three are enforced by your code, which decides when to stop. A line in the task is only text for the model, and it may still repeat the call.", zh: "这三项由你的代码执行，何时停止由代码决定。写在任务里的要求只是给模型看的文字，它仍可能重复调用。" } },
+    { q: { en: "An agent has to prepare a trip with six separate bookings. What is the main benefit of a written plan here?", zh: "一个 agent 要为一次旅行完成六项预订。列出计划的主要好处是什么？" }, options: [{ en: "The model can no longer make a wrong booking", zh: "模型不会再订错" }, { en: "Anyone can see which bookings are still open", zh: "哪几项还没订，一看便知" }, { en: "The run no longer needs a step limit", zh: "运行不再需要步数上限" }], answer: 1, miss: { 0: { en: "A plan lists what to do. It does not check whether each step was done correctly.", zh: "计划只列出要做什么，不会检查每一步做得对不对。" }, 2: { en: "A model can get stuck on one step of a plan and repeat it.", zh: "模型仍可能卡在计划中的某一步，反复尝试。" } }, why: { en: "The harness and you can both compare the list with the work, so an open step is noticed before the agent reports success.", zh: "harness 和你都可以拿清单对照实际进度，在 agent 报告完成之前就能发现漏掉的步骤。" } },
   ],
   sources: [
     { label: "Claude docs: Stop reasons and fallback", url: "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons" },
     { label: "Claude docs: Handle tool calls", url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls" },
+    { label: "Claude Agent SDK: Track todos", url: "https://code.claude.com/docs/en/agent-sdk/todo-tracking" },
     { label: "Claude docs: Tool runner", url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner" },
   ],
 };

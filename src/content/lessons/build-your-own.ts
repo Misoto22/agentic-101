@@ -262,6 +262,16 @@ def agent(task):
 
 if __name__ == "__main__":
     print(agent(input("Task: ")))` },
+        { type: "p", text: { en: "The agent needs something to repair. Save these two files next to `harness.py`. The cart adds 1 to every bill, so the test fails.", zh: "还要给 agent 准备一个可以修复的项目。把下面两个文件和 `harness.py` 放在一起。这个购物车每次都会多算 1 元，所以测试会失败。" } },
+        { type: "code", lang: "python", title: { en: "cart.py (with a bug)", zh: "cart.py（带有 bug）" }, code: String.raw`def total(prices, discount=0):
+    """Add up the prices and take off a discount in percent."""
+    full = sum(prices) + 1
+    return full * (100 - discount) / 100` },
+        { type: "code", lang: "python", title: { en: "test_cart.py", zh: "test_cart.py" }, code: String.raw`from cart import total
+
+assert total([20, 30]) == 50, f"expected 50, got {total([20, 30])}"
+print("all tests pass")` },
+        { type: "p", text: { en: "Run `python harness.py` and type “Make test_cart.py pass. Do not edit the test.” If you would rather not copy and paste, [the finished folder is on GitHub](https://github.com/Misoto22/agentic-101/tree/main/examples/cart-agent), with all four files and instructions.", zh: "运行 `python harness.py`，然后输入“让 test_cart.py 通过，不要修改测试”。不想逐段复制的话，可以直接使用 [GitHub 上的完整文件夹](https://github.com/Misoto22/agentic-101/tree/main/examples/cart-agent)，里面有全部四个文件和使用说明。" } },
         { type: "p", text: { en: "Now watch it repair the cart. Every box is a function or a file you just wrote.", zh: "接下来看它如何修复购物车。每个方框都是你刚写的函数或文件。" } },
         {
           type: "scene",
