@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { slugs } from "@/content";
+import { glossary } from "@/content/glossary";
+import { searchTitles } from "@/content/search-titles";
 import type { Locale } from "@/i18n/routing";
+import { datesOf } from "./dates";
+import { data } from "./jobs";
+import { localize } from "./localize";
 import { author, languageLinks, siteUrl } from "./site";
 
 /** Language tags: what a page declares, and what share cards expect. */
@@ -10,17 +16,22 @@ export const pageUrl = (locale: Locale, path = "") => `${siteUrl}/${locale}${pat
 /** Every page has its own share card in every language, drawn by scripts/cards.mjs. */
 export const cardOf = (locale: string, path: string) => `/og/${locale}/${path.slice(1).replaceAll("/", "-") || "home"}.jpg`;
 
-/** Everything a search engine or a share card needs to know about one page. */
-export async function pageMeta(locale: Locale, path: string, { title, description, article }: { title?: string; description?: string; article?: boolean } = {}): Promise<Metadata> {
+/** The title of a page in search results, without the site's name. */
+export const searchTitle = (locale: Locale, path: string) => searchTitles[path] && localize(searchTitles[path], locale).replace("{lessons}", `${slugs.length}`).replace("{terms}", `${glossary.length}`).replace("{year}", data.collected.slice(0, 4));
+
+/** Everything a search engine or a share card needs to know about one page. `summary` replaces the description in search results only. */
+export async function pageMeta(locale: Locale, path: string, { title, description, summary, article }: { title?: string; description?: string; summary?: string; article?: boolean } = {}): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: "site" }), about = description ?? t("description"), name = title ?? `${t("name")} · ${t("tagline")}`;
   const images = [{ url: cardOf(locale, path), width: 1200, height: 630, alt: name }];
   return {
-    ...(title && { title }), description: about, alternates: languageLinks(path, locale),
-    openGraph: { title: name, description: about, url: `/${locale}${path}`, siteName: t("name"), type: article ? "article" : "website", locale: cardLocale[locale], alternateLocale: Object.values(cardLocale).filter((l) => l !== cardLocale[locale]), images },
+    title: path ? searchTitle(locale, path) ?? title : { absolute: `${t("name")} · ${t("searchTitle")}` }, description: summary ?? about, alternates: languageLinks(path, locale),
+    openGraph: { title: name, description: about, url: `/${locale}${path}`, siteName: t("name"), ...(article ? { type: "article" as const, publishedTime: datesOf(path)?.published, modifiedTime: datesOf(path)?.modified } : { type: "website" as const }), locale: cardLocale[locale], alternateLocale: Object.values(cardLocale).filter((l) => l !== cardLocale[locale]), images },
     twitter: { card: "summary_large_image", title: name, description: about, images },
   };
 }
 
+/** Terms of the course text and of our own job counts (NOTICE.md). */
+export const contentLicense = "https://creativecommons.org/licenses/by-sa/4.0/";
 type Thing = Record<string, unknown>;
 /** Facts about the page in the schema.org vocabulary, for search and answer engines. */
 export const JsonLd = ({ data }: { data: Thing | Thing[] }) => <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@graph": [data].flat() }).replace(/</g, "\\u003c") }} />;

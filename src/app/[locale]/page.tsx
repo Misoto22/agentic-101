@@ -1,5 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { getParts, getPlan, getRun } from "@/content";
+import { getParts, getPlan, getRun, slugs } from "@/content";
 import type { Locale } from "@/i18n/routing";
 import { AgentRun } from "@/components/home/agent-run";
 import { Icon, type IconName } from "@/components/icons";
@@ -7,7 +7,7 @@ import { CourseMap } from "@/components/map/course-map";
 import { JsonLd, languageTag, maker, pageMeta, pageUrl } from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
 
-export const generateMetadata = async ({ params }: PageProps<"/[locale]">) => pageMeta((await params).locale as Locale, "");
+export async function generateMetadata({ params }: PageProps<"/[locale]">) { const locale = (await params).locale as Locale, t = await getTranslations({ locale, namespace: "site" }); return pageMeta(locale, "", { summary: t("summary", { lessons: slugs.length }) }); }
 const Sticker = ({ icon, tone, tilt }: { icon: IconName; tone: string; tilt?: string }) => <span className="sticker" style={{ "--sticker-color": tone, ...(tilt && { "--tilt": tilt }) } as React.CSSProperties}><Icon name={icon} weight="fill" className="size-[0.68em]" /></span>;
 /** The map is the home page: everything on the site can be reached from it. */
 export default async function Home({ params }: PageProps<"/[locale]">) {
