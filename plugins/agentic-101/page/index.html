@@ -46,7 +46,7 @@ details{margin-top:72px;border-top:1px solid var(--line);padding-top:20px;color:
   const el = (tag, cls, ...kids) => { const n = document.createElement(tag); if (cls) n.className = cls; for (const k of kids.flat()) if (k != null && k !== false) n.append(k); return n; };
   /** Chinese has no spaces, so mark where a title may break. */
   const cut = zh && Intl.Segmenter && new Intl.Segmenter(S.lang, { granularity: "word" }), title = (tag, text) => { if (!cut) return el(tag, "", text); const n = el(tag, "w"); for (const x of cut.segment(text)) { if (x.isWordLike && !/^[了着过的地得吗呢吧]$/.test(x.segment)) n.append(el("wbr")); n.append(x.segment); } return n; };
-  const by = (n, who) => { if (who) n.dataset.by = who; return n; }, nth = (n, i) => { n.classList.add("in"); n.style.setProperty("--i", i); return n; }, tag = (who) => by(el("span", "tag", W[who] || who), who), link = (url, text) => { if (!/^https:\/\//.test(url || "")) return text; const a = el("a", "", text); a.href = url; a.rel = "noopener"; a.target = "_blank"; return a; };
+  const by = (n, who) => { if (who) n.dataset.by = who; return n; }, nth = (n, i) => { if (!document.hidden) n.classList.add("in"); n.style.setProperty("--i", i); return n; }, tag = (who) => by(el("span", "tag", W[who] || who), who), link = (url, text) => { if (!/^https:\/\//.test(url || "")) return text; const a = el("a", "", text); a.href = url; a.rel = "noopener"; a.target = "_blank"; return a; };
   const marks = { good: "✓", bad: "✕" }, mood = (m) => (m === "good" || m === "bad" ? " " + m : m === "gone" ? " gone" : "");
   const bar = (b, i, max) => { const n = by(el("div", "bar", el("div", "", el("span", "", b.name), el("b", "", b.shown ?? String(b.value))), el("span", "track", el("i"))), b.by || (b.mark === "good" ? "tool" : b.mark === "bad" ? "code" : "model")), f = n.querySelector("i"); f.style.width = Math.max(1.5, 100 * b.value / max) + "%"; f.style.setProperty("--i", i); return n; };
   /** What a reader sees at one moment: a chat, a form, a list that changes, or sizes. */
@@ -66,7 +66,7 @@ details{margin-top:72px;border-top:1px solid var(--line);padding-top:20px;color:
         b.onclick = () => go(at - 1); n.onclick = () => go(at + 1); p.onclick = () => { if (timer) stop(); else { if (at === s.steps.length - 1) at = 0; play(); } draw(); };
         say.replaceChildren(el("div", "", tag(s.stops[k].by)), title("h3", st.title), el("p", "", st.text), el("div", "ctl", b, p, n, el("span", "", `${at + 1} / ${s.steps.length}`))); view.replaceChildren(...show(st.show));
       };
-      const stop = () => { clearTimeout(timer); timer = 0; }, go = (i) => { stop(); at = i; draw(); }, play = () => { const st = s.steps[at]; timer = setTimeout(() => { if (at < s.steps.length - 1) { at++; play(); } else stop(); draw(); }, 3200 + (st.title.length + st.text.length) * (zh ? 85 : 32)); };
+      const stop = () => { clearTimeout(timer); timer = 0; }, go = (i) => { stop(); at = i; draw(); }, play = () => { const st = s.steps[at]; timer = setTimeout(() => { if (document.hidden) { document.addEventListener("visibilitychange", () => timer && play(), { once: true }); return; } if (at < s.steps.length - 1) { at++; play(); } else stop(); draw(); }, 3200 + (st.title.length + st.text.length) * (zh ? 85 : 32)); };
       const box = el("div", "card walk", line, el("div", "stage", say, view)); draw();
       if (!still) new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); play(); draw(); } }, { threshold: .4 }).observe(box); return box;
     },
