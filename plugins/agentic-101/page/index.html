@@ -6,7 +6,7 @@
 :root{--bg:#fbfaf7;--card:#fff;--ink:#1b1b1f;--soft:#63636b;--line:#e6e3dc;--fill:#f2efe8;--person:#c2297a;--model:#1668dc;--code:#c9401f;--tool:#0b7f4f;--data:#a26400;--good:#0b7f4f;--bad:#c92a2a;color-scheme:light dark}
 @media(prefers-color-scheme:dark){:root{--bg:#121214;--card:#1b1b1f;--ink:#f3f3f5;--soft:#a5a5ae;--line:#303036;--fill:#26262b;--person:#f27ab5;--model:#6ea8ff;--code:#ff8463;--tool:#4fc58d;--data:#e8ae45;--good:#4fc58d;--bad:#ff7b7b}}
 *{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding:0 20px 96px}
-main,header,footer{max-width:1080px;margin:0 auto}header{padding:64px 0 8px}h1{font-size:clamp(32px,5.4vw,54px);line-height:1.14;letter-spacing:-.02em;text-wrap:balance;word-break:auto-phrase;overflow-wrap:anywhere}h2,h3{word-break:auto-phrase}
+main,header,footer{max-width:1080px;margin:0 auto}header{padding:64px 0 8px}h1{font-size:clamp(32px,5.4vw,54px);line-height:1.14;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:anywhere}.w{word-break:keep-all}
 .lead{font-size:clamp(18px,2.2vw,22px);color:var(--soft);margin-top:16px;max-width:40em;text-wrap:pretty}h2{font-size:clamp(24px,3vw,32px);line-height:1.25;letter-spacing:-.01em;text-wrap:balance}h2+p{color:var(--soft);margin-top:6px;max-width:44em}
 section{margin-top:72px}.card{background:var(--card);border:1px solid var(--line);border-radius:24px}.body{margin-top:24px}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--model);outline-offset:3px}a{color:var(--model)}
@@ -21,7 +21,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}button
 .ctl{display:flex;gap:8px;align-items:center;margin-top:auto;padding-top:24px}.ctl button{border:1px solid var(--line);border-radius:99px;min-width:44px;height:44px;padding:0 17px;font-weight:600}.ctl .go{background:var(--ink);color:var(--bg);border-color:var(--ink)}.ctl span{margin-left:auto;font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
 .in{animation:in .5s cubic-bezier(.2,.9,.3,1.15) both;animation-delay:calc(var(--i,0)*.22s + .1s)}@keyframes in{from{opacity:0;transform:translateY(14px) scale(.97)}}
 .bub{background:var(--card);border:1px solid var(--line);border-radius:18px 18px 18px 5px;padding:11px 16px;max-width:88%;width:fit-content}.bub small{display:block;color:var(--c);font-weight:600;font-size:13px}.bub.me{margin-left:auto;border-radius:18px 18px 5px 18px;border-color:color-mix(in oklab,var(--person) 45%,transparent)}
-.row{display:flex;gap:12px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 16px}.row small{color:var(--soft);font-size:14px}.row b{font-weight:600;margin-left:auto;text-align:right}.row.text{display:block}.row.text small{display:block}
+.row{display:flex;gap:12px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 16px}.row small{color:var(--soft);font-size:14px}.row:not(.text)>small{flex:0 0 auto;max-width:45%}.row b{font-weight:600;margin-left:auto;text-align:right}.row.text{display:block}.row.text small{display:block}
 .good{border-color:var(--good);background:color-mix(in oklab,var(--good) 9%,var(--card))}.bad{border-color:var(--bad);background:color-mix(in oklab,var(--bad) 9%,var(--card))}.gone{opacity:.62}.gone .t{text-decoration:line-through}.mark{font-weight:700;margin-right:6px}.good .mark{color:var(--good)}.bad .mark{color:var(--bad)}
 .bar{font-size:15px}.bar div{display:flex;justify-content:space-between;gap:12px}.bar b{font-weight:600;white-space:nowrap}.track{display:block;height:12px;margin-top:5px;border-radius:99px;background:color-mix(in oklab,var(--soft) 18%,transparent);overflow:hidden}.track i{display:block;height:100%;border-radius:99px;background:var(--c,var(--model));transform-origin:left;animation:grow .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*.12s + .15s)}@keyframes grow{from{transform:scaleX(0)}}
 /* grids */
@@ -48,6 +48,8 @@ details{margin-top:72px;border-top:1px solid var(--line);padding-top:20px;color:
 (() => {
   const S = window.STORY, zh = /^zh/.test((S && S.lang) || ""), W = zh ? { person: "人", model: "AI 判断", code: "程序规则", tool: "外部工具", data: "保存的数据", play: "播放", pause: "暂停", next: "下一步", back: "上一步", again: "重播", evidence: "依据", read: "阅读版本", copy: "复制", copied: "已复制", now: "现在做", later: "以后再做", no: "不需要", without: "正常情况", right: "答对了。", wrong: "再想想。" } : { person: "Person", model: "AI decides", code: "Fixed rule", tool: "Outside tool", data: "Saved data", play: "Play", pause: "Pause", next: "Next", back: "Back", again: "Replay", evidence: "Evidence", read: "Version read", copy: "Copy", copied: "Copied", now: "Do now", later: "Later", no: "Not needed", without: "Normally", right: "Right.", wrong: "Not quite." };
   const el = (tag, cls, ...kids) => { const n = document.createElement(tag); if (cls) n.className = cls; for (const k of kids.flat()) if (k != null && k !== false) n.append(k); return n; };
+  /** Chinese has no spaces, so mark where a title may break. */
+  const cut = zh && Intl.Segmenter && new Intl.Segmenter(S.lang, { granularity: "word" }), title = (tag, text) => { if (!cut) return el(tag, "", text); const n = el(tag, "w"); for (const x of cut.segment(text)) { if (x.isWordLike) n.append(el("wbr")); n.append(x.segment); } return n; };
   const by = (n, who) => { if (who) n.dataset.by = who; return n; }, nth = (n, i) => { n.classList.add("in"); n.style.setProperty("--i", i); return n; }, tag = (who) => by(el("span", "tag", W[who] || who), who), link = (url, text) => { if (!/^https:\/\//.test(url || "")) return text; const a = el("a", "", text); a.href = url; a.rel = "noopener"; a.target = "_blank"; return a; };
   const marks = { good: "✓", bad: "✕" }, mood = (m) => (m === "good" || m === "bad" ? " " + m : m === "gone" ? " gone" : "");
   const bar = (b, i, max) => { const n = by(el("div", "bar", el("div", "", el("span", "", b.name), el("b", "", b.shown ?? String(b.value))), el("span", "track", el("i"))), b.by || (b.mark === "good" ? "tool" : b.mark === "bad" ? "code" : "model")), f = n.querySelector("i"); f.style.width = Math.max(1.5, 100 * b.value / max) + "%"; f.style.setProperty("--i", i); return n; };
@@ -66,19 +68,19 @@ details{margin-top:72px;border-top:1px solid var(--line);padding-top:20px;color:
         stops.forEach((n, i) => { n.classList.toggle("on", i === k); n.classList.toggle("past", i !== k && seen.has(s.stops[i].id)); });
         const b = el("button", "", "←"), p = el("button", "", timer ? W.pause : at === s.steps.length - 1 ? W.again : W.play), n = el("button", "go", W.next + " →"); b.setAttribute("aria-label", W.back); b.disabled = !at; n.hidden = at === s.steps.length - 1;
         b.onclick = () => go(at - 1); n.onclick = () => go(at + 1); p.onclick = () => { if (timer) stop(); else { if (at === s.steps.length - 1) at = 0; play(); } draw(); };
-        say.replaceChildren(el("div", "", tag(s.stops[k].by)), el("h3", "", st.title), el("p", "", st.text), el("div", "ctl", b, p, n, el("span", "", `${at + 1} / ${s.steps.length}`))); view.replaceChildren(...show(st.show));
+        say.replaceChildren(el("div", "", tag(s.stops[k].by)), title("h3", st.title), el("p", "", st.text), el("div", "ctl", b, p, n, el("span", "", `${at + 1} / ${s.steps.length}`))); view.replaceChildren(...show(st.show));
       };
       const stop = () => { clearTimeout(timer); timer = 0; }, go = (i) => { stop(); at = i; draw(); }, play = () => { const st = s.steps[at]; timer = setTimeout(() => { if (at < s.steps.length - 1) { at++; play(); } else stop(); draw(); }, 3200 + (st.title.length + st.text.length) * (zh ? 85 : 32)); };
       const box = el("div", "card walk", line, el("div", "stage", say, view)); draw();
       if (!still) new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); play(); draw(); } }, { threshold: .4 }).observe(box); return box;
     },
-    cards: (s) => el("div", "grid", s.items.map((x) => el("div", "card box", x.icon && el("span", "e", x.icon), x.by && tag(x.by), el("h3", "", x.title), el("p", "", x.text)))),
+    cards: (s) => el("div", "grid", s.items.map((x) => el("div", "card box", x.icon && el("span", "e", x.icon), x.by && tag(x.by), title("h3", x.title), el("p", "", x.text)))),
     whatif(s) {
       const res = el("div", "res"), items = [{ name: s.normalName || W.without, show: s.normal, text: s.normalText }, ...s.items], btns = items.map((x, i) => { const b = el("button", "", x.name); b.onclick = () => pick(i); return b; }), pick = (i) => { btns.forEach((b, k) => b.setAttribute("aria-pressed", k === i)); res.replaceChildren(...show(items[i].show), items[i].text ? nth(el("p", "", items[i].text), 3) : ""); }; res.setAttribute("aria-live", "polite"); pick(0); return el("div", "card if", el("div", "pick", btns), res);
     },
     quiz(s) {
       const why = el("div", "why"); why.hidden = true; why.setAttribute("role", "status"); const btns = s.options.map((o, i) => { const b = el("button", "", o.text); b.onclick = () => { const ok = i === s.answer; b.classList.add(ok ? "good" : "bad"); b.disabled = true; if (ok) btns.forEach((x) => (x.disabled = true)); why.hidden = false; why.replaceChildren(el("b", "", (ok ? W.right : W.wrong) + " "), o.why); }; return b; });
-      return el("div", "card quiz", el("h3", "", s.question), el("div", "opts", btns), why);
+      return el("div", "card quiz", title("h3", s.question), el("div", "opts", btns), why);
     },
     projects: (s) => { const max = Math.max(...s.items.map((x) => x.stars || 0)); return el("div", "card", s.items.map((x, i) => el("div", "proj" + (x.out ? " out" : ""), el("h3", "", link(x.url, x.name)), x.stars ? bar({ name: "★", value: x.stars, shown: x.stars.toLocaleString(), by: x.out ? "none" : "tool" }, i, max) : el("span"), el("p", "", x.out || x.why)))); },
     decide: (s) => el("div", "cols", ["now", "later", "no"].map((k) => by(el("div", "card col", el("h3", "", tagText(W[k], k)), el("ul", "", (s[k] || []).map((x) => el("li", "", el("b", "", x.what), el("small", "", x.why))))), k))),
@@ -89,7 +91,7 @@ details{margin-top:72px;border-top:1px solid var(--line);padding-top:20px;color:
   const tagText = (t, k) => by(el("span", "tag", t), { now: "tool", later: "data", no: "none" }[k]);
   const app = document.getElementById("app"); if (!S) { app.textContent = "story.js is missing."; return; }
   document.documentElement.lang = S.lang || "en"; document.title = S.title;
-  app.append(el("header", "", el("h1", "", S.title), el("p", "lead", S.lead)), el("main", "", S.sections.map((s) => el("section", "", el("h2", "", s.title), s.text && el("p", "", s.text), el("div", "body", make[s.type](s)))), (S.evidence || []).length ? el("details", "", el("summary", "", W.evidence), S.source && el("p", "", W.read + ": ", link(S.source.url, S.source.name), " ", S.source.version || ""), el("ul", "", S.evidence.map((e) => el("li", "", e.claim + " ", el("code", "", e.where))))) : ""), el("footer", "", S.note || ""));
+  app.append(el("header", "", title("h1", S.title), el("p", "lead", S.lead)), el("main", "", S.sections.map((s) => el("section", "", title("h2", s.title), s.text && el("p", "", s.text), el("div", "body", make[s.type](s)))), (S.evidence || []).length ? el("details", "", el("summary", "", W.evidence), S.source && el("p", "", W.read + ": ", link(S.source.url, S.source.name), " ", S.source.version || ""), el("ul", "", S.evidence.map((e) => el("li", "", e.claim + " ", el("code", "", e.where))))) : ""), el("footer", "", S.note || ""));
 })();
 </script>
 </body></html>

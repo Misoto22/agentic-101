@@ -31,7 +31,7 @@ Search with general words, such as "job search assistant with LLM scoring". Neve
 
 ## 3. Check that they are mature
 
-Get the numbers today, from the source. Never write a star count from memory. Check the four to six that fit best. Do not spend more than one try on a number: if a command is refused or fails, open the project's page on GitHub, and if that does not show it, write "not checked".
+Get the numbers today, from the source. Never write a star count from memory. Check the four to six that fit best. If a command is refused or fails once, do not use that command again for any project, in no other form either. Open the project's page on GitHub, and if that does not show the number, write "not checked".
 
 ```bash
 gh api repos/OWNER/REPO --jq '{full_name, stargazers_count, archived, fork, created_at, pushed_at, license: .license.spdx_id, default_branch}'
@@ -100,11 +100,12 @@ Before you write it, compare each number with its source again.
 
 A person should be able to start building from it.
 
-1. Which project to follow for which part, and what to watch out for in each. Name the closest match to the whole idea, even if it is small, and say that it is small.
-2. The first version: what it includes, what it leaves out, and the order of the work.
-3. The data it stores, as a table structure with the fields, and what must never be stored there.
-4. What happens from the first message to the last, in steps, with the safety rule that must be code and not a prompt.
-5. Five or six cases to test it with, including the one from the page.
-6. Stars and date for the projects you name, the licence where copying could come up, and what you could not check.
+1. Your recommendation in two sentences: build it, use an existing project, or join two, with which technology, and what not to add yet.
+2. The projects in one table: what to take from each, what goes wrong there in the user's own case, stars, licence. Mature ones first. Below it, on a line of its own, the closest match to the whole idea if it is small, with its size, as something to read and not to depend on.
+3. The first version: what it includes, what it leaves out, and the order of the work.
+4. The data it stores, as a table structure with the fields, and what must never be stored there.
+5. What happens from the first message to the last, in steps, with the safety rule that must be code and not a prompt.
+6. Five or six cases to test it with, including the one from the page.
+7. The one or two questions whose answer would change the plan, and what you could not check.
 
 Then offer to build the first version.

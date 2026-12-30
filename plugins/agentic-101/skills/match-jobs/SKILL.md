@@ -28,7 +28,7 @@ The best first addition has high demand, is missing or half done, fits what the 
 
 ## 4. Write the resume text
 
-Three or four lines. Each says what was built, the hard part, and why it matters. Use the words of job posts where the project earns them. Leave out users, savings, accuracy and "production" unless there is a source. The code shows that something exists, not who made it, so ask the user which parts are theirs and what they measured.
+Four to six lines. Each says what was built, the hard part, and why it matters. Use the words of job posts where the project earns them. How the AI is tested deserves a line if there is any proof of it. Leave out users, savings, accuracy and "production" unless there is a source. The code shows that something exists, not who made it, so ask the user which parts are theirs and what they measured.
 
 ## The page
 
@@ -39,9 +39,10 @@ Three or four lines. Each says what was built, the hard part, and why it matters
 
 ## The answer in the chat
 
-1. The verdict: how close the project is to this kind of job, and what is missing, with the share of posts behind it.
-2. The resume text in full, ready to copy, in the language that the job needs, with what to leave out and why.
-3. The gaps in order of demand, each with how to close it. The first one with its steps and the resume line it earns.
-4. How to describe the user's own part truthfully, also when they built on someone else's project or let an AI write code.
-5. What is usual for a resume in that country, such as length, and whether to state work rights. Look it up if you are not sure.
-6. The one or two facts from the user that would strengthen the text most.
+1. The verdict in two sentences: how close the project is to this kind of job, and the one thing that would change most, with the share of posts behind it.
+2. If the public history shows another author, say it here, before the resume text: which lines the user may use, and how to describe a contribution or a fork truthfully.
+3. The resume text in full, ready to copy, in the language that the job needs. Then what to leave out and why, in one line.
+4. The gaps in order of demand, in one table: share of posts, what the project has, how to close it. Look also at where it runs in the cloud. Below it, the first gap with its steps and the resume line it earns.
+5. Two questions that an interviewer will ask about these lines, each with the honest answer in two sentences.
+6. What is usual for a resume in that country, such as length, spelling, and work rights or a visa. Look it up, and give the source.
+7. The one or two facts from the user that would strengthen the text most.

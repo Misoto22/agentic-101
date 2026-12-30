@@ -18,7 +18,7 @@ After five minutes on the page, a person who has never seen the code can say wha
    - Who decides the next step, the AI or fixed code? Many projects that call themselves agents are fixed.
    - Where can the AI be wrong, and what catches it?
    - What do people wrongly believe about this project? Look where the documents and the code differ, and at what the name of a part promises.
-4. Pick the example that brings out the surprising part. A case that goes smoothly teaches little.
+4. Pick the example that brings out the surprising part. A case that goes smoothly teaches little. Take it from everyday life: a reader who works in a shop or a school must know every word in it. Not Kubernetes, but Excel or a driving licence.
 
 ## The page
 
@@ -29,6 +29,13 @@ After five minutes on the page, a person who has never seen the code can say wha
 
 ## The answer in the chat
 
-Besides the example and the surprise, cover these when the question is about the whole project: which model it uses and where it comes from, who receives the user's data and whether it can run locally, what the AI does and what fixed rules do, what a person still has to check, and one comparison from daily life that makes it stick. For one mechanism: what happens, what people wrongly expect, how to get the behaviour they want with the shortest working code, and which version or service it applies to.
+Keep it to what fits on two screens. In this order:
 
-End with a version that the reader could tell a friend in three sentences. Then offer one next step: another mechanism, or `stress-test` if the project is theirs.
+1. The finding, in one sentence that a friend would repeat, then one comparison from daily life that stays true to the end.
+2. The example, step by step, from what the person puts in to what they get back. Leave out no step where something is decided. Say each time whether the AI or a fixed rule decides.
+3. One table, if the project has more than one way, version or service for the same thing: what each does, whether the data is still there, where it applies.
+4. What to watch out for, worst first: what people wrongly expect, what is not caught, what is saved without asking. For a whole project add which model it uses, who receives the user's data and whether it can run locally.
+5. For a mechanism the reader may want to use: the shortest working code for each thing they may want, copied from calls that exist.
+6. The whole thing in three sentences, to tell someone else.
+
+Then offer one next step: another mechanism, or `stress-test` if the project is theirs.

@@ -34,7 +34,7 @@ window.STORY = {
 
 `by` says who acts: `person`, `model` (the AI decides), `code` (a fixed rule), `tool` (something outside), `data` (something stored). Keep it true: it is how the reader learns where the AI is and where it is not.
 
-A `show` has one or two of these. `mark` is `good`, `bad` or `gone` (crossed out), and may be left out.
+A `show` has one or two of these. `mark` is `good`, `bad` or `gone` (crossed out), and may be left out. It tells what the moment means for the person, and the title of the step must agree with it: something that is let through although it is wrong is `bad`, and the title then says that it got through.
 
 ```js
 { chat: [{ by: "person", who: "Lin", text: "..." }],
@@ -57,7 +57,7 @@ A `show` has one or two of these. `mark` is `good`, `bad` or `gone` (crossed out
 
 ## Then answer in the chat
 
-Write the answer that the user asked for, whole and ready to use. Text to copy, a table structure, steps or a list of gaps belong here in full, even if the page shows them too. Never send the reader to the page for something they need.
+Write the answer that the user asked for, whole and ready to use. Text to copy, a table structure, steps or a list of gaps belong here in full, even if the page shows them too. Never send the reader to the page for something they need. Say each thing once: a long answer hides its best part.
 
 - Begin with the finding in one or two sentences, told with the same example as the page.
 - Cover what the user would ask next. Think of what someone in their place has to decide or do tomorrow.
