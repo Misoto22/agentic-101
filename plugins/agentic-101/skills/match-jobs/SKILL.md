@@ -31,6 +31,8 @@ Find them on the employers' own career pages. Many use Greenhouse, Lever, Ashby 
 
 - Open each posting now. Keep it only if the page still shows the job, the place fits, and the level is within reach of this user. A result in a search list is not proof that the job is open.
 - Read what it requires, and what can end the application at once: years, work rights, language, a degree, being on site. In an application form, keep optional questions apart from required ones.
+- Keep "must have" and "nice to have" apart, in the words of the posting. A wish that you report as a condition stops people from applying.
+- A job with a condition that this user does not meet stays out of the table. Name it at most under the kinds for later.
 - If a page shows no text, say so and mark the job as not fully confirmed.
 - Choose the three to five that fit best. The first one must be a job that this user can get as they are: an internship for enrolled students, or a level far above them, never comes first. For each requirement that decides, say whether the project proves it, half proves it or does not.
 - Two real ones are better than five doubtful ones. If you find none that you could open, say it plainly, and use the market shares instead. Never present a job that you did not open.
@@ -39,17 +41,17 @@ Find them on the employers' own career pages. Many use Greenhouse, Lever, Ashby 
 
 Write it for the best of these jobs: a heading line and four to five bullets, finished, in the language that the job needs. Strongest first. Each says what was built, the hard part, and a fact that stands in the code. Use the words of the posting where the project earns them. How it is tested deserves a line if there is proof. No invented users, savings, accuracy or "production". Mark with [ ] at most two places where only the user knows the number.
 
-Then two sentences that open the application to that employer, about this project and that job.
+Then two sentences that open the application to that employer, about this project and that job. Say nothing about what the user has read, used or never used unless they told you. Compare these sentences, the entry and what you call missing with each other and with the code: they may not contradict each other.
 
 ## The answer in the chat
 
-Make no page and change no files. It fits on two screens. Short and easy to remember beats complete.
+Write the whole answer in the same turn in which the research ends. Never stop at an announcement that you are about to write it. Make no page and change no files. It fits on two screens. Short and easy to remember beats complete.
 
-1. **The verdict** in three lines: kinds of jobs to apply for now, kinds for later, kinds that this project does not help with. For someone who changes careers, count what they bring from their old field. Then the one gap that costs most, with its share of posts.
+1. **The verdict** in three lines: kinds of jobs to apply for now, kinds for later, kinds that this project does not help with. For someone who changes careers, count what they bring from their old field, and name four to six kinds of jobs in everyday words, each under now or later and with the words to search for. Then the one gap that costs most, with its share of posts.
 2. **Open now:** the jobs in one table. Role and employer with link, place, what fits, what is missing or could end it. The date on which you opened them.
 3. **The resume entry** for the first of them, and the two opening sentences. Then what to change for the second. If you do not know what the user did, the questions take its place.
    Every condition or doubt about a line stands in that line, because people copy the entry without the text around it.
-4. **The one thing to build next:** the gap that most of these postings share. What to build on this project, how to know that it works, and the bullet that it would earn. Think bigger than logging: something that an interviewer remembers, small enough for one or two weekends.
+4. **The one thing to build next:** the gap that most of these postings share. What to build on this project, how to know that it works, and the bullet that it would earn, which begins with "[after you have built it]". Think bigger than logging: something that an interviewer remembers, small enough for one or two weekends.
 5. **Three questions they will ask** about this project, with honest answers that point to the code. One of them is about its weakest spot.
 6. **For this country**, two lines with a source: length and form of a resume, and work rights or sponsorship for people from abroad.
 7. What you could not check, and an offer: to build the missing piece, or to adapt the text to another job.

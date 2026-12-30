@@ -12,7 +12,7 @@ Read `${CLAUDE_PLUGIN_ROOT}/references/evidence.md` first. What the user asked f
 
 ## Who is asking?
 
-A developer names files, functions, algorithms or settings, or has code in the folder that they want to change. Everyone else gets everyday words: no file names in the text, no blocks of code, one line with the sources at the end. If it is not clear, take the second, also when the folder holds a project.
+A developer names files, functions, algorithms or settings, or has code in the folder that they want to change. Everyone else gets everyday words: no file names in the text, no blocks of code, one line with the sources at the end, and stars, commits and other technical counts only there. If it is not clear, take the second, also when the folder holds a project.
 
 ## 1. The case
 
@@ -24,7 +24,7 @@ Then write one concrete case from the middle of the question, not from its edge.
 
 Find candidates with several searches in general words. Never put the user's project, code or plans in a search. For each candidate check today: stars, commits on the main branch in the last 90 days, first release, licence, and whether it says that it moved or stopped.
 
-Take three with 1,000 stars or more that are alive and that **solve it in different ways**. Three of the same kind teach nothing. Prefer products that people use every day over demos and frameworks. If a name that everyone knows is missing from your choice, say in a few words which of the ways it takes.
+Take three with 1,000 stars or more, no exceptions, that are alive and that **solve it in different ways**. Three of the same kind teach nothing. Prefer products that people use every day over demos, research code and frameworks. Give every date with its year. If a name that everyone knows is missing from your choice, say in a few words which of the ways it takes.
 
 ## 3. Read the code, not the promise
 
@@ -51,7 +51,7 @@ Complete without the page, on one screen and a half. Short and easy to remember 
 1. **The choice:** which way to take now and why, in two or three sentences, and at what size or problem the next one becomes better.
 2. **The ways to do it:** one table. The way in plain words, which of the three projects (or another well-known one) takes it, what happens to the case, what it costs, for whom it is right.
 3. **The three projects:** for each, two or three sentences on what it does with the case, who decides, and what to copy. Link, stars, last commit. Then what it does not do, although one would expect it. The two best surprises come first.
-4. **Start here:** the chosen way in at most five steps, with starting values where they matter, such as sizes and counts, and where they come from. For a developer with code in the folder: the change itself, up to 20 lines. If you could not run it, say so there.
+4. **Start here:** the chosen way in at most five steps, with starting values where they matter, such as sizes and counts, and where they come from. For a developer with code in the folder: the change itself, up to 20 lines. Before you show it, play the normal cases that worked before through the new code, line by line: twice in a row, two different amounts, after an approval. A key that prevents a double payment belongs to one request, not to the order or the customer. A message may say that something was paid or saved only after it was. If you could not run the code, the line above it says so and names the cases that nobody has tried.
 5. **How to know that it works:** three to five test questions or cases for this part, and the result that is good enough. If a case has numbers, work it through once: it must really reach the limit that you set.
 6. What you did not check. For developers, the files and lines behind each finding, at the commit you read.
 

@@ -57,7 +57,11 @@ On 30 December 2026, Claude Code with Opus 5.6 answered 13 new questions without
 | `match-jobs` | 24 of 24 | 20–65 s | 167–414 s | $0.14–0.34 | $0.66–1.31 |
 | `compare-projects` | 10 of 12 | 36–68 s | 286–361 s | $0.22–1.04 | $2.11–3.00 |
 
-Claude answers these questions well without a skill, so most differences are small: only one of the 13 questions was clearly better with the skill, and two were worse. The answers without it are shorter and faster. The judges are models, and the questions are ours. `match-jobs` was corrected after the test, so that it credits work by others, and was not scored again.
+Claude answers these questions well without a skill, so most differences are small: only one of the 13 questions was clearly better with the skill, and two were worse. The answers without it are shorter and faster. The judges are models, and the questions are ours.
+
+With Sonnet 5.6, `explain-project` was preferred in all 18 comparisons on two questions, with a median gap of 2 on a scale of 0 to 3. With Haiku 5.5, `compare-projects` was preferred in all 18 on two questions, mainly because Haiku looks at no other project without it. The other combinations of a skill and a smaller model did not stand out, and Haiku made more wrong statements with a skill than without. We do not claim that the skills help smaller models more in general.
+
+All three skills were corrected after these tests and were not scored again. Test any code that `compare-projects` proposes before you use it.
 
 ## What it reads and sends
 
