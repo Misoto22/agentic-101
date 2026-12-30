@@ -1,7 +1,7 @@
 "use client";
 import { Button } from "@heroui/react";
 import { buttonVariants } from "@heroui/styles";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { useTranslations } from "next-intl";
 import { type CSSProperties, useMemo, useState } from "react";
 import { Icon } from "@/components/icons";
@@ -12,6 +12,7 @@ import { maxPicks, pack, rank, sizes } from "@/lib/orbs";
 import { cn } from "@/lib/utils";
 import { Picture } from "@/components/picture";
 import { orbImage } from "@/lib/picture";
+import { useStill } from "@/lib/still";
 
 /** Everything on the stage is measured in hundredths of its width: once for wide screens, once for phones. */
 const wide = { middle: [50, 21], big: 8.6, small: 5.4 }, phone = { middle: [50, 73], big: 19.5, small: 15 };
@@ -20,7 +21,7 @@ const at = (w: readonly number[], p: readonly number[], d?: [number, number]) =>
 
 /** Abilities on one side, passions on the other. Chosen orbs fly to the middle and join; the mix points to a role. */
 export function OrbMix({ orbs, recipes }: { orbs: Orb[]; recipes: Recipe[] }) {
-  const t = useTranslations("paths"), still = useReducedMotion() ?? false, [picked, setPicked] = useState<OrbId[]>(() => recipes.find((r) => r.id === "product")!.made.slice(0, 3));
+  const t = useTranslations("paths"), still = useStill(), [picked, setPicked] = useState<OrbId[]>(() => recipes.find((r) => r.id === "product")!.made.slice(0, 3));
   const label = (id: OrbId) => orbs.find((o) => o.id === id)!.label, full = picked.length === maxPicks, order = rank(picked), best = recipes.find((r) => r.id === order[0]?.id), second = order[1]?.score > 0.4 ? recipes.find((r) => r.id === order[1].id) : undefined;
   const group = useMemo(() => { const n = picked.length, r = sizes.slice(0, n); return { wide: pack(r.map((s) => s * wide.big)), phone: pack(r.map((s) => s * phone.big)) }; }, [picked.length]);
   const toggle = (id: OrbId) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : p.length < maxPicks ? [...p, id] : p));

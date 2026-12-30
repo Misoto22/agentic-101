@@ -1,6 +1,6 @@
 "use client";
-import { useReducedMotion } from "motion/react";
 import { useEffect, useRef } from "react";
+import { useStill } from "@/lib/still";
 
 type Dot = { x: number; y: number; label?: string };
 /** A gentle surface over the authored plane: neighbours on the plane stay neighbours in the space. */
@@ -10,7 +10,7 @@ const FLOOR = -0.62;
 
 /** Passages as points in a space seen from above. It turns slowly and can be dragged. */
 export function Space({ docs, query, top, label }: { docs: Dot[]; query: Dot; top: number[]; label: string }) {
-  const ref = useRef<HTMLCanvasElement>(null), still = useReducedMotion(), live = useRef({ docs, query, top }), wake = useRef(() => {});
+  const ref = useRef<HTMLCanvasElement>(null), still = useStill(), live = useRef({ docs, query, top }), wake = useRef(() => {});
   useEffect(() => { live.current = { docs, query, top }; wake.current(); }, [docs, query, top]);
   useEffect(() => {
     const canvas = ref.current, ctx = canvas?.getContext("2d");

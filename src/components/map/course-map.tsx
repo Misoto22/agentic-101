@@ -1,7 +1,7 @@
 "use client";
 import { Button } from "@heroui/react";
 import { buttonVariants } from "@heroui/styles";
-import { animate, motion, useMotionTemplate, useMotionValue, useReducedMotion, useTransform } from "motion/react";
+import { animate, motion, useMotionTemplate, useMotionValue, useTransform } from "motion/react";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { LocalPart, Plan } from "@/content";
@@ -18,6 +18,7 @@ import { type Choice, compose, readChoice } from "@/lib/route";
 import { Picture } from "@/components/picture";
 import { mapImage } from "@/lib/picture";
 import { cn } from "@/lib/utils";
+import { useStill } from "@/lib/still";
 
 const size = sizes as unknown as Record<string, [number, number]>, ratio = (id: string) => (size[id] ? size[id][1] / size[id][0] : 0.8);
 const pageIcon: Record<string, IconName> = { history: "hourglass", paths: "compass", insights: "chart", tools: "tool", reading: "books" };
@@ -28,7 +29,7 @@ const Model = ({ id, shown, className }: { id: string; shown: number; className?
 
 /** The course as a small game world: fly between islands, each building is a lesson, and finished ones get a flag. */
 export function CourseMap({ parts, plan, children }: { parts: LocalPart[]; plan: Plan; children: React.ReactNode }) {
-  const t = useTranslations("map"), nav = useTranslations("nav"), tl = useTranslations("learn"), tr = useTranslations("route"), still = useReducedMotion() ?? false, { done } = useProgress();
+  const t = useTranslations("map"), nav = useTranslations("nav"), tl = useTranslations("learn"), tr = useTranslations("route"), still = useStill(), { done } = useProgress();
   const view = useRef<HTMLDivElement>(null), [box, setBox] = useState({ w: 0, h: 0 }), tall = box.w > 0 && box.w < 720, [W, H] = tall ? worldSize.tall : worldSize.wide;
   const start = useRoute(plan), choice = useChoice(plan), [picked, setPicked] = useState<string | null>(null), [near, setNear] = useState(false), [over, setOver] = useState<string | null>(null);
   const lessons = useMemo(() => new Map(parts.flatMap((p, part) => p.lessons.map((l) => [l.slug, { ...l, part }] as const))), [parts]);
