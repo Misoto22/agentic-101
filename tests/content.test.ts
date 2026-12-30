@@ -15,6 +15,8 @@ import { compose, readChoice, writeChoice } from "../src/lib/route.ts";
 import { preferred } from "../worker/language.ts";
 import { starts } from "../src/content/starts.ts";
 import { islands, outposts } from "../src/content/world.ts";
+import { searchTitles } from "../src/content/search-titles.ts";
+import { changedPages } from "../scripts/changed-pages.mjs";
 import { toolMap } from "../src/content/tool-map.ts";
 import type { Block, LessonBody, Text } from "../src/content/types.ts";
 
@@ -59,6 +61,10 @@ test("a code frame names its language, its file and its commands truthfully", ()
     assert.equal(b.lang === "console", /^\$ /m.test(b.code), `${s}: "${b.title.en}" is a console exactly when commands start with "$ "`);
     if (b.lang === "bash") assert.ok(!/[├└]/.test(b.code), `${s}: "${b.title.en}" is a folder tree, not commands`);
   }
+});
+test("the example folder holds exactly the code of its lesson", () => {
+  const code = new Map(flat(bodies["build-your-own"].sections.flatMap((x) => x.blocks)).flatMap((b) => (b.type === "code" ? [[splitTitle(b.title.en as string)[0], b.code]] : [])));
+  for (const f of ["harness.py", "cart.py", "test_cart.py", "test_harness.py"]) assert.equal(readFileSync(`examples/cart-agent/${f}`, "utf8"), `${code.get(f)}\n`, f);
 });
 test("pictures of a pile and of trials agree with their own numbers", () => {
   for (const s of slugs) for (const b of bodies[s].sections.flatMap((x) => x.blocks)) {
@@ -162,4 +168,15 @@ test("the Worker picks the reader's language", () => {
 });
 test("benchmarks link to their scores and do not copy them", () => {
   for (const d of json("benchmarks").dimensions) { assert.match(d.benchmark.url, /^https:/, d.id); assert.ok(!("scores" in d), `${d.id}: scores belong to the site that measured them`); }
+});
+test("titles for search results belong to real pages, differ and are not cut off", () => {
+  const pages = ["/learn", "/paths", "/history", "/insights", "/insights/au", "/insights/cn", "/insights/hk", "/tools", "/reading", "/glossary", "/agents", ...slugs.map((s) => `/learn/${s}`)];
+  for (const [path, t] of Object.entries(searchTitles)) { assert.ok(pages.includes(path), path); assert.ok(t.en.length <= 50 && t.zh.length <= 32, `${path}: too long`); }
+  for (const l of ["en", "zh"] as const) { const all = Object.values(searchTitles).map((t) => t[l]); assert.equal(new Set(all).size, all.length, l); }
+});
+test("search engines hear about new and changed pages only", () => {
+  const map = (...pages: [string, string?][]) => pages.map(([u, d]) => `<url>\n<loc>https://a.org/${u}</loc>${d ? `\n<lastmod>${d}</lastmod>` : ""}\n</url>`).join("\n");
+  const now = map(["a", "2026-12-30"], ["b", "2026-12-29"], ["c"], ["d"]);
+  assert.deepEqual(changedPages(now, map(["a", "2026-12-29"], ["b", "2026-12-29"], ["c"])), ["https://a.org/a", "https://a.org/d"]);
+  assert.equal(changedPages(now).length, 4); assert.deepEqual(changedPages(now, now), []);
 });

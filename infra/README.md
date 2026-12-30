@@ -41,7 +41,7 @@ A push to `main` that passes the checks is published by the `deploy` job in `.gi
 ## After the first deployment
 
 - Add the domain in Google Search Console and Bing Webmaster Tools, put the TXT values they give into `search_verification`, apply, and submit `/sitemap.xml`.
-- `node scripts/indexnow.mjs https://agentic101.org` tells Bing and others about every page. Run it again after larger changes.
+- CI tells Bing and others which pages changed after every deployment. After `infra/deploy.sh`, run `node scripts/indexnow.mjs https://agentic101.org` yourself: it sends every page.
 
 ## What stays out of this repository
 
