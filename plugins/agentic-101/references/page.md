@@ -50,10 +50,7 @@ A `show` has one or two of these. `mark` is `good`, `bad` or `gone` (crossed out
 | `whatif` | The same case under other conditions, one click each | `normalName`, `normal` (a `show`), `normalText`, `items: [{ name, show, text }]` (2 to 5) |
 | `quiz` | One question that needs understanding | `question`, `options: [{ text, why }]` (2 to 4), `answer` (position from 0) |
 | `runs` | Tests before and after a change | `before` and `after`: `{ name, results: [{ name, ok }] }`, the same cases in the same order |
-| `projects` | Projects that you checked | `items: [{ name, url, stars, why }]`, or `out: "reason"` in place of `why` |
 | `decide` | What to do | `now`, `later`, `no`: `[{ what, why }]` |
-| `market` | What job posts ask for | `items: [{ name, percent, have, note }]`, `have` is `true`, `"part"` or `false` |
-| `paper` | Text to copy | `heading`, `sub`, `lines` |
 
 ## Then answer in the chat
 

@@ -6,7 +6,7 @@
     {
       "name": "agentic-101",
       "source": "./plugins/agentic-101",
-      "description": "Find mature projects to learn from, study how they work, review and improve the AI parts of your own project, and describe it on a resume, with evidence from the code",
+      "description": "See how any AI project works in an animated page, and find where your own agent fails, with a fix and the same tests before and after",
       "category": "learning"
     }
   ]

@@ -84,7 +84,7 @@ The course is also an MCP server. In Claude Code:
 claude mcp add --transport http agentic-101 https://agentic101.org/mcp
 ```
 
-The course has a plugin for Claude Code as well. Its [five skills](https://agentic101.org/en/skills) help you find mature projects to learn from, study how they work, review and improve the AI parts of your own project, and describe it on a resume:
+The course has a plugin for Claude Code as well. Its [two skills](https://agentic101.org/en/skills) show how any AI project works in a page you can play, and find where your own agent fails, with a fix and the same tests before and after:
 
 ```bash
 claude plugin marketplace add Misoto22/agentic-101

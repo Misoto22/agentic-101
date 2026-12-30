@@ -3,10 +3,10 @@
   "name": "agentic-101",
   "displayName": "Agentic 101",
   "version": "0.1.0",
-  "description": "Find mature projects to learn from, study how they work, review and improve the AI parts of your own project, and describe it on a resume, with evidence from the code",
+  "description": "See how any AI project works in an animated page, and find where your own agent fails, with a fix and the same tests before and after",
   "author": { "name": "Henry Chen", "url": "https://www.misoto22.com/" },
   "homepage": "https://agentic101.org/en/skills",
   "repository": "https://github.com/Misoto22/agentic-101",
   "license": "MIT",
-  "keywords": ["learning", "agents", "harness", "code-reading", "research", "resume"]
+  "keywords": ["learning", "agents", "harness", "code-reading", "testing", "evals"]
 }
