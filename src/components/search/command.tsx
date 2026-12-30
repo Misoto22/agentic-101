@@ -9,6 +9,7 @@ import { Icon, type IconName } from "@/components/icons";
 import { Inline } from "@/components/lesson/inline";
 import { cn } from "@/lib/utils";
 import { useActions } from "./actions";
+import { Picture } from "@/components/picture";
 import { termImage } from "@/lib/picture";
 import { called, hatch } from "@/lib/eggs";
 
@@ -47,7 +48,7 @@ export function CommandSearch({ className, plan }: { className?: string; plan: P
               {groups.map((g) => <li key={g.kind} role="presentation"><p className="px-3 pt-3 pb-1 text-xs font-medium text-muted">{t(`kinds.${g.kind}`)}</p><ul role="presentation">{g.rows.map((x) => { const on = x === now; return <li key={x.id} id={`cmd-${x.kind}-${x.id}`} role="option" aria-selected={on} onPointerMove={() => { const i = rows.indexOf(x); if (i !== at) setAt(i); }} onClick={() => go(x)} className={cn("flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5", on && "bg-surface-tertiary")}><Icon name={(x.icon as IconName | undefined) ?? badge[x.kind][0]} weight="fill" className={cn("size-5 shrink-0", badge[x.kind][1])} /><span className="min-w-0 flex-1"><span className="block truncate font-medium">{x.title}{x.also ? <span lang="en" className="ml-2 text-sm font-normal text-muted">{x.also}</span> : null}</span><span className="block truncate text-sm text-muted">{x.text.replaceAll("`", "")}</span></span></li>; })}</ul></li>)}
               {rows.length ? null : <li role="presentation" className="grid h-60 place-items-center px-6 text-center text-muted">{failed ? t("failed") : items ? t("none") : t("loading")}</li>}
             </ul>
-            <aside className="overflow-y-auto border-l border-border p-4 max-md:hidden">{now ? <>{now.kind === "term" ? <img key={now.id} {...termImage(now.id, "20rem")} alt="" className="mb-4 aspect-[4/3] w-full rounded-2xl object-cover" /> : null}<p className="text-lg leading-snug font-semibold">{now.title}</p><p className="mt-1.5 text-sm leading-relaxed text-muted"><Inline text={now.text} /></p>{now.was ? <p className="mt-3 border-l-2 border-harness/60 pl-3 text-sm text-muted">{now.was}</p> : null}</> : null}</aside>
+            <aside className="overflow-y-auto border-l border-border p-4 max-md:hidden">{now ? <>{now.kind === "term" ? <Picture key={now.id} {...termImage(now.id, "20rem")} alt="" className="mb-4 aspect-[4/3] w-full rounded-2xl object-cover" /> : null}<p className="text-lg leading-snug font-semibold">{now.title}</p><p className="mt-1.5 text-sm leading-relaxed text-muted"><Inline text={now.text} /></p>{now.was ? <p className="mt-3 border-l-2 border-harness/60 pl-3 text-sm text-muted">{now.was}</p> : null}</> : null}</aside>
           </div>
           <p className="flex shrink-0 gap-5 border-t border-border px-5 py-2.5 text-xs text-muted max-md:hidden"><span>↑ ↓ {t("move")}</span><span>↵ {t("enter")}</span><span>esc {t("close")}</span></p>
         </div> : null}

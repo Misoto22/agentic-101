@@ -3,8 +3,11 @@ const natural = maps as unknown as Record<string, [number, number]>;
 
 /** Address of a file in public/pictures. The live address holds a fingerprint of all of them, so browsers may keep a copy for good. */
 export const picture = (path: string) => `${process.env.NEXT_PUBLIC_PICTURES ?? "/pictures"}/${path}`;
-/** Each picture also exists at half its width (scripts/images.mjs). The browser takes the one that fits the screen. */
-const pair = (dir: string, id: string, width: number, sizes: string) => ({ src: picture(`${dir}/${id}.avif`), srcSet: `${picture(`${dir}/half/${id}.avif`)} ${Math.round(width / 2)}w, ${picture(`${dir}/${id}.avif`)} ${width}w`, sizes });
+/**
+ * Each picture also exists at half its width (scripts/images.mjs). The browser takes the one that fits the screen.
+ * `src` is the WebP original for browsers without AVIF. scripts/export.mjs adds it, so it only exists on the built site. Draw these with <Picture>.
+ */
+const pair = (dir: string, id: string, width: number, sizes: string) => ({ src: picture(`${dir}/${id}.webp`), srcSet: `${picture(`${dir}/half/${id}.avif`)} ${Math.round(width / 2)}w, ${picture(`${dir}/${id}.avif`)} ${width}w`, sizes });
 export const artImage = (id: string, sizes = "(min-width: 48rem) 40rem, 100vw") => pair("art", id, 1500, sizes);
 export const termImage = (id: string, sizes: string) => pair("terms", id, 704, sizes);
 export const orbImage = (id: string, sizes: string) => pair("orbs", id, 512, sizes);
