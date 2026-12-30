@@ -31,9 +31,21 @@ function smooth<T extends Record<string, number | string>>(rows: T[]): Record<st
   return flat.map((r, i) => { const w = Math.min(1, i, flat.length - 1 - i), part = flat.slice(i - w, i + w + 1); return Object.fromEntries([["date", r.date], ...keys.map((k, j) => [k, Math.round(mean(part.map((x) => x.v[j])) * 100) / 100])]); });
 }
 
-const Lines = dynamic(() => import("./trend"), { ssr: false });
+type TrendProps = ComponentProps<(typeof import("./trend"))["default"]>;
+/** The same numbers as a table: the first month of each year and the latest one. */
+function TrendTable({ data, series, unit = "" }: TrendProps) {
+  const t = useTranslations("insights"), rows = data.filter((d, i) => i === data.length - 1 || String(d.date).slice(0, 4) !== String(data[i - 1]?.date).slice(0, 4));
+  return (
+    <div className="h-full overflow-y-auto text-sm"><p className="mb-2 text-muted">{t("noChart")}</p>
+      <table className="w-full tabular-nums"><thead><tr><th />{series.map((s) => <th key={s.key} scope="col" className="px-2 py-1 text-right font-medium">{s.label}</th>)}</tr></thead>
+        <tbody>{rows.map((r) => <tr key={r.date} className="border-t border-border"><th scope="row" className="py-1 text-left font-normal text-muted">{String(r.date).slice(0, 7)}</th>{series.map((s) => <td key={s.key} className="px-2 py-1 text-right">{Number(r[s.key]).toFixed(1)}{unit}</td>)}</tr>)}</tbody></table>
+    </div>
+  );
+}
+// Without the catch, a chart library that does not load would replace the whole page with the error page.
+const Lines = dynamic<TrendProps>(() => import("./trend").catch(() => ({ default: TrendTable })), { ssr: false });
 /** The chart library is large, so it loads when a chart is about to come into view. The box keeps its place. */
-function Trend(props: ComponentProps<typeof Lines>) {
+function Trend(props: TrendProps) {
   const ref = useRef<HTMLDivElement>(null), near = useInView(ref, { once: true, margin: "300px" });
   return <div ref={ref} style={{ height: props.height ?? 340 }}>{near ? <Lines {...props} /> : null}</div>;
 }
