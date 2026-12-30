@@ -60,6 +60,21 @@
 @keyframes orbit { to { transform: rotate(360deg); } }
 @keyframes page-in { from { translate: 0 14px; } }
 @keyframes rise { from { opacity: 0; translate: 0 36px; scale: 0.98; } }
+/* A lesson and the course contents beside it. Between 80 and 94rem both columns would squeeze the lesson, so the contents wait until the reader opens them. */
+@media (width >= 64rem) {
+  .course-frame { grid-template-columns: 17rem minmax(0, 1fr); column-gap: 3rem; }
+  .course-frame > aside { display: block; }
+}
+@media (width >= 80rem) {
+  .course-frame { grid-template-columns: 14rem minmax(0, 1fr); column-gap: 1.75rem; }
+  .course-frame[data-outline="closed"] { grid-template-columns: minmax(0, 1fr); }
+  .course-frame[data-outline="closed"] > aside { display: none; }
+}
+@media (80rem <= width < 94rem) {
+  .course-frame:not([data-outline]) { grid-template-columns: minmax(0, 1fr); }
+  .course-frame:not([data-outline]) > aside { display: none; }
+}
+@media (width >= 94rem) { .course-frame:not([data-outline="closed"]) { grid-template-columns: 15rem minmax(0, 1fr); column-gap: 3rem; } }
 /* Sections rise as they scroll in. Browsers without scroll timelines simply show them. */
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 32%; } } }
 @media (prefers-reduced-motion: reduce) { .orbit, main > * { animation: none; } }

@@ -15,7 +15,8 @@ export function Glide({ on, className }: { /** Changes whenever another child is
       Object.assign(el.style, { left: `${to.offsetLeft}px`, top: `${to.offsetTop}px`, width: `${to.offsetWidth}px`, height: `${to.offsetHeight}px`, opacity: "1" });
       if (!shown.current) { void el.offsetWidth; el.style.transition = ""; shown.current = true; }
     };
-    place(); const watch = new ResizeObserver(place); watch.observe(box); return () => watch.disconnect();
+    place(); const watch = new ResizeObserver(place); for (const x of [box, ...box.children]) if (x !== el) watch.observe(x); // Rows can trade height while the box keeps its own.
+    return () => watch.disconnect();
   }, [on]);
   return <span ref={ref} aria-hidden className={cn("pointer-events-none absolute opacity-0 transition-[left,top,width,height] duration-300 ease-out motion-reduce:transition-none", className)} />;
 }

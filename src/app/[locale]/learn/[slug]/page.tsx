@@ -13,11 +13,12 @@ import { OriginCard } from "@/components/origin";
 import { BlockView } from "@/components/lesson/blocks";
 import { Sources } from "@/components/lesson/sources";
 import { NextLinks } from "@/components/lesson/route";
-import { CourseDrawer } from "@/components/lesson/course-nav";
+import { CourseDrawer, OutlineToggle } from "@/components/lesson/course-nav";
 import { Inline } from "@/components/lesson/inline";
-import type { SectionKind } from "@/content/types";
+import type { Block, SectionKind } from "@/content/types";
+import type { Localized } from "@/lib/localize";
 import { DoneButton, Quiz } from "@/components/lesson/quiz";
-import { TocAside, TocInline } from "@/components/lesson/toc";
+import { TocAside, TocInline, type TocItem } from "@/components/lesson/toc";
 import { ReadingList } from "@/components/reading-list";
 import { conceptShare, countries } from "@/lib/jobs";
 import { siteUrl } from "@/lib/site";
@@ -25,6 +26,16 @@ import { cardOf, courseId, crumbs, JsonLd, languageTag, maker, pageMeta, pageUrl
 import { cn } from "@/lib/utils";
 
 const kind: Record<SectionKind, [IconName, string]> = { idea: ["idea", "text-data"], mechanism: ["loop", "text-model"], example: ["flask", "text-tool"], practice: ["hammer", "text-harness"], tools: ["tool", "text-human"] };
+/** What a block is called in the contents on the right: moving pictures, exercises and notes. Text, tables and code are left out. */
+function entry(b: Localized<Block>, practice: string): Omit<TocItem, "id"> | undefined {
+  switch (b.type) {
+    case "scene": return { title: b.scene.title, icon: "play" };
+    case "reread": case "trials": case "chart": return { title: b.data.title, icon: "play" };
+    case "sorter": return { title: practice, icon: "checklist" };
+    case "note": return { title: b.title.replaceAll("`", ""), icon: b.tone === "warn" ? "warning" : b.tone === "example" ? "flask" : "idea" };
+  }
+}
+const partId = (section: string, i: number) => `${section}-${i + 1}`;
 
 export const generateStaticParams = () => slugs.map((slug) => ({ slug }));
 export const dynamicParams = false;
@@ -36,14 +47,14 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/learn/[s
 export default async function Page({ params }: PageProps<"/[locale]/learn/[slug]">) {
   const { locale: raw, slug } = await params, locale = raw as Locale; setRequestLocale(locale);
   const l = getLesson(slug, locale, true); if (!l) notFound();
-  const t = await getTranslations("learn"), tc = await getTranslations("countries"), tk = await getTranslations("concepts"), plan = getPlan(locale), body = l.body, read = getReading(locale, slug), md = `/${locale}/learn/${slug}.md`, side = hasArt(slug) ? quiet(slug) : l.n % 2 ? "left" as const : "right" as const;
-  const toc = body ? [...body.sections.map((s) => ({ id: s.id, title: s.title })), { id: "tools", title: t("tools") }, { id: "quiz", title: t("quiz") }, ...(read.length ? [{ id: "reading", title: t("reading") }] : []), { id: "sources", title: t("sources") }] : [];
+  const t = await getTranslations("learn"), tc = await getTranslations("countries"), tk = await getTranslations("concepts"), tw = await getTranslations("widget"), plan = getPlan(locale), body = l.body, read = getReading(locale, slug), md = `/${locale}/learn/${slug}.md`, side = hasArt(slug) ? quiet(slug) : l.n % 2 ? "left" as const : "right" as const;
+  const toc: TocItem[] = body ? [...body.sections.map((s) => ({ id: s.id, title: s.title, icon: kind[s.kind][0], tone: kind[s.kind][1], subs: s.blocks.flatMap((b, i) => { const x = entry(b, tw("practice")); return x ? [{ id: partId(s.id, i), ...x }] : []; }) })), { id: "tools", title: t("tools"), icon: "tool" }, { id: "quiz", title: t("quiz"), icon: "graduate" }, ...(read.length ? [{ id: "reading", title: t("reading"), icon: "books" as const }] : []), { id: "sources", title: t("sources"), icon: "file" }] : [];
   return (
-    <div className="toc:grid toc:grid-cols-[minmax(0,1fr)_12rem] toc:gap-8">
+    <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_11rem] xl:gap-7 min-[94rem]:grid-cols-[minmax(0,1fr)_13rem] min-[94rem]:gap-12">
     <article className="w-full min-w-0 pb-4 lg:pb-6">
         <JsonLd data={[{ "@type": ["Article", "LearningResource"], headline: l.meta.title, description: body?.essence ?? l.meta.question, url: pageUrl(locale, `/learn/${slug}`), image: siteUrl + cardOf(locale, `/learn/${slug}`), inLanguage: languageTag[locale], learningResourceType: "Lesson", educationalLevel: l.meta.advanced ? "Advanced" : "Beginner", isAccessibleForFree: true, timeRequired: `PT${l.meta.minutes}M`, isPartOf: { "@id": courseId(locale) }, author: maker, citation: body?.sources.map((s) => s.url) }, crumbs(locale, [[t("title"), "/learn"], [l.part.title, `/learn#${l.meta.part}`], [l.meta.title, `/learn/${slug}`]])]} />
         <div className="crumb-bar sticky top-header z-20 md:before:absolute md:before:inset-x-0 md:before:-top-6 md:before:h-6 md:before:bg-background -mx-4 mb-2 flex h-crumbs items-center justify-between gap-3 bg-background px-4 sm:-mx-1 sm:px-1">
-          <Breadcrumbs parts={[{ href: "/learn", label: t("title") }, { href: `/learn#${l.meta.part}`, label: l.part.title }, { label: `${l.no} ${l.meta.title}` }]} /><CourseDrawer parts={getParts(locale)} plan={plan} />
+          <OutlineToggle /><Breadcrumbs parts={[{ href: "/learn", label: t("title") }, { href: `/learn#${l.meta.part}`, label: l.part.title }, { label: `${l.no} ${l.meta.title}` }]} /><CourseDrawer parts={getParts(locale)} plan={plan} />
         </div>
         <header><ArtHero art={slug} side={side} icon={l.meta.icon} plate={l.partIndex} className="flex flex-col-reverse md:flex-col md:justify-center">
           <div className={cn("p-6 sm:p-9 md:min-h-72 md:w-[46%] md:content-center", side === "right" && "md:ml-auto")}>
@@ -56,7 +67,7 @@ export default async function Page({ params }: PageProps<"/[locale]/learn/[slug]
             {l.meta.needs?.length ? <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm"><span className="text-muted">{t("needs")}</span>{getParts(locale).flatMap((p) => p.lessons).filter((x) => l.meta.needs!.includes(x.slug)).map((x) => <Link key={x.slug} href={`/learn/${x.slug}`} className="flex items-center gap-1.5 rounded-full bg-surface-secondary px-3 py-1 hover:text-link"><Icon name={x.icon} className="size-4 text-data" />{x.no} {x.title}</Link>)}</p> : null}
             {l.origin ? <div className="mt-8"><OriginCard large origin={l.origin} /></div> : null}
             <div className="mt-6">            <TocInline items={toc} /></div>
-            {body.sections.map((s, n) => { const k = s.kind; return <section key={s.id} aria-labelledby={s.id} className="mt-16"><p className={cn("flex items-center gap-2.5 text-sm font-medium", kind[k][1])}><span className="icon-tile size-8"><Icon name={kind[k][0]} weight="fill" className="size-5" /></span>{l.no}.{n + 1} {t(`kinds.${k}`)}{s.advanced ? <span className="rounded-full bg-surface-secondary px-2 py-0.5 text-xs font-medium text-muted">{t("advanced")}</span> : null}</p><h2 id={s.id} className="mt-3 mb-5 scroll-mt-12 text-3xl">{s.title}</h2><div className="space-y-5">{s.blocks.map((b, i) => <BlockView key={i} block={b} />)}</div></section>; })}
+            {body.sections.map((s, n) => { const k = s.kind; return <section key={s.id} aria-labelledby={s.id} className="mt-16"><p className={cn("flex items-center gap-2.5 text-sm font-medium", kind[k][1])}><span className="icon-tile size-8"><Icon name={kind[k][0]} weight="fill" className="size-5" /></span>{l.no}.{n + 1} {t(`kinds.${k}`)}{s.advanced ? <span className="rounded-full bg-surface-secondary px-2 py-0.5 text-xs font-medium text-muted">{t("advanced")}</span> : null}</p><h2 id={s.id} className="mt-3 mb-5 scroll-mt-12 text-3xl">{s.title}</h2><div className="space-y-5">{s.blocks.map((b, i) => <div key={i} id={partId(s.id, i)}><BlockView block={b} /></div>)}</div></section>; })}
             {l.meta.concept ? (
               <aside className="panel mt-14 p-5"><p className="font-medium">{t("demand", { skill: tk(l.meta.concept as "mcp") })}</p>
                 <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4">{countries.map((c) => ({ c, n: conceptShare(l.meta.concept!, c) })).sort((a, b) => b.n - a.n).map(({ c, n }) => <li key={c}><Link href={`/insights/${c.toLowerCase()}`} className="flex items-center gap-2.5 hover:text-link"><Flag country={c} className="size-6" /><span className="text-sm leading-tight"><span className="block font-mono font-medium tabular-nums">{n}%</span><span className="text-xs text-muted">{tc(c as "AU")}</span></span></Link></li>)}</ul>

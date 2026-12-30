@@ -10,6 +10,7 @@ import { partTone } from "@/components/art";
 import { Glide } from "@/components/glide";
 import { Icon } from "@/components/icons";
 import { cn } from "@/lib/utils";
+import { useOutline } from "./outline";
 import { useProgress } from "./progress";
 import { RouteSelect, useRoute } from "./route";
 import { useActive } from "./toc";
@@ -18,7 +19,7 @@ import { useActive } from "./toc";
 function Sections({ items, onPick }: { items: { id: string; title: string }[]; onPick?: () => void }) {
   const active = useActive(items);
   return (
-    <ol className="relative toc:hidden">
+    <ol className="relative xl:hidden">
       <li aria-hidden className="h-1.5" />
       {items.map((s) => <li key={s.id} data-on={active === s.id || undefined} className="ml-6 border-l border-border"><a href={`#${s.id}`} onClick={onPick} aria-current={active === s.id ? "location" : undefined} className={cn("block py-1 pr-1 pl-3.5 text-xs leading-relaxed text-muted transition-colors hover:text-foreground", active === s.id && "font-medium text-foreground")}>{s.title}</a></li>)}
       <Glide on={active} className="-ml-px max-w-0.75 scale-y-75 rounded-full bg-accent" />
@@ -56,15 +57,20 @@ function Tree({ parts: every, plan, onPick }: { parts: LocalPart[]; plan: Plan; 
     </nav>
   );
 }
-/** The contents stay beside every lesson. The course page is itself the contents, so it gets the full width. */
+/** The contents stay beside a lesson, and from 80rem the reader can fold them away. The course page is itself the contents, so it gets the full width. */
 export function CourseFrame({ parts, plan, children }: { parts: LocalPart[]; plan: Plan; children: React.ReactNode }) {
+  const { choice } = useOutline();
   if (usePathname() === "/learn") return <div className="mx-auto max-w-page px-4 sm:px-8">{children}</div>;
   return (
-    <div className="mx-auto grid max-w-page px-4 sm:px-8 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-12 toc:max-w-lesson toc:gap-10">
-      <aside className="quiet-scroll sticky top-header hidden h-[calc(100dvh-var(--header-height))] overflow-y-auto -ml-3 py-6 pr-2 pl-3 lg:block"><Tree parts={parts} plan={plan} /></aside>
+    <div data-outline={choice} className="course-frame mx-auto grid max-w-page px-4 sm:px-8">
+      <aside id="course-outline" className="quiet-scroll sticky top-header hidden h-[calc(100dvh-var(--header-height))] overflow-y-auto -ml-3 py-6 pr-2 pl-3"><Tree parts={parts} plan={plan} /></aside>
       <div className="min-w-0">{children}</div>
     </div>
   );
+}
+export function OutlineToggle() {
+  const t = useTranslations("learn"), { open, toggle } = useOutline();
+  return <Button size="sm" variant="ghost" isIconOnly={open} aria-expanded={open} aria-controls="course-outline" aria-label={t("contents")} onPress={toggle} className="-ml-2 hidden shrink-0 xl:inline-flex"><SidebarSimpleIcon aria-hidden className="size-4.5" />{open ? null : t("contents")}</Button>;
 }
 export function CourseDrawer({ parts, plan }: { parts: LocalPart[]; plan: Plan }) {
   const t = useTranslations(), [open, setOpen] = useState(false), memo = useMemo(() => parts, [parts]);
