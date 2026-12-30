@@ -100,7 +100,7 @@ export const commandLine: LessonBody = {
                 title: { en: "It fails", zh: "失败了" },
                 text: { en: "The shell runs it. There is no folder called archive, so the program reports a problem. Nothing was moved.", zh: "shell 执行了它。由于没有名为 archive 的文件夹，程序报错，文件没有移动。" },
                 on: ["shell", "agent", "files"],
-                flow: [{ from: "shell", to: "agent", label: { en: "error", zh: "报错" } }],
+                flow: [{ from: "shell", to: "agent", label: { en: "error", zh: "报错" }, bad: true }],
                 panel: { title: { en: "Terminal", zh: "终端" }, code: "$ mv menu-old.txt archive/\nmv: rename menu-old.txt to archive/:\n    No such file or directory\n\nexit code: 1" },
               },
               {

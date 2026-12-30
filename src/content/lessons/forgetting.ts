@@ -55,7 +55,7 @@ export const forgetting: LessonBody | null = {
                 text: { en: "Hotel pages from early steps go. The request that fetched each page stays, so the agent knows it has looked.", zh: "清掉前面几步取回的酒店页面。当初的请求还留着，agent 就知道自己查过。" },
                 on: ["harness", "old"],
                 flow: [{ from: "harness", to: "old", label: { en: "clear results", zh: "清除旧结果" } }],
-                panel: { title: { en: "One old step, after clearing", zh: "清除后的某个旧步骤" }, code: { en: "assistant  read_page(hotel-sakura.example)\nuser       [old tool result removed]", zh: "assistant  read_page(hotel-sakura.example)\nuser       [旧的工具结果已移除]" } },
+                card: { title: { en: "One old step, after clearing", zh: "清除后的某个旧步骤" }, by: "data", rows: [{ name: { en: "Request, kept", zh: "请求，保留" }, value: { en: "Read the page of Hotel Sakura", zh: "读取 Sakura 酒店的网页" } }, { name: { en: "Result", zh: "结果" }, value: { en: "removed", zh: "已移除" } }] },
               },
               { title: { en: "Save the exact facts", zh: "保存准确的事实" }, text: { en: "Before anything is summarised, decisions and numbers are written to a file, word for word.", zh: "在写摘要之前，先把决定和数字原样写进文件。" }, on: ["harness", "notes"], flow: [{ from: "harness", to: "notes", label: { en: "decisions", zh: "已做的决定" } }] },
               { title: { en: "Ask for a summary", zh: "请模型写摘要" }, text: { en: "The harness sends the older messages with an instruction about what must be kept.", zh: "harness 把较早的消息发给模型，并说明哪些内容必须保留。" }, on: ["harness", "model"], flow: [{ from: "harness", to: "model", label: { en: "old messages", zh: "较早的消息" } }] },
@@ -64,7 +64,7 @@ export const forgetting: LessonBody | null = {
                 text: { en: "Many pages become a few lines. Your rule about booking is still there.", zh: "许多页内容变成几行。你关于预订的要求仍在里面。" },
                 on: ["model", "harness"],
                 flow: [{ from: "model", to: "harness", label: { en: "summary", zh: "摘要" } }],
-                panel: { title: { en: "Summary", zh: "摘要" }, code: { en: "GOAL    10 days in Japan, 3-12 April, 2 people\nRULE    Do not book before the user says yes\nBUDGET  5,000 USD in total, flights included\nDONE    Route: Tokyo 4, Kyoto 4, Osaka 2 nights\nFAILED  Hotel Sakura is full on 7 April\nNEXT    Find a Kyoto hotel, 7-11 April", zh: "目标    两人去日本 10 天，4 月 3 日至 12 日\n规则    用户同意之前不预订任何东西\n预算    总共 5000 美元，含机票\n已完成  路线：东京 4 晚、京都 4 晚、大阪 2 晚\n行不通  Sakura 酒店 4 月 7 日满房\n下一步  找京都的酒店，4 月 7 日至 11 日" } },
+                card: { title: { en: "Summary", zh: "摘要" }, by: "model", rows: [{ name: { en: "Goal", zh: "目标" }, value: { en: "10 days in Japan, 3-12 April, 2 people", zh: "两人去日本 10 天，4 月 3 日至 12 日" } }, { name: { en: "Rule", zh: "规则" }, value: { en: "Do not book before the user says yes", zh: "用户同意之前不预订任何东西" } }, { name: { en: "Budget", zh: "预算" }, value: { en: "5,000 USD, flights included", zh: "总共 5000 美元，含机票" } }, { name: { en: "Done", zh: "已完成" }, value: { en: "Tokyo 4, Kyoto 4, Osaka 2 nights", zh: "东京 4 晚、京都 4 晚、大阪 2 晚" } }, { name: { en: "Failed", zh: "行不通" }, value: { en: "Hotel Sakura is full on 7 April", zh: "Sakura 酒店 4 月 7 日满房" } }, { name: { en: "Next", zh: "下一步" }, value: { en: "Find a Kyoto hotel, 7-11 April", zh: "找京都的酒店，4 月 7 日至 11 日" } }] },
               },
               { title: { en: "Continue with less", zh: "用较短的对话继续" }, text: { en: "The next call contains the instructions, the summary and your new message. The rest is no longer sent.", zh: "下一次调用只带上系统说明、摘要和你的新消息，其余的不再发送。" }, on: ["harness", "short", "model"], flow: [{ from: "harness", to: "short", label: { en: "summary", zh: "摘要" } }, { from: "harness", to: "model", label: { en: "short chat", zh: "短对话" } }] },
               { title: { en: "Look up what is missing", zh: "查询缺少的信息" }, text: { en: "Later the agent needs an exact price. It opens the notes file instead of trusting the summary.", zh: "后来 agent 需要准确的价格，它会打开笔记文件，不凭摘要猜测。" }, on: ["harness", "notes", "model"], flow: [{ from: "notes", to: "harness", label: { en: "exact price", zh: "准确价格" } }, { from: "harness", to: "model", label: { en: "exact price", zh: "准确价格" } }] },
@@ -93,11 +93,12 @@ export const forgetting: LessonBody | null = {
         },
         { type: "note", tone: "warn", title: { en: "A summary loses things", zh: "摘要会丢失信息" }, text: { en: "Each round of compaction summarises an earlier summary as well, so small losses add up. After several rounds, starting fresh from good notes is often cleaner.", zh: "再次压缩时，连之前的摘要也会被再概括一遍，小的遗漏会逐渐累积。压缩过几次之后，依据一份好的笔记重新开始，往往更清楚。" } },
         { type: "p", text: { en: "**Clearing with the Claude API.** This beta option clears old tool results on the server once the input passes a size you set. Your own copy of the messages stays complete. `tools` and `messages` come from your agent loop.", zh: "**用 Claude API 清除。** 下面是一个测试版选项：输入超过你设定的大小后，服务器会清除旧的工具结果，你手里的消息列表仍然完整。`tools` 和 `messages` 来自你的 agent 循环。" } },
-        {
-          type: "code",
-          lang: "python",
-          title: { en: "Keep the last 3 tool results", zh: "保留最近 3 次工具结果" },
-          code: `reply = client.beta.messages.create(
+        { type: "fold", title: { en: "The settings as code", zh: "这些设置的代码" }, blocks: [
+          {
+            type: "code",
+            lang: "python",
+            title: { en: "Keep the last 3 tool results", zh: "保留最近 3 次工具结果" },
+            code: `reply = client.beta.messages.create(
     model="claude-opus-5-6",
     max_tokens=16000,
     betas=["context-management-2025-06-27"],
@@ -109,7 +110,8 @@ export const forgetting: LessonBody | null = {
     tools=tools,
     messages=messages,
 )`,
-        },
+          },
+        ] },
         { type: "p", text: { en: "Avoid deleting pieces of old messages by hand. Recent Claude models check that the history before their thinking blocks is unchanged, and a request with edited history can fail. Use the API's own clearing or compaction.", zh: "不要手动删改旧消息。较新的 Claude 模型会检查思考块之前的历史是否有变动，改过历史的请求可能会失败。请使用 API 自带的清除或压缩功能。" } },
       ],
     },

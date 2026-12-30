@@ -52,7 +52,7 @@ export const choosingTools: LessonBody | null = {
                 text: { en: "If someone sits in front of it and the work fits an existing product, configure that product. You can start today.", zh: "如果有人在屏幕前操作，任务又适合某个现成产品，把它配置好就行，今天就能开始。" },
                 on: ["q1", "product"],
                 flow: [{ from: "q1", to: "product", label: { en: "yes", zh: "是" } }],
-                panel: { title: { en: "Example task", zh: "示例任务" }, code: { en: "“Fix bugs in our shop's code\nand let me review each change.”\n\n→ Claude Code + a CLAUDE.md file", zh: "“修我们商店代码里的 bug，\n每处改动都让我看过。”\n\n→ Claude Code + 一份 CLAUDE.md" } },
+                card: { title: { en: "Example task", zh: "示例任务" }, by: "human", chat: [{ by: "human", text: { en: "Fix bugs in our shop’s code and let me review each change.", zh: "修我们商店代码里的 bug，每处改动都让我看过。" } }], verdict: { good: true, text: { en: "Claude Code plus a CLAUDE.md file", zh: "Claude Code + 一份 CLAUDE.md" } } },
               },
               { title: { en: "No: it lives in your app", zh: "否：它在你的程序里" }, text: { en: "The agent must start by itself, or sit behind your own page. Go on to the next question.", zh: "agent 需要自动启动，或在你自己的页面背后运行。继续问下一个问题。" }, on: ["q1", "q2"], flow: [{ from: "q1", to: "q2", label: { en: "no", zh: "否" } }] },
               {
@@ -68,7 +68,7 @@ export const choosingTools: LessonBody | null = {
                 text: { en: "The manager may answer tomorrow, after a server restart. Saving and restoring a half-finished run is where a framework helps.", zh: "经理可能明天才回复，期间服务器还可能重启。保存做了一半的运行再恢复，正是框架的用处。" },
                 on: ["q3", "framework"],
                 flow: [{ from: "q3", to: "framework", label: { en: "yes", zh: "是" } }],
-                panel: { title: { en: "State that must survive", zh: "必须保留下来的状态" }, code: '{\n  "thread_id": "refund-1042",\n  "order": "A-1042",\n  "amount": 180,\n  "waiting_for": "manager approval"\n}' },
+                card: { title: { en: "What must survive the night", zh: "必须保留到明天的状态" }, by: "data", rows: [{ name: { en: "Order", zh: "订单" }, value: { en: "A-1042", zh: "A-1042" } }, { name: { en: "Amount", zh: "金额" }, value: { en: "$180", zh: "180 美元" } }, { name: { en: "Waiting for", zh: "等待" }, value: { en: "the manager’s yes", zh: "经理批准" } }] },
               },
               { title: { en: "No: write the loop", zh: "否：自己写循环" }, text: { en: "Sorting incoming mail takes seconds and can simply run again. A short loop you understand fully is enough.", zh: "给来信分类只需几秒，失败后可以直接重新运行。一个你能完全理解的短循环就够了。" }, on: ["q3", "own"], flow: [{ from: "q3", to: "own", label: { en: "no", zh: "否" } }] },
             ],

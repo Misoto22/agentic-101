@@ -73,7 +73,7 @@ export const prompting: LessonBody | null = {
                 text: { en: "The model reads it all together. Because the project file mentions time zones, it has a good first place to look.", zh: "模型一次读完全部内容。项目文件里提到了时区，它就知道应该先从哪里查起。" },
                 on: ["harness", "model"],
                 flow: [{ from: "harness", to: "model", label: { en: "all of it", zh: "全部内容" } }],
-                panel: { title: { en: "What the model receives", zh: "模型收到的内容" }, code: { en: "[tools]    run_tests, read_file, edit_file ...\n[system]   You help people change code ...\n[message]  CLAUDE.md: Dates are stored in UTC ...\n[message]  The dates on invoices are wrong", zh: "[工具]  run_tests、read_file、edit_file……\n[系统]  你帮助用户修改他们项目里的代码……\n[消息]  CLAUDE.md：日期按 UTC 存储……\n[消息]  发票上的日期不对" } },
+                card: { title: { en: "What the model receives", zh: "模型收到的内容" }, by: "harness", rows: [{ name: { en: "Tools", zh: "工具" }, value: { en: "run_tests, read_file, edit_file", zh: "run_tests, read_file, edit_file" } }, { name: { en: "System", zh: "系统" }, value: { en: "You help people change code...", zh: "你帮助用户修改代码……" } }, { name: { en: "CLAUDE.md", zh: "CLAUDE.md" }, value: { en: "Dates are stored in UTC...", zh: "日期按 UTC 存储……" } }, { name: { en: "You", zh: "你" }, value: { en: "The dates on invoices are wrong", zh: "发票上的日期不对" } }] },
               },
             ],
           },
@@ -129,12 +129,34 @@ Report: the cause in two sentences, then the files you changed.`,
       title: { en: "When a program reads the answer", zh: "由程序读取结果时" },
       blocks: [
         { type: "p", text: { en: "A person can read an answer in any layout. A program cannot. Suppose every customer email must become a support ticket. “Reply in JSON” in the prompt usually works, and one day a field is missing and the next step breaks. JSON is a common text format for data, made of names and values.", zh: "人可以看懂任何版式的结果，程序不行。假设每封客户邮件都要变成一张工单。在提示词里写“用 JSON 回答”，多数时候有效，但只要有一次缺少某个字段，后面的步骤就会出错。JSON 是一种常见的数据文本格式，由名称和对应的值组成。" } },
-        { type: "p", text: { en: "**Structured outputs** solve this in the API. You send a **schema**, a description of the fields and their types, and the reply follows it. In Python you can write the schema as a class.", zh: "**结构化输出**（structured outputs）在 API 这一层解决这个问题。你随请求发去一份 **schema**，也就是对字段和类型的描述，返回的内容会符合它。在 Python 中，可以用一个类来写 schema。" } },
+        { type: "p", text: { en: "**Structured outputs** solve this in the API. You send a **schema**, a description of the fields and their types, and the reply follows it.", zh: "**结构化输出**（structured outputs）在 API 这一层解决这个问题。你随请求发去一份 **schema**，也就是对字段和类型的描述，返回的内容会符合它。" } },
         {
-          type: "code",
-          lang: "python",
-          title: { en: "ticket.py", zh: "ticket.py" },
-          code: `from typing import Literal
+          type: "scene",
+          scene: {
+            title: { en: "From an email to a form", zh: "从邮件到表单" },
+            cols: 3,
+            rows: 1,
+            nodes: [
+              { id: "mail", label: { en: "Email", zh: "客户邮件" }, icon: "message", tone: "human", col: 1, row: 1 },
+              { id: "model", label: { en: "Model", zh: "模型" }, icon: "brain", tone: "model", col: 2, row: 1 },
+              { id: "program", label: { en: "Program", zh: "程序" }, icon: "code", tone: "harness", col: 3, row: 1 },
+            ],
+            edges: [["mail", "model"], ["model", "program"]],
+            steps: [
+              { title: { en: "An email arrives", zh: "收到邮件" }, text: { en: "The customer writes freely. The program needs three things from it: the topic, the order number and a summary.", zh: "客户想怎么写就怎么写。程序需要从中得到三项内容：主题、订单号和摘要。" }, on: ["mail", "model"], flow: [{ from: "mail", to: "model", label: { en: "email", zh: "邮件" } }], card: { title: { en: "Email 1", zh: "第一封邮件" }, by: "human", chat: [{ by: "human", text: { en: "Hi, order A1042 arrived with a broken lid. Can I get a new one?", zh: "你好，订单 A1042 收到了，但盖子是坏的。能换一个新的吗？" } }] } },
+              { title: { en: "“Please reply in JSON” is only a request", zh: "“请用 JSON 回答”只是一句要求" }, text: { en: "Without a schema, one reply in many may leave out a field. The next step then has nothing to work with.", zh: "没有 schema 时，偶尔会有一次回答漏掉某个字段，下一步就无法继续。" }, on: ["model", "program"], flow: [{ from: "model", to: "program", label: { en: "incomplete", zh: "不完整" }, bad: true }], card: { title: { en: "Without a schema", zh: "没有 schema" }, by: "model", rows: [{ name: { en: "topic", zh: "主题 topic" }, value: { en: "delivery", zh: "delivery" } }, { name: { en: "order_id", zh: "订单号 order_id" }, value: { en: "missing", zh: "缺失" }, mark: "bad" }, { name: { en: "summary", zh: "摘要 summary" }, value: { en: "Lid is broken", zh: "盖子损坏" } }], verdict: { good: false, text: { en: "The program stops", zh: "程序中断" } } } },
+              { title: { en: "A schema is a form to fill in", zh: "schema 就像一张要填写的表单" }, text: { en: "The form names each field and says what may go in it. The API makes the reply follow the form.", zh: "表单写明有哪些字段、每个字段能填什么。API 会让回答符合这张表单。" }, on: ["model"], card: { title: { en: "The empty form", zh: "空白表单" }, by: "harness", rows: [{ name: { en: "topic", zh: "主题 topic" }, value: { en: "billing, delivery or other", zh: "billing、delivery 或 other" } }, { name: { en: "order_id", zh: "订单号 order_id" }, value: { en: "text, or “not given”", zh: "文字，或“没有提供”" } }, { name: { en: "summary", zh: "摘要 summary" }, value: { en: "text", zh: "文字" } }] } },
+              { title: { en: "Every field is there", zh: "字段齐全" }, text: { en: "The model fills in the form, and the program can open a ticket without a person.", zh: "模型填好表单，程序不需要人工就能建立工单。" }, on: ["model", "program"], flow: [{ from: "model", to: "program", label: { en: "full form", zh: "完整表单" } }], card: { title: { en: "Ticket 1", zh: "工单一" }, by: "model", rows: [{ name: { en: "topic", zh: "主题 topic" }, value: { en: "delivery", zh: "delivery" }, mark: "good" }, { name: { en: "order_id", zh: "订单号 order_id" }, value: { en: "A1042", zh: "A1042" }, mark: "good" }, { name: { en: "summary", zh: "摘要 summary" }, value: { en: "Lid is broken, wants a new one", zh: "盖子损坏，希望换新" }, mark: "good" }] } },
+              { title: { en: "No order number in the email", zh: "邮件里没有订单号" }, text: { en: "The form allows “not given”, so the model can be honest. If it had to fill in something, it might invent a number.", zh: "表单允许填“没有提供”，模型就能如实填写。如果必须填一个，它可能会编造订单号。" }, on: ["mail", "model", "program"], flow: [{ from: "mail", to: "model", label: { en: "email", zh: "邮件" } }, { from: "model", to: "program", label: { en: "full form", zh: "完整表单" } }], card: { title: { en: "Email 2 and its ticket", zh: "第二封邮件和工单" }, by: "model", chat: [{ by: "human", text: { en: "I was charged twice!", zh: "你们多收了我一次钱！" } }], rows: [{ name: { en: "topic", zh: "主题 topic" }, value: { en: "billing", zh: "billing" } }, { name: { en: "order_id", zh: "订单号 order_id" }, value: { en: "not given", zh: "没有提供" }, mark: "good" }, { name: { en: "summary", zh: "摘要 summary" }, value: { en: "Charged twice", zh: "被重复扣款" } }] } },
+            ],
+          },
+        },
+        { type: "fold", title: { en: "The same form as code", zh: "这张表单的代码" }, blocks: [
+          {
+            type: "code",
+            lang: "python",
+            title: { en: "ticket.py", zh: "ticket.py" },
+            code: `from typing import Literal
 
 from anthropic import Anthropic
 from pydantic import BaseModel
@@ -159,15 +181,16 @@ if response.stop_reason != "end_turn":
     raise RuntimeError(f"No usable ticket: {response.stop_reason}")
 ticket = response.parsed_output
 print(ticket.topic, ticket.order_id)`,
-        },
-        {
-          type: "list",
-          items: [
-            { en: "`Literal` gives a closed list, so the topic is one of three words your code knows.", zh: "`Literal` 给出一份固定的选项，所以 topic 只会是代码认识的三个词之一。" },
-            { en: "`None` gives the model an honest way to say “not in the email”. Without it, the model may invent an order number.", zh: "允许 `None`，模型就能如实表示“邮件里没有”。如果不允许，它可能会编造一个订单号。" },
-            { en: "Check `stop_reason`, the field that says why the model stopped. A refusal or a length limit can end the reply early. If the JSON is cut short, `parse()` itself raises an error, so catch that too.", zh: "要检查 `stop_reason`，它说明模型为什么停下。拒绝回答或达到长度上限，都可能让回答提前结束。如果 JSON 被截断，`parse()` 自己就会报错，这个错误也要处理。" },
-          ],
-        },
+          },
+          {
+            type: "list",
+            items: [
+              { en: "`Literal` gives a closed list, so the topic is one of three words your code knows.", zh: "`Literal` 给出一份固定的选项，所以 topic 只会是代码认识的三个词之一。" },
+              { en: "`None` gives the model an honest way to say “not in the email”. Without it, the model may invent an order number.", zh: "允许 `None`，模型就能如实表示“邮件里没有”。如果不允许，它可能会编造一个订单号。" },
+              { en: "Check `stop_reason`, the field that says why the model stopped. A refusal or a length limit can end the reply early. If the JSON is cut short, `parse()` itself raises an error, so catch that too.", zh: "要检查 `stop_reason`，它说明模型为什么停下。拒绝回答或达到长度上限，都可能让回答提前结束。如果 JSON 被截断，`parse()` 自己就会报错，这个错误也要处理。" },
+            ],
+          },
+        ] },
         { type: "p", text: { en: "The schema fixes the shape. It does not make the content true. A ticket can have every field and still name the wrong topic.", zh: "schema 只规定结构，不保证内容正确。一张工单可能字段齐全，主题却分错了类。" } },
       ],
     },
