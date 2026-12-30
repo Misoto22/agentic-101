@@ -1,5 +1,6 @@
 "use client";
-import { Disclosure, Button } from "@heroui/react";
+import { Button, Collapsible, CollapsibleContent, CollapsibleTrigger } from "@misoto22/folio";
+import { CaretDownIcon } from "@phosphor-icons/react/dist/ssr";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { Glide } from "@/components/glide";
@@ -51,9 +52,9 @@ export function TocAside({ items }: { items: TocItem[] }) {
 export function TocInline({ items }: { items: TocItem[] }) {
   const t = useTranslations("learn");
   return (
-    <Disclosure className="panel px-2 py-1 lg:hidden">
-      <Disclosure.Heading level={2}><Button slot="trigger" variant="ghost" fullWidth className="justify-between">{t("onPage")}<Disclosure.Indicator /></Button></Disclosure.Heading>
-      <Disclosure.Content><Disclosure.Body className="px-3 pb-3"><List items={items} /></Disclosure.Body></Disclosure.Content>
-    </Disclosure>
+    <Collapsible className="panel px-2 py-1 lg:hidden">
+      <h2><CollapsibleTrigger asChild><Button variant="ghost" fullWidth className="group justify-between">{t("onPage")}<CaretDownIcon aria-hidden className="size-4 transition-transform duration-250 group-data-[state=open]:-rotate-180 motion-reduce:transition-none" /></Button></CollapsibleTrigger></h2>
+      <CollapsibleContent><div className="px-5 pt-2 pb-5"><List items={items} /></div></CollapsibleContent>
+    </Collapsible>
   );
 }

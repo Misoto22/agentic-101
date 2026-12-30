@@ -1,4 +1,8 @@
 "use client";
-import { Breadcrumbs as Crumbs } from "@heroui/react";
-import { useLocale } from "next-intl";
-export function Breadcrumbs({ parts }: { parts: { href?: string; label: string }[] }) { const locale = useLocale(); return <Crumbs className="min-w-0 flex-1 flex-nowrap">{parts.map((p, i) => <Crumbs.Item key={p.label} href={p.href && `/${locale}${p.href}`} className={i < parts.length - 1 ? "shrink-0 max-sm:first:hidden" : "min-w-0 flex-1 justify-start *:block *:w-fit *:max-w-full *:truncate"}>{p.label}</Crumbs.Item>)}</Crumbs>; }
+import { Breadcrumb } from "@misoto22/folio";
+import { CaretRightIcon } from "@phosphor-icons/react/dist/ssr";
+import { useLocale, useTranslations } from "next-intl";
+export function Breadcrumbs({ parts }: { parts: { href?: string; label: string }[] }) {
+  const locale = useLocale(), t = useTranslations("nav");
+  return <Breadcrumb label={t("breadcrumbs")} className="min-w-0 flex-1" separator={<CaretRightIcon aria-hidden className="size-3" />} items={parts.map((p, i) => ({ label: p.label, href: p.href && `/${locale}${p.href}`, className: i < parts.length - 1 ? "shrink-0 max-sm:first:hidden" : "min-w-0 flex-1 truncate" }))} />;
+}

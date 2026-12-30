@@ -1,4 +1,4 @@
-import { buttonVariants } from "@heroui/styles";
+import { Button } from "@misoto22/folio";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { getSkills, skillSlugs } from "@/content";
@@ -38,7 +38,7 @@ export default async function Page({ params }: PageProps<"/[locale]/skills/[slug
     <div className="mx-auto max-w-page px-4 py-4 sm:px-8 lg:py-6">
       <JsonLd data={[crumbs(locale, [["Skills", "/skills"], [s.title, `/skills/${slug}`]])]} />
       <Breadcrumbs parts={[{ href: "/skills", label: "Skills" }, { label: s.title }]} />
-      <div className="mt-5"><Banner whole art={s.art} side={quiet(s.art)} title={<Words text={s.title} />} text={s.text}><div className="mt-6 flex flex-wrap gap-3"><a href="#example" className={buttonVariants({ className: "bg-white text-plate-ink" })}>{t("toExample")}</a><a href="#install" className={buttonVariants({ className: "border border-current bg-transparent text-current" })}>{t("toInstall")}</a></div></Banner></div>
+      <div className="mt-5"><Banner whole art={s.art} side={quiet(s.art)} title={<Words text={s.title} />} text={s.text}><div className="mt-6 flex flex-wrap gap-3"><Button href="#example" className="bg-white text-plate-ink">{t("toExample")}</Button><Button href="#install" className="border border-current bg-transparent text-current">{t("toInstall")}</Button></div></Banner></div>
       <section className="mt-10" aria-labelledby="use"><h2 id="use" className="text-3xl">{t("use")}</h2><p className="mt-2 max-w-measure text-muted">{t("what")}</p>
         <ol className="mt-7 grid gap-5 *:min-w-0 lg:grid-cols-3">{[steps.open, steps.ask, steps.read].map((x, n) => (
           <li key={x.title} className="flex flex-col"><div className="grid min-h-52 flex-1 content-center rounded-panel bg-surface-secondary p-5 sm:p-6">{mocks[n]}</div><h3 className="mt-4 text-xl font-semibold"><span className="mr-2.5 text-muted tabular-nums">{n + 1}</span>{x.title}</h3><p className="mt-1 text-muted lg:min-h-14">{x.text}</p></li>))}</ol></section>

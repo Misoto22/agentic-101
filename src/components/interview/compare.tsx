@@ -1,5 +1,5 @@
 "use client";
-import { Button } from "@heroui/react";
+import { Button } from "@misoto22/folio";
 import { ArrowCounterClockwiseIcon } from "@phosphor-icons/react/dist/ssr";
 import { motion, useInView } from "motion/react";
 import { useTranslations } from "next-intl";
@@ -35,7 +35,7 @@ export function Compare({ weak, better, why }: { weak: Omit<Lane, "good">; bette
   return (
     <div ref={ref} className="panel overflow-hidden">
       <div key={take} className="grid divide-border max-md:divide-y md:grid-cols-2 md:grid-rows-[auto_auto_auto_1fr] md:divide-x"><Answer lane={{ ...weak, good: false }} play={seen} still={still} at={0.1} /><Answer lane={{ ...better, good: true }} play={seen} still={still} at={0.1 + (weak.then.length + 1) * BEAT} /></div>
-      <div className="flex items-start gap-4 border-t border-border bg-surface-secondary px-5 py-4 sm:px-7"><p className="min-w-0 flex-1"><b className="font-semibold">{t("why")}</b> {why}</p>{still ? null : <Button isIconOnly size="sm" variant="ghost" aria-label={t("replay")} onPress={() => setTake((n) => n + 1)}><ArrowCounterClockwiseIcon aria-hidden weight="bold" className="size-4" /></Button>}</div>
+      <div className="flex items-start gap-4 border-t border-border bg-surface-secondary px-5 py-4 sm:px-7"><p className="min-w-0 flex-1"><b className="font-semibold">{t("why")}</b> {why}</p>{still ? null : <Button iconOnly size="sm" variant="ghost" aria-label={t("replay")} onClick={() => setTake((n) => n + 1)}><ArrowCounterClockwiseIcon aria-hidden weight="bold" className="size-4" /></Button>}</div>
     </div>
   );
 }

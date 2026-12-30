@@ -1,6 +1,5 @@
 "use client";
-import { Button } from "@heroui/react";
-import { buttonVariants } from "@heroui/styles";
+import { Button } from "@misoto22/folio";
 import { motion } from "motion/react";
 import { useTranslations } from "next-intl";
 import { type CSSProperties, useMemo, useState } from "react";
@@ -29,7 +28,7 @@ export function OrbMix({ orbs, recipes }: { orbs: Orb[]; recipes: Recipe[] }) {
     <div className="grid items-center gap-x-10 gap-y-5 md:grid-cols-[1.3fr_1fr_auto]">
       <div><p className="text-sm text-muted">{t("closest")}</p><p className="mt-0.5 flex items-center gap-2.5 text-2xl font-semibold tracking-tight"><Icon name={r.icon} weight="fill" className="size-6 shrink-0 text-accent" />{r.name}</p><p className="mt-1.5 text-muted">{r.why}</p></div>
       <div className="text-sm"><p className="text-muted">{more.length ? t("more") : t("whole")}</p><ul className="mt-1.5 flex min-h-6 flex-wrap gap-x-4 gap-y-1.5 font-medium">{more.map((m) => <li key={m} className="flex items-center gap-1.5"><span aria-hidden className="size-3 rounded-full" style={{ background: `var(--orb-${m})` }} />{label(m)}</li>)}</ul><p className="mt-2 min-h-5 text-muted">{near ? t("also", { name: near.name }) : null}</p></div>
-      <a href={`#${r.id}`} className={cn(buttonVariants({ variant: "primary" }), "w-max")}>{t("see")}</a>
+      <Button href={`#${r.id}`} className="w-max">{t("see")}</Button>
     </div>); };
   return (
     <div className="mt-6 overflow-clip rounded-panel border border-(--panel-line)">
@@ -52,7 +51,7 @@ export function OrbMix({ orbs, recipes }: { orbs: Orb[]; recipes: Recipe[] }) {
       </div>
       <div className="flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-(--panel-line) p-5 sm:px-6"><p className="w-full text-sm text-muted">{t("examples")}</p>
         <ul className="flex flex-1 flex-wrap gap-2">{recipes.map((r) => { const on = r.made.every((m, i) => picked[i] === m); return <li key={r.id}><button type="button" aria-pressed={on} onClick={() => setPicked(r.made)} className={cn("flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors", on ? "border-accent bg-accent/8 text-link" : "border-border hover:border-foreground/40")}><Icon name={r.icon} className="size-4.5" />{r.name}</button></li>; })}</ul>
-        <Button size="sm" variant="ghost" isDisabled={!picked.length} onPress={() => setPicked([])}>{t("clear")}</Button>
+        <Button size="sm" variant="ghost" disabled={!picked.length} onClick={() => setPicked([])}>{t("clear")}</Button>
       </div>
       <p className="px-5 pb-5 text-sm text-muted sm:px-6">{t("note")}</p>
     </div>

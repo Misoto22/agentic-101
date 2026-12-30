@@ -1,5 +1,5 @@
 "use client";
-import { Button, Label, Slider, Switch } from "@heroui/react";
+import { Button, Slider, Switch } from "@misoto22/folio";
 import { motion } from "motion/react";
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
@@ -44,7 +44,7 @@ export function Sorter({ data }: { data: Localized<SorterData> }) {
           );
         })}
       </ul>
-      <div className="relative mt-3 flex min-h-9 flex-wrap items-center justify-between gap-3 border-t border-border pt-4 text-sm"><span aria-live="polite" className={cn(all && "text-base font-semibold")}>{all ? t("sortDone", { right: first, total: data.items.length }) : t("solved", { n: solved, total: data.items.length })}</span><Button size="sm" variant="secondary" isDisabled={!Object.keys(picks).length} onPress={() => { setPicks({}); setSlips([]); setRound(round + 1); }}>{t("reset")}</Button>{all ? <Burst size={2.4} /> : null}</div>
+      <div className="relative mt-3 flex min-h-9 flex-wrap items-center justify-between gap-3 border-t border-border pt-4 text-sm"><span aria-live="polite" className={cn(all && "text-base font-semibold")}>{all ? t("sortDone", { right: first, total: data.items.length }) : t("solved", { n: solved, total: data.items.length })}</span><Button size="sm" variant="secondary" disabled={!Object.keys(picks).length} onClick={() => { setPicks({}); setSlips([]); setRound(round + 1); }}>{t("reset")}</Button>{all ? <Burst size={2.4} /> : null}</div>
     </Frame>
   );
 }
@@ -63,8 +63,8 @@ export function TokenPicker({ data }: { data: Localized<TokenData> }) {
         ))}
       </ul>
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <Slider className="w-full max-w-xs" minValue={0} maxValue={2} step={0.1} value={temp} onChange={(v) => { setTemp(v as number); setPicked(null); }}><Label>{t("temperature")}</Label><Slider.Output /><Slider.Track><Slider.Fill /><Slider.Thumb /></Slider.Track></Slider>
-        <Button onPress={sample}>{t("sample")}</Button>
+        <Slider showValue className="w-full max-w-xs" label={t("temperature")} min={0} max={2} step={0.1} value={[temp]} onValueChange={([v]) => { setTemp(v); setPicked(null); }} />
+        <Button onClick={sample}>{t("sample")}</Button>
       </div>
       <p className="text-xs text-muted">{t("tokenNote")}</p>
     </Frame>
@@ -92,8 +92,8 @@ export function ContextMeter({ data }: { data: Localized<ContextData> }) {
       </div>
       <ul className="grid gap-x-6 gap-y-1.5 text-sm sm:grid-cols-2">{data.segments.map((s, i) => <li key={s.id} className="flex items-center gap-2"><span className="size-2.5 rounded-sm" style={{ background: toneVar[s.tone] }} /><span className="flex-1">{s.label}</span><span className="font-mono text-xs text-muted tabular-nums">{Math.round(sizes[i])}k</span></li>)}</ul>
       <div className="flex flex-wrap items-end justify-between gap-5">
-        <Slider className="w-full max-w-sm" minValue={0} maxValue={most} step={1} value={turns} onChange={(v) => setTurns(v as number)}><Label>{t("turns")}</Label><Slider.Output /><Slider.Track><Slider.Fill /><Slider.Thumb /></Slider.Track></Slider>
-        {canCompact ? <Switch isSelected={compact} onChange={setCompact}><Switch.Content><Switch.Control><Switch.Thumb /></Switch.Control>{t("compact")}</Switch.Content></Switch> : null}
+        <Slider showValue className="w-full max-w-sm" label={t("turns")} min={0} max={most} step={1} value={[turns]} onValueChange={([v]) => setTurns(v)} />
+        {canCompact ? <Switch checked={compact} onCheckedChange={setCompact}>{t("compact")}</Switch> : null}
       </div>
     </Frame>
   );
@@ -124,7 +124,7 @@ export function VectorMap({ data }: { data: Localized<VectorData> }) {
       <figure><Space docs={data.docs} query={query} top={top} label={t("nearest")} /><figcaption className="mt-2 text-xs text-muted">{t("drag")}</figcaption></figure>
       <div className="space-y-5 self-center">
         <Select label={t("question")} value={`${q}`} onChange={(v) => setQ(+v)} options={data.queries.map((x, i) => ({ id: `${i}`, label: x.label }))} />
-        <Slider minValue={1} maxValue={Math.min(6, data.docs.length)} step={1} value={k} onChange={(v) => setK(v as number)}><Label>{t("topk")}</Label><Slider.Output /><Slider.Track><Slider.Fill /><Slider.Thumb /></Slider.Track></Slider>
+        <Slider showValue label={t("topk")} min={1} max={Math.min(6, data.docs.length)} step={1} value={[k]} onValueChange={([v]) => setK(v)} />
         <div><p className="mb-1.5 text-sm font-medium">{t("nearest")}</p><ol className="space-y-1.5 text-sm">{top.map((i, n) => <motion.li key={i} layout transition={soft} className="flex gap-2.5"><span className="font-mono text-xs leading-6 text-muted">{n + 1}</span>{data.docs[i].label}</motion.li>)}</ol></div>
         <p className="text-xs text-muted">{t("vectorNote")}</p>
       </div>

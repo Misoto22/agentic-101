@@ -156,9 +156,9 @@ test("a route joins a background and a direction, and either may be left open", 
   assert.equal(new Set([...starts, ...paths].map((x) => x.id)).size, starts.length + paths.length);
 });
 
-test("every HeroUI component in use has its styles", () => {
-  const css = readFileSync("src/styles/heroui.css", "utf8"), used = new Set(globSync("src/**/*.tsx").flatMap((f) => [...readFileSync(f, "utf8").matchAll(/import \{([^}]*)\} from "@heroui\/react"/g)].flatMap((m) => m[1].split(",").map((x) => x.trim().split(" as ")[0]).filter(Boolean))));
-  for (const name of used) { const file = name.replace(/(?<!^)([A-Z])/g, "-$1").toLowerCase(); assert.ok(css.includes(`components/${file}.css`), `${name}: add ${file}.css to src/styles/heroui.css`); }
+test("the site's controls come from folio, and its stylesheet comes first", () => {
+  assert.ok(readFileSync("src/app/globals.css", "utf8").match(/@import "([^"]+)"/)![1].endsWith("folio/heroui.css"), "a later import would let folio's layer win over the site");
+  for (const f of globSync("src/**/*.tsx")) assert.ok(!/from "(@heroui|react-aria)/.test(readFileSync(f, "utf8")), `${f}: take the control from @misoto22/folio`);
 });
 
 test("every picture has its small copy and every page its share cards", () => {

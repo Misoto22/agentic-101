@@ -1,5 +1,5 @@
 "use client";
-import { Button, Drawer, ProgressBar } from "@heroui/react";
+import { Button, Progress, Sheet, SheetContent, SheetTrigger } from "@misoto22/folio";
 import { CheckCircleIcon, SidebarSimpleIcon } from "@phosphor-icons/react/dist/ssr";
 import { AnimatePresence, motion } from "motion/react";
 import { useTranslations } from "next-intl";
@@ -34,7 +34,7 @@ function Tree({ parts: every, plan, onPick }: { parts: LocalPart[]; plan: Plan; 
   return (
     <nav aria-label={t("contents")} className="space-y-4 text-sm">
       <RouteSelect plan={plan} />
-      <ProgressBar aria-label={t("contents")} value={count} maxValue={all.length} size="sm" color="accent"><p className="mb-1.5 text-xs text-muted tabular-nums">{t("progress", { done: count, total: all.length })}</p><ProgressBar.Track><ProgressBar.Fill /></ProgressBar.Track></ProgressBar>
+      <div><p className="mb-2.5 text-xs text-muted tabular-nums">{t("progress", { done: count, total: all.length })}</p><Progress label={t("contents")} value={count} max={all.length} size="sm" /></div>
       {parts.map((p) => { const open = Boolean(route) || (folds[p.id] ?? p.lessons.some((l) => here(l.slug))), name = <><span className={cn("icon-tile size-6", partTone[p.no])}><Icon name={p.icon} weight="fill" className="size-4" /></span><span className="flex-1 text-left">{p.title}</span></>; return (
         <div key={p.id}>
           {route ? <p className="flex items-center gap-2.5 py-1 pl-1.5 font-semibold">{name}</p> : <button type="button" aria-expanded={open} onClick={() => setFolds((f) => ({ ...f, [p.id]: !open }))} className="flex w-full cursor-pointer items-center gap-2.5 rounded-xl py-1 pr-2 pl-1.5 font-semibold hover:text-link">{name}<Icon name="right" weight="bold" className={cn("size-3.5 text-muted transition-transform duration-300", open && "rotate-90")} /></button>}
@@ -70,18 +70,14 @@ export function CourseFrame({ parts, plan, children }: { parts: LocalPart[]; pla
 }
 export function OutlineToggle() {
   const t = useTranslations("learn"), { open, toggle } = useOutline();
-  return <Button size="sm" variant="ghost" isIconOnly={open} aria-expanded={open} aria-controls="course-outline" aria-label={t("contents")} onPress={toggle} className="-ml-2 hidden shrink-0 xl:inline-flex"><SidebarSimpleIcon aria-hidden className="size-4.5" />{open ? null : t("contents")}</Button>;
+  return <Button size="sm" variant="ghost" iconOnly={open} aria-expanded={open} aria-controls="course-outline" aria-label={t("contents")} onClick={toggle} className="-ml-2 hidden shrink-0 xl:inline-flex"><SidebarSimpleIcon aria-hidden className="size-4.5" />{open ? null : t("contents")}</Button>;
 }
 export function CourseDrawer({ parts, plan }: { parts: LocalPart[]; plan: Plan }) {
   const t = useTranslations(), [open, setOpen] = useState(false), memo = useMemo(() => parts, [parts]);
   return (
-    <Drawer isOpen={open} onOpenChange={setOpen}>
-      <Button size="sm" variant="secondary" className="shrink-0 lg:hidden"><SidebarSimpleIcon aria-hidden className="size-4" /><span className="max-sm:sr-only">{t("learn.contents")}</span></Button>
-      <Drawer.Backdrop><Drawer.Content placement="left"><Drawer.Dialog aria-label={t("learn.contents")}>
-        <Drawer.CloseTrigger aria-label={t("nav.close")} />
-        <Drawer.Header><Drawer.Heading>{t("learn.contents")}</Drawer.Heading></Drawer.Header>
-        <Drawer.Body><Tree plan={plan} parts={memo} onPick={() => setOpen(false)} /></Drawer.Body>
-      </Drawer.Dialog></Drawer.Content></Drawer.Backdrop>
-    </Drawer>
+    <Sheet open={open} onOpenChange={setOpen}>
+      <SheetTrigger asChild><Button size="sm" variant="secondary" className="shrink-0 lg:hidden"><SidebarSimpleIcon aria-hidden className="size-4" /><span className="max-sm:sr-only">{t("learn.contents")}</span></Button></SheetTrigger>
+      <SheetContent side="start" title={t("learn.contents")} closeLabel={t("nav.close")}><Tree plan={plan} parts={memo} onPick={() => setOpen(false)} /></SheetContent>
+    </Sheet>
   );
 }

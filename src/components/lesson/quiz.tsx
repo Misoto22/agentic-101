@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 import { motion } from "motion/react";
 import { Burst, shake } from "@/components/burst";
 import { Inline } from "./inline";
-import { Button } from "@heroui/react";
+import { Button } from "@misoto22/folio";
 import { useProgress } from "./progress";
 
 type Item = LocalLesson["quiz"][number];
@@ -29,7 +29,7 @@ function Question({ item, n }: { item: Item; n: number }) {
           <span aria-hidden className={cn("grid size-6 shrink-0 place-items-center border border-border bg-background text-xs font-semibold text-muted transition-colors", many ? "rounded-md" : "rounded-full", on && !checked && "border-accent bg-accent text-place-ink", good && "border-tool bg-tool text-place-ink", bad && "border-danger text-danger")}>{letter(i)}</span>
           <span className="min-w-0 flex-1 pt-0.5"><Inline text={o} /></span>{good && ok ? <Burst size={1.6} /> : null}
         </motion.button>); })}</div>
-      {many ? <Button size="sm" variant="secondary" className="mt-3" isDisabled={!picks.length || checked} onPress={() => setChecked(true)}>{t("checkAnswer")}</Button> : null}
+      {many ? <Button size="sm" variant="secondary" className="mt-3" disabled={!picks.length || checked} onClick={() => setChecked(true)}>{t("checkAnswer")}</Button> : null}
       <Steady className="mt-3 text-sm" all={[<><strong>{t("correct")}</strong> <Inline text={item.why} /></>, ...(many ? [<><strong>{miss}</strong>{longest.map((x, i) => <span key={i} className="mt-1 block"><Inline text={x} /></span>)}</>] : longest.map((x) => <><strong>{miss}</strong> <Inline text={x} /></>))]}><div aria-live="polite">{!checked ? null : ok ? <><Icon name="check" className="mr-1.5 inline size-5 align-[-0.25em] text-tool" /><strong>{t("correct")}</strong> <Inline text={item.why} /></> : <><Icon name="wrong" className="mr-1.5 inline size-5 align-[-0.25em] text-danger" /><strong>{miss}</strong>{many ? notes.map((x, i) => <span key={i} className="mt-1 block"><Inline text={x} /></span>) : <> <Inline text={notes[0] ?? ""} /></>}</>}</div></Steady>
     </div>
   );
@@ -38,5 +38,5 @@ export const Quiz = ({ items }: { items: LocalLesson["quiz"] }) => <div classNam
 
 export function DoneButton({ slug }: { slug: string }) {
   const t = useTranslations("learn"), { done, toggle } = useProgress(), is = done.includes(slug);
-  return <Button className="min-w-40" variant={is ? "secondary" : "primary"} onPress={() => toggle(slug)}><Icon name="check" className="size-5" />{is ? t("isDone") : t("done")}</Button>;
+  return <Button className="min-w-40" variant={is ? "secondary" : "primary"} onClick={() => toggle(slug)}><Icon name="check" className="size-5" />{is ? t("isDone") : t("done")}</Button>;
 }

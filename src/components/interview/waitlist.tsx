@@ -1,5 +1,5 @@
 "use client";
-import { Button } from "@heroui/react";
+import { Button } from "@misoto22/folio";
 import { useLocale, useTranslations } from "next-intl";
 import { type FormEvent, useState } from "react";
 import { Icon } from "@/components/icons";
@@ -22,7 +22,7 @@ export function Waitlist() {
       <p className="mt-3 max-w-measure">{t("text")}</p>
       <form onSubmit={submit} className="mt-5 flex max-w-xl flex-wrap gap-2">
         <input type="email" required maxLength={254} autoComplete="email" aria-label={t("email")} placeholder={t("email")} value={email} onChange={(e) => { setEmail(e.target.value); setState("idle"); }} aria-invalid={state === "invalid" || undefined} className="h-10 min-w-0 flex-1 basis-60 rounded-full border border-border bg-background px-4 outline-none focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/30" />
-        <Button type="submit" className="h-10" isDisabled={state === "busy"}>{t("join")}</Button>
+        <Button type="submit" className="h-10" disabled={state === "busy"}>{t("join")}</Button>
       </form>
       <p role="status" className={bad ? "mt-3 text-sm text-danger" : "mt-3 text-sm font-medium"}>{state === "joined" || state === "removed" || bad ? t(state as "joined") : ""}</p>
       <p className="mt-2 max-w-measure text-xs text-muted">{t("privacy")} {email ? <button type="button" disabled={state === "busy"} onClick={() => void send("DELETE")} className="prose-link cursor-pointer">{t("remove")}</button> : null}</p>

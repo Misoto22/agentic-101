@@ -1,4 +1,5 @@
 "use client";
+import { Button } from "@misoto22/folio";
 import { ArrowLeftIcon, ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { useTranslations } from "next-intl";
 import { type ReactNode, useMemo, useSyncExternalStore } from "react";
@@ -50,4 +51,4 @@ export function NextLinks({ plan, slug, prev, next }: { plan: Plan; slug: string
   );
 }
 /** Aims for this direction, keeps what is known about the reader, and opens the first lesson. */
-export function FollowRoute({ plan, aim, children, className }: { plan: Plan; aim: string; children: ReactNode; className?: string }) { const router = useRouter(), { now } = useChoice(plan); return <button type="button" className={cn("cursor-pointer", className)} onClick={() => { saveChoice({ now, aim }); router.push(`/learn/${compose(plan, { now, aim })!.lessons[0].slug}`); }}>{children}</button>; }
+export function FollowRoute({ plan, aim, children, className }: { plan: Plan; aim: string; children: ReactNode; className?: string }) { const router = useRouter(), { now } = useChoice(plan); return <Button className={className} onClick={() => { saveChoice({ now, aim }); router.push(`/learn/${compose(plan, { now, aim })!.lessons[0].slug}`); }}>{children}</Button>; }

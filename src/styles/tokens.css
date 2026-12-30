@@ -4,6 +4,19 @@
     --font-sans-stack: var(--font-text), "PingFang SC", "PingFang HK", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
     --font-display-stack: var(--font-text), "PingFang SC", "PingFang HK", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
     --page-width: 94rem;
+    --disabled-opacity: 0.5;
+    --field-border: transparent;
+    --field-placeholder: var(--muted);
+    --field-focus: var(--field-background);
+    --field-hover: color-mix(in oklab, var(--field-background) 90%, var(--field-foreground) 2%);
+    --accent-hover: color-mix(in oklab, var(--accent) 90%, var(--accent-foreground) 10%);
+    --default-hover: color-mix(in oklab, var(--default) 96%, var(--default-foreground) 4%);
+    --default-soft: color-mix(in oklab, var(--default) 50%, transparent);
+    --default-soft-foreground: var(--default-foreground);
+    --danger-foreground: oklch(0.9911 0 0);
+    --danger-soft: color-mix(in oklab, var(--danger) 15%, transparent);
+    --success: oklch(0.7329 0.1935 150.81);
+    --success-foreground: oklch(0.2103 0.0059 285.89);
     --font-mono-stack: var(--font-geist-mono), "SFMono-Regular", Menlo, "PingFang SC", monospace;
     --radius: 0.625rem;
     --field-radius: 0.875rem;
@@ -12,8 +25,6 @@
     --map-ink: #1f2a52;
     --map-route: #1f2a52;
     --map-parcel: #f6bd55;
-    --tooltip-delay: 120ms;
-    --tooltip-close-delay: 60ms;
     --bar-height: 3.5rem;
     --header-height: var(--bar-height);
     --crumbs-height: 3rem;
@@ -25,6 +36,7 @@
     --tile-line: oklch(0.55 0.02 260 / 0.22);
   }
   :root, .light, [data-theme="light"] {
+    color-scheme: light;
     --background: oklch(1 0 0);
     --foreground: oklch(0.21 0.006 286);
     --surface: oklch(1 0 0);
@@ -98,8 +110,25 @@
     --sticker-shadow: 0 0.35rem 0.9rem oklch(0.2 0.02 270 / 0.16);
     --menu-shadow: 0 1.25rem 3rem -0.75rem oklch(0.2 0.02 270 / 0.22);
     --nav: oklch(0.97 0.001 286 / 0.86);
+    /* What controls are made of. These started from HeroUI 3's default theme (Apache-2.0). */
+    --field-background: oklch(1 0 0);
+    --field-foreground: oklch(0.2103 0.0059 285.89);
+    --danger: oklch(0.6532 0.2328 25.74);
+    --danger-soft-foreground: color-mix(in oklab, var(--danger) 70%, var(--foreground) 40%);
+    --warning: oklch(0.7819 0.1585 72.33);
+    --success-soft: color-mix(in oklab, var(--success) 15%, transparent);
+    --success-soft-foreground: color-mix(in oklab, var(--success) 80%, var(--foreground) 60%);
+    --fill: color-mix(in oklab, var(--foreground) 4.5%, transparent);
+    --fill-hover: color-mix(in oklab, var(--foreground) 7%, transparent);
+    --accent-soft: color-mix(in oklab, var(--accent) 15%, transparent);
+    --accent-soft-foreground: color-mix(in oklab, var(--accent) 70%, var(--foreground) 30%);
+    --accent-soft-hover: color-mix(in oklab, var(--accent) 20%, transparent);
+    --backdrop: rgba(0, 0, 0, 0.5);
+    --field-shadow: 0 0 0 1px rgba(0, 0, 0, 0.04), 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+    --overlay-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.06), 0 -6px 12px 0 rgba(0, 0, 0, 0.03), 0 14px 28px 0 rgba(0, 0, 0, 0.08);
   }
   .dark, [data-theme="dark"] {
+    color-scheme: dark;
     --background: oklch(0.145 0 0);
     --foreground: oklch(0.965 0.002 286);
     --surface: oklch(0.19 0.003 286);
@@ -157,6 +186,19 @@
     --sticker-shadow: 0 0.35rem 0.9rem oklch(0 0 0 / 0.5);
     --menu-shadow: 0 1.25rem 3rem -0.75rem oklch(0 0 0 / 0.7);
     --nav: oklch(0.215 0.004 286 / 0.86);
+    --danger: oklch(0.594 0.1967 24.63);
+    --danger-soft-foreground: color-mix(in oklab, var(--danger) 80%, var(--foreground) 30%);
+    --warning: oklch(0.8203 0.1388 76.34);
+    --success-soft: color-mix(in oklab, var(--success) 12%, transparent);
+    --success-soft-foreground: color-mix(in oklab, var(--success) 80%, var(--foreground) 30%);
+    --fill: color-mix(in oklab, var(--foreground) 9%, transparent);
+    --fill-hover: color-mix(in oklab, var(--foreground) 12%, transparent);
+    --accent-soft: color-mix(in oklab, var(--accent) 12%, transparent);
+    --accent-soft-foreground: color-mix(in oklab, var(--accent) 80%, var(--foreground) 30%);
+    --accent-soft-hover: color-mix(in oklab, var(--accent) 16%, transparent);
+    --backdrop: rgba(0, 0, 0, 0.6);
+    --field-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+    --overlay-shadow: 0 0 1px 0 rgba(255, 255, 255, 0.3) inset;
   }
 }
 @theme inline {
@@ -164,6 +206,53 @@
   --font-mono: var(--font-mono-stack);
   --font-display: var(--font-display-stack);
   --container-page: var(--page-width);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-secondary: var(--surface-secondary);
+  --color-surface-tertiary: var(--surface-tertiary);
+  --color-overlay: var(--overlay);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-soft-foreground: var(--accent-soft-foreground);
+  --color-accent-soft-hover: var(--accent-soft-hover);
+  --color-default: var(--default);
+  --color-default-foreground: var(--default-foreground);
+  --color-default-hover: var(--default-hover);
+  --color-default-soft: var(--default-soft);
+  --color-default-soft-foreground: var(--default-soft-foreground);
+  --color-fill: var(--fill);
+  --color-fill-hover: var(--fill-hover);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-success-soft-foreground: var(--success-soft-foreground);
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-soft-foreground: var(--danger-soft-foreground);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-separator: var(--separator);
+  --color-backdrop: var(--backdrop);
+  --color-focus: var(--focus);
+  --color-field: var(--field-background);
+  --color-field-hover: var(--field-hover);
+  --color-field-foreground: var(--field-foreground);
+  --color-field-placeholder: var(--field-placeholder);
+  --shadow-surface: var(--surface-shadow);
+  --shadow-overlay: var(--overlay-shadow);
+  --shadow-field: var(--field-shadow);
+  --radius-xs: calc(var(--radius) * 0.25);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 3);
+  --radius-field: var(--field-radius);
   --color-sea: var(--sea);
   --color-sea-ink: var(--sea-ink);
   --color-sun: var(--sun);

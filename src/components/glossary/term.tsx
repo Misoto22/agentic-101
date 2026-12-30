@@ -1,7 +1,7 @@
 "use client";
-import { Popover } from "@heroui/react";
+import { Popover, PopoverContent, PopoverTrigger } from "@misoto22/folio";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import type { GlossaryEntry } from "@/content";
 import { Link } from "@/i18n/navigation";
 import { Inline } from "@/components/lesson/inline";
@@ -14,15 +14,15 @@ const load = (locale: string) => { let p = store.get(locale); if (!p) { p = fetc
 
 /** A word in running text that explains itself: a picture, the plain meaning, and the way to its lesson. */
 export function Term({ id, children }: { id: string; children: string }) {
-  const locale = useLocale(), t = useTranslations("glossary"), ref = useRef<HTMLButtonElement>(null), [open, setOpen] = useState(false), [entry, setEntry] = useState<GlossaryEntry | null>(null), [failed, setFailed] = useState(false);
+  const locale = useLocale(), t = useTranslations("glossary"), [open, setOpen] = useState(false), [entry, setEntry] = useState<GlossaryEntry | null>(null), [failed, setFailed] = useState(false);
   useEffect(() => { if (!open || entry) return; let on = true; load(locale).then((all) => { if (on) setEntry(all[id]); }, () => { if (on) setFailed(true); }); return () => { on = false; }; }, [open, entry, locale, id]);
   return (
-    <>
-      <button ref={ref} type="button" aria-expanded={open} onPointerEnter={() => void load(locale).catch(() => {})} onClick={() => { setFailed(false); setOpen(!open); }} className="term">{children}</button>
-      <Popover.Content triggerRef={ref} isOpen={open} onOpenChange={setOpen} placement="bottom" offset={8} className="popover w-[min(22rem,calc(100vw-2rem))] overflow-y-auto overscroll-contain rounded-3xl border border-border bg-background p-0 shadow-(--menu-shadow)">
-        <Popover.Dialog aria-label={children} className="p-0 outline-none">{entry ? <TermCard entry={entry} onLeave={() => setOpen(false)} /> : <p className="grid h-40 place-items-center px-6 text-center text-sm text-muted" role="status">{failed ? t("failed") : t("loading")}</p>}</Popover.Dialog>
-      </Popover.Content>
-    </>
+    <Popover open={open} onOpenChange={(to) => { setFailed(false); setOpen(to); }}>
+      <PopoverTrigger className="term" onPointerEnter={() => void load(locale).catch(() => {})}>{children}</PopoverTrigger>
+      <PopoverContent label={children} className="w-[min(22rem,calc(100vw-2rem))] rounded-3xl border border-border bg-background p-0 shadow-(--menu-shadow)">
+        {entry ? <TermCard entry={entry} onLeave={() => setOpen(false)} /> : <p className="grid h-40 place-items-center px-6 text-center text-sm text-muted" role="status">{failed ? t("failed") : t("loading")}</p>}
+      </PopoverContent>
+    </Popover>
   );
 }
 function TermCard({ entry: e, onLeave }: { entry: GlossaryEntry; onLeave: () => void }) {
