@@ -12,7 +12,9 @@ import { Reveal } from "@/components/interview/reveal";
 import { Rubric } from "@/components/interview/rubric";
 import { Waitlist } from "@/components/interview/waitlist";
 import { conceptShare, countries } from "@/lib/jobs";
-import { crumbs, JsonLd, languageTag, maker, pageMeta, pageUrl } from "@/lib/seo";
+import { cardOf, contentLicense, crumbs, JsonLd, languageTag, maker, pageMeta, pageUrl } from "@/lib/seo";
+import { datesOf } from "@/lib/dates";
+import { siteUrl } from "@/lib/site";
 
 export const generateStaticParams = () => interviewSlugs.map((slug) => ({ slug }));
 export const dynamicParams = false;
@@ -24,10 +26,10 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/intervie
 export default async function Page({ params }: PageProps<"/[locale]/interview/[slug]">) {
   const { locale: raw, slug } = await params, locale = raw as Locale; setRequestLocale(locale);
   const all = getInterview(locale), i = all.findIndex((x) => x.slug === slug), q = all[i]; if (!q) notFound();
-  const t = await getTranslations("interview"), tl = await getTranslations("learn"), tc = await getTranslations("countries"), tk = await getTranslations("concepts"), next = all[(i + 1) % all.length], c = getInterviewCase(slug, locale);
+  const t = await getTranslations("interview"), tl = await getTranslations("learn"), tc = await getTranslations("countries"), tk = await getTranslations("concepts"), next = all[(i + 1) % all.length], c = getInterviewCase(slug, locale), dates = datesOf(`/interview/${slug}`);
   return (
     <div className="mx-auto max-w-page px-4 py-4 sm:px-8 lg:py-6">
-      <JsonLd data={[{ "@type": "LearningResource", name: q.title, description: q.ask, url: pageUrl(locale, `/interview/${slug}`), inLanguage: languageTag[locale], learningResourceType: "Practice problem", isAccessibleForFree: true, author: maker }, crumbs(locale, [[t("title"), "/interview"], [q.title, `/interview/${slug}`]])]} />
+      <JsonLd data={[{ "@type": "LearningResource", name: q.title, description: q.ask, url: pageUrl(locale, `/interview/${slug}`), inLanguage: languageTag[locale], image: siteUrl + cardOf(locale, `/interview/${slug}`), learningResourceType: "Practice problem", isAccessibleForFree: true, author: maker, license: contentLicense, datePublished: dates?.published, dateModified: dates?.modified }, crumbs(locale, [[t("title"), "/interview"], [q.title, `/interview/${slug}`]])]} />
       <Breadcrumbs parts={[{ href: "/interview", label: t("title") }, { label: q.title }]} />
       <div className="mt-6 grid gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,1fr)_19rem]">
         <article className="min-w-0">

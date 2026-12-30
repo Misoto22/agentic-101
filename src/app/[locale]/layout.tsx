@@ -19,7 +19,7 @@ export const generateStaticParams = () => routing.locales.map((locale) => ({ loc
 export const viewport: Viewport = { themeColor: [{ media: "(prefers-color-scheme: light)", color: "#ffffff" }, { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" }] };
 export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params, t = await getTranslations({ locale: locale as "en", namespace: "site" });
-  return { metadataBase: new URL(siteUrl), title: { default: `${t("name")} · ${t("tagline")}`, template: `%s · ${t("name")}` }, description: t("description"), applicationName: t("name"), authors: [{ name: author.name, url: author.links.find((l) => l.id === "website")!.url }], icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }, { url: "/icon-96.png", sizes: "96x96", type: "image/png" }], apple: "/apple-icon.png" } };
+  return { metadataBase: new URL(siteUrl), title: { default: `${t("name")} · ${t("tagline")}`, template: `%s · ${t("name")}` }, description: t("description"), applicationName: t("name"), robots: { index: true, follow: true, "max-image-preview": "large" }, authors: [{ name: author.name, url: author.links.find((l) => l.id === "website")!.url }], icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }, { url: "/icon-96.png", sizes: "96x96", type: "image/png" }], apple: "/apple-icon.png" } };
 }
 export default async function Layout({ children, params }: LayoutProps<"/[locale]">) {
   const { locale } = await params;
