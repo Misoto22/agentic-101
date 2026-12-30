@@ -16,7 +16,7 @@ export default async function Page({ params }: PageProps<"/[locale]/skills">) {
     <div className="mx-auto max-w-page px-4 py-4 sm:px-8 lg:py-6">
       <Banner whole side="right" art={pick("page-skills", "skills")} title={<Words text={t("title")} />} text={t("lead")} />
       <section className="mt-14" aria-labelledby="skills"><h2 id="skills" className="text-3xl">{t("listTitle")}</h2><p className="mt-2 max-w-measure text-muted">{t("listText")}</p>
-        <ul className="mt-10 grid gap-x-10 gap-y-14 *:min-w-0 lg:grid-cols-2">{items.map((s) => (
+        <ul className="mt-10 grid gap-x-10 gap-y-14 *:min-w-0 lg:grid-cols-3">{items.map((s) => (
           <li key={s.slug}><Link href={`/skills/${s.slug}`} className="group flex h-full flex-col">
             <span className="block aspect-[3/2] overflow-hidden rounded-panel"><Art id={s.art} className="transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none" /></span>
             <span className="mt-6 text-2xl leading-snug font-semibold text-balance group-hover:text-link sm:text-3xl">{s.title}</span>

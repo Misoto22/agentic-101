@@ -20,8 +20,8 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/skills/[
 export default async function Page({ params }: PageProps<"/[locale]/skills/[slug]">) {
   const { locale: raw, slug } = await params, locale = raw as Locale; setRequestLocale(locale);
   const all = getSkills(locale), i = all.findIndex((x) => x.slug === slug), s = all[i]; if (!s) notFound();
-  const t = await getTranslations("skills"), tl = await getTranslations("learn"), next = all[(i + 1) % all.length], command = [`/agentic-101:${s.slug}`, s.ask].filter(Boolean).join(" "), sec = (n: number) => t("seconds", { n: Math.round(n) }), { score } = s;
-  const rows = [{ label: t("wins"), before: String(score.of - score.wins), after: String(score.wins) }, { label: t("time"), before: sec(score.seconds[0]), after: sec(score.seconds[1]) }, { label: t("cost"), before: `$${score.usd[0].toFixed(2)}`, after: `$${score.usd[1].toFixed(2)}` }];
+  const t = await getTranslations("skills"), tl = await getTranslations("learn"), next = all[(i + 1) % all.length], command = [`/agentic-101:${s.slug}`, s.ask].filter(Boolean).join(" "), range = (r: readonly number[], digits = 0) => r.map((n) => n.toFixed(digits)).join("–"), { score } = s;
+  const rows = [{ label: t("wins"), before: String(score.of - score.wins), after: String(score.wins) }, { label: t("time"), before: t("seconds", { n: range(score.seconds[0]) }), after: t("seconds", { n: range(score.seconds[1]) }) }, { label: t("cost"), before: `$${range(score.usd[0], 2)}`, after: `$${range(score.usd[1], 2)}` }];
   return (
     <div className="mx-auto max-w-page px-4 py-4 sm:px-8 lg:py-6">
       <JsonLd data={[crumbs(locale, [[t("title"), "/skills"], [s.title, `/skills/${slug}`]])]} />
@@ -31,8 +31,8 @@ export default async function Page({ params }: PageProps<"/[locale]/skills/[slug
       <div className="mt-8"><Result question={s.question} on={s.on} plain={s.plain} html={skillPage(s.demo, locale)} title={s.demo.title} /></div>
       <section className="mt-20 grid gap-x-14 gap-y-6 *:min-w-0 lg:grid-cols-[1fr_2fr]"><h2 className="text-3xl">{t("changed")}</h2><ul className="grid gap-y-7">{s.points.map((x) => <li key={x.title}><h3 className="text-xl font-semibold">{x.title}</h3><p className="mt-1.5 max-w-measure text-muted">{x.text}</p></li>)}</ul></section>
       <section className="mt-20 grid gap-x-14 gap-y-6 *:min-w-0 lg:grid-cols-[1fr_2fr]"><div><h2 className="text-3xl">{t("tested")}</h2><p className="mt-3 text-muted">{score.verdict}</p></div>
-        <div><div className="panel overflow-hidden"><table className="w-full tabular-nums"><thead><tr className="text-sm text-muted *:px-4 *:py-3 *:font-medium sm:*:px-6"><th className="text-left"><span className="sr-only">{t("tested")}</span></th><th className="w-24 text-right sm:w-40">{t("without")}</th><th className="w-24 text-right sm:w-40">{t("with")}</th></tr></thead>
-          <tbody>{rows.map((x) => <tr key={x.label} className="border-t border-border *:px-4 *:py-3.5 sm:*:px-6"><th scope="row" className="text-left font-normal">{x.label}</th><td className="text-right text-lg text-muted">{x.before}</td><td className="text-right text-lg font-semibold">{x.after}</td></tr>)}</tbody></table></div>
+        <div><div className="panel overflow-hidden"><table className="w-full tabular-nums"><thead><tr className="text-sm text-muted *:px-4 *:py-3 *:font-medium sm:*:px-6"><th className="text-left"><span className="sr-only">{t("tested")}</span></th><th className="text-right sm:w-40">{t("without")}</th><th className="text-right sm:w-40">{t("with")}</th></tr></thead>
+          <tbody>{rows.map((x) => <tr key={x.label} className="border-t border-border *:px-4 *:py-3.5 sm:*:px-6"><th scope="row" className="text-left font-normal">{x.label}</th><td className="text-right whitespace-nowrap text-muted sm:text-lg">{x.before}</td><td className="text-right font-semibold whitespace-nowrap sm:text-lg">{x.after}</td></tr>)}</tbody></table></div>
           <h3 className="mt-10 text-xl font-semibold">{t("limits")}</h3><p className="mt-1.5 max-w-measure">{s.limits}</p>
           <h3 className="mt-8 text-xl font-semibold">{t("howTitle")}</h3><p className="mt-1.5 max-w-measure text-muted">{t("how")}</p></div>
       </section>

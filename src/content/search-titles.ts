@@ -19,7 +19,8 @@ export const searchTitles: Record<string, Text> = {
   "/glossary": { en: "AI agent glossary: {terms} terms in plain words", zh: "AI agent 词汇表：{terms} 个术语的通俗解释" },
   "/skills": { en: "Claude Code skills for your own AI projects", zh: "Claude Code skills：看懂和改进 AI 项目" },
   "/skills/explain-project": { en: "Skill: see how any AI project works", zh: "Skill：看懂一个 AI 项目怎么工作" },
-  "/skills/stress-test": { en: "Skill: find where your AI agent fails", zh: "Skill：找出 agent 会在哪里出错" },
+  "/skills/match-jobs": { en: "Skill: find open AI jobs for your project", zh: "Skill：用你的项目找在招的 AI 岗位" },
+  "/skills/compare-projects": { en: "Skill: see how mature AI projects solve it", zh: "Skill：看成熟 AI 项目怎么解决同一个问题" },
   "/agents": { en: "An MCP server and Markdown for AI agents", zh: "给 agent 用的 MCP 服务和 Markdown" },
 
   "/learn/frontend-backend": { en: "Frontend, backend and database explained", zh: "前端、后端、数据库分别是什么？" },

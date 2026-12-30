@@ -1,6 +1,6 @@
 # Agentic 101 for Claude Code
 
-Two skills from [agentic101.org](https://agentic101.org/en), a visual course on how AI agents work. One shows how any AI project works. The other finds where your own agent fails, and fixes it. Both give a full answer in the chat and a page you can play, written for people who do not read the code.
+Three skills from [agentic101.org](https://agentic101.org/en), a visual course on how AI agents work. They help you understand an AI project, turn yours into job applications, and learn from mature projects before you build. The answers are complete in the chat and written for people who do not read the code. Developers get the mechanism and its traps instead.
 
 ## Install
 
@@ -15,8 +15,9 @@ Start Claude Code in the folder of the project you want to look at.
 
 | Skill | You give it | You get |
 |---|---|---|
-| `explain-project` | A project folder, yours or one you downloaded, and what you want to understand | One example played step by step: what the AI decides, what fixed rules decide, and where it can go wrong |
-| `stress-test` | Your own agent or AI feature, and what worries you | The worst failure as a short story, a fix in your code, and the same tests before and after |
+| `explain-project` | A project folder, yours or one you downloaded, and what you want to understand | One example from start to end: what the AI decides, what fixed rules decide, and what people get wrong about it |
+| `match-jobs` | Your project, and the kind of job and city you want | Jobs that are open today, the resume entry for the best one, and the one thing to build next |
+| `compare-projects` | The part you want to build, such as memory or approvals | The same case played through three mature projects, read in their code, and the way that suits you |
 
 Watch a real result of each, next to the answer without the skill: [agentic101.org/en/skills](https://agentic101.org/en/skills).
 
@@ -34,22 +35,37 @@ Then ask: `/agentic-101:explain-project when does its agent loop stop?` The skil
 
 Claude Code can load settings and instructions from the folder it starts in. Open a repository you do not trust only after you have looked at its `.claude` folder.
 
-## Test your own agent
+## Find jobs that fit your project
 
-In the folder of your project: `/agentic-101:stress-test will it do things I did not agree to?`
+In the folder of your project: `/agentic-101:match-jobs AI engineer in Sydney`
 
-The skill runs your code with prepared replies in place of the model, so it costs no model calls of your agent and touches no live service. You see whether your program stops a mistake, not how often a real model makes one. It changes your files and never commits.
+The skill reads the project, opens job pages on the day you ask, and writes a resume entry. Check that every line describes your own work. It never applies for you.
+
+## Learn from mature projects
+
+`/agentic-101:compare-projects how should my support AI remember customers?`
+
+The skill picks three active projects with at least 1,000 stars, reads their code and compares what each does with the same case. It takes five to six minutes.
 
 ## How it was tested
 
-On 30 December 2026 we asked the same questions with and without each skill, and an AI judge that did not know which was which compared the answers. The answers with the skill were preferred in all 24 comparisons for `explain-project` and all 18 for `stress-test`. They took about three to four times as long. The judges are models, and the questions are ours.
+On 30 December 2026, Claude Code with Opus 5.6 answered 13 new questions without and with a skill. An AI judge that did not know which was which compared the answers, three to nine times per question.
+
+| Skill | Preferred with the skill | Time without | Time with | API price without | API price with |
+|---|---|---|---|---|---|
+| `explain-project` | 23 of 27 | 13–104 s | 28–167 s | $0.15–1.47 | $0.27–2.70 |
+| `match-jobs` | 24 of 24 | 20–65 s | 167–414 s | $0.14–0.34 | $0.66–1.31 |
+| `compare-projects` | 10 of 12 | 36–68 s | 286–361 s | $0.22–1.04 | $2.11–3.00 |
+
+Claude answers these questions well without a skill, so most differences are small: only one of the 13 questions was clearly better with the skill, and two were worse. The answers without it are shorter and faster. The judges are models, and the questions are ours. `match-jobs` was corrected after the test, so that it credits work by others, and was not scored again.
 
 ## What it reads and sends
 
 - The skills are text instructions and one page template. The plugin contains no hooks or servers, and collects no data. The template is a single HTML file that loads nothing from the internet.
-- Claude reads files in the repository you point it at, as it does in any session. The skills tell it not to open secret files. `explain-project` does not run the project. `stress-test` runs yours.
-- Both write a folder `agentic-101-<topic>` with the page. Delete it when you no longer need it.
-- Claude may open lesson pages on agentic101.org. The skills tell it to send only the lesson address, never your code.
+- Claude reads files in the repository you point it at, as it does in any session. The skills tell it not to open secret files, and not to run projects by other people.
+- `match-jobs` and `compare-projects` search the web. The skills tell Claude not to put your name, your project, your code or your plans in a search. `compare-projects` clones public repositories into a temporary folder.
+- `explain-project` and `compare-projects` can write a folder `agentic-101-<topic>` with a page. Delete it when you no longer need it.
+- Claude may open lesson pages and job data on agentic101.org. The skills tell it to send only the address, never your code.
 
 ## Problems and ideas
 
