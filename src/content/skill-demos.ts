@@ -118,5 +118,5 @@ export const jobsToday: Demo = {
       ], answer: 1,
     },
   ],
-  note: w("The project is the finished code of our own lesson. The answer came as text in the chat, and we shortened it and laid it out. We left out the names of the employers, because the jobs will close.", "这个项目是本站课程的成品代码。原回答是聊天里的文字，这里有删节，并重新排了版。岗位会关闭，所以没有写公司名。"),
+  note: w("The project is the finished code of our own lesson. The answer came as text in the chat, and we shortened it and laid it out. It comes from practice, not from the scored questions. We left out the names of the employers, because the jobs will close.", "这个项目是本站课程的成品代码。这个例子来自练习，不在正式计分的题里。原回答是聊天里的文字，这里有删节，并重新排了版。岗位会关闭，所以没有写公司名。"),
 };
