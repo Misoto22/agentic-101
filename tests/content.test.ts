@@ -180,3 +180,14 @@ test("search engines hear about new and changed pages only", () => {
   assert.deepEqual(changedPages(now, map(["a", "2026-12-29"], ["b", "2026-12-29"], ["c"])), ["https://a.org/a", "https://a.org/d"]);
   assert.equal(changedPages(now).length, 4); assert.deepEqual(changedPages(now, now), []);
 });
+test("the plugin names real lessons, and its marketplace entry matches it", () => {
+  const root = "plugins/agentic-101", manifest = JSON.parse(readFileSync(`${root}/.claude-plugin/plugin.json`, "utf8")), market = JSON.parse(readFileSync(".claude-plugin/marketplace.json", "utf8"));
+  assert.deepEqual(market.plugins.map((p: { name: string; source: string }) => [p.name, p.source]), [[manifest.name, `./${root}`]]);
+  for (const f of globSync(`${root}/**/*.md`)) {
+    const text = readFileSync(f, "utf8");
+    for (const [, slug] of text.matchAll(/agentic101\.org\/en\/learn\/([a-z-]+)/g)) assert.ok(slugs.includes(slug), `${f}: ${slug}`);
+    for (const [, path] of text.matchAll(/\$\{CLAUDE_PLUGIN_ROOT\}\/([\w./-]+)/g)) assert.ok(existsSync(`${root}/${path}`), `${f}: ${path}`);
+  }
+  const page = readFileSync("src/app/[locale]/agents/page.tsx", "utf8");
+  for (const f of globSync(`${root}/skills/*/SKILL.md`)) { const name = f.split("/").at(-2)!; assert.match(readFileSync(f, "utf8"), new RegExp(`^---\nname: ${name}\n`), f); assert.ok(page.includes(`"${name}"`), `${name} is not on the page`); }
+});
