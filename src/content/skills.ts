@@ -25,10 +25,10 @@ export type Skill = {
 export const skills: Skill[] = [
   {
     slug: "explain-project", art: "anatomy-of-a-harness",
-    title: { en: "Let Claude explain an AI project to you", zh: "让 Claude 给你讲懂一个 AI 项目" },
-    text: { en: "A free skill, an add-on for Claude Code. For an AI project whose code you cannot read: open it, ask in your own words, and Claude reads the code and explains it with an example from everyday life.", zh: "这是一个免费的 skill，也就是给 Claude Code 装的小插件。遇到看不懂代码的 AI 项目，打开它，用平常的话提问，Claude 会去读代码，再用生活里的例子讲给你听。" },
+    title: { en: "Let Claude explain an AI app to you", zh: "让 Claude 给你讲懂一个 AI 软件" },
+    text: { en: "You want to know how an AI app works, but you cannot read code. With this free skill, Claude Code on your computer reads the code for you, answers your questions, and explains with an example from everyday life.", zh: "想知道一个 AI 软件怎么工作，自己又看不懂代码？装上这个免费的 skill，你电脑上的 Claude Code 就会替你读代码，回答你的问题，用生活里的例子讲给你听。" },
     steps: {
-      open: { title: { en: "Open a project", zh: "打开一个项目" }, text: { en: "Your own, or one you downloaded. Start Claude Code in its folder.", zh: "自己的，或者从网上下载的。在它的文件夹里启动 Claude Code。" }, items: [{ en: "A chat tool for company files", zh: "能问公司文件的聊天工具" }, { en: "A coding assistant", zh: "写代码的助手" }, { en: "A project from work", zh: "公司里的项目" }] },
+      open: { title: { en: "Open the app’s code", zh: "打开软件的代码" }, text: { en: "Many AI apps publish their code on GitHub. Download it and open the folder in Claude Code.", zh: "很多 AI 软件的代码在 GitHub 上公开。下载到电脑，用 Claude Code 打开那个文件夹。" }, items: [{ en: "A chat tool for company files", zh: "能问公司文件的聊天工具" }, { en: "A coding assistant", zh: "写代码的助手" }, { en: "An app your company built", zh: "公司自己做的软件" }] },
       ask: { title: { en: "Ask what you want to know", zh: "问你想知道的" }, text: { en: "In your own words. You need no technical terms.", zh: "用平常的话就行，不需要专业词。" }, items: [{ en: "Who gets to see the files I upload?", zh: "我传上去的文件，谁能看到？" }, { en: "How does it remember what I said?", zh: "它怎么记住我说过的话？" }, { en: "When does it stop by itself?", zh: "它什么时候会自己停下来？" }] },
       read: { title: { en: "Get an explanation you can follow", zh: "得到看得懂的讲解" }, text: { en: "One example from start to end, what people often get wrong, and what to do about it.", zh: "一个从头讲到尾的例子，容易误会的地方，以及你该怎么做。" }, answer: { en: "Uploading does not send your files to anyone. Asking a question does.", zh: "上传本身不会把文件发给别人，提问的时候才会。" } },
     },
@@ -52,19 +52,19 @@ export const skills: Skill[] = [
         ],
         result: { en: "Lin knows when the file leaves, that it leaves again with every question, and what to tell the others.", zh: "小林知道了：文件在哪一刻发出去，每问一句都会再发一次，以及该怎么提醒同事。" },
       },
-      fair: { en: "Both answers are real and shortened. Both are correct. The one without the skill came faster, is shorter, and lists more places where data can go.", zh: "两份都是真实的回答，有删节，内容都正确。不用 skill 的那份更快、更短，列出的文件去向也更全。" },
+      fair: { en: "Both answers are real and shortened. Both are correct. The one without the skill came faster, is shorter, and lists more places where data can go. The one with the skill is for people who want to understand, not for those who need a complete list.", zh: "两份都是真实的回答，有删节，内容都正确。不用 skill 的那份更快、更短，列出的文件去向也更全。想真正弄懂，用 skill；只要一份清单，直接问就好。" },
       page: { en: "When a process has several steps, Claude can also make a page that plays it. This is the one Lin got. Press “Next”, or try another situation.", zh: "过程比较长的时候，Claude 还可以做一个能播放的网页。这就是小林拿到的那个。点“下一步”，或者换一种情况试试。" },
     },
     demo: sentOut,
     good: [
-      { en: "You found an open source AI project and want to learn from it", zh: "看到一个开源 AI 项目，想弄懂它、向它学习" },
+      { en: "You found an open source AI app and want to learn from it", zh: "看到一个开源的 AI 软件，想弄懂它、向它学习" },
       { en: "You have to decide whether your company can use a tool", zh: "要判断公司能不能用某个 AI 工具" },
       { en: "You want to know how one part works, such as its memory", zh: "想知道其中一部分怎么工作，例如它怎么记事" },
     ],
     poor: [
       { en: "You want a quick answer: Claude without it is faster and shorter", zh: "只想快点得到答案：不装它，Claude 答得更快、更短" },
-      { en: "You need an overview of every part of a project", zh: "需要面面俱到地介绍整个项目" },
-      { en: "You want bugs found or code changed", zh: "想找 bug 或改代码" },
+      { en: "You only chat with Claude on the web and do not want to install anything", zh: "只在网页上和 Claude 聊天，不想在电脑上装东西" },
+      { en: "You need every part of an app covered, bugs found, or code changed", zh: "要面面俱到地介绍整个软件，或者想找 bug、改代码" },
     ],
     score: { wins: 23, of: 27, verdict: { en: "With Opus 5.6 the answers were better on four of five questions, mostly by a little. With Sonnet 5.6 they were clearly better on both questions we tried. With Haiku 5.5 they held more mistakes than without the skill, so use a larger model.", zh: "用 Opus 5.6 时，五道题里四道更好，多数只是稍好。用 Sonnet 5.6 时，测的两道题都明显更好。用 Haiku 5.5 时，说错的地方反而更多，所以请用更大的模型。" }, seconds: [[13, 104], [28, 167]], usd: [[0.15, 1.47], [0.27, 2.7]] },
     lessons: ["anatomy-of-a-harness", "rag", "cloud-and-local"],
