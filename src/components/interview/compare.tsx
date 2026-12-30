@@ -1,12 +1,13 @@
 "use client";
 import { Button } from "@heroui/react";
 import { ArrowCounterClockwiseIcon } from "@phosphor-icons/react/dist/ssr";
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { motion, useInView } from "motion/react";
 import { useTranslations } from "next-intl";
 import { useRef, useState } from "react";
 import { Icon } from "@/components/icons";
 import { snap } from "@/components/motion";
 import { cn } from "@/lib/utils";
+import { useStill } from "@/lib/still";
 
 type Lane = { say: string; then: string[]; good: boolean };
 /** Seconds between two events. The weak answer plays to its end before the better one starts. */
@@ -30,7 +31,7 @@ function Answer({ lane, play, still, at }: { lane: Lane; play: boolean; still: b
 }
 /** A weak answer next to a better one, each followed to where it leads. */
 export function Compare({ weak, better, why }: { weak: Omit<Lane, "good">; better: Omit<Lane, "good">; why: string }) {
-  const t = useTranslations("interview.compare"), ref = useRef<HTMLDivElement>(null), seen = useInView(ref, { once: true, amount: 0.35 }), still = useReducedMotion() ?? false, [take, setTake] = useState(0);
+  const t = useTranslations("interview.compare"), ref = useRef<HTMLDivElement>(null), seen = useInView(ref, { once: true, amount: 0.35 }), still = useStill(), [take, setTake] = useState(0);
   return (
     <div ref={ref} className="panel overflow-hidden">
       <div key={take} className="grid divide-border max-md:divide-y md:grid-cols-2 md:grid-rows-[auto_auto_auto_1fr] md:divide-x"><Answer lane={{ ...weak, good: false }} play={seen} still={still} at={0.1} /><Answer lane={{ ...better, good: true }} play={seen} still={still} at={0.1 + (weak.then.length + 1) * BEAT} /></div>

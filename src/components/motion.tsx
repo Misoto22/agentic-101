@@ -1,7 +1,8 @@
 "use client";
-import { animate, motion, MotionConfig, useInView, useReducedMotion } from "motion/react";
+import { animate, motion, MotionConfig, useInView } from "motion/react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
+import { useStill } from "@/lib/still";
 
 /** The two springs of the site: `soft` for things that grow, `snap` for things that respond. */
 export const soft = { type: "spring", stiffness: 70, damping: 17, mass: 0.9 } as const;
@@ -10,7 +11,7 @@ export const MotionRoot = ({ children }: { children: ReactNode }) => <MotionConf
 
 /** Counts to its value when first seen, and again when the value changes. */
 export function Num({ value, digits = 0, sign, unit = "", className }: { value: number; digits?: number; sign?: boolean; unit?: string; className?: string }) {
-  const ref = useRef<HTMLSpanElement>(null), seen = useInView(ref, { once: true }), still = useReducedMotion(), from = useRef(0), [shown, setShown] = useState(value);
+  const ref = useRef<HTMLSpanElement>(null), seen = useInView(ref, { once: true }), still = useStill(), from = useRef(0), [shown, setShown] = useState(value);
   useEffect(() => {
     if (!seen) return;
     if (still) { setShown(value); return; }
@@ -48,6 +49,6 @@ export function along([a, c, d, b]: Point[], steps = 16, to = 1): Point[] {
 /** Small lights that run along a curve and show which way things move. */
 export function Stream({ points, color, delay = 0 }: { points: Point[]; color: string; delay?: number }) {
   const p = along(points), left = p.map((q) => `${q.x}%`), top = p.map((q) => `${q.y}%`);
-  if (useReducedMotion()) return null;
+  if (useStill()) return null;
   return <>{[0, 1, 2].map((i) => <motion.span key={i} aria-hidden className="absolute size-1.5 rounded-full" style={{ x: "-50%", y: "-50%", background: color }} initial={{ left: left[0], top: top[0], opacity: 0 }} animate={{ left, top, opacity: [0, 1, 1, 0] }} transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut", delay: delay + i * 0.6 }} />)}</>;
 }
