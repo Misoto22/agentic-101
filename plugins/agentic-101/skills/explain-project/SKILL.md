@@ -1,6 +1,6 @@
 ---
 name: explain-project
-description: Explain how the AI in any project works, the user's own or one they cloned, for the person who asks: with an animated example for people who do not read code, or the exact mechanism, values and places in the code for developers. Use when someone wants to understand, learn from, summarise or present how an agent, its memory, its loop or another AI part of a repository works.
+description: Explain how the AI in any project works, the user's own or one they cloned, for the person who asks: in everyday words with an animated example for people who do not read code, and with the mechanism and its traps for developers. Use when someone wants to understand, learn from, summarise or present how an agent, its memory, its loop or another AI part of a repository works.
 argument-hint: "[what you want to understand] [path]"
 ---
 
@@ -30,15 +30,12 @@ If it is not clear, take the second. No file names in the text, no blocks of cod
 
 ## For a developer
 
-The answer in the chat is the whole result. Make no page unless they want to present it. It fits on one screen, and the first sentence answers the question.
+They need no special form. Explain the mechanism as you would to a colleague who asks, and make no page unless they want to present it.
 
-1. **The idea to keep:** two or three sentences that a colleague would remember a week later, such as "it never deletes a memory, it only stops showing the expired ones". No details yet.
-2. **How it works in use:** what gets in, what is left out, and what decides between them, in three to five short points. After each, the command or setting that controls it.
-3. **What the documents do not tell you:** two or three effects that surprise, each with the case in which it shows and what to do about it. Make these exact.
-4. **Where to look:** the three to five places in the code, as `file:line`, with one half sentence each. Name a constant only if changing it would change what the reader does.
-5. What you did not check. Offer the details that you left out, such as the full list of weights.
-
-If they want to build it themselves, add the smallest version that keeps the idea.
+1. Begin with the idea in one or two sentences. Then walk through the mechanism in the order in which it runs, in connected sentences, so that each step follows from the one before. Do not press it into short dense points. Name the places in the code as `file:line` on the way.
+2. Put the values that decide something, such as weights and limits, in one small table.
+3. Then add what a quick look would miss: two or three traps, each with the case in which it shows and the command or setting that avoids it, and every place where the documents and the code disagree.
+4. End with what you did not check.
 
 ## For anyone else
 
