@@ -55,4 +55,4 @@ On 30 December 2026 we asked the same questions with and without each skill, and
 
 Open an issue at [Misoto22/agentic-101](https://github.com/Misoto22/agentic-101/issues). To remove the plugin, run `claude plugin uninstall agentic-101@agentic-101`.
 
-The plugin is under the MIT licence, except the Agentic 101 name and logo. The lessons it links to are under CC BY-SA 4.0. This is an independent project, not made or endorsed by Anthropic, DeepSeek, Mem0 or AgentScope.
+The plugin is under the MIT licence, except the Agentic 101 name and logo. The pictures in `page/cast` and the lessons it links to are under CC BY-SA 4.0. This is an independent project, not made or endorsed by Anthropic, DeepSeek, Mem0 or AgentScope.

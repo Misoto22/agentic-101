@@ -29,14 +29,14 @@ const Row = ({ item: i, on, sub }: { item: TocItem; on: boolean; sub?: boolean }
 );
 /** With `active`, only the section being read shows what is inside it. Without, every section does. */
 const List = ({ items, active }: { items: TocItem[]; active?: string }) => (
-  <ol className="relative border-l-2 border-border text-sm">
+  <ol className="relative isolate text-sm">
     {items.map((i) => { const open = !active || active === i.id || Boolean(i.subs?.some((s) => s.id === active)); return (
       <li key={i.id}>
         <div data-on={active === i.id || undefined}><Row item={i} on={active === i.id} /></div>
         {i.subs?.length ? <div inert={!open} className={cn("grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none", open ? "grid-rows-[1fr]" : "grid-rows-[0fr] opacity-0")}><ol className="min-h-0 overflow-hidden">{i.subs.map((s) => <li key={s.id} data-on={active === s.id || undefined}><Row sub item={s} on={active === s.id} /></li>)}</ol></div> : null}
       </li>
     ); })}
-    <Glide on={active} className="-ml-0.5 max-w-1 scale-y-80 rounded-full bg-accent" />
+    <Glide on={active} className="-z-10 rounded-xl bg-surface-tertiary" />
   </ol>
 );
 /** Beside the lesson, once the window has room for a third column. On narrower windows the course contents list the sections, and below that `TocInline` does. */

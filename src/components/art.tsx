@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import art from "@/data/art.json";
 import { Icon, type IconName } from "@/components/icons";
 import { Picture } from "@/components/picture";
@@ -35,7 +36,7 @@ export function ArtHero({ art: id, side = "left", children, className, eager = t
 /** One colour per part of the course, used for its icon tiles everywhere. */
 export const partTone = ["text-data", "text-model", "text-harness", "text-tool", "text-human", "text-data"];
 /** The top of a section page. */
-export function Banner({ art, title, text, side = "left", children }: { art: string; title: string; text: string; side?: Side; children?: React.ReactNode }) {
+export function Banner({ art, title, text, side = "left", children }: { art: string; title: React.ReactNode; text: string; side?: Side; children?: React.ReactNode }) {
   return (
     <header><ArtHero art={art} side={side} className="flex flex-col-reverse md:flex-col md:justify-center">
       <div className={cn("p-6 sm:p-9 md:min-h-72 md:w-[45%] md:content-center lg:min-h-80 lg:p-12", side === "right" && "md:ml-auto")}><h1 className="text-3xl sm:text-4xl lg:text-5xl">{title}</h1><p className="mt-4 max-w-xl text-lg">{text}</p>{children}</div>
@@ -52,5 +53,7 @@ export function PartBanner({ id, title, text, no, side, plate, icon, eager }: { 
     </div>
   );
 }
+/** Chinese has no spaces. This marks where a title may break, so a line never ends inside a word such as 项目. */
+export const Words = ({ text }: { text: string }) => <span className="keep-words">{[...new Intl.Segmenter("zh", { granularity: "word" }).segment(text)].map((x, i) => <Fragment key={i}>{i && x.isWordLike && !/^[了着过的地得吗呢吧]$/.test(x.segment) ? <wbr /> : null}{x.segment}</Fragment>)}</span>;
 /** A title that may break after a comma or a list mark, never inside a word such as 后端. */
 export const Phrases = ({ text }: { text: string }) => text.split(/(?<=[、，：,] ?)(?=\S)|(?=（)/).map((x, i) => <span key={i} className="inline-block whitespace-pre-wrap">{x}</span>);

@@ -4,7 +4,7 @@ A skill gives two things. The **answer in the chat** is complete by itself: a re
 
 ## Make it
 
-1. Create a folder `agentic-101-<topic>` in the folder where you were started. Copy `${CLAUDE_PLUGIN_ROOT}/page/index.html` into it without changing it. There is no need to read it. Only if copying is not allowed, read the file and write the same text.
+1. Copy the whole folder `${CLAUDE_PLUGIN_ROOT}/page` to `agentic-101-<topic>` in the folder where you were started: `cp -R`. It holds `index.html` and the pictures in `cast`. Change nothing in it. There is no need to read it. Only if copying is not allowed, read `index.html` and write the same text. The page then works without its pictures.
 2. Write `story.js` next to it: `window.STORY = { ... }`. Plain data, no code, no HTML.
 3. Check it: every `at` names a stop, every `answer` is a valid position, quotes are closed. `node --check story.js` finds syntax errors if Node is installed.
 4. Open it for the user (`open`, `xdg-open` or `start`). If you cannot, give the full path.
@@ -32,7 +32,7 @@ window.STORY = {
 }
 ```
 
-`by` says who acts: `person`, `model` (the AI decides), `code` (a fixed rule), `tool` (something outside), `data` (something stored). Keep it true: it is how the reader learns where the AI is and where it is not.
+`by` says who acts: `person`, `model` (the AI decides), `code` (a fixed rule), `tool` (something outside), `data` (something stored). Keep it true: it is how the reader learns where the AI is and where it is not. Each has its own picture and colour on the page.
 
 A `show` has one or two of these. `mark` is `good`, `bad` or `gone` (crossed out), and may be left out. It tells what the moment means for the person, and the title of the step must agree with it: something that is let through although it is wrong is `bad`, and the title then says that it got through.
 
@@ -40,13 +40,14 @@ A `show` has one or two of these. `mark` is `good`, `bad` or `gone` (crossed out
 { chat: [{ by: "person", who: "Lin", text: "..." }],
   form: [{ name: "Refund", value: "$40", mark: "bad" }],
   list: [{ text: "Lives in Perth", note: "still found", mark: "bad" }],
+  table: { head: ["Item", "Amount"], rows: [["Rent", "2,600"], ["Total", { text: "empty", mark: "bad" }]] },   // when the thing is a sheet or a record with columns
   bars: [{ name: "Perth", value: 0.82, shown: "0.82", mark: "bad" }], max: 1 }   // max: the end of the scale
 ```
 
 | `type` | For | Fields |
 |---|---|---|
-| `walk` | One case, step by step. The heart of most pages. | `stops: [{ id, name, icon, by }]` (4 to 6, `icon` is one emoji, `name` up to 6 Chinese characters or 12 letters), `steps: [{ at, title, text, show }]` (4 to 8, may return to a stop) |
-| `cards` | Three to six things side by side | `items: [{ icon, by, title, text }]` |
+| `walk` | One case, step by step. The heart of most pages. | `stops: [{ id, name, by }]` (4 to 6, `name` up to 6 Chinese characters or 12 letters), `steps: [{ at, title, text, show }]` (4 to 8, may return to a stop) |
+| `cards` | Three to six things side by side | `items: [{ by, title, text }]` |
 | `whatif` | The same case under other conditions, one click each | `normalName`, `normal` (a `show`), `normalText`, `items: [{ name, show, text }]` (2 to 5) |
 | `quiz` | One question that needs understanding | `question`, `options: [{ text, why }]` (2 to 4), `answer` (position from 0) |
 | `runs` | Tests before and after a change | `before` and `after`: `{ name, results: [{ name, ok }] }`, the same cases in the same order |

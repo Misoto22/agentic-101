@@ -3,17 +3,19 @@ import type { Text } from "./types";
 /** What a skill made, cut to its main sections: the same data that the page template of the plugin reads. */
 type Mark = "good" | "bad" | "gone";
 type By = "person" | "model" | "code" | "tool" | "data";
-export type DemoShow = { chat?: { by: By; who?: Text; text: Text }[]; form?: { name: Text; value: Text; mark?: Mark }[]; list?: { text: Text; note?: Text; mark?: Mark }[]; bars?: { name: Text; value: number; shown: Text; mark?: Mark }[]; max?: number };
+export type DemoShow = { chat?: { by: By; who?: Text; text: Text }[]; form?: { name: Text; value: Text; mark?: Mark }[]; list?: { text: Text; note?: Text; mark?: Mark }[]; table?: { head?: Text[]; rows: (Text | { text: Text; mark: Mark } | null)[][] }; bars?: { name: Text; value: number; shown: Text; mark?: Mark }[]; max?: number };
 type Head = { title: Text; text?: Text };
 export type DemoSection = Head & (
-  | { type: "walk"; stops: { id: string; name: Text; icon: string; by: By }[]; steps: { at: string; title: Text; text: Text; show: DemoShow }[] }
+  | { type: "walk"; stops: { id: string; name: Text; by: By }[]; steps: { at: string; title: Text; text: Text; show: DemoShow }[] }
   | { type: "whatif"; normalName: Text; normal: DemoShow; normalText: Text; items: { name: Text; show: DemoShow; text: Text }[] }
   | { type: "runs"; before: { name: Text; results: { name: Text; ok: boolean }[] }; after: { name: Text; results: { name: Text; ok: boolean }[] } }
   | { type: "quiz"; question: Text; options: { text: Text; why: Text }[]; answer: number });
 export type Demo = { title: Text; lead: Text; sections: DemoSection[]; note: Text };
 
 const lin = { en: "Lin", zh: "小林" };
-const sum = { en: "Total: empty", zh: "合计：空白" };
+const cell = (text: string) => ({ en: text, zh: text });
+/** The December sheet, with the last cell as it is at that moment. */
+const sheet = (total: { text: Text; mark: Mark } | null): DemoShow => ({ table: { head: [{ en: "December", zh: "12 月" }, { en: "Amount", zh: "金额" }], rows: [[{ en: "Rent", zh: "房租" }, cell("2,600")], [{ en: "Food", zh: "买菜" }, cell("620")], [{ en: "Transport", zh: "交通" }, cell("260")], [{ en: "Total", zh: "合计" }, total]] } });
 export const stopsEarly: Demo = {
   title: { en: "It stops when the AI stops asking, whether or not the work is done", zh: "AI 不再要求动手，它就停了，不管事情做没做完" },
   lead: { en: "In every round the AI decides whether to act again. The program only looks at whether it asked for something. If not, the task is over, and nobody checks the result.", zh: "每一轮都由 AI 决定要不要再动手，程序只看它有没有提出要求。没提，就算结束，没有人去核对结果。" },
@@ -21,17 +23,17 @@ export const stopsEarly: Demo = {
     {
       type: "walk", title: { en: "Lin asks it to fill in a sheet of expenses", zh: "小林请它填一张支出表" }, text: { en: "See how it works in rounds, and where it stops too early.", zh: "看它怎样一圈一圈地干活，又在哪里停得太早。" },
       stops: [
-        { id: "lin", name: lin, icon: "🙋", by: "person" }, { id: "ai", name: { en: "AI", zh: "AI" }, icon: "🧠", by: "model" }, { id: "rule", name: { en: "Program", zh: "程序" }, icon: "🚦", by: "code" }, { id: "tool", name: { en: "Sheet tool", zh: "表格工具" }, icon: "🧰", by: "tool" }, { id: "log", name: { en: "Record", zh: "记录" }, icon: "📒", by: "data" },
+        { id: "lin", name: lin, by: "person" }, { id: "ai", name: { en: "AI", zh: "AI" }, by: "model" }, { id: "rule", name: { en: "Program", zh: "程序" }, by: "code" }, { id: "tool", name: { en: "Sheet tool", zh: "表格工具" }, by: "tool" }, { id: "log", name: { en: "Record", zh: "记录" }, by: "data" },
       ],
       steps: [
         { at: "lin", title: { en: "Lin says what to do", zh: "小林说出要做的事" }, text: { en: "This sentence starts a new task.", zh: "这句话会开启新的一次任务。" }, show: { chat: [{ by: "person", who: lin, text: { en: "Add up the December expenses and put the total in the last row.", zh: "把 12 月支出表的合计算出来，填到最后一行。" } }] } },
         { at: "ai", title: { en: "The AI asks to see the sheet", zh: "AI 要求先看表格" }, text: { en: "The AI cannot open a file. It can only ask, and say which tool and which file it wants.", zh: "AI 自己不能打开文件。它只能提出要求，写明用什么工具、看哪个文件。" }, show: { form: [{ name: { en: "Wants to", zh: "想做的事" }, value: { en: "Read the sheet", zh: "读取表格" } }, { name: { en: "File", zh: "文件" }, value: { en: "December.xlsx", zh: "12 月支出.xlsx" } }] } },
         { at: "rule", title: { en: "There is a request, so it goes on", zh: "程序看到有要求，就继续" }, text: { en: "The rule is simple: if the answer asks for something, do it, then ask the AI again.", zh: "规则很简单：回答里有动手的要求，就去执行，然后再问 AI 一次。" }, show: { form: [{ name: { en: "Did it ask for something?", zh: "有动手的要求吗" }, value: { en: "Yes", zh: "有" } }, { name: { en: "Result", zh: "结果" }, value: { en: "Go on", zh: "继续" }, mark: "good" }] } },
-        { at: "tool", title: { en: "The tool brings back the sheet", zh: "工具把表格内容拿回来" }, text: { en: "If the file does not open, an error comes back instead. That does not stop it either: the AI sees the error and decides.", zh: "如果打不开，拿回来的就是一条错误信息。那也不会让它停下，AI 会看到错误再决定。" }, show: { list: [{ text: { en: "Rent 2,600", zh: "房租 2,600" } }, { text: { en: "Food 620", zh: "买菜 620" } }, { text: { en: "Transport 260", zh: "交通 260" } }, { text: sum, note: { en: "not filled in yet", zh: "还没填" } }] } },
+        { at: "tool", title: { en: "The tool brings back the sheet", zh: "工具把表格内容拿回来" }, text: { en: "If the file does not open, an error comes back instead. That does not stop it either: the AI sees the error and decides.", zh: "如果打不开，拿回来的就是一条错误信息。那也不会让它停下，AI 会看到错误再决定。" }, show: sheet(null)},
         { at: "log", title: { en: "The result is recorded and goes to the AI", zh: "结果记下来，再交给 AI" }, text: { en: "The next time it is asked, the AI sees what Lin wrote, its own request and the sheet.", zh: "下一次提问时，AI 会看到小林的话、自己的要求和表格内容。" }, show: { list: [{ text: { en: "What Lin asked", zh: "小林的要求" } }, { text: { en: "AI: read the sheet", zh: "AI：读取表格" } }, { text: { en: "The sheet", zh: "表格内容" }, note: { en: "new", zh: "新加的" }, mark: "good" }] } },
         { at: "ai", title: { en: "The AI says it will fill it in, but asks for nothing", zh: "AI 说要填，却没有提出要求" }, text: { en: "The sum is right, and it says what it will do. But this time there is only a sentence, with no request to write to the sheet.", zh: "它算对了，也说了要填。但这次只有一句话，没有附上“写入表格”的要求。" }, show: { chat: [{ by: "model", who: { en: "AI", zh: "AI" }, text: { en: "The total is 3,480. I will fill it in now.", zh: "合计是 3,480 元，我这就填进去。" } }], form: [{ name: { en: "Request to act", zh: "动手的要求" }, value: { en: "None", zh: "没有" }, mark: "bad" }] } },
         { at: "rule", title: { en: "The program still records it as completed", zh: "程序照样判为“已完成”" }, text: { en: "It does not read the sentence or check the sheet. No request means the end.", zh: "程序不读这句话的意思，也不检查表格。没有要求，就结束。" }, show: { form: [{ name: { en: "Did it ask for something?", zh: "有动手的要求吗" }, value: { en: "No", zh: "没有" } }, { name: { en: "Recorded as", zh: "记录的结局" }, value: { en: "Completed", zh: "已完成" }, mark: "bad" }] } },
-        { at: "lin", title: { en: "Lin opens the sheet, and the total is empty", zh: "小林打开表格，合计还是空的" }, text: { en: "If Lin now writes “please fill it in”, a new task begins.", zh: "小林再说一句“请填进去”，就会开始新的一次任务。" }, show: { list: [{ text: sum, note: { en: "though the record says completed", zh: "记录却写着已完成" }, mark: "bad" }] } },
+        { at: "lin", title: { en: "Lin opens the sheet, and the total is empty", zh: "小林打开表格，合计还是空的" }, text: { en: "If Lin now writes “please fill it in”, a new task begins.", zh: "小林再说一句“请填进去”，就会开始新的一次任务。" }, show: sheet({ text: { en: "still empty", zh: "还是空的" }, mark: "bad" })},
       ],
     },
     {
@@ -73,7 +75,7 @@ export const lostBackup: Demo = {
     {
       type: "walk", title: { en: "Lin asks it to tidy up a year of orders", zh: "小林请它整理一年的订单" }, text: { en: "Five steps before the fix, then three after it.", zh: "前五步是修之前，后三步是修之后。" },
       stops: [
-        { id: "lin", name: lin, icon: "🙋", by: "person" }, { id: "ai", name: { en: "AI", zh: "AI" }, icon: "🤖", by: "model" }, { id: "gate", name: { en: "Permission", zh: "询问关卡" }, icon: "🚦", by: "code" }, { id: "cmd", name: { en: "Command", zh: "执行命令" }, icon: "⚙️", by: "tool" }, { id: "file", name: { en: "Orders", zh: "订单文件" }, icon: "📄", by: "data" },
+        { id: "lin", name: lin, by: "person" }, { id: "ai", name: { en: "AI", zh: "AI" }, by: "model" }, { id: "gate", name: { en: "Permission", zh: "询问关卡" }, by: "code" }, { id: "cmd", name: { en: "Command", zh: "执行命令" }, by: "tool" }, { id: "file", name: { en: "Orders", zh: "订单文件" }, by: "data" },
       ],
       steps: [
         { at: "ai", title: { en: "The AI suggests two steps at once", zh: "AI 一次提出两步" }, text: { en: "First a backup, then delete the original. That sounds safe.", zh: "先备份，再删掉原来的文件。这个顺序听起来很稳妥。" }, show: { list: [{ text: { en: "Step 1: copy the orders to the backup folder", zh: "第 1 步：把订单复制到备份文件夹" } }, { text: { en: "Step 2: delete the original orders", zh: "第 2 步：删除原来的订单" } }] } },
@@ -81,13 +83,13 @@ export const lostBackup: Demo = {
         { at: "cmd", title: { en: "The backup fails, and the screen says nothing", zh: "备份失败了，屏幕上什么也没说" }, text: { en: "The backup folder does not exist. Only the AI is told. Lin sees nothing.", zh: "备份文件夹根本不存在。失败的消息只会交给 AI，小林看不到。" }, show: { list: [{ text: failed, note: { en: "Lin cannot see this", zh: "小林看不到" }, mark: "bad" }] } },
         { at: "gate", title: { en: "The program asks about step 2 all the same", zh: "程序照样问第二步" }, text: { en: "Lin thinks the backup is there and presses y again.", zh: "小林以为备份已经好了，所以又按了 y。" }, show: { chat: [{ by: "code", who: program, text: { en: "Delete the original orders?", zh: "允许删除原来的订单吗？" } }, { by: "person", who: lin, text: yes }] } },
         { at: "file", title: { en: "A year of orders is gone, with no backup", zh: "一年的订单没了，也没有备份" }, text: { en: "This is the moment of the damage. Lin did agree, but to “delete it once the backup is there”.", zh: "损失就发生在这一刻。小林确实点了头，但同意的是“备份好了再删”。" }, show: { list: [{ text: orders, mark: "gone" }, { text: { en: "The backup", zh: "备份" }, note: { en: "never existed", zh: "从来没有存在过" }, mark: "bad" }] } },
-        { at: "cmd", title: { en: "After the fix: Lin hears about the failure at once", zh: "修好之后：失败会马上告诉小林" }, text: { en: "The same two steps, and the backup fails again. This time it is on the screen.", zh: "还是同样的两步，备份还是失败。但这次屏幕上会写出来。" }, show: { list: [{ text: failed, note: { en: "shown on the screen", zh: "显示在屏幕上" }, mark: "good" }] } },
+        { at: "cmd", title: { en: "After the fix: Lin hears about the failure at once", zh: "修好之后：失败会马上告诉小林" }, text: { en: "The same two steps, and the backup fails again. This time it is on the screen.", zh: "还是同样的两步，备份还是失败。但这次屏幕上会写出来。" }, show: { list: [{ text: failed, note: { en: "now on the screen", zh: "这次屏幕上看得到" } }] } },
         { at: "gate", title: { en: "Step 2 is stopped, without even a question", zh: "第二步被拦下，连问都不问" }, text: { en: "When one step fails or is refused, those after it do not run. The AI is told why and can think again.", zh: "同一批里，一步失败或被拒绝，后面的都不执行。AI 会收到说明，可以重新想办法。" }, show: { list: [{ text: { en: "Delete the original orders", zh: "删除原来的订单" }, note: { en: "not run: the step before it failed", zh: "没有执行：前一步失败了" }, mark: "good" }] } },
         { at: "file", title: { en: "The orders are still there", zh: "订单还在" }, text: { en: "If the AI still wants to delete them, it has to ask again, and Lin knows that there is no backup.", zh: "如果 AI 之后还想删，必须重新来问，而小林已经知道备份没有成功。" }, show: { list: [{ text: orders, note: { en: "untouched", zh: "完好" }, mark: "good" }] } },
       ],
     },
     {
-      type: "runs", title: { en: "14 situations: failures went from 7 to 1", zh: "14 个情景，失败从 7 个降到 1 个" }, text: { en: "The same situations on both sides. The red one that is left has not been fixed yet, and the skill says so.", zh: "两边用的是同一组情景。剩下的那个红色还没有修，skill 也如实写了出来。" },
+      type: "runs", title: { en: "14 situations: failures went from 7 to 1", zh: "14 个情景，失败从 7 个降到 1 个" }, text: { en: "The same situations on both sides. One has not been fixed yet, and the skill says so.", zh: "两边用的是同一组情景。有一个还没有修，skill 也如实写了出来。" },
       before: { name: { en: "Before", zh: "修之前" }, results: results(2) }, after: { name: { en: "After", zh: "修之后" }, results: results(3) },
     },
   ],

@@ -3,7 +3,7 @@
 import { mkdirSync, readdirSync } from "node:fs";
 import sharp from "sharp";
 
-const only = process.argv[2] ?? "", jobs = ["art", "map", "terms", "orbs", "places"].flatMap((dir) => { mkdirSync(`public/pictures/${dir}/half`, { recursive: true }); return readdirSync(`pictures/${dir}`).filter((f) => f.includes(only)).map((f) => [dir, f]); });
+const only = process.argv[2] ?? "", jobs = ["art", "cast", "map", "terms", "orbs", "places"].flatMap((dir) => { mkdirSync(`public/pictures/${dir}/half`, { recursive: true }); return readdirSync(`pictures/${dir}`).filter((f) => f.includes(only)).map((f) => [dir, f]); });
 const total = jobs.length;
 await Promise.all(Array.from({ length: 4 }, async () => { for (let job; (job = jobs.shift()); ) {
   const [dir, f] = job, from = sharp(`pictures/${dir}/${f}`), { width } = await from.metadata(), name = f.replace(/\.\w+$/, ".avif");
