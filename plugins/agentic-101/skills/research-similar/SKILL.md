@@ -35,12 +35,19 @@ Get the numbers today, from the source. Never write a star count from memory. Fo
 
 ```bash
 gh api repos/OWNER/REPO --jq '{full_name, stargazers_count, archived, fork, created_at, pushed_at, license: .license.spdx_id, default_branch}'
-gh api "repos/OWNER/REPO/commits?per_page=100&since=DATE_90_DAYS_AGO" --jq '[.[] | select(.author.type != "Bot") | .author.login] | {commits: length, people: (unique | length)}'
-gh api "repos/OWNER/REPO/releases?per_page=3" --jq '.[] | {tag_name, published_at}'
-gh api "repos/OWNER/REPO/contributors?per_page=5" --jq '.[] | {login, contributions}'
+gh api repos/OWNER/REPO/releases --jq '.[:3][] | {tag_name, published_at}'
 ```
 
-The second command counts up to 100 commits, so report 100 as "100 or more". `pushed_at` also moves when any branch changes, so use the commits to judge activity. Without the GitHub CLI, open the same addresses under `https://api.github.com/` or read the repository page.
+Without the GitHub CLI, open the same addresses under `https://api.github.com/`.
+
+`pushed_at` moves when any branch changes, so count the commits themselves. Take only the recent history, without files, into a temporary folder. This is a few megabytes, and the counts are exact:
+
+```bash
+git clone --bare --filter=blob:none --shallow-since=DATE_90_DAYS_AGO https://github.com/OWNER/REPO TEMP/REPO-history
+git -C TEMP/REPO-history shortlog -sn --no-merges --since=DATE_90_DAYS_AGO HEAD
+```
+
+Leave out the bots. A clone that fails with "error processing shallow info" usually means that there were none in that time. Do not count commits on a web page, because it shows only the first ones.
 
 A project is **mature** when all of these hold:
 
@@ -56,10 +63,11 @@ Sort the candidates:
 
 - **Mature:** passes all five.
 - **Partly:** has the stars and fails one other point. Name the point.
+- **Not fully checked:** nothing failed, but you could not check a point. Name the point and what blocked you. Try a second way to check it before you use this label.
 - **One idea only:** small or young, and one mechanism is worth reading. Say which one, and why no mature project shows it. At most two, never in the same list as the mature ones, and never a reason to call something common practice.
 - **Left out:** the rest, with the reason in a few words.
 
-If you could not check a point, write "not checked". It does not count as passed. If fewer than three are mature, report the ones there are. Say that the field has few mature projects, and do not fill the list.
+A point that you did not check is not passed, and it is not failed either. If fewer than three are mature, report the ones there are. Say that the field has few mature projects, and do not fill the list.
 
 ## 4. Read the code
 
@@ -90,6 +98,6 @@ Keep it to about two pages.
 5. **First step.** For a new project: the smallest version that is useful, and the first cases to test it with. For an existing one: one change, the files it touches and how to tell that it worked.
 6. **Not checked.** What you skipped or could not confirm.
 
-Before you send it, open every link and number in the tables again in your notes. Remove what you cannot trace to something you read today. Mention the licence if you suggest copying code.
+Before you send it, compare each number and each `path:line` in the tables with what you read. Correct or remove what does not match. Mention the licence if you suggest copying code.
 
 Then offer one next step: study one mechanism in depth with `study-repo`, or start on the first step. Save the report to a file only if the user asks.
