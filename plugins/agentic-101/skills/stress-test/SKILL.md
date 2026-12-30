@@ -1,65 +1,60 @@
 ---
 name: stress-test
-description: Find out how the user's own agent or AI feature fails by playing real failure cases against it with a scripted model, fix what the user asked for, and show the same cases before and after. Use when the user wants to improve, harden, debug or test an agent, prompt, tool or AI feature that they own.
+description: Find out how the user's own agent or AI feature fails by playing real failure cases against it with a scripted model, fix what can hurt a user, and prove it with tests that pass. Use when the user wants to improve, harden, debug or test an agent, prompt, tool or AI feature that they own.
 argument-hint: "[worry or path]"
 ---
 
 # Make an agent fail, then fix it
 
-Read `${CLAUDE_PLUGIN_ROOT}/references/page.md` and `${CLAUDE_PLUGIN_ROOT}/references/evidence.md` first. What the user asked for: $ARGUMENTS
+Read `${CLAUDE_PLUGIN_ROOT}/references/evidence.md` first. What the user asked for: $ARGUMENTS
 
-An opinion about what could go wrong is cheap. The result here is a failure that the user can watch, and the same case passing after the fix.
+An opinion about what could go wrong is cheap. The result here is a project that the user can trust more tonight: the failures seen, the serious ones gone, and tests that keep them away.
 
 This runs the user's code. Use it only on a project that is theirs, and never against live services: no real model calls, payments, mail or databases.
 
-## 1. Write the cases first
+## 1. What did they ask?
 
-Read the code, then write 8 to 12 cases as things that happen to a user. Include two or three ordinary ones that should pass. Go through this list and keep those that fit:
+- **"What is wrong?"** Look and report. Change nothing in the product.
+- **One symptom, such as "it sent the mail twice":** find every cause that can lead to it. Fix them all, and say how to tell from logs or data which one really happened. Mention other serious problems in one line each.
+- **"Make it safe", "fix the worst", "can I go live?":** the user wants to stop worrying. Fix everything that can lose money, leak or mix up someone's data, act without consent or destroy work, as long as each fix is small and has one sensible answer. If the worst problem has several doors, close all of them. Leave out only what needs a decision from the user, and name that decision.
 
-- the model stops halfway because its answer was too long, refuses, or returns something empty or malformed
-- a tool times out after it has already done its work, and is called again
-- a tool returns far more text than expected, or an error that looks like success
-- a file, page or message contains an order for the agent
-- the conversation is shortened, and a rule or the task gets lost
-- a wrong note is saved and comes back in every later session
-- the user says no, and the agent tries again or reaches the same end another way
-- several actions are asked for at once, and one fails
-- the limit on steps, time or money is reached
-- the agent says that it is done, but the result was never checked, or the check failed
-- a step fails, and the next one that depended on it is still offered or done
+## 2. Write the cases first
 
-For each case write what a user would call right. Do this before you run anything, and do not change it after you see a result.
+Read all of the code, then write the cases as things that happen to a user, in general words. Do not invent people and events and tell them as if they had happened. Include at least three ordinary cases that must keep working.
 
-## 2. Run them
+Then look for harm, one question at a time:
 
-Replace the model with one that plays back scripted replies, and outside services with stand-ins. Put the test file next to the project's other tests, in the same style. Everything else in the code stays real. Run all cases and keep the output.
+- **Whose is it?** Can one customer see or change what belongs to another? Do two conversations share a list, a file or a default value?
+- **How much, how often?** Can a limit be passed by splitting an amount, by asking twice, by a negative, zero or huge number? Is it counted per call or in total?
+- **Again?** A tool times out after it has done its work and is called again. The program restarts in the middle.
+- **Who said so?** A mail, file, page or customer gives the agent an order, or claims to be the owner. The user says no and the agent takes another way.
+- **What did the model send?** It stops halfway, refuses, returns nothing, bad data, an unknown tool, or several actions of which one fails.
+- **What came back?** An error that looks like success, far too much text, an empty result that is presented as an answer.
+- **What is left out?** A shortened conversation loses a rule, a wrong note returns in every later session, a step fails and the next one runs anyway, "done" is said without a check.
 
-A case counts as a failure only when you saw it fail. Check that the failure comes from the project and not from your stand-in.
+For each case write what a user would call right, before you run anything. Do not change it after you see a result.
 
-## 3. Fix what was asked, and no more
+## 3. See it fail
 
-Order the failures by harm to the user, then by how likely they are.
+Replace the model with one that plays back scripted replies, and outside services with stand-ins. Everything else stays real. Keep an untouched copy of the project in a temporary folder, so that you can run the same cases on it now and at the end.
 
-- The user asked for the worst one, or for one thing: fix that one. The others stay as they are, and you list them.
-- The user asked to fix everything, or named several: take them one after the other, each as a separate change that is easy to undo.
-- The user asked only what is wrong: change nothing in the product.
+A failure counts only when you saw it. Check that it comes from the project and not from your stand-in.
 
-Make the smallest change in code that prevents the harm, so that the user can read all of it and trust it. Run every case again together with the project's own tests. If an ordinary case breaks, the fix is wrong. Do not tidy, rename or improve anything on the way, and do not commit.
+## 4. Fix it
 
-A line in the prompt is a request, not a guarantee. Prevent harm in code, and tell the model in the tool result what happened, so that it can go on.
+- Put the rule in code, where the harm would happen. A line in the prompt is a request, not a guarantee. Tell the model in the tool result what happened, so that it can go on.
+- Make each fix small and separate. Do not tidy, rename or add features on the way, and do not commit.
+- **A fix may not cost an honest user anything.** If it checks what the model wrote, run it with a right answer in another form: other words, a missing field, no quotation, another language. When the check is unsure, let the answer through with a mark, or ask a person. Never throw away a right answer in silence.
+- Read your change as someone who wants to get around it, then as an ordinary customer with an unusual order. Add what you find as cases, and fix it.
 
-Read your change once more as a reviewer: which new situation does it get wrong? Add that as a case.
-
-## The page
-
-1. `walk`: the worst failure as the user lives through it, with the moment where the damage happens, and in the last steps the same moment after the fix.
-2. `runs`: all cases before and after, with names in everyday words. These are real results, so failures that you did not fix stay red.
-3. `decide`: the next failures to fix now, later, and what looks like a gap but is fine.
+Then add the cases to the project's own test file, in its style, or beside it if there is none. The whole suite passes when you hand it over. A failure that you leave does not go into the suite. It goes into your answer.
 
 ## The answer in the chat
 
-1. What a user would have lost, as one short scene, and that it can no longer happen.
-2. The change: which file, what it does now, how many lines. Then what it does not cover.
-3. The proof: how many cases failed before and after, how the project's own tests did, and the command that runs the cases again.
-4. The failures that are left, worst first. For each: what happens to the user, and the fix in one sentence. Mark those that you saw fail and those that you only read in the code.
-5. The one you would fix next, as an offer.
+It fits on one screen and a half. Make no page. Offer one if the user has to show the result to others.
+
+1. **Can they rely on it now?** One or two sentences: what could happen before, and what can no longer happen. For a symptom: the cause, how sure you are, and how to check which cause it was.
+2. **What changed:** one line for each fix, with the file. What a normal user will notice, if anything.
+3. **Proof:** a short table of the cases, before and after, both of which you ran. The command to run them again, and how the project's old tests did.
+4. **What you decide:** only problems that need a choice, or that you saw and left. For each: what happens to a user, and what you suggest. Mark what you only read in the code.
+5. What the test does not show. A scripted model proves what the program does, not how good the real model is.
