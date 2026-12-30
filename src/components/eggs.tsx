@@ -25,7 +25,7 @@ export function RideTrack() {
     const wait = due && setTimeout(() => { if (document.visibilityState === "visible" && !seen(due)) go(due); }, 3000);
     return () => { on = false; stop(); clearTimeout(wait); };
   }, [still, locale]);
-  return now && !still ? <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden max-md:-mx-4 md:rounded-full"><now.Across key={now.key} ride={now.ride} roos={region() === "au"} onDone={() => setNow(null)} /></div> : null;
+  return now && !still ? <div aria-hidden className="pointer-events-none @container absolute inset-0 -z-10 overflow-hidden max-md:-mx-4 md:rounded-full"><now.Across key={now.key} ride={now.ride} roos={region() === "au"} onDone={() => setNow(null)} /></div> : null;
 }
 /** Laid over the site mark. The dot leaves its place and runs the loop a few times. */
 export function LoopRun() {
