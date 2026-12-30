@@ -144,3 +144,10 @@
 @keyframes egg-swing { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
 @keyframes egg-bloom { from { transform: scale(0.1); opacity: 1; } 70% { opacity: 1; } to { transform: scale(1.35); opacity: 0; } }
 @keyframes egg-flap { from { transform: scaleY(1); } to { transform: scaleY(0.72); } }
+
+/* The head of a market's page (components/insights/place.tsx). The colours follow the light and dark theme. */
+.place { --sky: #d9e6f3; --glow: #fbe6d6; --water: #6fa3c4; background: linear-gradient(var(--sky) 15%, var(--glow) 88%); }
+.dark .place { --sky: #2e2d49; --glow: #6e5570; --water: #4a6e98; }
+.dark .place img[src*="places/"] { filter: brightness(0.82) saturate(0.95); }
+.dark .place-cloud { opacity: 0.35; }
+.place-water { background: linear-gradient(var(--water), color-mix(in oklab, var(--water) 45%, var(--glow))); }

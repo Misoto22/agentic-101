@@ -1,6 +1,7 @@
 // Cuts a picture out of its flat backdrop, in place. `data` is raw RGBA. A pixel closer to the backdrop than `lo` goes, one further than `hi` stays.
 // An enclosed patch on average further than `far` is part of the thing (a white face, not a gap between two spokes) and stays whole, as does one under `hole` pixels.
-export function cut(data, w, h, { lo: LO = 13, hi: HI = 42, far = Infinity, hole = 260 } = {}) {
+// What is left of the backdrop's grain, in pieces under `crumb` pixels, goes too.
+export function cut(data, w, h, { lo: LO = 13, hi: HI = 42, far = Infinity, hole = 260, crumb = 0 } = {}) {
   // The backdrop shades a little across the picture, so its colour is blended from the four corners.
   const corner = (cx, cy) => { const s = [0, 0, 0]; let n = 0; for (let y = 0; y < 24; y++) for (let x = 0; x < 24; x++) { const i = ((cy ? h - 1 - y : y) * w + (cx ? w - 1 - x : x)) * 4; for (let c = 0; c < 3; c++) s[c] += data[i + c]; n++; } return s.map((v) => v / n); };
   const k = [corner(0, 0), corner(1, 0), corner(0, 1), corner(1, 1)];
@@ -16,4 +17,6 @@ export function cut(data, w, h, { lo: LO = 13, hi: HI = 42, far = Infinity, hole
     if (a > 0 && a < 1) for (let c = 0; c < 3; c++) data[i * 4 + c] = Math.max(0, Math.min(255, (data[i * 4 + c] - back(x, y, c) * (1 - a)) / a));
     data[i * 4 + 3] = Math.round(a * 255);
   }
+  const met = new Uint8Array(w * h), solid = (i) => data[i * 4 + 3] > 0;
+  if (crumb) for (let s = 0; s < w * h; s++) { if (met[s] || !solid(s)) continue; const q = [s]; met[s] = 1; for (let n = 0; n < q.length; n++) { const p = q[n], x = p % w; for (const [a, ok] of [[p - 1, x > 0], [p + 1, x < w - 1], [p - w, p >= w], [p + w, p < w * (h - 1)]]) if (ok && !met[a] && solid(a)) { met[a] = 1; q.push(a); } } if (q.length < crumb) for (const p of q) data[p * 4 + 3] = 0; }
 }
