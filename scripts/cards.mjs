@@ -15,19 +15,23 @@ const chrome = process.env.CHROME ?? (process.platform === "darwin" ? "/Applicat
 const art = JSON.parse(readFileSync("src/data/art.json", "utf8")), work = mkdtempSync(join(tmpdir(), "cards-")), file = (p) => pathToFileURL(resolve(p)).href;
 const urls = [...(await (await fetch(`${base}/sitemap.xml`)).text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname).filter((p) => p.includes(only));
 
+/** A card shows about two thirds of an illustration, from the right. These have their subject on the left. */
+const fromLeft = new Set(["delegate-and-verify", "browser-and-computer-use"]);
+/** Words that a browser would split between two lines of a title. */
+const words = (s) => s.replace(/浏览器|瀏覽器/g, "<span style=\"white-space:nowrap\">$&</span>");
 /** The illustration a page opens with, or the course map. An interview question borrows its first lesson's. */
 function picture(path) {
   const [, a, b] = path.split("/"), lesson = a === "interview" ? (interview.find((q) => q.slug === b)?.lessons[0] ?? "evals") : b, id = lesson && art[lesson] ? lesson : `page-${a}`;
-  return art[id] ? { src: `pictures/art/${id}.webp`, ...art[id].left, side: "left" } : { src: "public/og.jpg", color: "#bfdaf4", dark: false };
+  return art[id] ? { src: `pictures/art/${id}.webp`, ...art[id].left, side: "left", at: fromLeft.has(id) ? "left" : "right" } : { src: "public/og.jpg", color: "#bfdaf4", dark: false };
 }
 const html = ({ lang, title, text, name, pic }) => `<!doctype html><html lang="${lang}"><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=block"><style>
 *{margin:0;box-sizing:border-box}body{width:1200px;height:630px;overflow:hidden;position:relative;background:${pic.color};color:${pic.dark ? "#fff" : "#17171c"};font-family:Figtree,${lang === "zh-Hant" ? '"PingFang HK","Noto Sans CJK HK"' : '"PingFang SC","Noto Sans CJK SC"'},sans-serif}
-.pic{position:absolute;inset:0 0 0 auto;width:660px;height:630px;object-fit:cover;object-position:right;-webkit-mask:linear-gradient(90deg,transparent,#000 20%)}
+.pic{position:absolute;inset:0 0 0 auto;width:660px;height:630px;object-fit:cover;object-position:${pic.at ?? "right"};-webkit-mask:linear-gradient(90deg,transparent,#000 20%)}
 .text{position:absolute;inset:0 auto 0 0;width:568px;padding:64px 0 60px 68px;display:flex;flex-direction:column}
 h1{font-weight:700;font-size:${title.length > (lang === "en" ? 26 : 11) ? 54 : 68}px;line-height:1.14;letter-spacing:${lang === "en" ? "-.03em" : "0"};text-wrap:balance;word-break:auto-phrase}
 p{margin-top:24px;font-size:27px;line-height:1.5;text-wrap:pretty;word-break:auto-phrase;opacity:.94;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
 .brand{margin-top:auto;display:flex;align-items:center;gap:16px;font-weight:600;font-size:30px}.brand img{width:54px}
-</style><body><img class="pic" src="${file(pic.src)}"><div class="text"><h1>${title}</h1><p>${text}</p><div class="brand"><img src="${file("public/icon.svg")}">${name}</div></div>`;
+</style><body><img class="pic" src="${file(pic.src)}"><div class="text"><h1>${words(title)}</h1><p>${text}</p><div class="brand"><img src="${file("public/icon.svg")}">${name}</div></div>`;
 
 const card = async (path) => {
   const page = await (await fetch(base + path)).text(), meta = (k) => page.match(new RegExp(`<meta (?:property|name)="${k}" content="([^"]*)"`))?.[1] ?? "";
