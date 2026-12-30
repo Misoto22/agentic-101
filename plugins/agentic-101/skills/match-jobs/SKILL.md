@@ -39,10 +39,11 @@ Four to six lines. Each says what was built, the hard part, and why it matters. 
 
 ## The answer in the chat
 
-1. The verdict in two sentences: how close the project is to this kind of job, and the one thing that would change most, with the share of posts behind it.
-2. If the public history shows another author, say it here, before the resume text: which lines the user may use, and how to describe a contribution or a fork truthfully.
-3. The resume text in full, ready to copy, in the language that the job needs. Then what to leave out and why, in one line.
-4. The gaps in order of demand, in one table: share of posts, what the project has, how to close it. Look also at where it runs in the cloud. Below it, the first gap with its steps and the resume line it earns.
-5. Two questions that an interviewer will ask about these lines, each with the honest answer in two sentences.
-6. What is usual for a resume in that country, such as length, spelling, and work rights or a visa. Look it up, and give the source.
-7. The one or two facts from the user that would strengthen the text most.
+It fits on two screens. Someone who reads only the first part knows whether to apply and what to do this weekend.
+
+1. **The verdict:** ready for the resume now or not, how close it is to this kind of job, and the one thing that would change most, with the share of posts behind it. If the public history shows another author, say here which lines the user may use and how to describe a contribution or a fork truthfully.
+2. **The resume text**, whole and ready to copy, in the language that the job needs. Only what is true today. Then the line that they may add after the weekend.
+3. **This weekend:** the one thing to build, in three steps small enough to start tonight, and how to measure that it worked.
+4. **The gaps**, in one table in order of demand: share of posts, what the project has, how to close it. Five rows at most.
+5. **What an interviewer will find:** the weakest spot in the code that you saw, with what happens to a user there, and an honest answer. This is worth more than a general question.
+6. What is usual for this country, in two lines with a source: length and language, and work rights or a visa when they come from abroad. Then the one fact from the user that would strengthen the text most.

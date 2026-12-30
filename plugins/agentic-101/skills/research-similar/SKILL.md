@@ -1,111 +1,61 @@
 ---
 name: research-similar
-description: Find mature projects similar to the one the user is starting or improving, check that they are mature with real numbers, see how each one handles the user's own case, and decide what to build first. Use when the user asks for similar projects, references, prior art or research before building or changing something.
+description: Before building or improving something, find who already does it well (finished products and mature open source projects), check with real numbers that they are alive and used, and decide what the first version should be. Use when the user asks for similar projects, references, prior art or research before building or changing something.
 argument-hint: "[idea, or part to improve]"
 ---
 
-# Research similar projects
+# See who already does it well, then decide
 
-The result is a decision for the user's project, on a page that shows how mature projects handle the user's own case. A list of links is not enough.
+The user wants to know three things: does this exist already, whom can I learn from, and what do I do first. Answer them in that order and briefly. Everything else is support.
 
-Read `${CLAUDE_PLUGIN_ROOT}/references/page.md`, `${CLAUDE_PLUGIN_ROOT}/references/evidence.md` and `${CLAUDE_PLUGIN_ROOT}/references/course-map.md` first. What the user asked for: $ARGUMENTS
+Read `${CLAUDE_PLUGIN_ROOT}/references/page.md` and `${CLAUDE_PLUGIN_ROOT}/references/evidence.md` first. What the user asked for: $ARGUMENTS
 
-## 1. Fix the question
+## 1. Name the hard moment
 
-- **Existing project** (the current folder has one): read where it calls a model and how it handles the part in question.
-- **New project:** you need what it does, for whom, and what it must not get wrong. If the user's words do not say, ask once, at most three questions. If they cannot reply, write down what you assume and go on.
+Write down the one moment where this idea goes wrong for a real person, such as a task that goes to the wrong one of two colleagues with the same name. It is the example for everything that follows. If the current folder holds the user's project, read how it handles that moment now.
 
-Then choose two to four parts from the course map that this project must decide on, and write one question for each. For example: "When a saved fact changes, is the old one replaced, hidden or kept?" The same questions go to every project.
+If you do not know who it is for, assume the most common case and say so. Do not stop to ask.
 
-## 2. Search widely
+## 2. Look in three places
 
-Find 8 to 15 candidates before you judge any. Three good searches are enough:
+1. **Finished products**, paid ones included. How do the best known ones handle the hard moment? Their help pages say it. These are often the best reference for what the first version should do, even when their code is closed.
+2. **Open source projects that do the whole job.**
+3. **Open source parts** for the difficult step, and what the services that the user already works with offer ready-made: an API, a connector, a template.
 
-- GitHub search, sorted by stars, with several wordings of what the project does. With the GitHub CLI: `gh search repos "<words>" --sort stars --limit 20 --json fullName,description,stargazersCount,pushedAt,isArchived`
-- The web: comparisons, "alternatives to" pages, and lists that people maintain
-- Projects that solve the same problem in a different product. A coding agent can be a good reference for the memory of a support agent.
+Search with general words and several wordings, in the user's language too, because the tools of that country may differ. Never put the user's project name, code, clients or unpublished plans in a search. A name from memory is only a search word: use it after you have opened its page today.
 
-Names that you remember are only search words. Put a project on the list after you have opened its page today.
+## 3. Check before you recommend
 
-Search with general words, such as "job search assistant with LLM scoring". Never put the user's project name, code, clients or unpublished plans in a search.
+For each open source project that you might recommend, open its GitHub page or `gh api repos/OWNER/REPO` and look at stars, last commit, releases, licence, and whether the README says that it moved or stopped. For the ones you recommend, open the code or the documents where the hard moment is handled. Do not install or run anything. If a command is refused, do not try it again in another form: use the web page, or write "not checked".
 
-## 3. Check that they are mature
+- **Recommend** what has 1,000 stars or more, commits in the last 90 days, a first release at least six months ago, and a sign of real use other than stars.
+- A smaller project appears only when nothing mature shows the idea. At most one, called small, for one idea and never to depend on. Projects with a few stars or none are left out without a word.
+- If the honest answer is "nothing mature in open source does the whole job", say it at once. That is a useful result.
+- Mail helpers, demos and frameworks that only share a keyword with the idea are not similar projects.
 
-Get the numbers today, from the source. Never write a star count from memory. Check the four to six that fit best. If a command is refused or fails once, do not use that command again for any project, in no other form either. Open the project's page on GitHub, and if that does not show the number, write "not checked".
+Stop when you have two or three products and two to four open source projects that you would show a colleague.
 
-```bash
-gh api repos/OWNER/REPO --jq '{full_name, stargazers_count, archived, fork, created_at, pushed_at, license: .license.spdx_id, default_branch}'
-gh api repos/OWNER/REPO/releases --jq '.[:3][] | {tag_name, published_at}'
-```
+## 4. Decide
 
-Without the GitHub CLI, open the same addresses under `https://api.github.com/`.
-
-`pushed_at` moves when any branch changes, so count the commits themselves. Take only the recent history, without files, into a temporary folder. This is a few megabytes, and the counts are exact:
-
-```bash
-git clone --bare --filter=blob:none --shallow-since=DATE_90_DAYS_AGO https://github.com/OWNER/REPO TEMP/REPO-history
-git -C TEMP/REPO-history shortlog -sn --no-merges --since=DATE_90_DAYS_AGO HEAD
-```
-
-Leave out the bots. A clone that fails with "error processing shallow info" usually means that there were none in that time. Do not count commits on a web page, because it shows only the first ones.
-
-A project is **mature** when all of these hold:
-
-1. **Noticed:** 1,000 stars or more. In a narrow field you may go lower. Then say so, and give the number you used.
-2. **Alive:** not archived, not marked as deprecated or moved in its README, and people committed to it in the last 90 days.
-3. **Not brand new:** the first commit or release is at least six months old.
-4. **Tested:** you opened tests of its behaviour, and a CI file that runs them.
-5. **Used:** at least one sign other than stars. For example: package downloads from the registry, dependent projects, issues from many different people that maintainers answer, or a named product built on it. A logo on its own website is a claim by the project, so call it that.
-
-Stars show attention and can be bought. A high count with few issues, one contributor or no releases is a warning, so say it.
-
-Sort the candidates:
-
-- **Mature:** passes all five.
-- **Partly:** has the stars and fails one other point. Name the point.
-- **Not fully checked:** nothing failed, but you could not check a point. Name the point.
-- **One idea only:** small or young, and one mechanism is worth reading. Say which one, and why no mature project shows it. At most two, never in the same list as the mature ones, and never a reason to call something common practice.
-- **Left out:** the rest, with the reason in a few words.
-
-A point that you did not check is not passed, and it is not failed either. If fewer than three are mature, report the ones there are. Say that the field has few mature projects, and do not fill the list.
-
-## 4. Read the code
-
-Read the two to four best fits. Prefer projects that differ in approach over three that work the same way.
-
-Clone each into a new temporary folder with `git clone --depth 1`, outside the user's project. Do not install or run anything. Note the commit. For each question from step 1, find the code that answers it, follow the evidence rules, and cite `path:line`. A README says what the authors want; the code says what it does.
-
-For a part you do not find, write "Not found" with the words you searched. A project that manages without a part is useful evidence too: look for the reason in its documents.
-
-## 5. Decide
-
-For each part, compare the situation, not the popularity: how many users, how long a session lasts, what a mistake costs, who runs it. A large project may have a part because of a scale that the user does not have.
-
-Give one verdict per part:
-
-- **Do it now:** something fails without it today, or in the first version. Name the failure.
-- **Later, when:** name the event that would make it needed, such as "when a conversation no longer fits".
-- **Not needed:** say why.
-
-## The page
-
-Before you write it, compare each number with its source again.
-
-1. `whatif`: one concrete case from the user's idea, handled by each project, one click each. `normalName` is the first project. The reader sees that the same moment ends differently, such as an old address that is replaced in one and still found in another. This is the main section.
-2. `projects`: the ones you read, then those you left out with the reason. In `why`, say in a few words what it is good for and one sign that it is alive.
-3. `decide`: your verdict for each part, with the failure or the event behind it.
-4. `walk`: the first version you suggest for the user's project, on the same case.
+Choose one: use a finished product, extend an open source project, or build a small version from ready parts. Say what would change your mind. The first version does the hard moment right for one kind of user, and leaves out all that can wait. If a person can approve before something goes out, that is usually part of it.
 
 ## The answer in the chat
 
-A person should be able to start building from it.
+It fits on one and a half screens. Whoever reads only the first paragraph knows what to do.
 
-1. Your recommendation in two sentences: build it, use an existing project, or join two, with which technology, and what not to add yet.
-2. The projects in one table: what to take from each, what goes wrong there in the user's own case, stars, licence. Mature ones first. Below it, on a line of its own, the closest match to the whole idea if it is small, with its size, as something to read and not to depend on.
-3. The first version: what it includes, what it leaves out, and the order of the work.
-4. The data it stores, as a table structure with the fields, and what must never be stored there.
-5. What happens from the first message to the last, in steps, with the safety rule that must be code and not a prompt.
-6. Five or six cases to test it with, including the one from the page.
-7. The one or two questions whose answer would change the plan, and what you could not check.
+1. **The verdict:** is there something mature, and should the user build, extend or buy. Two or three sentences.
+2. **Whom to learn from:** one table of at most six rows, products and open source together. Columns: name with link, what it does at the hard moment, what to take from it, size or status with date.
+3. **The first version:** five lines at most. What goes in, what comes out, where a person checks, which ready parts to use by name.
+4. **Not yet:** one line on what to leave out.
+5. **How to know that it works:** one test with real material that takes a day, and the number that decides whether to go on.
+6. What you could not check, and one question whose answer would change the plan.
 
-Then offer to build the first version.
+No table structures, field lists or long rules here. Offer them, or the build itself, as the next step.
+
+## The page
+
+Two or three sections, no more.
+
+1. `whatif`: the hard moment, handled by each product and project, one click each. The main section.
+2. `walk`: the first version on the same moment.
+3. `projects`: the open source ones with their stars, and those that a reader would expect here but that you left out, with the reason. Compare each number with its source once more.
