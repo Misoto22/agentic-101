@@ -6,7 +6,7 @@ Together they answer one question in three ways: **what happens to information t
 
 | Project | What it does | Who decides |
 |---|---|---|
-| DeepSeek Harness | Compaction: a summary replaces older messages in the current conversation. No long-term memory package was found. | Code decides when, the model writes the summary |
+| DeepSeek Harness | Compaction: a summary replaces older messages in the current conversation. No long-term memory of its own was found. | Code decides when, the model writes the summary |
 | Mem0 (open source library) | New facts are only added. A fact can carry an expiry date, which hides it from search. Removal needs an explicit call. | The caller |
 | ReMe | An agent rewrites its notes when new evidence arrives, and may delete a note after checking links and sources | The model, guided by a prompt |
 
@@ -21,6 +21,7 @@ Order: `docs/architecture.md`, `docs/glossary.md`, then one page of `docs/subsys
 - **Agent loop:** `packages/core/agent-loop/src/agent.ts`, `turn()` then `step()`. A turn goes on while steps ask for tools and ends when a reply has none. Compare with the diagram in `docs/agent-lifecycle.md`.
 - **Context window:** `buildRequest()` in the same file. The request is derived from the session log each time, so whatever the model saw can be rebuilt from the log.
 - **Compaction:** `packages/compaction/compaction-basic/src/`. `index.ts` holds the two triggers, before a step and after a "too long" error. `config.ts` computes the threshold. `region.ts`, `selectCompactableRange()`, chooses what to replace. `summarizer.ts` holds the instruction. Recorded run: `snapshots/session/compaction-recovery/`.
+- **Long-term memory:** `docs/user/guide/mcp-memory.md` shows how to connect a memory server from someone else. The examples are off by default, so what is forgotten there is up to that server.
   - Good question: why does the summary request repeat the whole conversation and put its instruction last? (To reuse the provider's cache. The comment on `COMPACTION_INSTRUCTION` explains it.)
 - **Permissions:** `docs/subsystems/approval.md` and `docs/subsystems/sandbox.md`, then `packages/interaction/user-approval` and `packages/sandbox`.
 
@@ -34,6 +35,8 @@ Order: `docs/architecture.md`, `docs/glossary.md`, then one page of `docs/subsys
   1. `_payload_is_expired()`: used when reading. An expired memory is skipped and stays in the store.
   2. `decay`: in this library it raises an error that says it is not supported. It belongs to the hosted service.
   3. `DEFAULT_UPDATE_MEMORY_PROMPT` in `mem0/configs/prompts.py` tells a model to update and delete memories. Search for its callers in `main.py`: `add()` now uses `ADDITIVE_EXTRACTION_PROMPT`.
+- **Deleting:** `_delete_memory()` removes the memory from the vector store and writes its old text to the history table. Deleted from search is not the same as erased.
+- **Ranking:** the score in `mem0/utils/scoring.py` has no term for time. `docs/migration/oss-v2-to-v3.mdx` says that current information surfaces first. Compare the two.
   - Good question: the user says "I moved from Perth to Sydney". What is in the store afterwards, and what must search do about it?
 - The README says that its benchmark scores are for the hosted service, not for this library.
 
@@ -43,5 +46,5 @@ Order: `docs/architecture.md`, `docs/glossary.md`, then one page of `docs/subsys
 
 - **The rules are in text.** Read `reme/plugins/context/components/agent/project.yaml` and `dream.yaml` (the task given to the model), then `reme/builtin/skills/reme-record/SKILL.md`. Searching the Python code for "forget" finds no such rule.
 - **Forgetting:** in `SKILL.md`, "Merge without losing evidence". Outdated claims are replaced, and age alone is not a reason to delete. In `dream.yaml`, a guess about the user waits in `DRAFT.md` until there is evidence from separate tasks.
-- **The code around the model:** `reme/plugins/context/components/agent/context.py`. `prepare()` limits which paths the model may write, and `_execute()` retries up to three times without repeating finished writes.
+- **The code around the model:** `reme/plugins/context/components/agent/context.py`. `prepare()` limits which paths the model may write, and `_execute()` tries up to three times. Once the model has finished, it repeats only the acknowledgement, so finished writes are not replayed. If the model fails halfway, it starts again.
   - Good question: what happens if the model ignores the rule about checking links before it deletes? Which part of the code would stop it?

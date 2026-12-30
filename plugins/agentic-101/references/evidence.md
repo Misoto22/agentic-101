@@ -4,7 +4,7 @@ These rules apply to every skill in this plugin.
 
 ## What counts
 
-- Say a part exists only after you have opened the code that does it. Cite it as `path:line`, or as `path` with a function name when lines move often.
+- Say a part exists only after you have opened the code that does it. Cite it as `path:line`, or as `path` with a function name when lines move often. Write the path in full from the root of the repository every time, so that the user can open it.
 - Follow the call. A file, a class, a setting or a prompt with the right name proves nothing until you find the code that uses it. Say which one you found.
 - Sort each finding into one of these:
   - **In use**: called from a path that real input reaches.

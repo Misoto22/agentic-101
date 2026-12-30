@@ -10,7 +10,7 @@ Read `${CLAUDE_PLUGIN_ROOT}/references/evidence.md` and `${CLAUDE_PLUGIN_ROOT}/r
 
 ## Look
 
-1. Note the commit (`git log -1 --format='%h %cs'`) and whether there are uncommitted changes.
+1. Note the commit (`git log -1 --format='%h %cs'`) and whether there are uncommitted changes. Compare it with `git ls-remote origin HEAD` if the project has a remote you can reach. When the copy is behind, say so at the top of the report, because a part you do not find may already exist in the newer version. Do not pull.
 2. Read the README, the dependency files and the architecture or decision documents. Decisions explain gaps that would look like mistakes.
 3. Find every place that calls a model. Search for provider SDKs, model ids, HTTP calls to model APIs, and commands such as `claude -p`. This list is the backbone of the review: every AI feature passes through one of these calls.
 4. For each call, find what starts it, what goes into the request, what is done with the answer, and what happens when it fails.
