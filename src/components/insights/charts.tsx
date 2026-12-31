@@ -1,5 +1,5 @@
 "use client";
-import { ToggleButton, ToggleButtonGroup, Tooltip } from "@heroui/react";
+import { ToggleGroup, ToggleGroupItem, Tooltip } from "@misoto22/folio";
 import { ArrowRightIcon } from "@phosphor-icons/react";
 import { motion, useInView } from "motion/react";
 import { useLocale, useTranslations } from "next-intl";
@@ -16,11 +16,11 @@ const familyIcon: Record<string, IconName> = { fde: "rocket", agent: "robot", ai
 const signed = (n: number) => `${n > 0 ? "+" : n < 0 ? "\u2212" : ""}${Math.abs(n)}%`;
 
 function Pick({ value, onChange, options, label }: { value: string; onChange: (v: string) => void; options: { id: string; label: ReactNode }[]; label: string }) {
-  return <ToggleButtonGroup aria-label={label} size="sm" selectionMode="single" disallowEmptySelection selectedKeys={[value]} onSelectionChange={(k) => { const v = [...k][0]; if (v) onChange(String(v)); }}>{options.map((o, i) => <ToggleButton key={o.id} id={o.id}>{i ? <ToggleButtonGroup.Separator /> : null}{o.label}</ToggleButton>)}</ToggleButtonGroup>;
+  return <ToggleGroup type="single" variant="joined" size="sm" aria-label={label} value={value} onValueChange={(v) => { if (v) onChange(v); }}>{options.map((o) => <ToggleGroupItem key={o.id} value={o.id}>{o.label}</ToggleGroupItem>)}</ToggleGroup>;
 }
 /** A hover and focus tooltip whose trigger fills its box, so it can wrap cells and rows. */
 export function Tip({ children, tip, label, className }: { children: ReactNode; tip: ReactNode; /** What the trigger says to a screen reader when it holds only a drawing. */ label?: string; className?: string }) {
-  return <Tooltip><Tooltip.Trigger aria-label={label} className={cn("block w-full rounded-2xl", className)}>{children}</Tooltip.Trigger><Tooltip.Content className="max-w-72">{tip}</Tooltip.Content></Tooltip>;
+  return <Tooltip variant="panel" sideOffset={2.5} contentClassName="max-w-72" content={tip}><div role="button" tabIndex={0} aria-label={label} className={cn("block w-full rounded-2xl", className)}>{children}</div></Tooltip>;
 }
 
 /** Monthly averages, then a centred three-month mean. The window narrows at both ends, so the last point is the real last month. */

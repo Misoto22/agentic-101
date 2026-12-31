@@ -1,5 +1,5 @@
 "use client";
-import { buttonVariants } from "@heroui/styles";
+import { Button } from "@misoto22/folio";
 import { motion } from "motion/react";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
@@ -17,7 +17,7 @@ export function Attention({ data }: { data: { words: string[]; start: number; lo
   }, [data]);
   return (
     <div className="grid items-center gap-x-14 gap-y-8 lg:grid-cols-[1fr_1.25fr]">
-      <div><p className="font-mono text-sm text-model">2017-06-12</p><h2 id="paper" className="mt-1 text-3xl sm:text-4xl">{t("paper.title")}</h2><p className="mt-4 text-lg text-muted">{t("paper.text")}</p><a href={PAPER} className={cn(buttonVariants({ variant: "secondary" }), "mt-6")}>{t("paper.read")}</a></div>
+      <div><p className="font-mono text-sm text-model">2017-06-12</p><h2 id="paper" className="mt-1 text-3xl sm:text-4xl">{t("paper.title")}</h2><p className="mt-4 text-lg text-muted">{t("paper.text")}</p><Button href={PAPER} variant="secondary" className="mt-6">{t("paper.read")}</Button></div>
       <figure className="panel p-5 sm:p-8">
         <figcaption className="text-muted">{t("paper.how")}</figcaption>
         <div ref={box} className={cn("relative mt-6 flex flex-wrap gap-y-20 pt-24 pb-2 text-lg sm:text-xl", en ? "gap-x-1" : "gap-x-0")}>

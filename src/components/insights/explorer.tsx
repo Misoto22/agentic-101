@@ -1,5 +1,5 @@
 "use client";
-import { Button } from "@heroui/react";
+import { Button } from "@misoto22/folio";
 import { motion } from "motion/react";
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
@@ -31,7 +31,7 @@ export function Explorer({ data }: { data: ExplorerData }) {
       <div className="under-header relative z-20 -mx-4 flex flex-wrap items-end gap-3 border-b border-border bg-background px-4 py-3 lg:sticky lg:top-header lg:pt-6">
         <Select className="w-[calc(50%-0.4rem)] sm:w-38" label={t("insights.level")} value={level} onChange={setLevel} options={[{ id: "all", label: t("insights.allLevels") }, ...LEVELS.map((k, i) => ({ id: `${i}`, label: t(`insights.${k}`) }))]} />
         <Select className="w-[calc(50%-0.4rem)] sm:w-62" label={t("insights.role")} value={role} onChange={setRole} options={[{ id: "all", label: t("insights.allRoles") }, ...data.directions.map((label, i) => ({ id: `${i}`, label }))]} />
-        {dirty ? <Button variant="ghost" size="sm" onPress={() => { setLevel("all"); setRole("all"); }}>{t("insights.clear")}</Button> : null}
+        {dirty ? <Button variant="ghost" size="sm" onClick={() => { setLevel("all"); setRole("all"); }}>{t("insights.clear")}</Button> : null}
         <p className="ml-auto text-sm text-muted" aria-live="polite"><strong className="font-mono text-xl text-foreground tabular-nums"><Num value={n} /></strong> {t("insights.jobs")}{n > 0 && n < 50 ? <span className="block text-xs text-data">{t("insights.small")}</span> : null}</p>
       </div>
       {n === 0 ? <p className="panel p-8 text-center text-muted">{t("insights.noData")}</p> : <>

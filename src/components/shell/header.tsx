@@ -1,5 +1,5 @@
 "use client";
-import { Button } from "@heroui/react";
+import { Button } from "@misoto22/folio";
 import { ListIcon, TranslateIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
@@ -92,7 +92,7 @@ export function Header({ parts, plan }: { parts: NavPart[]; plan: Plan }) {
             <CommandSearch plan={plan} />
             <LocaleSelect className="hidden w-38 shrink-0 sm:block" />
             <ThemeToggle />
-            <Button isIconOnly size="sm" variant="ghost" className="lg:hidden" aria-label={t(open ? "nav.close" : "nav.menu")} aria-expanded={open} aria-controls="mobile-menu" onPress={() => setOpen(!open)}>{open ? <XIcon aria-hidden className="size-5" weight="bold" /> : <ListIcon aria-hidden className="size-5" weight="bold" />}</Button>
+            <Button iconOnly size="sm" variant="ghost" className="lg:hidden" aria-label={t(open ? "nav.close" : "nav.menu")} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)}>{open ? <XIcon aria-hidden className="size-5" weight="bold" /> : <ListIcon aria-hidden className="size-5" weight="bold" />}</Button>
           </div>
         </div>
       </div>

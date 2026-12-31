@@ -1,5 +1,5 @@
 import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
-import { buttonVariants } from "@heroui/styles";
+import { Button } from "@misoto22/folio";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getInterview, getOrbs, getParts, getPaths, getRecipes, getPlan } from "@/content";
 import data from "@/data/paths.json";
@@ -47,7 +47,7 @@ export default async function Page({ params }: PageProps<"/[locale]/paths">) {
                 </ol>
                 <p className="mt-5 flex flex-wrap gap-x-4 gap-y-1.5 text-sm text-muted"><span className="font-medium text-foreground">{tr("more")}</span>{p.more.map((s) => <Link key={s} href={`/learn/${s}`} className="hover:text-link">{lessons.get(s)!.title}</Link>)}</p>
                 <p className="mt-5 text-sm font-medium">{ti("practise")}</p><ul className="mt-1.5 space-y-1.5 text-sm">{questions.filter((q) => q.directions.includes(p.id)).slice(0, 3).map((q) => <li key={q.slug}><Link href={`/interview/${q.slug}`} className="flex items-center gap-2 hover:text-link"><Icon name="chats" weight="fill" className={cn("size-4 shrink-0", tones[i])} />{q.title}</Link></li>)}</ul>
-                <FollowRoute plan={plan} aim={p.id} className={cn(buttonVariants({ variant: "primary" }), "mt-5")}>{tr("follow")}</FollowRoute>
+                <FollowRoute plan={plan} aim={p.id} className="mt-5">{tr("follow")}</FollowRoute>
                 <div className="mt-6 flex flex-wrap items-end gap-x-8 gap-y-3">
                   <p><span className="block text-3xl font-semibold tracking-tight tabular-nums">{ai}%</span><span className="text-sm text-muted">{t("ai")}</span></p>
                   <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm">{countries.map((c) => { const x = by[c as "AU"]; return <li key={c} className="flex items-center gap-2"><Flag country={c} className="size-5" />{tc(c as "AU")}<span className="font-medium tabular-nums">{pct(x.ai, x.posts)}%</span><span className="text-muted tabular-nums">({x.posts})</span></li>; })}</ul>

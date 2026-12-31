@@ -1,5 +1,5 @@
 "use client";
-import { Button } from "@heroui/react";
+import { Button } from "@misoto22/folio";
 import { ArrowCounterClockwiseIcon, PauseIcon, PlayIcon } from "@phosphor-icons/react/dist/ssr";
 import { motion, useInView } from "motion/react";
 import { useTranslations } from "next-intl";
@@ -45,8 +45,8 @@ export function Controls({ p, steps, className }: { p: Player; steps: string[]; 
   return (
     <div className={cn("flex items-start gap-3", className)}>
       <div className="flex gap-1.5">
-        <Button isIconOnly size="sm" variant="secondary" aria-label={p.playing ? t("pause") : t("play")} onPress={p.toggle}>{p.playing ? <PauseIcon aria-hidden weight="fill" className="size-4" /> : <PlayIcon aria-hidden weight="fill" className="size-4" />}</Button>
-        <Button isIconOnly size="sm" variant="ghost" aria-label={t("replay")} onPress={p.replay}><ArrowCounterClockwiseIcon aria-hidden weight="bold" className="size-4" /></Button>
+        <Button iconOnly size="sm" variant="secondary" aria-label={p.playing ? t("pause") : t("play")} onClick={p.toggle}>{p.playing ? <PauseIcon aria-hidden weight="fill" className="size-4" /> : <PlayIcon aria-hidden weight="fill" className="size-4" />}</Button>
+        <Button iconOnly size="sm" variant="ghost" aria-label={t("replay")} onClick={p.replay}><ArrowCounterClockwiseIcon aria-hidden weight="bold" className="size-4" /></Button>
       </div>
       <ol className="flex flex-1 flex-wrap gap-x-4 gap-y-1">{steps.map((s, i) => (
         <li key={i} className="max-sm:flex-1"><button type="button" onClick={() => p.go(i)} aria-label={[t("step", { n: i + 1, total: steps.length }), s].filter(Boolean).join(": ")} aria-current={i === p.step ? "step" : undefined} className={cn("block w-full cursor-pointer py-1.5 text-left text-sm transition-colors hover:text-foreground", i === p.step ? "font-medium" : "text-muted")}>

@@ -1,9 +1,13 @@
+/* First, so its cascade layer is the lowest and nothing in it wins over the site. */
+@import "@misoto22/folio/heroui.css";
 @import "tailwindcss";
-@import "../styles/heroui.css";
 @import "../styles/tokens.css";
 @custom-variant dark (&:is(.dark *));
 
 @layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button { border-color: var(--border); }
+  :root { view-transition-name: none; }
+  ::view-transition { pointer-events: none; }
   html { scroll-padding-top: calc(var(--header-height) + 1.5rem); }
   html:has(.crumb-bar) { scroll-padding-top: calc(var(--header-height) + var(--crumbs-height) + 1rem); }
   body { background: var(--background); color: var(--foreground); font-family: var(--font-sans-stack); -webkit-font-smoothing: antialiased; }
@@ -85,7 +89,7 @@
   .art-fade[data-side="right"] { mask-image: linear-gradient(to left, transparent, #000 34%); }
 }
 @media (48rem <= width < 64rem) { .art-fade-late[data-side] { mask-image: linear-gradient(to top, transparent, #000 26%); } }
-/* Switching theme opens a circle from the button; switching language fades. HeroUI turns page snapshots off, so they come back for the change. */
+/* Switching theme opens a circle from the button; switching language fades. Page snapshots are off by default, so they come back for the change. */
 :root[data-change] { view-transition-name: root; }
 [data-change="theme"]::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
 [data-change="theme"]::view-transition-new(root) { animation: open-circle 620ms cubic-bezier(0.4, 0, 0.1, 1); mix-blend-mode: normal; }

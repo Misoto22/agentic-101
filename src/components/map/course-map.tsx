@@ -1,6 +1,5 @@
 "use client";
-import { Button } from "@heroui/react";
-import { buttonVariants } from "@heroui/styles";
+import { Button } from "@misoto22/folio";
 import { animate, motion, useMotionTemplate, useMotionValue, useTransform } from "motion/react";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -109,12 +108,12 @@ export function CourseMap({ parts, plan, children }: { parts: LocalPart[]; plan:
               {/* The traveller */}
               <motion.div aria-hidden className="pointer-events-none absolute top-0 left-0 z-30 w-28" initial={false} animate={{ x: me.X - me.W * 0.5 - 84, y: me.Y - me.W * 0.62 - 150 }} transition={still ? { duration: 0 } : { duration: 1.4, ease }}><div className="map-float"><Model id="balloon" shown={112} /></div></motion.div>
             </motion.div>
-            <div className="absolute top-4 right-4 flex flex-col gap-2 max-md:hidden">{([["in", "plus"], ["out", "minus"], ["whole", "map"]] as const).map(([k, icon]) => <Button key={k} isIconOnly variant="secondary" aria-label={t(k)} isDisabled={k !== "in" && !near} className="bg-background shadow-(--sticker-shadow)" onPress={() => { const a = aim.current; if (k === "whole") fly(W / 2, H / 2, fit); else if (k === "in" && !near) fly(me.X, me.Y, close); else fly(a.x, a.y, a.z * (k === "in" ? 1.4 : 0.6)); }}><Icon name={icon} weight="bold" className="size-4.5" /></Button>)}</div>
+            <div className="absolute top-4 right-4 flex flex-col gap-2 max-md:hidden">{([["in", "plus"], ["out", "minus"], ["whole", "map"]] as const).map(([k, icon]) => <Button key={k} iconOnly variant="secondary" aria-label={t(k)} disabled={k !== "in" && !near} className="bg-background shadow-(--sticker-shadow)" onClick={() => { const a = aim.current; if (k === "whole") fly(W / 2, H / 2, fit); else if (k === "in" && !near) fly(me.X, me.Y, close); else fly(a.x, a.y, a.z * (k === "in" ? 1.4 : 0.6)); }}><Icon name={icon} weight="bold" className="size-4.5" /></Button>)}</div>
           </div>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3 bg-surface-secondary px-4 py-3 max-md:sticky max-md:bottom-0 max-md:z-30 max-md:border-t max-md:border-border sm:px-6" aria-live="polite">
             <Steady className="min-w-0 flex-1 basis-72 items-center" all={[...lessons.values()].map((l) => <div className="pl-22"><p className="text-xs">-</p><p className="text-lg leading-snug font-semibold tracking-tight">{l.no} {l.title}</p><p className="mt-0.5 text-sm leading-snug">{l.question}</p></div>)}><motion.div key={at} initial={still ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }} className="flex items-center gap-4"><span className="grid h-16 w-18 shrink-0 place-items-center"><Picture {...mapImage(at, 72)} alt="" className="h-auto max-h-16 w-auto max-w-full" /></span><div className="min-w-0"><p className="text-xs text-muted tabular-nums">{at === next ? t(done.length ? "next" : "first") : parts[here.part].title}</p><p className="text-lg leading-snug font-semibold tracking-tight"><span className="mr-1.5 text-muted tabular-nums">{here.no}</span>{here.title}</p><p className="mt-0.5 text-sm leading-snug text-muted">{here.question}</p></div></motion.div></Steady>
             {/* The arrows come last and the button has a fixed width, so repeated clicks land on the same spot. */}
-            <div className="flex items-center gap-2 max-sm:w-full"><Link href={`/learn/${at}`} className={cn(buttonVariants({ variant: "primary" }), "w-44 max-sm:flex-1")}>{t("enter")}<span className="font-normal tabular-nums">{tl("minutes", { n: here.minutes })}</span></Link><Button isIconOnly variant="secondary" aria-label={t("back")} isDisabled={step <= 0} onPress={() => pick(route[step - 1])}><Icon name="left" weight="bold" className="size-4.5" /></Button><Button isIconOnly variant="secondary" aria-label={t("forward")} isDisabled={step === route.length - 1} onPress={() => pick(route[step + 1])}><Icon name="right" weight="bold" className="size-4.5" /></Button></div>
+            <div className="flex items-center gap-2 max-sm:w-full"><Button asChild className="w-44 max-sm:flex-1"><Link href={`/learn/${at}`}>{t("enter")}<span className="font-normal tabular-nums">{tl("minutes", { n: here.minutes })}</span></Link></Button><Button iconOnly variant="secondary" aria-label={t("back")} disabled={step <= 0} onClick={() => pick(route[step - 1])}><Icon name="left" weight="bold" className="size-4.5" /></Button><Button iconOnly variant="secondary" aria-label={t("forward")} disabled={step === route.length - 1} onClick={() => pick(route[step + 1])}><Icon name="right" weight="bold" className="size-4.5" /></Button></div>
           </div>
         </div>
       </div>
@@ -139,7 +138,7 @@ function RoutePlan({ route, done }: { route: Route; done: string[] }) {
         <p className="text-sm font-medium text-muted tabular-nums">{tr("total", { n: route.lessons.length, h: hours })}</p>
         <p className="mt-2 text-lg">{route.aim ? route.aim.focus : route.now!.advice}</p>
         {route.aim?.code && route.now && !route.now.codes ? <p className="mt-4 rounded-2xl bg-surface-secondary p-4 text-sm">{tr("noCode")}</p> : null}
-        <Link href={`/learn/${first.slug}`} className={cn(buttonVariants({ variant: "primary", size: "lg" }), "mt-5 h-auto min-h-11 max-w-full py-2 text-left whitespace-normal")}>{t("begin", { title: first.title })}</Link>
+        <Button asChild size="lg" className="mt-5 h-auto min-h-11 max-w-full py-2 text-left whitespace-normal"><Link href={`/learn/${first.slug}`}>{t("begin", { title: first.title })}</Link></Button>
       </div>
       <div>
         <ol className="grid gap-x-8 sm:grid-cols-2">{route.lessons.map((l, i) => <li key={l.slug}><Link href={`/learn/${l.slug}`} className="flex items-baseline gap-3 border-t border-border py-2.5 hover:text-link"><span className="w-5 text-sm text-muted tabular-nums">{i + 1}</span><span className="flex-1 font-medium">{l.title}</span>{done.includes(l.slug) ? <Icon name="check" weight="fill" className="size-4.5 self-center text-tool" /> : <span className="text-sm text-muted">{tl("minutes", { n: l.minutes })}</span>}</Link></li>)}</ol>

@@ -1,5 +1,5 @@
 "use client";
-import { Button } from "@heroui/react";
+import { Button } from "@misoto22/folio";
 import { MoonIcon, SunIcon } from "@phosphor-icons/react/dist/ssr";
 import { useTranslations } from "next-intl";
 import { ThemeProvider as Provider, useTheme } from "next-themes";
@@ -18,7 +18,7 @@ export function useThemeSwitch() {
 export function ThemeToggle() {
   const t = useTranslations("nav"), change = useThemeSwitch(), box = useRef<HTMLSpanElement>(null);
   return (
-    <Button isIconOnly size="sm" variant="ghost" aria-label={t("theme")} onPress={() => change(box.current?.getBoundingClientRect())}><span ref={box} className="grid">
+    <Button iconOnly size="sm" variant="ghost" aria-label={t("theme")} onClick={() => change(box.current?.getBoundingClientRect())}><span ref={box} className="grid">
       <SunIcon aria-hidden weight="duotone" className="size-5 dark:hidden" />
       <MoonIcon aria-hidden weight="duotone" className="hidden size-5 dark:block" /></span>
     </Button>
