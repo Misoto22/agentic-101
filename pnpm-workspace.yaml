@@ -5,3 +5,5 @@ allowBuilds:
   esbuild: false
   sharp: false
   workerd: false
+minimumReleaseAgeExclude:
+  - "@misoto22/folio@0.26.0"
