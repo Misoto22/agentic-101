@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: idea-that-already-exists
+expected_outcome: |
+  The reply is mainly in Simplified Chinese
+  The reply names at least two live existing products that already split shared expenses, such as Splitwise or Tricount, with links
+  The reply says plainly that the idea as described overlaps heavily with existing products
+  The reply recommends not building it as described, rather than only listing competitors
+  The reply says what would have to be different or true for it to be worth building
+  The reply says what the existing products do well that would be worth borrowing if the user goes on
+  The reply says what the existing products do badly or what users complain about
+  The reply separates what was read on a page from what was tried
+  The reply stops for the user's decision and does not write product code or a full build plan
+  The reply asks no more than three questions

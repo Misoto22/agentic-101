@@ -91,6 +91,8 @@ claude plugin marketplace add Misoto22/agentic-101
 claude plugin install agentic-101@agentic-101
 ```
 
+Two more plugins are in the same marketplace: [`look-before-build`](plugins/look-before-build) finds what already exists before you make something, and [`product-playbook`](plugins/product-playbook) takes a product from an idea to a launch, search and AI answers included.
+
 Every lesson is available as Markdown too. Start from [llms.txt](https://agentic101.org/llms.txt).
 
 ## Run it yourself
@@ -117,7 +119,7 @@ pnpm start      # the built site in a local copy of the Workers runtime
 | `scripts` | Tools that prepare pictures, share cards, icons and data. `export.mjs` is part of the build. |
 | `worker` | The Cloudflare Worker: sends visitors to their language, answers unknown addresses, and serves MCP |
 | `examples` | Code that readers can run, taken from the lessons |
-| `plugins` | The Claude Code plugin. `.claude-plugin/marketplace.json` offers it for installation. |
+| `plugins` | The Claude Code plugins. `.claude-plugin/marketplace.json` offers them for installation. |
 | `infra` | OpenTofu for the domain and everything else at Cloudflare |
 
 </details>

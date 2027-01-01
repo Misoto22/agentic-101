@@ -1,0 +1,216 @@
+[
+ {
+  "query": "我想做一个给养猫的人用的 app，记录猫每天吃了多少、有没有吐，先做 iOS，帮我从头规划一下",
+  "should_trigger": true,
+  "skill": "product-idea"
+ },
+ {
+  "query": "新开一个项目，做一个查各州公共假期的网站，从命名到上线都帮我走一遍",
+  "should_trigger": true,
+  "skill": "product-build|product-idea"
+ },
+ {
+  "query": "ok I've got an idea: an app that tells me which of my houseplants need water. never built one end to end, where do we start and what should it be called?",
+  "should_trigger": true,
+  "skill": "product-idea"
+ },
+ {
+  "query": "Our web app and iOS app have drifted apart, prices and colours don't match any more. Go through the whole repo and tell me what has no single owner.",
+  "should_trigger": true,
+  "skill": "product-audit|product-build"
+ },
+ {
+  "query": "I'm launching a small invoicing API for freelancers next month. What am I still missing before it goes public?",
+  "should_trigger": true,
+  "skill": "product-audit|product-build"
+ },
+ {
+  "query": "帮我新产品想几个名字，顺便看看有没有同名的竞品和域名，产品是给跑步的人配歌单的",
+  "should_trigger": true,
+  "skill": "product-idea"
+ },
+ {
+  "query": "Set up a new monorepo for a product with an iOS app, a Next.js site and a Workers backend, and split the work so several sessions can build it in parallel",
+  "should_trigger": true,
+  "skill": "product-build|product-idea"
+ },
+ {
+  "query": "在 ~/code/weathervane 里给设置页加一个深色模式开关",
+  "should_trigger": false,
+  "skill": ""
+ },
+ {
+  "query": "Review the diff on my current branch and tell me if there are any bugs",
+  "should_trigger": false,
+  "skill": ""
+ },
+ {
+  "query": "the sitemap.xml on our site returns 404 since yesterday's deploy, can you fix it?",
+  "should_trigger": false,
+  "skill": ""
+ },
+ {
+  "query": "写个 Python 脚本，把这个文件夹里的照片按拍摄日期重命名",
+  "should_trigger": false,
+  "skill": ""
+ },
+ {
+  "query": "Pick a better name for this function: getDataAndMaybeRefresh, and update the callers",
+  "should_trigger": false,
+  "skill": ""
+ },
+ {
+  "query": "帮我把这个 React 组件里的硬编码颜色换成 tokens.css 里的变量，文件是 src/Card.tsx",
+  "should_trigger": false,
+  "skill": ""
+ },
+ {
+  "query": "Compare Cloudflare Workers and Vercel pricing for a site with 2 million requests a month",
+  "should_trigger": false,
+  "skill": ""
+ },
+ {
+  "query": "Upgrade Next.js from 16 to 17 in this repo and fix whatever breaks",
+  "should_trigger": false,
+  "skill": ""
+ },
+ {
+  "query": "My open source CLI for renaming screenshots needs a proper name before I publish it. Can you come up with options and check they aren't taken?",
+  "should_trigger": true,
+  "holdout": true,
+  "skill": "product-idea"
+ },
+ {
+  "query": "我们的 MCP server 下周公开，帮我过一遍还差什么",
+  "should_trigger": true,
+  "holdout": true,
+  "skill": "product-audit|product-build"
+ },
+ {
+  "query": "帮我查一下 Notion 和 Obsidian 哪个更适合记读书笔记",
+  "should_trigger": false,
+  "holdout": true,
+  "skill": ""
+ },
+ {
+  "query": "Suggest a name for this git branch, it adds CSV export to the reports page",
+  "should_trigger": false,
+  "holdout": true,
+  "skill": ""
+ },
+ {
+  "query": "What is the difference between a Durable Object and D1? When would I use each?",
+  "should_trigger": false,
+  "holdout": true,
+  "skill": ""
+ },
+ {
+  "query": "审查一下 ~/code/lanternfish 最近三个提交有没有安全漏洞",
+  "should_trigger": false,
+  "holdout": true,
+  "skill": ""
+ },
+ {
+  "query": "审计一下 ./tidewatch 这个项目，看看品牌颜色和文案有没有重复定义，上线前还缺什么",
+  "should_trigger": true,
+  "skill": "product-audit|product-build"
+ },
+ {
+  "query": "帮我检查一下 ./tidewatch，这个 app 的品牌资源和价格是不是到处各写了一份",
+  "should_trigger": true,
+  "skill": "product-audit|product-build"
+ },
+ {
+  "query": "Audit ./tidewatch before we start marketing it: what is missing, and which facts live in two places?",
+  "should_trigger": true,
+  "skill": "product-audit|product-build"
+ },
+ {
+  "query": "审查一下 ./tidewatch 最近的提交有没有安全漏洞",
+  "should_trigger": false,
+  "skill": ""
+ },
+ {
+  "query": "./tidewatch 的 CI 为什么会失败？帮我看看",
+  "should_trigger": false,
+  "skill": ""
+ },
+ {
+  "query": "我想做个帮人记住朋友生日和礼物喜好的 app，市面上是不是已经有很多了？值不值得做",
+  "should_trigger": true,
+  "skill": "product-idea|look-before-build"
+ },
+ {
+  "query": "我想给 app 加一个人工审批的流程，有没有成熟的项目可以参考？",
+  "should_trigger": true,
+  "skill": "look-before-build"
+ },
+ {
+  "query": "日程页面我想重新设计，先帮我找几个设计得好的 app 参考一下",
+  "should_trigger": true,
+  "skill": "look-before-build|product-idea"
+ },
+ {
+  "query": "Is there an existing open source tool that syncs Lightroom edits between two Macs, or do we have to write one?",
+  "should_trigger": true,
+  "skill": "look-before-build"
+ },
+ {
+  "query": "scope 和原型都定了，搭 monorepo，然后分几个 session 并行开发",
+  "should_trigger": true,
+  "skill": "product-build"
+ },
+ {
+  "query": "换了台新电脑，帮我检查一下做产品要用的工具和生图接口配好没有",
+  "should_trigger": true,
+  "skill": "product-setup"
+ },
+ {
+  "query": "I have a local image model on my GPU box that I reach over SSH. Make the product skills use it for artwork.",
+  "should_trigger": true,
+  "skill": "product-setup"
+ },
+ {
+  "query": "brew install ffmpeg 报错了，帮我看看",
+  "should_trigger": false,
+  "skill": ""
+ },
+ {
+  "query": "Make me a website that tells people which beaches near Perth are safe for dogs. Ready to launch.",
+  "should_trigger": true,
+  "skill": "product-idea"
+ },
+ {
+  "query": "帮我做个网站，介绍京都每个季节去哪里看花，做到能上线",
+  "should_trigger": true,
+  "skill": "product-idea"
+ },
+ {
+  "query": "build an iphone app that reminds my dad to take his pills, make it look really nice",
+  "should_trigger": true,
+  "skill": "product-idea"
+ },
+ {
+  "query": "Create a site where parents can find free things to do with kids in Melbourne this weekend",
+  "should_trigger": true,
+  "skill": "product-idea"
+ },
+ {
+  "query": "I want a small web app that helps people split a restaurant bill fairly. Do the whole thing.",
+  "should_trigger": true,
+  "skill": "product-idea"
+ },
+ {
+  "query": "做一个查全国高铁便当口味的小网站，风格你定，直接做完给我",
+  "should_trigger": true,
+  "skill": "product-idea"
+ },
+ {
+  "query": "make the hero section on our landing page bigger and change the button to green",
+  "should_trigger": false
+ },
+ {
+  "query": "build me a python script that renames all the photos in a folder by date",
+  "should_trigger": false
+ }
+]

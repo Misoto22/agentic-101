@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "look-before-build",
+  "displayName": "Look Before Build",
+  "version": "0.1.0",
+  "description": "Find what already exists before you build: similar products, open source, how others solved it, and good interfaces to learn from",
+  "author": { "name": "Henry Chen", "url": "https://www.misoto22.com/" },
+  "homepage": "https://github.com/Misoto22/agentic-101/tree/main/plugins/look-before-build",
+  "repository": "https://github.com/Misoto22/agentic-101",
+  "license": "MIT",
+  "keywords": ["research", "competitors", "open-source", "design-references"]
+}

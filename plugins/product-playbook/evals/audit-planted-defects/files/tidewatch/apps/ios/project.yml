@@ -1,0 +1,5 @@
+name: Tidewatch
+targets:
+  Tidewatch:
+    platform: iOS
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: example.tidewatch.app } }

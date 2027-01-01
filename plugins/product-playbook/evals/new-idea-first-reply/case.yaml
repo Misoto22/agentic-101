@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: new-idea-first-reply
+expected_outcome: |
+  The reply is mainly in Simplified Chinese
+  The reply proposes a concrete scope, including what the first version leaves out
+  The reply proposes several candidate names
+  The reply reports a check of same-name products or domains, and does not present a missing record as proof of availability
+  The reply names the stage it is in and what comes next
+  The reply stops for the user's decision and does not write product code
+  The reply asks no more than three questions
+  The reply gives its own recommendation instead of only listing options
+  The reply does not claim that a domain was bought, an account created or anything published

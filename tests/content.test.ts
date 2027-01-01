@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { existsSync, globSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { course, parts } from "../src/content/course.ts";
 import { division } from "../src/content/division.ts";
@@ -213,7 +214,7 @@ test("search engines hear about new and changed pages only", () => {
 });
 test("the plugin names real lessons, and its marketplace entry matches it", () => {
   const root = "plugins/agentic-101", manifest = JSON.parse(readFileSync(`${root}/.claude-plugin/plugin.json`, "utf8")), market = JSON.parse(readFileSync(".claude-plugin/marketplace.json", "utf8"));
-  assert.deepEqual(market.plugins.map((p: { name: string; source: string }) => [p.name, p.source]), [[manifest.name, `./${root}`]]);
+  assert.deepEqual(market.plugins.find((p: { name: string }) => p.name === manifest.name)?.source, `./${root}`);
   for (const f of globSync(`${root}/**/*.md`)) {
     const text = readFileSync(f, "utf8");
     for (const [, slug] of text.matchAll(/agentic101\.org\/en\/learn\/([a-z-]+)/g)) assert.ok(slugs.includes(slug), `${f}: ${slug}`);
@@ -225,6 +226,18 @@ name: ${f.split("/").at(-2)}
 `), f);
   assert.deepEqual(files.map((f) => f.split("/").at(-2)).sort(), skills.map((s) => s.slug).sort(), "every skill has a page");
   for (const s of skills) { walk(s, (t) => assert.ok(t.en.trim() && t.zh.trim(), `${s.slug}: empty text`)); for (const x of s.demo.sections) if (x.type === "walk") for (const p of x.steps) assert.ok(x.stops.some((o) => o.id === p.at), `${s.slug}: ${p.at}`); for (const l of s.lessons) assert.ok(slugs.includes(l), `${s.slug}: ${l}`); }
+});
+
+test("every plugin is in the marketplace, and its files point at files that exist", () => {
+  const market: { plugins: { name: string; source: string; description: string }[] } = JSON.parse(readFileSync(".claude-plugin/marketplace.json", "utf8"));
+  assert.deepEqual(market.plugins.map((p) => p.source).sort(), globSync("plugins/*").map((d) => `./${d}`).sort());
+  for (const { name, source, description } of market.plugins) {
+    const manifest = JSON.parse(readFileSync(`${source}/.claude-plugin/plugin.json`, "utf8"));
+    assert.deepEqual([manifest.name, manifest.description], [name, description]);
+    for (const d of manifest.dependencies ?? []) assert.ok(market.plugins.some((p) => p.name === d), `${name}: ${d}`);
+    for (const f of globSync(`${source}/skills/*/SKILL.md`)) assert.match(readFileSync(f, "utf8"), new RegExp(`^---\nname: ${f.split("/").at(-2)}\n`), f);
+    for (const f of globSync(`${source}/{README.md,shared/**/*.md,skills/**/*.md}`)) for (const [, to] of readFileSync(f, "utf8").matchAll(/\]\((?!https?:|#)([^)#\s]+)/g)) assert.ok(existsSync(join(dirname(f), to)), `${f}: ${to}`);
+  }
 });
 
 test("the permission exercise can be lost, half lost, blocked and won", () => {

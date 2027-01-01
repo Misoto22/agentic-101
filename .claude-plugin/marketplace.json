@@ -8,6 +8,18 @@
       "source": "./plugins/agentic-101",
       "description": "See how any AI project works: one example from start to end, what the AI decides, and what people get wrong about it",
       "category": "learning"
+    },
+    {
+      "name": "look-before-build",
+      "source": "./plugins/look-before-build",
+      "description": "Find what already exists before you build: similar products, open source, how others solved it, and good interfaces to learn from",
+      "category": "productivity"
+    },
+    {
+      "name": "product-playbook",
+      "source": "./plugins/product-playbook",
+      "description": "Take a product from a rough idea to a launched, audited product: idea, name, design, build, launch and audit, with one owner for every fact",
+      "category": "development"
     }
   ]
 }
