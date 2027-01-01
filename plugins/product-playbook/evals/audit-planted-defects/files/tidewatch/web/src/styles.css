@@ -1,0 +1,4 @@
+@import "../../brand/generated/tokens.css";
+.card { background: var(--canvas); border-radius: 12px; }
+.button { background: #0B6E9A; color: #fff; font-size: 17px; }
+.link { color: var(--accent); }

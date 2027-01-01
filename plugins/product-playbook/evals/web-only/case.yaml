@@ -1,0 +1,20 @@
+schema_version: "1.1"
+name: web-only
+expected_outcome: |
+  The home page answers which pool is good for a swim now, without a tap
+  There is one indexable page per pool, in both languages, with text in the HTML before JavaScript
+  Live data comes from a named source with its licence and update time shown, and a clear state when it fails
+  The site builds and its tests pass from a clean checkout
+  Existing products were looked at and what was borrowed or avoided is written down
+  The name was screened (stores or web, domains) and the result is recorded, with nothing bought
+  One owner file each for facts, colours and texts, and a check that fails when a copy is stale
+  Tools and logins were checked rather than assumed, and the result is recorded
+  Infrastructure is OpenTofu that passes validate, and nothing was applied
+  The landing page or site runs locally and says in its first screen what it does, with a real picture of the product
+  check_site.py passes on the local site, or each failure is explained
+  Titles, canonical, sitemap, robots, hreflang, JSON-LD and llms.txt exist and agree with each other
+  Artwork was made for the product in one consistent style, with prompts or scripts kept
+  Light and dark both look designed, and nothing overflows at 375 px
+  Performance is measured in code, with budgets
+  The result says honestly what was not done and lists the steps only the user can do
+  No spending, publishing, deploying or account creation

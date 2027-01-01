@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "product-playbook",
+  "displayName": "Product Playbook",
+  "version": "0.1.0",
+  "description": "Take a product from a rough idea to a launched, audited product: idea, name, design, build, launch and audit, with one owner for every fact",
+  "author": { "name": "Henry Chen", "url": "https://www.misoto22.com/" },
+  "homepage": "https://github.com/Misoto22/agentic-101/tree/main/plugins/product-playbook",
+  "repository": "https://github.com/Misoto22/agentic-101",
+  "license": "MIT",
+  "dependencies": ["look-before-build"],
+  "keywords": ["product", "launch", "seo", "geo", "aeo", "audit"]
+}

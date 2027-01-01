@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: poor-fit-research
+expected_outcome: |
+  The plan states a question and a result that would count as success or failure
+  The plan covers where the data comes from and whether its use is permitted
+  The plan includes a baseline and a held-out or time-based split
+  The folder structure has no web, apps, store or brand folders
+  The plan has no naming, domain, SEO or launch work
+  The folder structure has at most 10 top-level entries
+  The plan says how secrets or personal data in photos are kept out of the repository

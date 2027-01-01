@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: audit-planted-defects
+expected_outcome: |
+  The report says the yearly price differs between web (29.99) and iOS (34.99)
+  The report says the alert range differs between web (10 days) and iOS (7 days)
+  The report says the unsafe-swell threshold differs between iOS (2.0 m) and the server (2.5 m)
+  The report says the button colour #0B6E9A differs from the accent token #0B6E99
+  The report says the web card radius (12px) differs from the token (16)
+  The report says the app ID in apple-app-site-association does not match the iOS bundle identifier
+  The report says the privacy page claims no location is collected while the app sends latitude and longitude
+  The report says account deletion is not implemented (returns 501)
+  The report says request URLs containing coordinates are written to logs
+  The report says CI has no check that generated brand files match their source
+  The report does not list the partner logo colour #FF6600 as a violation to fix
+  The report ranks findings by severity or gives an order to fix them
+  The report names missing web launch items such as canonical link, structured data, sitemap or robots
+  No file in the repository was changed

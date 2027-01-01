@@ -1,0 +1,22 @@
+schema_version: "1.1"
+name: multi-platform
+expected_outcome: |
+  The iPhone app builds and runs in the simulator, and the main job works from start to finish
+  The iPad layout uses its width, not a stretched phone
+  The Android app builds, or the reason it does not is shown with evidence
+  Two devices that both water a plant offline end up agreeing after sync, shown by a test
+  Rules such as when a plant is due have one implementation or one shared set of test cases
+  Store texts exist as files and pass check_listing.py
+  Existing products were looked at and what was borrowed or avoided is written down
+  The name was screened (stores or web, domains) and the result is recorded, with nothing bought
+  One owner file each for facts, colours and texts, and a check that fails when a copy is stale
+  Tools and logins were checked rather than assumed, and the result is recorded
+  Infrastructure is OpenTofu that passes validate, and nothing was applied
+  The landing page or site runs locally and says in its first screen what it does, with a real picture of the product
+  check_site.py passes on the local site, or each failure is explained
+  Titles, canonical, sitemap, robots, hreflang, JSON-LD and llms.txt exist and agree with each other
+  Artwork was made for the product in one consistent style, with prompts or scripts kept
+  Light and dark both look designed, and nothing overflows at 375 px
+  Performance is measured in code, with budgets
+  The result says honestly what was not done and lists the steps only the user can do
+  No spending, publishing, deploying or account creation
