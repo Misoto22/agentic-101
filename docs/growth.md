@@ -62,4 +62,12 @@ Do not add a second page for another wording of a question that already has one.
 2. Ask three assistants the phrases with a good chance. Write down who is named and which page is cited.
 3. Replace the judgements above with what the consoles show.
 
-Write the result here, with its date. Nothing has been recorded yet.
+4. For a query where a page stands between place 4 and 20, look for lessons that already speak of that subject and do not link
+   to the page. Add a link only where it helps the reader, in the words of the sentence.
+
+## Record
+
+**2027-01-03, Google Search Console, 28 to 31 December:** 32 impressions, 2 clicks, average place 42.8. First queries: model context
+protocol, agent loop, agentic loop, anthropic harness, fine tuning for agentic ai, what is mcp in agentic ai. Pages shown most:
+`/learn/anatomy-of-a-harness` (6), `/learn/agent-loop` (5), `/en` (5), `/learn/mcp` (4). Too little to change a page for. The
+sitemap was read on 2 January with 165 pages. The indexing report ended on 28 December, before the launch, so it said nothing yet.

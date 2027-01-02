@@ -48,7 +48,8 @@ Nothing here sends mail. The domain's DNS says so too (`main.tf`), so change tha
 
 ## After the first deployment
 
-- Add the domain in Google Search Console and Bing Webmaster Tools, put the TXT values they give into `search_verification`, apply, and submit `/sitemap.xml`.
+- Add the domain in Google Search Console, put the TXT value it gives into `search_verification`, apply, and submit `/sitemap.xml`.
+- Bing Webmaster Tools checks `public/BingSiteAuth.xml`. Keep the file: without it the site loses its verification. Submit the sitemap there too.
 - CI tells Bing and others which pages changed after every deployment. After `infra/deploy.sh`, run `node scripts/indexnow.mjs https://agentic101.org` yourself: it sends every page.
 
 ## What stays out of this repository
