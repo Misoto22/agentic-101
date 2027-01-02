@@ -57,6 +57,9 @@ An answer engine quotes a page it can fetch, understand and trust.
 - [ ] Google asks for nothing special for its AI answers: the page must be indexed and allowed a snippet
       ([guide](https://developers.google.com/search/docs/appearance/ai-features)). `nosnippet` keeps text out of them.
       Look for a forgotten `nosnippet`, `max-snippet` or `noindex`, in the page and in the `X-Robots-Tag` header.
+      In Search Console, check that the site is included in Search generative AI features: without it, no page is shown there.
+- [ ] No separate page for each wording of one question. Google counts pages made mainly to steer its rankings or AI answers as
+      spam, and matches by meaning ([guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)).
 - [ ] Articles and factual pages name who wrote or checked them, with a line on why they know and a link to their profile.
       Never invent an author or a credential.
 - [ ] They show when they were published and last changed, the same as `datePublished` and `dateModified`. The date moves only when
@@ -64,6 +67,7 @@ An answer engine quotes a page it can fetch, understand and trust.
 - [ ] `/llms.txt`: what the product is, its main pages and facts. Cheap and useful to agents; Google says it changes
       nothing in Search. Do not promise more.
 - [ ] After launch, ask three assistants the chosen phrases once a month. Record who is named and which page is cited.
+      For Google, read the generative AI report in Search Console instead of guessing.
 
 ## On other sites
 
@@ -94,6 +98,29 @@ Text is matched; downloads, ratings and reviews also count
 - [ ] Ask for a rating after a success, with the system prompt, never at first launch. Answer reviews.
 - [ ] After launch: Apple's product page optimization tests up to three versions of icon and screenshots; custom product
       pages can be tied to keywords. Change one thing at a time, and only with enough visitors to tell.
+
+## Featured by Apple
+
+Apple's editors choose what the App Store features, and any developer can nominate an app, free, in App Store Connect under
+Featuring > Nominations ([how](https://developer.apple.com/help/app-store-connect/manage-featuring-nominations/nominate-your-app-for-featuring/),
+[what they look for](https://developer.apple.com/app-store/getting-featured/)). A nomination is a request: most of the work is an
+app worth showing, and nothing here promises a place or downloads.
+
+- [ ] Plan it with the release date, not after it. Apple asks for at least three weeks, and suggests up to three months for
+      wider consideration. If launch is closer than that, do not delay it: nominate the next real update.
+- [ ] Choose the type that is true: a launch or pre-order, new content, or an enhancement. An app that is already out needs real
+      news. Type and app cannot be changed after submitting.
+- [ ] Draft it in `docs/growth.md`, from the facts in `brand/copy/`: a name (60 characters), a description (1,000) that says what is new,
+      for whom and why now, and what makes the app or its team different (500). Concrete facts, no slogans, and only
+      what the submitted build does.
+- [ ] Platforms, countries and languages match what really ships. Attach the In-App Event if there is one.
+- [ ] Up to five links: a short video, real screenshots, a public TestFlight link. Open each one signed out.
+- [ ] Before it goes in, the listing and the first minute of the app are ready for an editor: screenshots, accessibility, every
+      language, no crash.
+- [ ] The user reads and submits it. A CSV import is submitted at once, without a draft, so create a single one by hand.
+- [ ] Watch the mail of everyone with the Admin, App Manager or Marketing role: Apple may ask for artwork there.
+- [ ] Nominate again for each significant update. Note the date, and compare App Store Browse with Search in App Analytics
+      before crediting a rise to featuring.
 
 ## Consoles
 
