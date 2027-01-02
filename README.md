@@ -1,7 +1,7 @@
 <div align="center">
   <img src="public/icon.svg" alt="" width="72">
   <h1>Agentic 101</h1>
-  <p><strong>A visual course on how AI agents work,<br>from model and harness to real tools.</strong></p>
+  <p><strong>A visual course on how AI agents work, from model and harness<br>to real tools, backed by hiring data.</strong></p>
   <p>
     <a href="https://agentic101.org/en"><strong>Start the course</strong></a> ·
     <a href="https://agentic101.org/en">English</a> ·

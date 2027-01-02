@@ -38,8 +38,8 @@ jobs:
           node-version-file: .nvmrc
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
-      - name: Keep the sitemap that is public now
-        run: curl --silent --show-error --fail --max-time 30 https://agentic101.org/sitemap.xml --output "$RUNNER_TEMP/before.xml" || true
+      - name: Keep the list of what every public page says now
+        run: curl --silent --show-error --fail --max-time 30 https://agentic101.org/page-hashes.json --output "$RUNNER_TEMP/before.json" || true
       - name: Publish to Cloudflare
         run: pnpm exec wrangler deploy
         env:
@@ -48,4 +48,4 @@ jobs:
       # The site is already published here, so a search engine that does not answer fails nothing.
       - name: Tell search engines what changed
         continue-on-error: true
-        run: node scripts/indexnow.mjs https://agentic101.org "$RUNNER_TEMP/before.xml"
+        run: node scripts/indexnow.mjs https://agentic101.org "$RUNNER_TEMP/before.json"

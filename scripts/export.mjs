@@ -1,4 +1,5 @@
 // Finishes the exported site in out/: puts files at their public addresses and writes the response headers.
+import { pageHash } from "./changed-pages.mjs";
 import { cpSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 
 // Pictures move under their fingerprint. Next.js has put the same address into the pages.
@@ -12,6 +13,10 @@ rmSync("out/md", { recursive: true });
 
 // The Worker answers unknown addresses in the reader's language, so the English-only fallback is not needed.
 for (const f of ["404.html", "_not-found", "_not-found.html", "_not-found.txt"]) rmSync(`out/${f}`, { recursive: true, force: true });
+
+// What every page says, in short. The next deployment compares its own list with this one, to tell search engines what changed.
+const urls = [...readFileSync("out/sitemap.xml", "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+writeFileSync("out/page-hashes.json", JSON.stringify(Object.fromEntries(urls.map((u) => [u, pageHash(readFileSync(`out${new URL(u).pathname}.html`, "utf8"))])), null, 1));
 
 // The .txt files under each language are what Next.js loads when a reader follows a link. They repeat the pages, so search engines leave them out.
 const year = "public, max-age=31536000, immutable";
@@ -31,6 +36,8 @@ writeFileSync("out/_headers", `/*
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 /llms*.txt
   Content-Type: text/plain; charset=utf-8
+/page-hashes.json
+  X-Robots-Tag: noindex
 /*.md
   Content-Type: text/markdown; charset=utf-8
   X-Robots-Tag: noindex
