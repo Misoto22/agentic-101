@@ -14,6 +14,8 @@ import { find, rank as nearest, type SearchItem, search } from "../src/lib/searc
 import { gateEnd, gateRun } from "../src/lib/gate.ts";
 import { commandsOf, splitTitle } from "../src/lib/code.ts";
 import { compose, readChoice, writeChoice } from "../src/lib/route.ts";
+import { blockLines } from "../src/lib/block-lines.ts";
+import { ui } from "../src/messages/ui.ts";
 import { preferred } from "../worker/language.ts";
 import { interviewCases } from "../src/content/interview-cases.ts";
 import { interview } from "../src/content/interview.ts";
@@ -23,7 +25,7 @@ import { starts } from "../src/content/starts.ts";
 import { islands, outposts } from "../src/content/world.ts";
 import { searchSummaries } from "../src/content/search-summaries.ts";
 import { searchTitles } from "../src/content/search-titles.ts";
-import { changedPages } from "../scripts/changed-pages.mjs";
+import { changedPages, pageHash } from "../scripts/changed-pages.mjs";
 import { toolMap } from "../src/content/tool-map.ts";
 import type { Block, LessonBody, Text } from "../src/content/types.ts";
 
@@ -210,10 +212,23 @@ test("titles for search results belong to real pages, differ and are not cut off
   for (const q of interview) assert.ok(searchSummaries[`/interview/${q.slug}`], `${q.slug}: the question itself is too long for a search result`);
 });
 test("search engines hear about new and changed pages only", () => {
-  const map = (...pages: [string, string?][]) => pages.map(([u, d]) => `<url>\n<loc>https://a.org/${u}</loc>${d ? `\n<lastmod>${d}</lastmod>` : ""}\n</url>`).join("\n");
-  const now = map(["a", "2026-12-30"], ["b", "2026-12-29"], ["c"], ["d"]);
-  assert.deepEqual(changedPages(now, map(["a", "2026-12-29"], ["b", "2026-12-29"], ["c"])), ["https://a.org/a", "https://a.org/d"]);
-  assert.equal(changedPages(now).length, 4); assert.deepEqual(changedPages(now, now), []);
+  const page = (text: string, { title = "T", about = "D", chunk = "1", menu = "Menu" } = {}) => `<title>${title}</title><meta name="description" content="${about}"/><script src="/${chunk}.js"></script><nav>${menu}</nav><main><article class="${chunk}"><p>${text}</p><script>${chunk}</script></article></main>`;
+  const same = pageHash(page("One"));
+  assert.equal(pageHash(page("One", { chunk: "2", menu: "Other" })), same, "a new build of the same page is not a change");
+  for (const other of [page("Two"), page("One", { title: "U" }), page("One", { about: "E" })]) assert.notEqual(pageHash(other), same);
+  assert.throws(() => pageHash("<main></main>"));
+  assert.deepEqual(changedPages({ a: "1", b: "2", c: "3" }, { a: "0", b: "2", gone: "4" }), ["a", "c"]);
+  assert.equal(changedPages({ a: "1", b: "2" }).length, 2);
+});
+test("every interview question has lines of its own, for its own date", () => {
+  for (const f of ["interview", "interview-cases"]) {
+    const text = readFileSync(`src/content/${f}.ts`, "utf8"), lines = text.split("\n"), found = interview.map((q) => ({ slug: q.slug, at: blockLines(text, q.slug)! })).sort((a, b) => a.at[0] - b.at[0]);
+    found.forEach(({ slug, at: [first, last] }, i) => { assert.ok(lines[first - 1].includes(`"${slug}"`) && last - first > 8, `${f}: ${slug}`); if (i) assert.ok(first > found[i - 1].at[1], `${f}: ${slug} overlaps`); });
+  }
+  assert.equal(blockLines("", "none"), undefined);
+});
+test("the README describes the course in the words of the site", () => {
+  assert.ok(readFileSync("README.md", "utf8").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").includes(ui.site.description.en));
 });
 test("the plugin names real lessons, and its marketplace entry matches it", () => {
   const root = "plugins/agentic-101", manifest = JSON.parse(readFileSync(`${root}/.claude-plugin/plugin.json`, "utf8")), market = JSON.parse(readFileSync(".claude-plugin/marketplace.json", "utf8"));
