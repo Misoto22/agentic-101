@@ -25,6 +25,7 @@ export function Footer() {
       </div>
       <div className="-mt-px bg-[#62856f] text-black">
         <div className="mx-auto flex min-h-14 max-w-page flex-wrap items-center justify-between gap-x-8 gap-y-1 px-4 py-2 text-sm sm:px-8"><p>{t("footer.data")}</p>
+          <p className="flex gap-4">{(["about", "privacy"] as const).map((k) => <Link key={k} href={`/${k}`} className="py-2 underline-offset-4 hover:underline">{t(`footer.${k}`)}</Link>)}</p>
           <p className="flex items-center gap-1">{t("footer.by", { name: author.name })}{author.links.map((l) => { const Glyph = marks[l.id]; return <a key={l.id} href={l.url} rel="me noopener" target="_blank" aria-label={t(`footer.${l.id}`)} title={t(`footer.${l.id}`)} className="grid size-10 place-items-center rounded-full transition-colors hover:bg-white/25"><Glyph aria-hidden className="size-5" /></a>; })}</p></div>
       </div>
     </footer>
