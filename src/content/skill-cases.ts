@@ -171,8 +171,8 @@ export const skillCases: Record<string, SkillCase> = {
       story: w("Lin decides to build the chore tool after all. Claude gets the same request twice. What goes wrong in Lin’s flat is this: the chores get done, but one person calls it clean and another does not. Both websites were made with that in mind.", "小林最终决定制作这个家务分配工具，并向 Claude 提出两次相同的要求。小林和室友的问题是：家务都做了，但有人觉得干净，有人觉得没做完。以下两个网站都是在了解这一情况后制作的。"),
       question: w("Build me a small website that splits chores fairly between flatmates. In Chinese, usable as soon as it opens, good on a phone, and ready to launch.", "帮我做一个公平分家务的小网站，给合租的室友用。中文，打开就能用，手机上也要好用，做到可以上线。"),
       shots: [
-        { id: "desktop", name: w("Computer", "电脑"), plain: "/pictures/skills/chores-desktop-plain.webp", made: "/pictures/skills/chores-desktop-made.webp", width: 1280, height: 800 },
-        { id: "phone", name: w("Phone", "手机"), plain: "/pictures/skills/chores-phone-plain.webp", made: "/pictures/skills/chores-phone-made.webp", width: 780, height: 1560 }],
+        { id: "desktop", name: w("Computer", "电脑"), plain: "skills/chores-desktop-plain.webp", made: "skills/chores-desktop-made.webp", width: 1280, height: 800 },
+        { id: "phone", name: w("Phone", "手机"), plain: "skills/chores-phone-plain.webp", made: "skills/chores-phone-made.webp", width: 780, height: 1560 }],
       rows: [
         { label: w("What did Claude ask first?", "动手前问了什么？"), plain: w("**How to build it:** do phones have to stay in step, how to count fairness, and where to host it.", "**怎么做：**是否需要多台手机同步、公平按什么计算、网站放在哪里。"), made: w("**What went wrong:** the last argument about chores, who opens the site and when, and which products Lin likes to look at.", "**遇到了什么问题：**上一次因为家务不愉快的经过、谁在什么时候打开网站、喜欢哪种产品的样子。") },
         { label: w("What do you see first?", "打开后先看到什么？"), plain: w("**A title and settings.** The plan with everyone’s minutes comes below.", "**标题和设置。**往下是每个人的分工和分钟数。"), made: w("**The sheet for the fridge,** already filled in and ready to print.", "**要贴在冰箱上的那张纸，**内容已经排好，可以直接打印。") },

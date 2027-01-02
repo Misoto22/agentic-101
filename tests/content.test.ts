@@ -167,6 +167,9 @@ test("every picture has its small copy and every page its share cards", () => {
   for (const f of globSync("public/pictures/{art,map,terms,orbs,places}/*.avif")) assert.ok(existsSync(f.replace("public/", "").replace("avif", "webp")), `${f}: no WebP original for browsers without AVIF`);
   // <Picture> is what gives those browsers the WebP file.
   for (const f of globSync("src/**/*.tsx")) assert.ok(!/<img[^>]*\.\.\.\w+Image\(/.test(readFileSync(f, "utf8")), `${f}: draw it with <Picture>`);
+  // A build moves public/pictures to an address with a fingerprint, so a path written by hand works in development and is missing on the live site.
+  for (const f of globSync("src/**/*.{ts,tsx}")) if (f !== "src/lib/picture.ts") assert.ok(!/["'`(]\/pictures\//.test(readFileSync(f, "utf8")), `${f}: take the address from picture() in lib/picture.ts`);
+  for (const [, file] of readFileSync("src/content/skill-cases.ts", "utf8").matchAll(/(?:plain|made): "(skills\/[^"]+)"/g)) assert.ok(existsSync(`public/pictures/${file}`), `${file}: no such picture`);
   const pages = ["home", "learn", "paths", "history", "insights", "tools", "reading", "glossary", "skills", ...skills.map((s) => `skills-${s.slug}`), "agents", "insights-au", "insights-cn", "insights-hk", "interview", ...interview.map((q) => `interview-${q.slug}`), ...course.map((l) => `learn-${l.slug}`)];
   for (const l of ["en", "zh", "zh-Hant"]) for (const p of pages) assert.ok(existsSync(`public/og/${l}/${p}.jpg`), `${l}/${p}: run node scripts/cards.mjs`);
 });
