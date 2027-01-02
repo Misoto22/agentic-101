@@ -73,7 +73,7 @@ export function CourseMap({ parts, plan, children }: { parts: LocalPart[]; plan:
   const trail = (list: { X: number; Y: number }[]) => list.slice(1).map((b, i) => { const a = list[i], mx = (a.X + b.X) / 2, my = (a.Y + b.Y) / 2, bend = Math.hypot(b.X - a.X, b.Y - a.Y) * (i % 2 ? 0.14 : -0.14); return `M${a.X} ${a.Y}Q${mx} ${my + bend} ${b.X} ${b.Y}`; }).join("");
   const me = spots.get(at)!;
   return (
-    <section aria-label={t("title")}>
+    <section aria-label={nav("learn")}>
       {children}
       <div className="mt-7 max-sm:-mx-4">
         <div className="relative overflow-clip bg-(image:--sky) sm:rounded-panel">

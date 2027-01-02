@@ -17,6 +17,10 @@ export const searchSummaries: Record<string, Text> = {
 
   "/skills": { en: "Agent skills teach Claude Code one job. Install this free one and it explains how an AI project works, even if you cannot read code.", zh: "Skill 能教会 Claude Code 一种工作方法。装上这个免费的 skill，它就能给你讲懂一个 AI 项目，看不懂代码也没关系。" },
   "/skills/explain-project": { en: "A free skill for Claude Code: it reads the code of an AI app for you, answers your questions and explains with an everyday example.", zh: "Claude Code 的免费 skill：替你读 AI 软件的代码，回答你的问题，用生活里的例子讲明白，不需要会编程。" },
+  "/skills/look-before-build": { en: "A free agent skill that checks whether your idea exists already. It searches app stores, GitHub and the web, then says what to use or make.", zh: "免费的 agent skill：动手之前，先在应用商店、GitHub 和网上查有没有现成的产品，再告诉你直接用哪一个，还是自己做。" },
+  "/skills/product-idea": { en: "A free agent skill for a product idea: does it exist already, what to leave out, a name that is free, and the main screens to try.", zh: "免费的 agent skill，帮你把产品想法变成方案：查有没有同类产品，决定先不做什么，找可用的名字，并画出主要界面供你试用。" },
+  "/skills/product-audit": { en: "A free agent skill that reads your project and lists what is missing before launch, and which facts are written twice and disagree.", zh: "免费的 agent skill：阅读你的项目，列出上线前还缺什么，以及哪些价格、颜色或文字写了两份而且不一致。它不改动任何内容。" },
+  "/skills/product-setup": { en: "A free agent skill that checks the tools and accounts on your computer for making a product, and says which ones are missing.", zh: "免费的 agent skill：检查电脑上开发产品要用的工具和账号，指出缺少哪些，还可以帮你接上图片或视频生成工具。" },
 
   "/learn/command-line": { en: "The command line lets you run a computer by typing. Learn the few commands to know, and why AI agents do so much of their work there.", zh: "命令行让你通过输入文字来操作电脑。了解需要认识的几个命令，以及 AI agent 为什么常在这里工作。" },
   "/learn/api-and-sdk": { en: "An API is the list of requests a program accepts from others. An SDK is a toolkit that makes those requests easier to write. See both in use.", zh: "API 规定了一个程序接受其他程序的哪些请求，SDK 是帮你写好这些请求的工具包。用实际例子看懂两者的区别。" },

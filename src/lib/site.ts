@@ -8,7 +8,9 @@ export const author = { name: "Henry Chen", links: [{ id: "github", url: "https:
 export const repoUrl = "https://github.com/Misoto22/agentic-101";
 /** A new issue about one page, with its address filled in. */
 export const issueUrl = (title: string, body: string) => `${repoUrl}/issues/new?${new URLSearchParams({ title, body })}`;
-export const pluginUrl = `${repoUrl}/tree/main/plugins/agentic-101`;
-export const installPlugin = `claude plugin marketplace add ${repoUrl.replace("https://github.com/", "")}\nclaude plugin install agentic-101@agentic-101`;
+/** The folder of one of our Claude Code plugins. */
+export const pluginUrl = (plugin: string) => `${repoUrl}/tree/main/plugins/${plugin}`;
+export const installPlugin = (plugin: string) => `claude plugin marketplace add ${repoUrl.replace("https://github.com/", "")}
+claude plugin install ${plugin}@agentic-101`;
 /** How to install Claude Code. */
 export const claudeCodeUrl = "https://code.claude.com/docs/en/setup";

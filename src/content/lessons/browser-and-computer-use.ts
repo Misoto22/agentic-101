@@ -146,7 +146,7 @@ export const browserAndComputerUse: LessonBody | null = {
   tools: [
     { name: "Browser use tool", brand: "claude", url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool", text: { en: "Tools for reading and using web pages through the Claude API. Your own program runs the browser.", zh: "通过 Claude API 读取和操作网页的工具，浏览器由你的程序运行。" } },
     { name: "Computer use tool", brand: "claude", url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool", text: { en: "Screenshots, mouse and keyboard for a whole desktop. The page explains how to run it in a container.", zh: "用截图、鼠标和键盘操作整个桌面，文档介绍了如何在容器里运行。" } },
-    { name: "Playwright MCP", url: "https://playwright.dev/mcp/introduction", text: { en: "Gives any agent that supports MCP a browser. It works with lists of elements first and can use positions as well.", zh: "为支持 MCP 的 agent 提供浏览器，以元素清单为主，也可以按位置点击。" } },
+    { name: "Playwright MCP", brand: "playwright", url: "https://playwright.dev/mcp/introduction", text: { en: "Gives any agent that supports MCP a browser. It works with lists of elements first and can use positions as well.", zh: "为支持 MCP 的 agent 提供浏览器，以元素清单为主，也可以按位置点击。" } },
     { name: "Claude in Chrome", brand: "claude-code", url: "https://code.claude.com/docs/en/chrome", text: { en: "Lets Claude Code work in your own Chrome, with the accounts you are signed in to. It hands sign-in pages and CAPTCHAs to you.", zh: "让 Claude Code 使用你自己的 Chrome 和已登录的账号，遇到登录页面和 CAPTCHA 时会交给你处理。" } },
   ],
   quiz: [

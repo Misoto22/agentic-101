@@ -260,7 +260,7 @@ Run ./check.sh. It should report 18 pages and 0 broken links.`,
     },
   ],
   tools: [
-    { name: "Temporal", url: "https://docs.temporal.io/", text: { en: "Open-source platform that records each step and continues after a crash. Your steps still need to be idempotent.", zh: "开源平台，记录每一步，崩溃后继续运行。各个步骤仍然需要你自己做到幂等。" } },
+    { name: "Temporal", brand: "temporal", url: "https://docs.temporal.io/", text: { en: "Open-source platform that records each step and continues after a crash. Your steps still need to be idempotent.", zh: "开源平台，记录每一步，崩溃后继续运行。各个步骤仍然需要你自己做到幂等。" } },
     { name: "LangGraph checkpointers", brand: "langgraph", url: "https://docs.langchain.com/oss/python/langgraph/checkpointers", text: { en: "Saves an agent's state to SQLite or Postgres, resumes it, and can pause for a person.", zh: "把 agent 的状态存进 SQLite 或 Postgres，可以恢复，也可以暂停等待人的答复。" } },
     { name: "Claude Managed Agents", brand: "claude", url: "https://platform.claude.com/docs/en/managed-agents/overview", text: { en: "Anthropic runs the harness and keeps the session history. You can set a spending limit for each session. In beta.", zh: "由 Anthropic 运行 harness 并保存会话记录，可以给每个会话设花费上限。目前是测试版。" } },
     { name: "Amazon SQS", brand: "aws", url: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html", text: { en: "A hosted queue. A job that nobody finishes in time becomes visible again for another worker.", zh: "托管的队列服务。任务在时限内没有完成，就会重新出现，由其他 worker 领取。" } },
