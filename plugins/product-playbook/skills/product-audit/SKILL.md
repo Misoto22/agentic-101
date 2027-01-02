@@ -31,12 +31,15 @@ lists the kinds that need fewer.
 5. **Look for what the scan cannot see:** the same rule written in two languages, two components doing one job, two
    names for one thing, copy that differs between site, store and profiles, routes or journeys nothing measures, a policy that disagrees with the code.
 6. **Check the live site,** if it has one: `python3 ../../shared/scripts/check_site.py https://<domain>` with `--ios` or `--android`.
-7. **Walk the checklists** in `../../shared/`: [infra](../../shared/infra.md), [observability](../../shared/observability.md) and
+7. **Open the search consoles** of a public site, yourself, through a Search Console server or a browser where the user is signed in. Ownership records in DNS only
+   show that someone began. Follow [Read the consoles](../../shared/growth.md#read-the-consoles): look only, change nothing.
+   An SEO audit without this step is not finished.
+8. **Walk the checklists** in `../../shared/`: [infra](../../shared/infra.md), [observability](../../shared/observability.md) and
    [brand](../../shared/brand.md) for all, then [web](../../shared/web.md) and [growth](../../shared/growth.md), [app](../../shared/app.md), [service](../../shared/service.md) or
    [package](../../shared/package.md) as they apply.
-8. **Check the early decisions still hold:** does the product do the job in `docs/scope.md`, has scope crept, did the
+9. **Check the early decisions still hold:** does the product do the job in `docs/scope.md`, has scope crept, did the
    sign of success appear? A project without these files gets a short reconstruction, marked as inferred.
-9. **Report.** For a large repository, give each area to a read-only subagent and check their findings yourself.
+10. **Report.** For a large repository, give each area to a read-only subagent and check their findings yourself.
 
 ## What each item can be
 
@@ -48,7 +51,7 @@ lists the kinds that need fewer.
 | Missing | Applies to these surfaces and stage, and is not there. If the repository looks incomplete, ask where the rest is first |
 | Defect | Plainly broken, though no fact is duplicated, such as an endpoint with fixed input |
 | Not needed | Does not apply; one short reason |
-| Not verified | Needs a login, a device or the user. Never report this as missing |
+| Not verified | Tried, and it needs a login, a device or the user: say what was tried. Never report this as missing. A page you could have opened is not in this group |
 
 ## Order of findings
 
@@ -66,6 +69,7 @@ Verdict: <one or two sentences>
 | # | Result | Finding | Evidence | Fix | Size |
 
 Owner map: <fact, owner file, guarded or not>
+Search consoles (public site): Google <account, sitemap and its last read, indexed pages, clicks, top queries>; Bing <the same>
 Not verified: <item, what is needed to check it>
 ```
 

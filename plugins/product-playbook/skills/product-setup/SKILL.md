@@ -1,6 +1,6 @@
 ---
 name: product-setup
-description: Check and set up what this computer needs to design, build and launch a product - command-line tools, Cloudflare, GitHub, Xcode and Android accounts, Blender, and image or video generators (Antigravity, fal, Gemini, OpenAI, a local model or one reached over SSH). Use when someone starts with the product skills on a new machine, asks for a doctor or environment check, wants to connect or change an image or video generator, or a product step failed because a tool, key or login was missing - 检查环境, 配置生图, 接本地模型, 装 Blender, doctor.
+description: Check and set up what this computer needs to design, build and launch a product - command-line tools, Cloudflare, GitHub, Xcode and Android accounts, Blender, Google Search Console, and image or video generators (Antigravity, fal, Gemini, OpenAI, a local model or one reached over SSH). Use when someone starts with the product skills on a new machine, asks for a doctor or environment check, wants to connect or change an image or video generator, wants search data (Search Console MCP) in the session, or a product step failed because a tool, key or login was missing - 检查环境, 配置生图, 接本地模型, 装 Blender, 接 Google Search Console MCP, doctor.
 ---
 
 # Product setup
@@ -9,7 +9,7 @@ Find out what works here, fix only what the product needs, and keep the answer i
 
 ## 1. Check
 
-Choose the parts the product needs, from `web`, `infra`, `ios`, `android`, `rust`, `visuals`:
+Choose the parts the product needs, from `web`, `infra`, `ios`, `android`, `rust`, `visuals`, `growth`:
 
 ```bash
 python3 ${CLAUDE_PLUGIN_ROOT}/shared/scripts/doctor.py --for web,infra,visuals --online
@@ -28,6 +28,7 @@ what is missing but has a fallback, with the fallback. Do not list tools the pro
 | Image generator | Draw in SVG or code, or render in Blender; keep the prompts for later |
 | Video generator | A loop from code, a shader or Blender; or a still |
 | Blender | Generated images, SVG, CSS or Metal lighting |
+| Search Console server | Read the console in a browser where the user is signed in |
 | OpenTofu or a Cloudflare login | Write the files and run `tofu validate`; deploy later |
 | Xcode or the Android SDK | Build the other surfaces; say the app was not run |
 
@@ -78,3 +79,26 @@ A key comes from an environment variable or `key_command`. Never ask for a key i
 Model names go out of date: when one is refused, look up the current one in the provider's documentation and set `model`.
 
 Test a new generator with one small picture, look at it, and say what it cost.
+
+## 5. Search Console
+
+For a public site that is live. It lets a session read queries, places, indexing and sitemaps without a browser, which is what
+[growth.md](../../shared/growth.md#links-chosen-from-real-queries) needs every few weeks. Optional: the browser shows the same facts.
+
+Google has no released server of its own as of January 2027. One was found running in December 2026, and Google said it would be
+taken down; look again before setting this up. The default here is [mcp-search-console](https://github.com/AminForou/mcp-gsc), a
+community project under the MIT licence. It reads only, unless told otherwise.
+
+1. The user does this part, in the account that owns the properties: in Google Cloud, enable the Search Console API, make an OAuth
+   client of the type Desktop app, and save its JSON outside every repository, such as in `~/.config/product-playbook/`.
+2. Show the command, and run it when the user agrees. Look up the current version, read what changed, and pin it:
+
+   ```bash
+   claude mcp add search-console --scope user --env GSC_OAUTH_CLIENT_SECRETS_FILE=<path> -- uvx mcp-search-console==<version>
+   ```
+
+3. In a new session, list the properties. The first call opens a browser for the user to sign in. The product's domain must be in
+   the list; if it is not, the wrong account signed in.
+
+Leave `GSC_ALLOW_WRITE` and `GSC_ALLOW_DESTRUCTIVE` off: submitting a sitemap once by hand is less risk than a session that can
+remove a site. Bing is not covered; read it in the browser.

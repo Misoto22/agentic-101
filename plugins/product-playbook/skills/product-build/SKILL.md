@@ -114,5 +114,8 @@ Keep other work moving while one of these waits.
    Then take the item type's fields (other names, common mistakes, how long until it works, source): every
    item has each of them, or says there is none; a test reads the data and fails on a gap. A sentence or number used twice has one owner.
 4. Run `check_ready.py` until it passes; a real exception goes into `docs/launch.md` as `skip <key>: <reason>`. Then go through that file. Mark each item done with its evidence, or not needed with a reason.
-5. Report what is live, what waits for the user, and what was skipped.
-6. Agree when the first **product-audit** happens. Two weeks after launch is a good default.
+5. For a public site, do the [Consoles](../../shared/growth.md#consoles) list now, not "later": add the site to Google and Bing, submit
+   the sitemap, and read back that each says it was accepted. The user signs in and agrees; you do the rest. Write
+   the account, the date and the result in `docs/launch.md`.
+6. Report what is live, what waits for the user, and what was skipped.
+7. Agree when the first **product-audit** happens. Two weeks after launch is a good default.

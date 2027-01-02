@@ -171,6 +171,11 @@
   "skill": "product-setup"
  },
  {
+  "query": "把 Google Search Console 的 MCP 接上，我想让你直接看我网站的搜索词数据",
+  "should_trigger": true,
+  "skill": "product-setup"
+ },
+ {
   "query": "brew install ffmpeg 报错了，帮我看看",
   "should_trigger": false,
   "skill": ""

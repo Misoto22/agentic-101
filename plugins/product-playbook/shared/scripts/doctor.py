@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Report what this computer can and cannot do for a product. Read-only: installs, signs in to and changes nothing.
 
-  doctor.py --for web,ios,android,rust,infra,visuals [--online] [--json]
+  doctor.py --for web,ios,android,rust,infra,visuals,growth [--online] [--json]
 
 Without --online, accounts are listed as "not checked", never as working. With it, the command asks GitHub and
 Cloudflare who is signed in. Exit 1 when something required for the chosen parts is missing or signed out.
@@ -34,6 +34,7 @@ TOOLS = {
     "android": [("Java", R, ["java", "/Applications/Android Studio.app/Contents/jbr/Contents/Home/bin/java", "/opt/homebrew/opt/openjdk/bin/java"], "Android builds", "install Android Studio"),
                 ("adb", S, ["adb", "~/Library/Android/sdk/platform-tools/adb", "~/Android/Sdk/platform-tools/adb"], "run on a device", "install Android Studio")],
     "rust": [("Rust", R, ["cargo"], "shared core", "https://rustup.rs")],
+    "growth": [("uv", O, ["uvx"], "runs the Search Console server", "https://docs.astral.sh/uv/")],
     "visuals": [("Blender", O, ["blender", "/Applications/Blender.app/Contents/MacOS/Blender"], "3D objects and light", "https://www.blender.org/download/"),
                 ("ffmpeg", O, ["ffmpeg"], "video loops and conversion", "https://ffmpeg.org/download.html"),
                 ("ImageMagick", O, ["magick"], "resize and convert", "https://imagemagick.org"),
@@ -54,6 +55,25 @@ def run(*cmd, timeout=40):
 
 def account(name, need, ok, online, purpose, fix):
     return (name, need, "ok" if online and ok() else "signed out" if online else "not checked", purpose, fix if online else "add --online")
+
+
+def search_console_server():
+    """Name of a Search Console MCP server in the settings of Claude Code or Codex. Names only: the rest can hold keys."""
+    def claude(path):
+        try:
+            conf = json.loads(pathlib.Path(path).expanduser().read_text("utf-8"))
+        except (OSError, ValueError):
+            return
+        project = conf.get("projects", {}).get(os.getcwd(), {})
+        for name, server in {**conf.get("mcpServers", {}), **project.get("mcpServers", {})}.items():
+            yield name, " ".join(map(str, [server.get("command", ""), *server.get("args", []), server.get("url", "")]))
+    found = [*claude("~/.claude.json"), *claude(".mcp.json")]
+    try:
+        codex = pathlib.Path("~/.codex/config.toml").expanduser().read_text("utf-8")
+        found += [(name, body) for name, body in re.findall(r"^\[mcp_servers\.([\w-]+)\]\n((?:(?!\[).*\n?)*)", codex, re.M)]
+    except OSError:
+        pass
+    return next((n for n, how in found if re.search(r"search.?console|\bgsc", f"{n} {how}", re.I)), "")
 
 
 def main():
@@ -101,6 +121,10 @@ def main():
     if {"web", "visuals"} & set(parts):
         chrome = [c for c in ("google-chrome", "chromium", "chrome") if shutil.which(c)] or glob.glob("/Applications/Google Chrome.app")
         rows.append(("browser", S, "ok" if chrome else "missing", "screenshots", "" if chrome else "https://www.google.com/chrome/"))
+    if "growth" in parts:
+        name = search_console_server()
+        rows.append(("Search Console server", O, "not tested" if name else "missing", "queries, places and indexing",
+                     f"{name}; list the properties to be sure" if name else "product-setup, part 5; a claude.ai connector does not show here"))
     if "visuals" in parts:
         conf, gens = make_asset.settings()
         for n, g in gens.items():

@@ -14,7 +14,7 @@ It uses [`look-before-build`](../look-before-build), which is installed with it.
 | `product-idea` | Checks whether the idea exists already, then scope, name, look, key screens and a prototype |
 | `product-build` | Architecture, build and launch, with one owner for every fact |
 | `product-audit` (trial) | Reads an existing project and says what is defined twice or missing. It changes nothing |
-| `product-setup` | Checks the tools on your computer, and connects an image or video generator |
+| `product-setup` | Checks the tools on your computer, and connects an image or video generator, or Google Search Console |
 
 Search and AI answers (SEO, GEO, AEO), app store search and App Store featuring are in [`shared/growth.md`](shared/growth.md), which `product-build` and `product-audit` both read. To check a live site by itself:
 

@@ -81,15 +81,28 @@ class Head(HTMLParser):
         return next((href for rels, href, _ in self.links if rel in rels), "")
 
 
+def own(html):
+    """The page without the code it carries: a page inside a page, and scripts that write tags."""
+    html = re.sub(r"""\bsrcdoc=("[^"]*"|'[^']*')""", "", html, flags=re.I)  # a page inside a page has its own code; first, as it can hold <script>
+    html = re.sub(r"(<script\b[^>]*>).*?</script>", r"\1</script>", html, flags=re.S | re.I)  # code that writes tags is not a tag
+    return html
+
+
 def assets(html):
     """Every local file a page names: pictures in all sizes and themes, scripts and styles."""
-    html = re.sub(r"(<script\b[^>]*>).*?</script>", r"\1</script>", html, flags=re.S | re.I)  # code that writes tags is not a tag
-    html = re.sub(r"""\bsrcdoc=("[^"]*"|'[^']*')""", "", html, flags=re.I)  # a page inside a page has its own code
     found = re.findall(r"""<(?:img|source|script|video|audio)\b[^>]*?\s(?:src|poster)=["']([^"']+)""", html)
     for group in re.findall(r"""\bsrcset=["']([^"']+)""", html, re.I):
         found += [part.split()[0] for part in re.split(r",\s+", group) if part.split()]
     found += re.findall(r"""<link\b[^>]*?rel=["'](?:stylesheet|preload)["'][^>]*?href=["']([^"']+)""", html)
     return {f.replace("&amp;", "&") for f in found if not f.startswith(("data:", "blob:", "#"))}
+
+
+def owner_records(domain, origin, head):
+    """Signs that a search engine was told who owns the site: (Google, Bing). Another method, such as a CNAME for Bing, leaves no sign here."""
+    _, _, body, _ = fetch(f"https://dns.google/resolve?name={domain}&type=TXT")
+    google = b"google-site-verification=" in body or bool(head.meta.get("google-site-verification"))
+    status, _, body, _ = fetch(origin + "/BingSiteAuth.xml")
+    return google, bool(head.meta.get("msvalidate.01")) or (status == 200 and b"<user>" in body)
 
 
 def skips_level(levels):
@@ -174,9 +187,9 @@ def main():
         bad = [f"{u} {g[0]}" for u, g in zip(pages, got) if g[0] != 200]
         check(f"{len(pages)} pages from the sitemap answer 200", not bad, "; ".join(bad[:5]))
         texts = {u: g[2].decode("utf-8", "replace") for u, g in zip(pages, got) if g[0] == 200}
-        files = sorted({urljoin(u, f) for u, t in texts.items() for f in assets(t)})
+        files = sorted({urljoin(u, f) for u, t in texts.items() for f in assets(own(t))})
         for u, t in texts.items():
-            for css in re.findall(r"url\(['\"]?([^'\")]+)", t):
+            for css in re.findall(r"url\(['\"]?([^'\")]+)", own(t)):
                 files += [urljoin(u, css)] if not css.startswith(("data:", "#")) else []
         files = sorted({here(f) for f in files if urlsplit(here(f)).netloc == parts.netloc})
         bad = [f"{u} {g[0]}" for u, g in zip(files, pool.map(fetch, files)) if g[0] != 200]
@@ -222,6 +235,12 @@ def main():
         status, _, _, target = fetch(f"https://www.{parts.netloc}/", follow=False)
         ok = status in (301, 308) and urlsplit(target).netloc == parts.netloc
         check("www redirects to the bare domain", ok, str(status or "no answer"), required=False)
+
+    if not local:
+        google, bing = owner_records(parts.netloc.removeprefix("www."), origin, head)
+        check("ownership record for Google Search Console", google, "none in DNS or on the home page", required=False)
+        check("ownership record for Bing Webmaster Tools", bing, "no BingSiteAuth.xml or meta tag; a CNAME would not show here", required=False)
+        print("NOTE  a record is not a submitted sitemap: open both consoles (growth.md, Read the consoles)")
 
     if args.ios or args.android:
         for path in ("/privacy", "/terms", "/support"):
