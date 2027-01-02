@@ -130,7 +130,7 @@ export const modelCapabilities: LessonBody | null = {
     },
   ],
   tools: [
-    { name: "Artificial Analysis", url: "https://artificialanalysis.ai", text: { en: "Independent scores, prices and speeds for many models. This lesson links to its scores.", zh: "独立测评多家模型的分数、价格和速度，本课的分数链接都指向这里。" } },
+    { name: "Artificial Analysis", brand: "artificial-analysis", url: "https://artificialanalysis.ai", text: { en: "Independent scores, prices and speeds for many models. This lesson links to its scores.", zh: "独立测评多家模型的分数、价格和速度，本课的分数链接都指向这里。" } },
     { name: "Claude model guide", brand: "claude", url: "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model", text: { en: "Anthropic’s advice on which Claude model to start with for which kind of work.", zh: "Anthropic 官方建议：什么样的工作，适合先从哪个 Claude 模型开始。" } },
   ],
   quiz: [

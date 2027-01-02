@@ -9,14 +9,14 @@ import { courseId, JsonLd, languageTag, maker, pageMeta, pageUrl } from "@/lib/s
 import { Picture } from "@/components/picture";
 import { mapImage } from "@/lib/picture";
 
-export async function generateMetadata({ params }: PageProps<"/[locale]/learn">) { const locale = (await params).locale as Locale, t = await getTranslations({ locale, namespace: "learn" }); return pageMeta(locale, "/learn", { title: t("title"), description: t("lead") }); }
+export async function generateMetadata({ params }: PageProps<"/[locale]/learn">) { const locale = (await params).locale as Locale, t = await getTranslations({ locale, namespace: "learn" }); return pageMeta(locale, "/learn", { description: t("lead") }); }
 export default async function Page({ params }: PageProps<"/[locale]/learn">) {
   const locale = (await params).locale as Locale; setRequestLocale(locale);
-  const t = await getTranslations("learn"), tm = await getTranslations("map"), parts = getParts(locale), plan = getPlan(locale), ts = await getTranslations("site"), minutes = parts.flatMap((p) => p.lessons).reduce((n, l) => n + l.minutes, 0);
+  const t = await getTranslations("learn"), tm = await getTranslations("map"), tn = await getTranslations("nav"), parts = getParts(locale), plan = getPlan(locale), ts = await getTranslations("site"), minutes = parts.flatMap((p) => p.lessons).reduce((n, l) => n + l.minutes, 0);
   return (
     <div className="py-4 lg:py-6">
       <JsonLd data={{ "@type": "Course", "@id": courseId(locale), name: ts("name"), description: ts("description"), url: pageUrl(locale, "/learn"), inLanguage: languageTag[locale], provider: maker, educationalLevel: "Beginner", isAccessibleForFree: true, offers: { "@type": "Offer", price: 0, priceCurrency: "AUD", category: "Free" }, hasCourseInstance: { "@type": "CourseInstance", courseMode: "Online", courseWorkload: `PT${minutes}M` }, syllabusSections: parts.map((p) => ({ "@type": "Syllabus", name: p.title, description: p.text })), hasPart: parts.flatMap((p) => p.lessons).map((l) => ({ "@type": "LearningResource", name: l.title, url: pageUrl(locale, `/learn/${l.slug}`) })) }} />
-      <CourseMap parts={parts} plan={plan}><h1 className="text-4xl sm:text-5xl">{tm("title")}</h1><p className="mt-3 max-w-measure text-lg text-muted">{tm("text")}</p></CourseMap>
+      <CourseMap parts={parts} plan={plan}><h1 className="text-4xl sm:text-5xl">{tn("learn")}</h1><p className="mt-3 max-w-measure text-lg text-muted">{tm("text")}</p></CourseMap>
       <RouteBar plan={plan} total={parts.reduce((n, p) => n + p.lessons.length, 0)} />
       <p className="mt-6 text-sm text-muted">{t("advancedNote")}</p>
       <div className="mt-8 space-y-20">

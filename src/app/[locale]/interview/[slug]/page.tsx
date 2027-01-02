@@ -26,11 +26,11 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/intervie
 export default async function Page({ params }: PageProps<"/[locale]/interview/[slug]">) {
   const { locale: raw, slug } = await params, locale = raw as Locale; setRequestLocale(locale);
   const all = getInterview(locale), i = all.findIndex((x) => x.slug === slug), q = all[i]; if (!q) notFound();
-  const t = await getTranslations("interview"), tl = await getTranslations("learn"), tc = await getTranslations("countries"), tk = await getTranslations("concepts"), next = all[(i + 1) % all.length], c = getInterviewCase(slug, locale), dates = datesOf(`/interview/${slug}`);
+  const t = await getTranslations("interview"), tn = await getTranslations("nav"), tl = await getTranslations("learn"), tc = await getTranslations("countries"), tk = await getTranslations("concepts"), next = all[(i + 1) % all.length], c = getInterviewCase(slug, locale), dates = datesOf(`/interview/${slug}`);
   return (
     <div className="mx-auto max-w-page px-4 py-4 sm:px-8 lg:py-6">
-      <JsonLd data={[{ "@type": "LearningResource", name: q.title, description: q.ask, url: pageUrl(locale, `/interview/${slug}`), inLanguage: languageTag[locale], image: siteUrl + cardOf(locale, `/interview/${slug}`), learningResourceType: "Practice problem", isAccessibleForFree: true, author: maker, license: contentLicense, datePublished: dates?.published, dateModified: dates?.modified }, crumbs(locale, [[t("title"), "/interview"], [q.title, `/interview/${slug}`]])]} />
-      <Breadcrumbs parts={[{ href: "/interview", label: t("title") }, { label: q.title }]} />
+      <JsonLd data={[{ "@type": "LearningResource", name: q.title, description: q.ask, url: pageUrl(locale, `/interview/${slug}`), inLanguage: languageTag[locale], image: siteUrl + cardOf(locale, `/interview/${slug}`), learningResourceType: "Practice problem", isAccessibleForFree: true, author: maker, license: contentLicense, datePublished: dates?.published, dateModified: dates?.modified }, crumbs(locale, [[tn("interview"), "/interview"], [q.title, `/interview/${slug}`]])]} />
+      <Breadcrumbs parts={[{ href: "/interview", label: tn("interview") }, { label: q.title }]} />
       <div className="mt-6 grid gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,1fr)_19rem]">
         <article className="min-w-0">
           <p className="flex items-center gap-2.5 text-sm font-medium text-model"><span className="icon-tile size-8"><Icon name={conceptIcons[q.concept]} weight="fill" className="size-5" /></span>{tk(q.concept as "rag")}</p>

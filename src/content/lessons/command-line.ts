@@ -207,7 +207,7 @@ export const commandLine: LessonBody = {
   ],
   tools: [
     { name: "Claude Code terminal guide", brand: "claude-code", url: "https://code.claude.com/docs/en/terminal-guide", text: { en: "Opening a terminal for the first time, step by step, for Mac, Linux and Windows.", zh: "分步说明怎样第一次打开终端，涵盖 Mac、Linux 和 Windows。" } },
-    { name: "tldr pages", url: "https://tldr.sh/", text: { en: "Short explanations of common commands, each with a few examples. Good for looking up a line you do not know.", zh: "常用命令的简短说明，每条都配几个例子。遇到不认识的命令，可以在这里查询。" } },
+    { name: "tldr pages", brand: "tldr", url: "https://tldr.sh/", text: { en: "Short explanations of common commands, each with a few examples. Good for looking up a line you do not know.", zh: "常用命令的简短说明，每条都配几个例子。遇到不认识的命令，可以在这里查询。" } },
   ],
   quiz: [
     { q: { en: "An agent runs `mkdir archive`. Nothing is printed and the exit code is 0. What happened?", zh: "Agent 执行了 `mkdir archive`，屏幕上没有显示任何内容，退出码是 0。结果怎样？" }, options: [{ en: "It worked: the folder was created", zh: "成功了，文件夹已经创建" }, { en: "It failed without showing an error", zh: "失败了，但没有显示报错" }, { en: "It is still waiting for an answer", zh: "还没有结束，正在等待回答" }], answer: 0, miss: { 1: { en: "A failed command ends with an exit code other than 0.", zh: "命令失败时，退出码不会是 0。" }, 2: { en: "An exit code appears only after a command has ended.", zh: "命令结束之后才会有退出码。" } }, why: { en: "Exit code 0 means success. Many commands print nothing when they succeed.", zh: "退出码 0 表示成功。很多命令成功时不显示任何内容。" } },
