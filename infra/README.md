@@ -7,8 +7,6 @@ The site is a folder of files on Cloudflare's network. A small Worker answers on
 | wrangler | The Worker and the site's files: `wrangler.jsonc`, published by CI on every push to `main` |
 | OpenTofu | Everything around it: the address, the `www` redirect, DNS records, DNSSEC, transport settings, the rule that lets AI crawlers in, and Web Analytics |
 
-The site used to live on Vercel. `vercel.json` is all that is left there: it sends the old address to the new one.
-
 Keep each thing in one place only, or the two tools undo each other's changes.
 
 ## Use

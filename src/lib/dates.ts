@@ -10,6 +10,8 @@ const sources: Record<string, string[]> = {
   "/tools": ["src/content/tool-map.ts"],
   "/reading": ["src/data/reading.json"],
   "/skills": ["src/content/skills.ts"],
+  "/about": ["src/content/about.ts"],
+  "/privacy": ["src/content/about.ts"],
   "/glossary": ["src/content/glossary.ts"],
 };
 type Dates = { published: string; modified: string };

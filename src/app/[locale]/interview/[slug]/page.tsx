@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { Flag } from "@/components/brand";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { Byline } from "@/components/byline";
 import { conceptIcons, Icon } from "@/components/icons";
 import { Case } from "@/components/interview/case";
 import { Compare } from "@/components/interview/compare";
@@ -35,6 +36,7 @@ export default async function Page({ params }: PageProps<"/[locale]/interview/[s
         <article className="min-w-0">
           <p className="flex items-center gap-2.5 text-sm font-medium text-model"><span className="icon-tile size-8"><Icon name={conceptIcons[q.concept]} weight="fill" className="size-5" /></span>{tk(q.concept as "rag")}</p>
           <h1 className="mt-3 text-3xl sm:text-4xl">{q.title}</h1>
+          <Byline path={`/interview/${slug}`} className="mt-3" />
           <p className="mt-6 rounded-panel bg-surface-secondary p-6 text-lg leading-relaxed sm:p-8">{q.ask}</p>
           <div className="mt-5"><Case steps={c.steps} /></div>
           <p className="mt-8 mb-4 text-muted">{t("tryFirst")}</p>

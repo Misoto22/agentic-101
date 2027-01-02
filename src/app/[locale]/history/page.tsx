@@ -3,6 +3,7 @@ import { getAttention, getDivision, getEras, getHistory } from "@/content";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { Banner, pick } from "@/components/art";
+import { Byline } from "@/components/byline";
 import { Attention } from "@/components/history/attention";
 import { Division } from "@/components/history/division";
 import { EventTable } from "@/components/history/event-table";
@@ -22,6 +23,7 @@ export default async function Page({ params }: PageProps<"/[locale]/history">) {
     <div className="mx-auto max-w-page px-4 py-4 sm:px-8 lg:py-6">
       <JsonLd data={{ "@type": "Article", headline: searchTitle(locale, "/history"), description: t("lead"), url: pageUrl(locale, "/history"), image: siteUrl + cardOf(locale, "/history"), inLanguage: languageTag[locale], author: maker, license: contentLicense, datePublished: dates?.published, dateModified: dates?.modified }} />
       <Banner side="left" art={pick("page-history", "model-vs-harness")} title={t("title")} text={t("lead")} />
+      <Byline path="/history" className="mt-4" />
       <section className="mt-16" aria-labelledby="paper"><Attention data={getAttention(locale)} /></section>
       <section className="mt-20" aria-label={t("title")}><Timeline items={items} eras={eras} /></section>
       <section className="mt-20" aria-labelledby="who"><h2 id="who" className="text-3xl sm:text-4xl">{t("whoTitle")}</h2>

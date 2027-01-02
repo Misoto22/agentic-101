@@ -13,6 +13,7 @@ import { markLesson } from "@/lib/mark-terms";
 import { origins } from "./origins";
 import { orbs, recipes } from "./orbs";
 import { paths } from "./paths";
+import { about, privacy } from "./about";
 import { eras, history } from "./history";
 import { skills } from "./skills";
 import { starts } from "./starts";
@@ -25,6 +26,8 @@ export const slugs = course.map((l) => l.slug);
 /** The outline: part 2, lesson 2.3, and the sections inside that lesson. */
 const no = (slug: string) => { const m = course.find((l) => l.slug === slug)!, p = parts.findIndex((x) => x.id === m.part); return `${p}.${course.filter((l) => l.part === m.part).findIndex((l) => l.slug === slug) + 1}`; };
 export const getParts = (locale: Locale) => localize(parts, locale).map((p) => ({ ...p, lessons: localize(course.filter((l) => l.part === p.id), locale).map((l) => ({ ...l, n: slugs.indexOf(l.slug) + 1, no: no(l.slug), sections: localize((bodies[l.slug]?.sections ?? []).map((s) => ({ id: s.id, title: s.title })), locale) })) }));
+export const getAbout = (locale: Locale) => localize(about, locale);
+export const getPrivacy = (locale: Locale) => localize(privacy, locale);
 export const getHistory = (locale: Locale) => localize(history, locale);
 export type HistoryItem = ReturnType<typeof getHistory>[number];
 export const getEras = (locale: Locale) => localize(eras, locale);
