@@ -25,7 +25,8 @@ documentation, cost, timing, screenshots, progress. Do them unasked, and put the
 
 If there is no `docs/scope.md` and the product is new, open **product-idea** now and follow its stages 1 to 3 before
 choosing a stack or writing code, also when the user said "build" or "ready to launch". Look for existing products, choose the
-form and the look, and draw the key screens first. In a run-through that takes minutes, not a conversation, and it decides more
+form and the look, and draw the key screens first. It starts with one short round of questions about the need
+([autonomy.md](../../shared/autonomy.md)); the rest of a run-through takes minutes, not a conversation, and it decides more
 of the result than any later step.
 
 ## What decides the quality

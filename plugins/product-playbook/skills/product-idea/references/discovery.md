@@ -35,7 +35,8 @@ project should live once they decide to go on. Design reads the borrow and avoid
 If the product stands on someone else's data, read its licence and terms first. The best source may forbid reuse, and that
 changes the product. If the answer differs by region, show it by region or say on the first screen what it covers.
 
-Start from what the user said, for example "something for photographers", and narrow it.
+Start from the need the user confirmed ([autonomy.md](../../../shared/autonomy.md)), write it at the top of `docs/scope.md` in
+their own words, and narrow it. Without it, mark the file "need not confirmed".
 
 1. **Who.** Offer two or three specific people: "a landscape photographer deciding whether to drive out tonight" is
    useful, "photographers" is not. Is the user one of them?
