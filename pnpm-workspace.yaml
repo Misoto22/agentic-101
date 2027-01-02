@@ -7,3 +7,6 @@ allowBuilds:
   workerd: false
 minimumReleaseAgeExclude:
   - "@misoto22/folio@0.26.0"
+# wrangler pins a ws with four known denial-of-service holes. Remove this once it ships 8.23.4 or later.
+overrides:
+  "ws@>=8.0.0 <8.23.4": ^8.23.4
