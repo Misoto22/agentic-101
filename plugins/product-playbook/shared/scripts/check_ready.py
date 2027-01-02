@@ -58,6 +58,9 @@ check("name", re.search(r"domain|域名", doc("brand"), re.I) and re.search(r"20
 check("search-phrases", len(rows) >= 8, f"docs/growth.md: at least 8 phrases people search for, each with the page or field that answers it (found {len(rows)})", ("site", "app"))
 check("crawler-policy", re.search(r"GPTBot|training|crawler|训练|抓取", doc("growth") + "".join(text[f] for f in named(r"robots")), re.I),
       "choose which AI crawlers may read the site; state it in robots.txt and docs/growth.md", ("site",))
+consoles = [l for l in (doc("launch") + "\n" + doc("growth")).splitlines() if re.search(r"20\d\d-\d\d-\d\d", l)]
+check("search-consoles", all(any(re.search(n, l, re.I) for l in consoles) for n in ("search console", "bing")),
+      "docs/launch.md: a line with a date each for Google Search Console and Bing: the account, the sitemap and what the console says", ("site",))
 check("one-owner", named(r"product\.json$") and named(r"tokens\.(json|css|ts)$"), "product.json owns name and address, tokens own colours and type")
 HEX = r"#[0-9a-f]{6}\b"
 owned = {h for f in named(r"tokens\.(json|css|ts)$") for h in re.findall(HEX, text.get(f, "").lower())} - {"#ffffff", "#000000"}
