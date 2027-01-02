@@ -64,6 +64,7 @@ Do not stretch the phone layout. Each platform must have its own reason to exist
 - [ ] TestFlight internal group first. Check that the build reaches the group, not only that it uploaded.
 - [ ] Store metadata as files, per locale, written and checked as [growth.md](growth.md) says; support and privacy URLs, review notes.
 - [ ] Screenshots from the real app; age rating; export compliance; a demo account if review needs one.
+- [ ] Featuring nomination drafted once the release date is set, at least three weeks ahead ([growth.md](growth.md)).
 
 ## Android release
 
