@@ -11,9 +11,10 @@ export const dynamicParams = false;
 /** One sentence that answers "what do AI jobs here ask for", with its numbers. */
 async function summary(locale: Locale, id: string) {
   const t = await getTranslations({ locale }), top = marketSummary(id), list = new Intl.ListFormat(locale === "en" ? "en-AU" : locale, { type: "conjunction" });
-  return { name: `${t(`countries.${id as "AU"}`)} · ${t("nav.insights")}`, text: t("insights.countryLead", { count: top.jobs, country: t(`countries.${id as "AU"}`), date: data.collected, skills: list.format(top.skills.slice(0, 5).map((x) => `${t(`concepts.${x.id as "mcp"}`)} ${x.percent}%`)) }) };
+  const count = top.jobs, place = t(`countries.${id as "AU"}`), named = (n: number) => list.format(top.skills.slice(0, n).map((x) => `${t(`concepts.${x.id as "mcp"}`)} ${x.percent}%`));
+  return { name: `${t(`countries.${id as "AU"}`)} · ${t("nav.insights")}`, text: t("insights.countryLead", { count, country: place, date: data.collected, skills: named(5) }), short: t("insights.countrySummary", { count, country: place, date: data.collected, skills: named(3) }) };
 }
-export async function generateMetadata({ params }: PageProps<"/[locale]/insights/[country]">) { const { locale, country } = await params, s = await summary(locale as Locale, country.toUpperCase()); return pageMeta(locale as Locale, `/insights/${country}`, { title: s.name, description: s.text }); }
+export async function generateMetadata({ params }: PageProps<"/[locale]/insights/[country]">) { const { locale, country } = await params, s = await summary(locale as Locale, country.toUpperCase()); return pageMeta(locale as Locale, `/insights/${country}`, { title: s.name, description: s.text, summary: s.short }); }
 export default async function Page({ params }: PageProps<"/[locale]/insights/[country]">) {
   const { locale, country } = await params, id = country.toUpperCase(); setRequestLocale(locale as Locale); if (!countries.includes(id)) notFound();
   const t = await getTranslations(), rows = rowsOf(id), aims = getPlan(locale as Locale).aims, about = await summary(locale as Locale, id);

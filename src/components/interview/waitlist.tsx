@@ -2,12 +2,13 @@
 import { Button } from "@misoto22/folio";
 import { useLocale, useTranslations } from "next-intl";
 import { type FormEvent, useState } from "react";
+import { Link } from "@/i18n/navigation";
 import { Icon } from "@/components/icons";
 
 type State = "idle" | "busy" | "joined" | "removed" | "invalid" | "busyServer" | "failed";
 /** Asks who would want the full question bank. The Worker keeps the address (worker/waitlist.ts). */
 export function Waitlist() {
-  const t = useTranslations("interview.waitlist"), locale = useLocale(), [email, setEmail] = useState(""), [state, setState] = useState<State>("idle");
+  const t = useTranslations("interview.waitlist"), tf = useTranslations("footer"), locale = useLocale(), [email, setEmail] = useState(""), [state, setState] = useState<State>("idle");
   const send = async (method: "POST" | "DELETE") => {
     setState("busy");
     try {
@@ -25,7 +26,7 @@ export function Waitlist() {
         <Button type="submit" className="h-10" disabled={state === "busy"}>{t("join")}</Button>
       </form>
       <p role="status" className={bad ? "mt-3 text-sm text-danger" : "mt-3 text-sm font-medium"}>{state === "joined" || state === "removed" || bad ? t(state as "joined") : ""}</p>
-      <p className="mt-2 max-w-measure text-xs text-muted">{t("privacy")} {email ? <button type="button" disabled={state === "busy"} onClick={() => void send("DELETE")} className="prose-link cursor-pointer">{t("remove")}</button> : null}</p>
+      <p className="mt-2 max-w-measure text-xs text-muted">{t("privacy")} <Link href="/privacy" className="prose-link">{tf("privacy")}</Link> {email ? <button type="button" disabled={state === "busy"} onClick={() => void send("DELETE")} className="prose-link cursor-pointer">{t("remove")}</button> : null}</p>
     </section>
   );
 }

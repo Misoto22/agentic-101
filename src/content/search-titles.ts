@@ -17,6 +17,8 @@ export const searchTitles: Record<string, Text> = {
   "/tools": { en: "AI agent tools, layer by layer", zh: "AI agent 工具地图：每个产品属于哪一层" },
   "/reading": { en: "Recommended articles on AI agents", zh: "AI agent 推荐阅读" },
   "/glossary": { en: "AI agent glossary: {terms} terms in plain words", zh: "AI agent 词汇表：{terms} 个术语的通俗解释" },
+  "/about": { en: "About the course and its author", zh: "关于本课程和作者" },
+  "/privacy": { en: "Privacy", zh: "隐私说明" },
   "/skills": { en: "Agent skills to learn AI and build products", zh: "Agent skill：看懂 AI，做出产品" },
   "/skills/explain-project": { en: "Let an agent explain any AI app to you", zh: "让 agent 讲解一个 AI 软件" },
   "/skills/look-before-build": { en: "Find existing products before you build", zh: "开发前先查有没有现成的产品" },

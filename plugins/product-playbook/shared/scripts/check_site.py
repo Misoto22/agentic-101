@@ -24,12 +24,16 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
+ROBOTS = {}  # address: its X-Robots-Tag header, filled by fetch
+
+
 def fetch(url, follow=True):
     """Return (status, content type, body, final URL); status 0 means no answer."""
     opener = urllib.request.build_opener(*([] if follow else [NoRedirect]))
     request = urllib.request.Request(url, headers={"User-Agent": AGENT})
     try:
         with opener.open(request, timeout=20) as answer:
+            ROBOTS[url] = ", ".join(answer.headers.get_all("X-Robots-Tag") or []).lower()
             return answer.status, answer.headers.get("Content-Type", ""), answer.read(5_000_000), answer.url
     except urllib.error.HTTPError as error:
         return error.code, error.headers.get("Content-Type", ""), b"", error.headers.get("Location") or url
@@ -77,19 +81,35 @@ class Head(HTMLParser):
     def robots(self):
         return {part.strip() for part in self.meta.get("robots", "").lower().split(",")}
 
+    def languages(self):
+        return {lang: href for rels, href, lang in self.links if lang and "alternate" in rels}
+
     def link(self, rel):
         return next((href for rels, href, _ in self.links if rel in rels), "")
 
 
+def own(html):
+    """The page without the code it carries: a page inside a page, and scripts that write tags."""
+    html = re.sub(r"""\bsrcdoc=("[^"]*"|'[^']*')""", "", html, flags=re.I)  # a page inside a page has its own code; first, as it can hold <script>
+    html = re.sub(r"(<script\b[^>]*>).*?</script>", r"\1</script>", html, flags=re.S | re.I)  # code that writes tags is not a tag
+    return html
+
+
 def assets(html):
     """Every local file a page names: pictures in all sizes and themes, scripts and styles."""
-    html = re.sub(r"(<script\b[^>]*>).*?</script>", r"\1</script>", html, flags=re.S | re.I)  # code that writes tags is not a tag
-    html = re.sub(r"""\bsrcdoc=("[^"]*"|'[^']*')""", "", html, flags=re.I)  # a page inside a page has its own code
     found = re.findall(r"""<(?:img|source|script|video|audio)\b[^>]*?\s(?:src|poster)=["']([^"']+)""", html)
     for group in re.findall(r"""\bsrcset=["']([^"']+)""", html, re.I):
         found += [part.split()[0] for part in re.split(r",\s+", group) if part.split()]
     found += re.findall(r"""<link\b[^>]*?rel=["'](?:stylesheet|preload)["'][^>]*?href=["']([^"']+)""", html)
     return {f.replace("&amp;", "&") for f in found if not f.startswith(("data:", "blob:", "#"))}
+
+
+def owner_records(domain, origin, head):
+    """Signs that a search engine was told who owns the site: (Google, Bing). Another method, such as a CNAME for Bing, leaves no sign here."""
+    _, _, body, _ = fetch(f"https://dns.google/resolve?name={domain}&type=TXT")
+    google = b"google-site-verification=" in body or bool(head.meta.get("google-site-verification"))
+    status, _, body, _ = fetch(origin + "/BingSiteAuth.xml")
+    return google, bool(head.meta.get("msvalidate.01")) or (status == 200 and b"<user>" in body)
 
 
 def skips_level(levels):
@@ -174,9 +194,9 @@ def main():
         bad = [f"{u} {g[0]}" for u, g in zip(pages, got) if g[0] != 200]
         check(f"{len(pages)} pages from the sitemap answer 200", not bad, "; ".join(bad[:5]))
         texts = {u: g[2].decode("utf-8", "replace") for u, g in zip(pages, got) if g[0] == 200}
-        files = sorted({urljoin(u, f) for u, t in texts.items() for f in assets(t)})
+        files = sorted({urljoin(u, f) for u, t in texts.items() for f in assets(own(t))})
         for u, t in texts.items():
-            for css in re.findall(r"url\(['\"]?([^'\")]+)", t):
+            for css in re.findall(r"url\(['\"]?([^'\")]+)", own(t)):
                 files += [urljoin(u, css)] if not css.startswith(("data:", "#")) else []
         files = sorted({here(f) for f in files if urlsplit(here(f)).netloc == parts.netloc})
         bad = [f"{u} {g[0]}" for u, g in zip(files, pool.map(fetch, files)) if g[0] != 200]
@@ -194,10 +214,23 @@ def main():
         check(name, not bad, f"{len(bad)} pages, such as {', '.join(bad[:3])}", required)
 
     pages_where("no page in the sitemap says noindex", lambda h: h.robots() & {"noindex", "none"}, required=True)
+    bad = [u for u in heads if re.search(r"\b(noindex|none|nosnippet|max-snippet:\s*0)\b", ROBOTS.get(u, ""))]
+    check("no X-Robots-Tag header hides a page or its snippet", not bad, f"{len(bad)} pages, such as {', '.join(bad[:3])}", required=False)
+    bad = [u for u, h in heads.items() if h.link("canonical") and here(urljoin(u, h.link("canonical"))) != u]
+    check("each page in the sitemap is its own canonical", not bad, f"{len(bad)} pages, such as {', '.join(bad[:3])}", required=False)
+    bad = [f"{u} -> {to}" for u, h in heads.items() for to in {here(urljoin(u, x)) for x in h.languages().values()}
+           if to in heads and u not in {here(urljoin(to, x)) for x in heads[to].languages().values()}]
+    check("language versions point at each other", not bad, f"{len(bad)} links, such as {'; '.join(bad[:2])}", required=False)
+    told = {}
+    for u, h in heads.items():
+        told.setdefault((h.meta.get("description", "").strip(), h.lang), []).append(u)
+    twice = [v for (text, _), v in told.items() if text and len(v) > 1]
+    check("each page has its own description", not twice, "; ".join(" = ".join(v[:2]) for v in twice[:3]), required=False)
+    pages_where("every page has a description, of 200 characters at most", lambda h: not 0 < len(h.meta.get("description", "").strip()) <= 200)
     pages_where("no page limits its snippet", lambda h: h.robots() & {"nosnippet", "max-snippet:0"})
     pages_where("one H1 on each page", lambda h: h.headings.count(1) != 1)
     pages_where("headings skip no level", lambda h: skips_level(h.headings))
-    pages_where("every picture has an alt attribute", lambda h: h.no_alt)
+    pages_where("every picture has an alt attribute (empty counts: look at those yourself)", lambda h: h.no_alt)
 
     linked = {}
     for u, h in heads.items():
@@ -222,6 +255,12 @@ def main():
         status, _, _, target = fetch(f"https://www.{parts.netloc}/", follow=False)
         ok = status in (301, 308) and urlsplit(target).netloc == parts.netloc
         check("www redirects to the bare domain", ok, str(status or "no answer"), required=False)
+
+    if not local:
+        google, bing = owner_records(parts.netloc.removeprefix("www."), origin, head)
+        check("ownership record for Google Search Console", google, "none in DNS or on the home page", required=False)
+        check("ownership record for Bing Webmaster Tools", bing, "no BingSiteAuth.xml or meta tag; a CNAME would not show here", required=False)
+        print("NOTE  a record is not a submitted sitemap: open both consoles (growth.md, Read the consoles)")
 
     if args.ios or args.android:
         for path in ("/privacy", "/terms", "/support"):

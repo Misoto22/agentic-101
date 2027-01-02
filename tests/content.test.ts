@@ -167,6 +167,9 @@ test("every picture has its small copy and every page its share cards", () => {
   for (const f of globSync("public/pictures/{art,map,terms,orbs,places}/*.avif")) assert.ok(existsSync(f.replace("public/", "").replace("avif", "webp")), `${f}: no WebP original for browsers without AVIF`);
   // <Picture> is what gives those browsers the WebP file.
   for (const f of globSync("src/**/*.tsx")) assert.ok(!/<img[^>]*\.\.\.\w+Image\(/.test(readFileSync(f, "utf8")), `${f}: draw it with <Picture>`);
+  // A build moves public/pictures to an address with a fingerprint, so a path written by hand works in development and is missing on the live site.
+  for (const f of globSync("src/**/*.{ts,tsx}")) if (f !== "src/lib/picture.ts") assert.ok(!/["'`(]\/pictures\//.test(readFileSync(f, "utf8")), `${f}: take the address from picture() in lib/picture.ts`);
+  for (const [, file] of readFileSync("src/content/skill-cases.ts", "utf8").matchAll(/(?:plain|made): "(skills\/[^"]+)"/g)) assert.ok(existsSync(`public/pictures/${file}`), `${file}: no such picture`);
   const pages = ["home", "learn", "paths", "history", "insights", "tools", "reading", "glossary", "skills", ...skills.map((s) => `skills-${s.slug}`), "agents", "insights-au", "insights-cn", "insights-hk", "interview", ...interview.map((q) => `interview-${q.slug}`), ...course.map((l) => `learn-${l.slug}`)];
   for (const l of ["en", "zh", "zh-Hant"]) for (const p of pages) assert.ok(existsSync(`public/og/${l}/${p}.jpg`), `${l}/${p}: run node scripts/cards.mjs`);
 });
@@ -198,7 +201,7 @@ test("benchmarks link to their scores and do not copy them", () => {
   for (const d of json("benchmarks").dimensions) { assert.match(d.benchmark.url, /^https:/, d.id); assert.ok(!("scores" in d), `${d.id}: scores belong to the site that measured them`); }
 });
 test("titles for search results belong to real pages, differ and are not cut off", () => {
-  const pages = ["/learn", "/paths", "/history", "/insights", "/insights/au", "/insights/cn", "/insights/hk", "/tools", "/reading", "/glossary", "/skills", ...skills.map((s) => `/skills/${s.slug}`), "/agents", ...slugs.map((s) => `/learn/${s}`), "/interview", ...interview.map((q) => `/interview/${q.slug}`)];
+  const pages = ["/learn", "/paths", "/history", "/insights", "/insights/au", "/insights/cn", "/insights/hk", "/tools", "/reading", "/glossary", "/skills", ...skills.map((s) => `/skills/${s.slug}`), "/agents", "/about", "/privacy", ...slugs.map((s) => `/learn/${s}`), "/interview", ...interview.map((q) => `/interview/${q.slug}`)];
   assert.deepEqual(pages.filter((p) => !searchTitles[p]), [], "no title for search results");
   for (const [path, t] of Object.entries(searchTitles)) { assert.ok(pages.includes(path), path); assert.ok(t.en.length <= 50 && t.zh.length <= 32, `${path}: too long`); }
   for (const l of ["en", "zh"] as const) { const all = Object.values(searchTitles).map((t) => t[l]); assert.equal(new Set(all).size, all.length, l); }

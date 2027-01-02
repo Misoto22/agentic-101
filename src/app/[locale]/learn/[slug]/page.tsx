@@ -1,7 +1,7 @@
 import { FileMdIcon } from "@phosphor-icons/react/dist/ssr";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { getInterview, getLesson, getParts, getPlan, getReading, slugs } from "@/content";
+import { getInterview, getLesson, getParts, getPlan, getReading, getSkills, slugs } from "@/content";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { Flag, TechIcon } from "@/components/brand";
@@ -21,7 +21,7 @@ import { DoneButton, Quiz } from "@/components/lesson/quiz";
 import { TocAside, TocInline, type TocItem } from "@/components/lesson/toc";
 import { ReadingList } from "@/components/reading-list";
 import { conceptShare, countries } from "@/lib/jobs";
-import { issueUrl, siteUrl } from "@/lib/site";
+import { author, issueUrl, siteUrl } from "@/lib/site";
 import { datesOf } from "@/lib/dates";
 import { cardOf, contentLicense, courseId, crumbs, JsonLd, languageTag, maker, pageMeta, pageUrl } from "@/lib/seo";
 import { cn } from "@/lib/utils";
@@ -37,6 +37,8 @@ function entry(b: Localized<Block>, practice: string, gate: string): Omit<TocIte
     case "note": return { title: b.title.replaceAll("`", ""), icon: b.tone === "warn" ? "warning" : b.tone === "example" ? "flask" : "idea" };
   }
 }
+/** Lessons about skills and about Claude Code lead to every skill. Other lessons lead to the skills that name them. */
+const skillLessons = ["skills", "claude-code-dissected"];
 const partId = (section: string, i: number) => `${section}-${i + 1}`;
 
 export const generateStaticParams = () => slugs.map((slug) => ({ slug }));
@@ -60,7 +62,7 @@ export default async function Page({ params }: PageProps<"/[locale]/learn/[slug]
         </div>
         <header><ArtHero art={slug} side={side} icon={l.meta.icon} plate={l.partIndex} className="flex flex-col-reverse md:flex-col md:justify-center">
           <div className={cn("p-6 sm:p-9 md:min-h-72 md:w-[46%] md:content-center", side === "right" && "md:ml-auto")}>
-            <p aria-hidden className="text-2xl font-semibold tabular-nums opacity-85">{l.no}</p><h1 className="mt-1 text-3xl sm:text-4xl"><Phrases text={l.meta.title} /></h1><p className="mt-3 text-lg text-balance">{l.meta.question}</p><p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-medium"><Icon name="timer" weight="bold" className="size-4.5" />{t("minutes", { n: l.meta.minutes })}{dates ? <><span aria-hidden>·</span><time dateTime={dates.modified}>{t("updated", { date: new Intl.DateTimeFormat(locale === "en" ? "en-AU" : locale, { dateStyle: "long", timeZone: "UTC" }).format(new Date(dates.modified)) })}</time></> : null}{l.meta.advanced ? <span className="rounded-full border border-current px-2.5 py-0.5">{t("advanced")}</span> : null}</p></div>
+            <p aria-hidden className="text-2xl font-semibold tabular-nums opacity-85">{l.no}</p><h1 className="mt-1 text-3xl sm:text-4xl"><Phrases text={l.meta.title} /></h1><p className="mt-3 text-lg text-balance">{l.meta.question}</p><p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-medium"><Icon name="timer" weight="bold" className="size-4.5" />{t("minutes", { n: l.meta.minutes })}<span aria-hidden>·</span><Link href="/about" className="hover:underline">{t("by", { name: author.name })}</Link>{dates ? <><span aria-hidden>·</span><time dateTime={dates.modified}>{t("updated", { date: new Intl.DateTimeFormat(locale === "en" ? "en-AU" : locale, { dateStyle: "long", timeZone: "UTC" }).format(new Date(dates.modified)) })}</time></> : null}{l.meta.advanced ? <span className="rounded-full border border-current px-2.5 py-0.5">{t("advanced")}</span> : null}</p></div>
         </ArtHero></header>
         {body ? (
           <>
@@ -76,7 +78,8 @@ export default async function Page({ params }: PageProps<"/[locale]/learn/[slug]
                 <p className="mt-4 text-xs text-muted">{t("demandNote")}</p></aside>
             ) : null}
             <section className="mt-14" aria-labelledby="tools"><h2 id="tools" className="text-3xl">{t("tools")}</h2><p className="mt-1 mb-5 text-muted">{t("toolsNote")}</p>
-              <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{body.tools.map((x) => <li key={x.name}><a href={x.url} className="panel flex h-full gap-3.5 p-4 transition-colors hover:border-foreground/40"><TechIcon id={x.brand} label={x.name} className="size-10" /><span><span className="block font-medium">{x.name}</span><span className="block text-sm text-muted">{x.text}</span></span></a></li>)}</ul></section>
+              <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{body.tools.map((x) => <li key={x.name}><a href={x.url} className="panel flex h-full gap-3.5 p-4 transition-colors hover:border-foreground/40"><TechIcon id={x.brand} label={x.name} className="size-10" /><span><span className="block font-medium">{x.name}</span><span className="block text-sm text-muted">{x.text}</span></span></a></li>)}</ul>
+              {getSkills(locale).filter((s) => skillLessons.includes(slug) || s.lessons.some((x) => x.slug === slug)).map((s) => <p key={s.slug} className="mt-5">{t("skillFor")}: <Link href={`/skills/${s.slug}`} className="prose-link font-medium">{s.title}</Link></p>)}</section>
             <section className="mt-14" aria-labelledby="quiz"><h2 id="quiz" className="text-3xl">{t("quiz")}</h2><p className="mt-1 mb-5 text-muted">{t("quizNote", { n: body.quiz.length })}</p><Quiz items={body.quiz} />{questions.length ? <div className="mt-6"><p className="text-sm font-medium">{ti("practise")}</p><ul className="mt-1">{questions.map((q) => <li key={q.slug}><Link href={`/interview/${q.slug}`} className="flex items-center gap-2.5 border-b border-border py-2.5 hover:text-link"><Icon name="chats" weight="fill" className="size-5 shrink-0 text-tool" />{q.title}</Link></li>)}</ul></div> : null}</section>
             {read.length ? <section className="mt-14" aria-labelledby="reading"><h2 id="reading" className="mb-5 text-3xl">{t("reading")}</h2><ReadingList items={read.slice(0, 3)} /></section> : null}
             <section className="mt-14" aria-labelledby="sources"><h2 id="sources" className="mb-4 text-3xl">{t("sources")}</h2><Sources items={body.sources} /></section>
