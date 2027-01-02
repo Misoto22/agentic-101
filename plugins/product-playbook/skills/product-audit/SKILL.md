@@ -13,6 +13,10 @@ no edits, deploys, console changes or issues until the user picks what to fix.
 Script paths below are relative to this skill's folder. Use only the checklists that fit the project: [surfaces.md](../../shared/surfaces.md)
 lists the kinds that need fewer.
 
+When the user asks about one subject, such as SEO, do steps 1, 2 and 10 in full and the rest only for that subject; say in the
+report what was left out. For SEO that means: in 3 to 5 the facts that search engines read (address, titles, descriptions, dates, the
+one-line description); 6 and 7 in full; in 8 all of growth.md and the parts of web.md on pages, speed and privacy.
+
 ## Steps
 
 1. **Read the project's own rules first:** `AGENTS.md`, README, decisions, the CI checks. Audit the current `main`; if
@@ -30,7 +34,8 @@ lists the kinds that need fewer.
    It finds style values, addresses and ids, not rules or copy.
 5. **Look for what the scan cannot see:** the same rule written in two languages, two components doing one job, two
    names for one thing, copy that differs between site, store and profiles, routes or journeys nothing measures, a policy that disagrees with the code.
-6. **Check the live site,** if it has one: `python3 ../../shared/scripts/check_site.py https://<domain>` with `--ios` or `--android`.
+6. **Check the live site,** if it has one: `python3 ../../shared/scripts/check_site.py https://<domain>`. Add `--ios` or
+   `--android` only when there is such an app.
 7. **Open the search consoles** of a public site, yourself, through a Search Console server or a browser where the user is signed in. Ownership records in DNS only
    show that someone began. Follow [Read the consoles](../../shared/growth.md#read-the-consoles): look only, change nothing.
    An SEO audit without this step is not finished.
@@ -69,9 +74,11 @@ Verdict: <one or two sentences>
 | # | Result | Finding | Evidence | Fix | Size |
 
 Owner map: <fact, owner file, guarded or not>
-Search consoles (public site): Google <account, sitemap and its last read, indexed pages, clicks, top queries>; Bing <the same>
+Search consoles (public site): Google <account, sitemap and its last read, indexed pages, clicks, top queries, date of the data>; Bing <the same>
 Not verified: <item, what is needed to check it>
 ```
+
+Size is S (under an hour), M (a day) or L (more). Small improvements that break nothing go in as **Missing**, last.
 
 Then propose the smallest set of fixes that removes the most risk. A usual order is: name the owner, point every use
 at it, add the check, delete the copies. Do not suggest a rewrite, or moving files only to match the default paths.

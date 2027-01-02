@@ -54,7 +54,8 @@ def run(*cmd, timeout=40):
 
 
 def account(name, need, ok, online, purpose, fix):
-    return (name, need, "ok" if online and ok() else "signed out" if online else "not checked", purpose, fix if online else "add --online")
+    state = "not checked" if not online else "ok" if ok() else "signed out"
+    return (name, need, state, purpose, {"ok": "", "signed out": fix}.get(state, "add --online"))
 
 
 def search_console_server():

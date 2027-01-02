@@ -12,10 +12,10 @@ Find out what works here, fix only what the product needs, and keep the answer i
 Choose the parts the product needs, from `web`, `infra`, `ios`, `android`, `rust`, `visuals`, `growth`:
 
 ```bash
-python3 ${CLAUDE_PLUGIN_ROOT}/shared/scripts/doctor.py --for web,infra,visuals --online
+python3 ../../shared/scripts/doctor.py --for web,infra,visuals --online
 ```
 
-`--online` asks GitHub and Cloudflare who is signed in. The script changes nothing. Never assume a tool or login from
+The path is relative to this skill's folder. `--online` asks GitHub and Cloudflare who is signed in. The script changes nothing. Never assume a tool or login from
 an earlier project; "found" is not "works" until it has done something once.
 
 ## 2. Say what matters

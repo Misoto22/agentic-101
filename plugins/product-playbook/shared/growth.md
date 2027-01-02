@@ -57,7 +57,7 @@ An answer engine quotes a page it can fetch, understand and trust.
 - [ ] Google asks for nothing special for its AI answers: the page must be indexed and allowed a snippet
       ([guide](https://developers.google.com/search/docs/appearance/ai-features)). `nosnippet` keeps text out of them.
       Look for a forgotten `nosnippet`, `max-snippet` or `noindex`, in the page and in the `X-Robots-Tag` header.
-      In Search Console, check that the site is included in Search generative AI features: without it, no page is shown there.
+      In Search Console, check in Settings that the site is included in Search generative AI features: without it, no page is shown there.
 - [ ] No separate page for each wording of one question. Google counts pages made mainly to steer its rankings or AI answers as
       spam, and matches by meaning ([guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)).
 - [ ] Articles and factual pages name who wrote or checked them, with a line on why they know and a link to their profile.
@@ -67,7 +67,7 @@ An answer engine quotes a page it can fetch, understand and trust.
 - [ ] `/llms.txt`: what the product is, its main pages and facts. Cheap and useful to agents; Google says it changes
       nothing in Search. Do not promise more.
 - [ ] After launch, ask three assistants the chosen phrases once a month. Record who is named and which page is cited.
-      For Google, read the generative AI report in Search Console instead of guessing.
+      For Google, read the generative AI report in Search Console, if the property has one yet, instead of guessing.
 
 ## On other sites
 
@@ -134,7 +134,7 @@ app worth showing, and nothing here promises a place or downloads.
 - [ ] Core Web Vitals from real visitors are good, not only in Lighthouse ([observability.md](observability.md)).
 - [ ] Analytics without cookies (such as Umami or Cloudflare Web Analytics), named in the privacy policy.
 - [ ] If Chinese search matters, look up the current Baidu requirements first.
-- [ ] Server or CDN logs show that the crawlers you allow arrive and get 200. Anyone can use a crawler's name: confirm it
+- [ ] Server or CDN logs show that the crawlers you allow arrive and get 200 (on Cloudflare: AI Crawl Control). Count by status code and path: probes for secret files are in there too. Anyone can use a crawler's name: confirm it
       by the address ranges or reverse DNS its owner publishes. A request you send with that name does not prove access.
 
 ### Read the consoles
@@ -144,11 +144,13 @@ it); otherwise, and for Bing, the browser where the user is signed in.
 
 1. Open `https://search.google.com/search-console/sitemaps?resource_id=sc-domain:<domain>`. "You don't have access" is about one
    account: try the others (`/u/1/`, `/u/2/` after the host), and a property by address (`https://<domain>/`), before you say it is not there.
-2. Note the account that owns it, when the sitemap was last read and with how many pages.
+2. Note when the sitemap was last read and with how many pages, and who owns the property (Settings, Users and permissions).
 3. Pages: indexed and not indexed, with the reasons. Look at the date of the report: it runs days behind, and a new site shows nothing yet.
+   Before you report pages as not indexed, inspect two or three of them with URL inspection, which is newer. Do not request indexing.
 4. Performance: clicks, impressions, place, the top queries and pages. Put them in `docs/growth.md` with the date, and replace guesses there.
-5. Open `https://www.bing.com/webmasters/sitemaps?siteUrl=https://<domain>/`, and look at the list of sites too. Note the same facts.
-6. Not there is a finding: **Missing**, with the steps to add it. No signed-in browser: ask the user to sign in, once, and go on
+5. In Bing, look at the list of sites first (`https://www.bing.com/webmasters/home`), then open
+   `https://www.bing.com/webmasters/sitemaps?siteUrl=https://<domain>/`. Note the same facts.
+6. Not there, or there but not verified, is a finding: **Missing**, with the next step. No signed-in browser: ask the user to sign in, once, and go on
    with the rest meanwhile.
 
 Adding a site, an owner or a sitemap changes the account. Do it when the user asked for it, and check it afterwards.

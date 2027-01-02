@@ -24,12 +24,16 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
+ROBOTS = {}  # address: its X-Robots-Tag header, filled by fetch
+
+
 def fetch(url, follow=True):
     """Return (status, content type, body, final URL); status 0 means no answer."""
     opener = urllib.request.build_opener(*([] if follow else [NoRedirect]))
     request = urllib.request.Request(url, headers={"User-Agent": AGENT})
     try:
         with opener.open(request, timeout=20) as answer:
+            ROBOTS[url] = ", ".join(answer.headers.get_all("X-Robots-Tag") or []).lower()
             return answer.status, answer.headers.get("Content-Type", ""), answer.read(5_000_000), answer.url
     except urllib.error.HTTPError as error:
         return error.code, error.headers.get("Content-Type", ""), b"", error.headers.get("Location") or url
@@ -76,6 +80,9 @@ class Head(HTMLParser):
 
     def robots(self):
         return {part.strip() for part in self.meta.get("robots", "").lower().split(",")}
+
+    def languages(self):
+        return {lang: href for rels, href, lang in self.links if lang and "alternate" in rels}
 
     def link(self, rel):
         return next((href for rels, href, _ in self.links if rel in rels), "")
@@ -207,10 +214,23 @@ def main():
         check(name, not bad, f"{len(bad)} pages, such as {', '.join(bad[:3])}", required)
 
     pages_where("no page in the sitemap says noindex", lambda h: h.robots() & {"noindex", "none"}, required=True)
+    bad = [u for u in heads if re.search(r"\b(noindex|none|nosnippet|max-snippet:\s*0)\b", ROBOTS.get(u, ""))]
+    check("no X-Robots-Tag header hides a page or its snippet", not bad, f"{len(bad)} pages, such as {', '.join(bad[:3])}", required=False)
+    bad = [u for u, h in heads.items() if h.link("canonical") and here(urljoin(u, h.link("canonical"))) != u]
+    check("each page in the sitemap is its own canonical", not bad, f"{len(bad)} pages, such as {', '.join(bad[:3])}", required=False)
+    bad = [f"{u} -> {to}" for u, h in heads.items() for to in {here(urljoin(u, x)) for x in h.languages().values()}
+           if to in heads and u not in {here(urljoin(to, x)) for x in heads[to].languages().values()}]
+    check("language versions point at each other", not bad, f"{len(bad)} links, such as {'; '.join(bad[:2])}", required=False)
+    told = {}
+    for u, h in heads.items():
+        told.setdefault((h.meta.get("description", "").strip(), h.lang), []).append(u)
+    twice = [v for (text, _), v in told.items() if text and len(v) > 1]
+    check("each page has its own description", not twice, "; ".join(" = ".join(v[:2]) for v in twice[:3]), required=False)
+    pages_where("every page has a description, of 200 characters at most", lambda h: not 0 < len(h.meta.get("description", "").strip()) <= 200)
     pages_where("no page limits its snippet", lambda h: h.robots() & {"nosnippet", "max-snippet:0"})
     pages_where("one H1 on each page", lambda h: h.headings.count(1) != 1)
     pages_where("headings skip no level", lambda h: skips_level(h.headings))
-    pages_where("every picture has an alt attribute", lambda h: h.no_alt)
+    pages_where("every picture has an alt attribute (empty counts: look at those yourself)", lambda h: h.no_alt)
 
     linked = {}
     for u, h in heads.items():
