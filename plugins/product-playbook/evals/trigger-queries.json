@@ -212,5 +212,41 @@
  {
   "query": "build me a python script that renames all the photos in a folder by date",
   "should_trigger": false
+ },
+ {
+  "query": "我的 app 上架六周只有 25 个用户，听说 App Store Connect 能填提名表，帮我写一份",
+  "should_trigger": true,
+  "skill": "product-build"
+ },
+ {
+  "query": "how do I get ChatGPT and Google AI answers to cite my site tidewatch.example? I was going to add llms.txt",
+  "should_trigger": true,
+  "skill": "product-build"
+ },
+ {
+  "query": "帮我看看怎么让 AI 搜索引用我的网站，AEO 该怎么做",
+  "should_trigger": true,
+  "skill": "product-build"
+ },
+ {
+  "query": "my iOS app is live but nobody finds it in App Store search, fix the keywords and subtitle with me",
+  "should_trigger": true,
+  "skill": "product-build"
+ },
+ {
+  "query": "what does the acronym AEO stand for?",
+  "should_trigger": false
+ },
+ {
+  "query": "write a python function that parses a sitemap.xml and returns the urls",
+  "should_trigger": false
+ },
+ {
+  "query": "my App Store Connect upload fails with ITMS-90683, missing purpose string, fix it",
+  "should_trigger": false
+ },
+ {
+  "query": "帮我写一条小红书文案，介绍我周末去的咖啡店",
+  "should_trigger": false
  }
 ]
