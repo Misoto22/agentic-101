@@ -38,8 +38,8 @@ const card = async (path) => {
   const page = await (await fetch(base + path)).text(), meta = (k) => page.match(new RegExp(`<meta (?:property|name)="${k}" content="([^"]*)"`))?.[1] ?? "";
   const [, locale, ...rest] = path.split("/"), id = rest.join("-") || "home", name = meta("og:site_name"), sub = `/${rest.join("/")}`;
   // The home title carries the site's name, which the card already shows. A lesson's description opens with its question,
-  // and a market's ends with a note on the filters, which a card has no use for.
-  const title = meta("og:title").replace(`${name} · `, "").replace(/ · .*/, ""), all = meta("og:description"), text = rest[0] === "learn" && rest[1] ? all.match(/^.*?[?？]/)?.[0] ?? all : all.replace(/(?<=[.。])[^.。]+[.。]$/, (last) => (rest[0] === "insights" && rest[1] ? "" : last));
+  // and a market's ends with a note on the filters, which a card has no use for. The page of all skills says more than fits, so its card stops after two sentences.
+  const title = meta("og:title").replace(`${name} · `, "").replace(/ · .*/, ""), all = meta("og:description"), text = sub === "/skills" ? all.match(/^(?:.*?[.。](?=\s|[^.。]|$)){2}/)?.[0] ?? all : rest[0] === "learn" && rest[1] ? all.match(/^.*?[?？]/)?.[0] ?? all : all.replace(/(?<=[.。])[^.。]+[.。]$/, (last) => (rest[0] === "insights" && rest[1] ? "" : last));
   const from = join(work, `${locale}-${id}.html`), shot = from.replace("html", "png"), to = `public/og/${locale}/${id}.jpg`;
   writeFileSync(from, html({ lang: locale, title, text, name, pic: picture(sub) }));
   mkdirSync(`public/og/${locale}`, { recursive: true });

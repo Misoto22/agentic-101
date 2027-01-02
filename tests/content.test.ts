@@ -220,12 +220,8 @@ test("the plugin names real lessons, and its marketplace entry matches it", () =
     for (const [, slug] of text.matchAll(/agentic101\.org\/en\/learn\/([a-z-]+)/g)) assert.ok(slugs.includes(slug), `${f}: ${slug}`);
     for (const [, path] of text.matchAll(/\$\{CLAUDE_PLUGIN_ROOT\}\/([\w./-]+)/g)) assert.ok(existsSync(`${root}/${path}`), `${f}: ${path}`);
   }
-  const files = globSync(`${root}/skills/*/SKILL.md`);
-  for (const f of files) assert.match(readFileSync(f, "utf8"), new RegExp(`^---
-name: ${f.split("/").at(-2)}
-`), f);
-  assert.deepEqual(files.map((f) => f.split("/").at(-2)).sort(), skills.map((s) => s.slug).sort(), "every skill has a page");
-  for (const s of skills) { walk(s, (t) => assert.ok(t.en.trim() && t.zh.trim(), `${s.slug}: empty text`)); for (const x of s.demo.sections) if (x.type === "walk") for (const p of x.steps) assert.ok(x.stops.some((o) => o.id === p.at), `${s.slug}: ${p.at}`); for (const l of s.lessons) assert.ok(slugs.includes(l), `${s.slug}: ${l}`); }
+  assert.deepEqual(globSync("plugins/*/skills/*/SKILL.md").map((f) => `${f.split("/")[1]}/${f.split("/").at(-2)}`).sort(), skills.filter((s) => s.plugin).map((s) => `${s.plugin}/${s.slug}`).sort(), "every skill has a page");
+  for (const s of skills) { assert.ok(Boolean(s.plugin) !== Boolean(s.by), `${s.slug}: a plugin of ours, or its maker`); walk(s, (t) => assert.ok(t.en.trim() && t.zh.trim(), `${s.slug}: empty text`)); assert.ok(s.example.rows.length && s.how && s.inside.files.length, `${s.slug}: no case`); walk(s, (t) => { for (const x of [t.en, t.zh]) assert.equal(x.split("**").length % 2, 1, `${s.slug}: open mark in ${x}`); }); assert.ok(s.score || s.tested, `${s.slug}: what the tests say`); for (const x of s.demo?.sections ?? []) if (x.type === "walk") for (const p of x.steps) assert.ok(x.stops.some((o) => o.id === p.at), `${s.slug}: ${p.at}`); for (const l of s.lessons) assert.ok(slugs.includes(l), `${s.slug}: ${l}`); }
 });
 
 test("every plugin is in the marketplace, and its files point at files that exist", () => {

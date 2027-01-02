@@ -174,8 +174,8 @@ export const fineTuning: LessonBody | null = {
   tools: [
     { name: "TRL", brand: "huggingface", url: "https://huggingface.co/docs/trl/main/en/sft_trainer", text: { en: "A Python library for training language models on your examples.", zh: "用自己的例子训练语言模型的 Python 库。" } },
     { name: "PEFT", brand: "huggingface", url: "https://huggingface.co/docs/peft/main/en/conceptual_guides/lora", text: { en: "Adds LoRA and similar low-cost methods. It works together with TRL.", zh: "提供 LoRA 等省资源的方法，可以和 TRL 一起用。" } },
-    { name: "Unsloth", url: "https://unsloth.ai/docs/get-started/fine-tuning-llms-guide", text: { en: "A beginner guide and tools for LoRA training with less memory. It can export a model for Ollama.", zh: "有适合新手的教程，也有省内存的 LoRA 训练工具，结果可以导出给 Ollama 使用。" } },
-    { name: "Tinker", url: "https://thinkingmachines.ai/tinker/", text: { en: "Trains open-weight models with LoRA through an API, so you do not manage the machines.", zh: "通过 API 用 LoRA 训练开放权重模型，不用自己管理机器。" } },
+    { name: "Unsloth", brand: "unsloth", url: "https://unsloth.ai/docs/get-started/fine-tuning-llms-guide", text: { en: "A beginner guide and tools for LoRA training with less memory. It can export a model for Ollama.", zh: "有适合新手的教程，也有省内存的 LoRA 训练工具，结果可以导出给 Ollama 使用。" } },
+    { name: "Tinker", brand: "thinking-machines", url: "https://thinkingmachines.ai/tinker/", text: { en: "Trains open-weight models with LoRA through an API, so you do not manage the machines.", zh: "通过 API 用 LoRA 训练开放权重模型，不用自己管理机器。" } },
     { name: "Amazon Bedrock", brand: "bedrock", url: "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html", text: { en: "Hosted fine-tuning and distillation for a fixed list of models.", zh: "对清单内的模型提供托管的微调和蒸馏。" } },
   ],
   quiz: [

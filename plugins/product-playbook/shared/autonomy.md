@@ -2,8 +2,26 @@
 
 The aim is a better product with less of the user's time. Choose the mode from what they gave, and say which one it is.
 
-**Run through:** they asked for the product, however rough the idea, or said to get on with it. One sentence is enough:
-the audience, scope, name, look, search work and words are then yours to decide, at the same quality as from a full brief. Do not stop at gates. At each
+## First, what only they know
+
+Before the scope, in both modes, ask about the need in one short round. A one-line request names a product, not the
+trouble behind it, and a design made from the line alone suits everyone and helps no one. At most three questions, each
+with a few concrete answers to pick from and room for their own:
+
+1. **The last time it went wrong.** What happened, and who minded? Not "what features do you want?".
+2. **Who opens it, when and where,** and what they do about it today.
+3. **What they would be glad to look at.** Two or three real products that differ in kind, shown as pictures where you can.
+   Ask which is closest and what puts them off.
+
+Skip what they have already said. If an answer stays general ("make it fair"), ask once for an example. Then say the need back in
+two sentences: for whom, in which moment, and what must be different afterwards. Everything later is tested against it: if
+a feature or a screen would fit another need just as well, change it. They can wave the questions away ("you decide"), and where nobody can
+answer, as in an automated run, go on, and put "need not confirmed" first in the result.
+
+## Then the mode
+
+**Run through:** they asked for the product, however rough the idea, or said to get on with it. Once the need is clear,
+the scope, name, look, search work and words are yours to decide, at the same quality as from a full brief. Do not stop at gates. At each
 one, take your own recommendation, record it, and continue to the furthest point that can be undone: designed key
 screens, a prototype, or a working build on this computer.
 
@@ -12,7 +30,7 @@ screens, a prototype, or a working build on this computer.
 In **run through**:
 
 - Fill a gap with the most sensible choice, and write it in `docs/assumptions.md`: what was assumed, why, and what
-  changes if it is wrong. Ask at the start only if two readings would give two different products, and ask once.
+  changes if it is wrong. Do not ask again after the first round unless an answer would give a different product.
 - Prior art is still checked. If it says stop, put that first in the result, and continue with the gap that is most worth
   filling: a request to build is a decision to build. If they only asked whether it is worth making, stop there.
 - Choose a working name that passed screening. Nothing that is costly to rename is created with it.

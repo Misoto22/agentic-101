@@ -48,14 +48,15 @@ product, open it without being asked, before the first line of product code: hos
 ## How to run it
 
 - **Choose the mode first:** [autonomy.md](../../shared/autonomy.md). A request to build it, even in one rough sentence,
-  means run through with assumptions written down; asking whether to build means stop at each gate.
+  means run through with assumptions written down; asking whether to build means stop at each gate. Either way, first ask
+  what only they know: the last time it went wrong, who opens it and when, and what they like to look at.
 - **Join where they are.** A request for only a name or only references gets only that stage. Ask for the one missing fact
   that it depends on; do not restart at stage 1.
 - **Look for existing products before planning one,** with the **look-before-build** skill (its own plugin; without it, search the stores,
   GitHub and the web yourself). If a good one already does the job, recommend stopping. If the user
   goes on, list what to borrow from the best and what to avoid.
 - **Lead with proposals.** Bring two or three concrete options and a recommendation, not a questionnaire. Ask only what
-  changes the next step, three questions at most.
+  changes the next step, three questions at most. The need is the exception to leading with a proposal: ask about it first.
 - **Name it early.** Once the scope is agreed, propose naming without being asked, and screen every candidate with
   `scripts/check_name.py` before showing it.
 - **Write decisions down as they are made,** in the file the table names.

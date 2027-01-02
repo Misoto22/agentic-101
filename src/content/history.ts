@@ -5,19 +5,19 @@ export type Lane = "harness" | "model" | "media";
 /** date is YYYY-MM (or YYYY-MM-DD). big marks the turning points (about 3-4 per lane). */
 export const history: { id: string; lane: Lane; date: string; big?: boolean; brand?: string; name: string; what: Text; why: Text; source: { label: string; url: string } }[] = [
   {
-    id: "wavenet", lane: "media", date: "2016-09-08", name: "WaveNet",
+    id: "wavenet", lane: "media", date: "2016-09-08", brand: "deepmind", name: "WaveNet",
     what: { en: "DeepMind showed a neural network that builds speech one audio sample at a time.", zh: "DeepMind 展示了一个神经网络，逐个采样点地生成语音。" },
     why: { en: "Synthetic voices began to sound less like stitched-together recordings.", zh: "合成语音听起来不再像由录音片段拼接而成。" },
     source: { label: "Google DeepMind: WaveNet", url: "https://deepmind.google/blog/wavenet-a-generative-model-for-raw-audio/" },
   },
   {
-    id: "transformer", lane: "model", date: "2017-06-12", big: true, name: "Attention Is All You Need",
+    id: "transformer", lane: "model", date: "2017-06-12", big: true, brand: "google", name: "Attention Is All You Need",
     what: { en: "This paper introduced the Transformer, a network built on attention alone.", zh: "这篇论文提出了 Transformer，一种完全基于注意力机制的网络结构。" },
     why: { en: "Nothing changed at the keyboard yet, but GPT-style models were later built on this design.", zh: "它当时对日常编程没有直接影响，但后来的 GPT 等模型都以它为基础。" },
     source: { label: "arXiv: Attention Is All You Need", url: "https://arxiv.org/abs/1706.03762" },
   },
   {
-    id: "deep-tabnine", lane: "harness", date: "2019-07", name: "Deep TabNine",
+    id: "deep-tabnine", lane: "harness", date: "2019-07", brand: "tabnine", name: "Deep TabNine",
     what: { en: "The TabNine plugin gained a GPT-2 based model trained on about two million GitHub files.", zh: "TabNine 插件用上了基于 GPT-2 的模型，训练数据是约两百万个 GitHub 文件。" },
     why: { en: "The editor could guess the rest of a line, and you accepted it or kept typing.", zh: "编辑器能猜出这一行剩下的内容，你可以接受，也可以继续自己写。" },
     source: { label: "Synced: Deep TabNine", url: "https://syncedreview.com/2019/07/18/deep-tabnine-a-powerful-ai-code-autocompleter-for-developers/" },
@@ -47,13 +47,13 @@ export const history: { id: string; lane: Lane; date: string; big?: boolean; bra
     source: { label: "arXiv: Evaluating Large Language Models Trained on Code", url: "https://arxiv.org/abs/2107.03374" },
   },
   {
-    id: "midjourney", lane: "media", date: "2022-08", name: "Midjourney",
+    id: "midjourney", lane: "media", date: "2022-08", brand: "midjourney", name: "Midjourney",
     what: { en: "By this summer, about a million people were in the Discord community of this image generator.", zh: "到这年夏天，这个图像生成工具的 Discord 社区已有约一百万人。" },
     why: { en: "People without drawing skills could make images by typing in a chat, and learn from each other's prompts.", zh: "不会绘画的人也能通过文字生成图片，并互相学习提示词的写法。" },
     source: { label: "The Verge: Interview with Midjourney's founder", url: "https://www.theverge.com/2022/8/2/23287173/ai-image-generation-art-midjourney-multiverse-interview-david-holz" },
   },
   {
-    id: "stable-diffusion", lane: "media", date: "2022-08-22", big: true, name: "Stable Diffusion",
+    id: "stable-diffusion", lane: "media", date: "2022-08-22", big: true, brand: "stability", name: "Stable Diffusion",
     what: { en: "Stability AI released an image model with downloadable weights and code.", zh: "Stability AI 发布了图像模型，权重和代码都可以下载。" },
     why: { en: "Developers could run and adapt an image generator themselves, without going through a hosted service.", zh: "开发者可以自己运行、改造图像生成模型，不必依赖别人的在线服务。" },
     source: { label: "Stability AI: Stable Diffusion public release", url: "https://stability.ai/news-updates/stable-diffusion-public-release" },
@@ -89,7 +89,7 @@ export const history: { id: string; lane: Lane; date: string; big?: boolean; bra
     source: { label: "OpenAI: GPT-4", url: "https://openai.com/index/gpt-4-research/" },
   },
   {
-    id: "autogpt", lane: "harness", date: "2023-04-12", name: "AutoGPT",
+    id: "autogpt", lane: "harness", date: "2023-04-12", brand: "autogpt", name: "AutoGPT",
     what: { en: "An open-source experiment published its first release, running GPT-4 in a loop toward a goal you set.", zh: "这个开源实验发布了第一个版本：由用户设定目标，GPT-4 循环运行，直到完成。" },
     why: { en: "You could set a goal and watch the model choose its own next steps. The project itself warned about cost and weak results on real tasks.", zh: "设定目标后，可以看到模型自行决定下一步。项目方也提醒，它费用较高，在真实任务中未必有效。" },
     source: { label: "GitHub: AutoGPT v0.1.0", url: "https://github.com/Significant-Gravitas/AutoGPT/tree/v0.1.0" },
@@ -119,7 +119,7 @@ export const history: { id: string; lane: Lane; date: string; big?: boolean; bra
     source: { label: "Anthropic: Claude 3 model family", url: "https://www.anthropic.com/news/claude-3-family" },
   },
   {
-    id: "devin", lane: "harness", date: "2024-03-12", name: "Devin",
+    id: "devin", lane: "harness", date: "2024-03-12", brand: "devin", name: "Devin",
     what: { en: "Cognition previewed an agent with its own shell, editor and browser. “First AI software engineer” was the company's own label.", zh: "Cognition 预览了一个自带终端、编辑器和浏览器的 agent。“首个 AI 软件工程师”是该公司自己的说法。" },
     why: { en: "It suggested a new way to work: assign a ticket and come back later. Access was by waitlist.", zh: "它提出了一种新的工作方式：先分派任务，稍后再查看结果。当时需要排队申请使用。" },
     source: { label: "Cognition: Introducing Devin", url: "https://cognition.com/blog/introducing-devin" },

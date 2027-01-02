@@ -9,6 +9,7 @@ import type { Locale } from "@/i18n/routing";
 import { datesOf } from "./dates";
 import { data } from "./jobs";
 import { localize } from "./localize";
+import { menu } from "./menu";
 import { author, languageLinks, siteUrl } from "./site";
 
 /** Language tags: what a page declares, and what share cards expect. */
@@ -22,12 +23,12 @@ const fill = (text: Text | undefined, locale: Locale) => text && localize(text, 
 /** The title of a page in search results, without the site's name. */
 export const searchTitle = (locale: Locale, path: string) => fill(searchTitles[path], locale);
 
-/** Everything a search engine or a share card needs to know about one page. `summary` replaces the description in search results only. */
+/** Everything a search engine or a share card needs to know about one page. A page of the menu is called what the menu calls it. `summary` replaces the description in search results only. */
 export async function pageMeta(locale: Locale, path: string, { title, description, summary, article }: { title?: string; description?: string; summary?: string; article?: boolean } = {}): Promise<Metadata> {
-  const t = await getTranslations({ locale, namespace: "site" }), about = description ?? t("description"), name = title ?? `${t("name")} · ${t("tagline")}`;
+  const t = await getTranslations({ locale, namespace: "site" }), about = description ?? t("description"), page = menu.flatMap((g) => [...g.pages]).find((p) => path === `/${p}`), name = title ?? (page && (await getTranslations({ locale, namespace: "nav" }))(page)) ?? `${t("name")} · ${t("tagline")}`;
   const images = [{ url: cardOf(locale, path), width: 1200, height: 630, alt: name }];
   return {
-    title: path ? searchTitle(locale, path) ?? title : { absolute: `${t("name")} · ${t("searchTitle")}` }, description: summary ?? fill(searchSummaries[path], locale) ?? about, alternates: languageLinks(path, locale),
+    title: path ? searchTitle(locale, path) ?? name : { absolute: `${t("name")} · ${t("searchTitle")}` }, description: summary ?? fill(searchSummaries[path], locale) ?? about, alternates: languageLinks(path, locale),
     openGraph: { title: name, description: about, url: `/${locale}${path}`, siteName: t("name"), ...(article ? { type: "article" as const, publishedTime: datesOf(path)?.published, modifiedTime: datesOf(path)?.modified } : { type: "website" as const }), locale: cardLocale[locale], alternateLocale: Object.values(cardLocale).filter((l) => l !== cardLocale[locale]), images },
     twitter: { card: "summary_large_image", title: name, description: about, images },
   };

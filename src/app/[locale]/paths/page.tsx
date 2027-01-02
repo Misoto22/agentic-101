@@ -15,13 +15,13 @@ import { pageMeta } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 const tones = ["text-model", "text-harness", "text-tool", "text-data", "text-human", "text-neutral"];
-export async function generateMetadata({ params }: PageProps<"/[locale]/paths">) { const locale = (await params).locale as Locale, t = await getTranslations({ locale, namespace: "paths" }); return pageMeta(locale, "/paths", { title: t("title"), description: t("lead") }); }
+export async function generateMetadata({ params }: PageProps<"/[locale]/paths">) { const locale = (await params).locale as Locale, t = await getTranslations({ locale, namespace: "paths" }); return pageMeta(locale, "/paths", { description: t("lead") }); }
 export default async function Page({ params }: PageProps<"/[locale]/paths">) {
   const locale = (await params).locale as Locale; setRequestLocale(locale);
-  const t = await getTranslations("paths"), tc = await getTranslations("countries"), lessons = new Map(getParts(locale).flatMap((p) => p.lessons).map((l) => [l.slug, l])), plan = getPlan(locale), tcon = await getTranslations("concepts"), tr = await getTranslations("route"), ti = await getTranslations("interview"), questions = getInterview(locale), orbs = getOrbs(locale), recipes = getRecipes(locale), titles = Object.values(data.designEngineerTitles).reduce((a, b) => a + b, 0);
+  const t = await getTranslations("paths"), tn = await getTranslations("nav"), tc = await getTranslations("countries"), lessons = new Map(getParts(locale).flatMap((p) => p.lessons).map((l) => [l.slug, l])), plan = getPlan(locale), tcon = await getTranslations("concepts"), tr = await getTranslations("route"), ti = await getTranslations("interview"), questions = getInterview(locale), orbs = getOrbs(locale), recipes = getRecipes(locale), titles = Object.values(data.designEngineerTitles).reduce((a, b) => a + b, 0);
   return (
     <div className="mx-auto max-w-page px-4 py-6 sm:px-8 lg:py-8">
-      <Banner art={pick("page-paths", "permissions")} title={t("title")} text={t("lead")} />
+      <Banner art={pick("page-paths", "permissions")} title={tn("paths")} text={t("lead")} />
       <section aria-labelledby="mix" className="mt-14"><h2 id="mix" className="text-3xl">{t("mix")}</h2><p className="mt-2 max-w-measure text-muted">{t("mixText")}</p><OrbMix orbs={orbs} recipes={recipes} /></section>
       <h2 className="mt-20 text-3xl">{t("listTitle")}</h2><p className="mt-2 max-w-measure text-muted">{t("listText")}</p>
       <ol className="mt-12 space-y-16">

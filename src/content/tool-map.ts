@@ -48,9 +48,9 @@ export const toolMap: { id: string; icon: IconName; title: Text; idea: Text; les
     tools: [
       { name: "Model Context Protocol", brand: "mcp", url: "https://modelcontextprotocol.io/docs/getting-started/intro", text: { en: "The open standard for connecting AI applications to outside tools and data.", zh: "把 AI 应用接到外部工具和数据的开放标准。" } },
       { name: "MCP Registry", brand: "mcp", url: "https://registry.modelcontextprotocol.io/", text: { en: "The official place to look up published MCP servers.", zh: "查找已发布 MCP 服务器的官方目录。" } },
-      { name: "FastMCP", url: "https://gofastmcp.com/docs/getting-started/welcome", text: { en: "Turns Python functions into an MCP server with little code.", zh: "用很少的代码，把 Python 函数变成 MCP 服务器。" } },
+      { name: "FastMCP", brand: "fastmcp", url: "https://gofastmcp.com/docs/getting-started/welcome", text: { en: "Turns Python functions into an MCP server with little code.", zh: "用很少的代码，把 Python 函数变成 MCP 服务器。" } },
       { name: "Claude MCP connector", brand: "claude", url: "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector", text: { en: "Lets an API request use a remote MCP server without writing an MCP client.", zh: "不用写 MCP 客户端，就能在 API 请求里使用远程 MCP 服务器。" } },
-      { name: "Composio", url: "https://docs.composio.dev/docs", text: { en: "Ready-made connections to many apps, with sign-in handled for you.", zh: "现成的多种应用连接，并替你处理登录授权。" } },
+      { name: "Composio", brand: "composio", url: "https://docs.composio.dev/docs", text: { en: "Ready-made connections to many apps, with sign-in handled for you.", zh: "现成的多种应用连接，并替你处理登录授权。" } },
     ],
   },
   {
@@ -62,7 +62,7 @@ export const toolMap: { id: string; icon: IconName; title: Text; idea: Text; les
       { name: "Qdrant", brand: "qdrant", url: "https://qdrant.tech/documentation/", text: { en: "A database made for vector search, run by you or in its cloud.", zh: "专为向量搜索设计的数据库，可以自己部署，也可以用它的云服务。" } },
       { name: "Elasticsearch", brand: "elasticsearch", url: "https://www.elastic.co/docs/solutions/search", text: { en: "Combines search by words and by meaning over large collections.", zh: "在大量文档上，把关键词搜索和语义搜索结合起来。" } },
       { name: "LlamaIndex", brand: "llamaindex", url: "https://developers.llamaindex.ai/python/framework/", text: { en: "An open source toolkit for loading documents and building retrieval over them.", zh: "开源工具包，用来载入文档，并在上面搭建检索。" } },
-      { name: "Agent Skills", url: "https://agentskills.io/home", text: { en: "A folder format for know-how that an agent loads only when it is needed.", zh: "一种存放做事方法的文件夹格式，agent 需要时才载入。" } },
+      { name: "Agent Skills", brand: "agent-skills", url: "https://agentskills.io/home", text: { en: "A folder format for know-how that an agent loads only when it is needed.", zh: "一种存放做事方法的文件夹格式，agent 需要时才载入。" } },
     ],
   },
   {
@@ -73,8 +73,8 @@ export const toolMap: { id: string; icon: IconName; title: Text; idea: Text; les
       { name: "Claude memory tool", brand: "claude", url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool", text: { en: "Lets Claude read and write memory files that your application stores.", zh: "让 Claude 读写由你的应用保存的记忆文件。" } },
       { name: "LangGraph persistence", brand: "langgraph", url: "https://docs.langchain.com/oss/python/langgraph/persistence", text: { en: "Saves the state of one conversation, and shared facts across conversations.", zh: "既能保存单个对话的状态，也能保存跨对话共享的事实。" } },
       { name: "Redis", brand: "redis", url: "https://redis.io/docs/latest/develop/ai/", text: { en: "A fast store for session state, caches and vector search.", zh: "快速的存储，可放会话状态、缓存，也能做向量搜索。" } },
-      { name: "Mem0", url: "https://docs.mem0.ai/introduction", text: { en: "A memory layer that remembers facts about users across sessions.", zh: "一个记忆层，跨会话记住用户的信息。" } },
-      { name: "Letta", url: "https://docs.letta.com/", text: { en: "A platform for agents that keep state and learn over a long time.", zh: "用来构建长期保持状态、持续学习的 agent 的平台。" } },
+      { name: "Mem0", brand: "mem0", url: "https://docs.mem0.ai/introduction", text: { en: "A memory layer that remembers facts about users across sessions.", zh: "一个记忆层，跨会话记住用户的信息。" } },
+      { name: "Letta", brand: "letta", url: "https://docs.letta.com/", text: { en: "A platform for agents that keep state and learn over a long time.", zh: "用来构建长期保持状态、持续学习的 agent 的平台。" } },
     ],
   },
   {
@@ -83,10 +83,10 @@ export const toolMap: { id: string; icon: IconName; title: Text; idea: Text; les
     idea: { en: "Assume the model will sometimes ask for the wrong thing. Code outside the model must decide what may run, and a wall must limit the damage.", zh: "应当假设模型有时会提出错误的请求。能否执行由模型之外的代码决定，同时还要用隔离环境限制可能的损失。" },
     tools: [
       { name: "Docker Sandboxes", brand: "docker", url: "https://docs.docker.com/sandboxes/", text: { en: "Runs coding agents in small virtual machines, with control over files, credentials and network.", zh: "在小型虚拟机里运行编程 agent，可以控制文件、凭据和网络。" } },
-      { name: "E2B", url: "https://docs.e2b.dev/", text: { en: "Isolated cloud sandboxes that your agent starts through an SDK.", zh: "隔离的云端沙箱，agent 通过 SDK 启动。" } },
-      { name: "Modal Sandboxes", url: "https://modal.com/docs/guide/sandboxes", text: { en: "Runs untrusted code in isolation in the cloud, at large scale.", zh: "在云端隔离运行不受信任的代码，适合大规模使用。" } },
+      { name: "E2B", brand: "e2b", url: "https://docs.e2b.dev/", text: { en: "Isolated cloud sandboxes that your agent starts through an SDK.", zh: "隔离的云端沙箱，agent 通过 SDK 启动。" } },
+      { name: "Modal Sandboxes", brand: "modal", url: "https://modal.com/docs/guide/sandboxes", text: { en: "Runs untrusted code in isolation in the cloud, at large scale.", zh: "在云端隔离运行不受信任的代码，适合大规模使用。" } },
       { name: "Sandbox Runtime", brand: "anthropic", url: "https://github.com/anthropics/sandbox-runtime", text: { en: "Limits the files and network of a local process without a container.", zh: "不用容器，就能限制本地进程的文件和网络访问。" } },
-      { name: "gVisor", url: "https://gvisor.dev/docs/", text: { en: "Puts an extra layer between containers and the host's kernel.", zh: "在容器和宿主机内核之间多加一层隔离。" } },
+      { name: "gVisor", brand: "gvisor", url: "https://gvisor.dev/docs/", text: { en: "Puts an extra layer between containers and the host's kernel.", zh: "在容器和宿主机内核之间多加一层隔离。" } },
     ],
   },
   {
@@ -97,8 +97,8 @@ export const toolMap: { id: string; icon: IconName; title: Text; idea: Text; les
       { name: "OpenTelemetry", brand: "opentelemetry", url: "https://opentelemetry.io/docs/what-is-opentelemetry/", text: { en: "An open standard for collecting traces, metrics and logs, whatever tool shows them.", zh: "收集追踪、指标和日志的开放标准，用什么工具查看都行。" } },
       { name: "LangSmith", brand: "langsmith", url: "https://docs.langchain.com/langsmith/observability", text: { en: "Traces and evaluates agents, with close support for LangGraph.", zh: "追踪和评测 agent，与 LangGraph 配合紧密。" } },
       { name: "Langfuse", brand: "langfuse", url: "https://langfuse.com/docs", text: { en: "Open source tracing, prompt versions and evaluation that you can host yourself.", zh: "开源的追踪、提示词版本管理和评测平台，可以自己部署。" } },
-      { name: "Promptfoo", url: "https://www.promptfoo.dev/docs/intro/", text: { en: "Runs test cases against several prompts and models, and probes for weak spots.", zh: "用测试用例对比多个提示词和模型，也能主动寻找安全弱点。" } },
-      { name: "Inspect", url: "https://inspect.aisi.org.uk/", text: { en: "An open source framework for writing rigorous model evaluations in Python.", zh: "用 Python 编写严谨模型评测的开源框架。" } },
+      { name: "Promptfoo", brand: "promptfoo", url: "https://www.promptfoo.dev/docs/intro/", text: { en: "Runs test cases against several prompts and models, and probes for weak spots.", zh: "用测试用例对比多个提示词和模型，也能主动寻找安全弱点。" } },
+      { name: "Inspect", brand: "inspect", url: "https://inspect.aisi.org.uk/", text: { en: "An open source framework for writing rigorous model evaluations in Python.", zh: "用 Python 编写严谨模型评测的开源框架。" } },
     ],
   },
   {
@@ -107,9 +107,9 @@ export const toolMap: { id: string; icon: IconName; title: Text; idea: Text; les
     idea: { en: "Servers restart and calls fail. A production agent saves its progress, retries safely, and has a limit on time and money.", zh: "服务器会重启，调用会失败。上线的 agent 要保存进度、安全重试，并给时间和花费设上限。" },
     tools: [
       { name: "Claude Managed Agents", brand: "claude", url: "https://platform.claude.com/docs/en/managed-agents/overview", text: { en: "Anthropic runs the agent loop for you, for long or background tasks (beta).", zh: "由 Anthropic 替你运行 agent 循环，适合长时间或后台任务（beta）。" } },
-      { name: "Temporal", url: "https://docs.temporal.io/", text: { en: "Keeps long workflows going from where they stopped after a crash.", zh: "崩溃之后，让长流程从中断处继续运行。" } },
-      { name: "Cloudflare Agents", url: "https://developers.cloudflare.com/agents/", text: { en: "Hosts agents that each keep their own state and schedule.", zh: "托管 agent，每个 agent 都有自己的状态和定时任务。" } },
-      { name: "LiteLLM", url: "https://docs.litellm.ai/docs/", text: { en: "One gateway to many model providers, with retries, fallbacks and cost tracking.", zh: "用一个网关连接多家模型服务商，带重试、备用切换和成本统计。" } },
+      { name: "Temporal", brand: "temporal", url: "https://docs.temporal.io/", text: { en: "Keeps long workflows going from where they stopped after a crash.", zh: "崩溃之后，让长流程从中断处继续运行。" } },
+      { name: "Cloudflare Agents", brand: "cloudflare", url: "https://developers.cloudflare.com/agents/", text: { en: "Hosts agents that each keep their own state and schedule.", zh: "托管 agent，每个 agent 都有自己的状态和定时任务。" } },
+      { name: "LiteLLM", brand: "litellm", url: "https://docs.litellm.ai/docs/", text: { en: "One gateway to many model providers, with retries, fallbacks and cost tracking.", zh: "用一个网关连接多家模型服务商，带重试、备用切换和成本统计。" } },
       { name: "Kubernetes", brand: "kubernetes", url: "https://kubernetes.io/docs/concepts/overview/", text: { en: "Runs and restarts your agent services in containers across many machines.", zh: "在多台机器上以容器方式运行 agent 服务，并在出错时重启。" } },
     ],
   },

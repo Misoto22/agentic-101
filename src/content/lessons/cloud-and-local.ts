@@ -200,7 +200,7 @@ export const cloudAndLocal: LessonBody | null = {
   ],
   tools: [
     { name: "Ollama", brand: "ollama", url: "https://docs.ollama.com", text: { en: "Download and run a model with one command. An easy first step on your own computer.", zh: "一条命令就能下载并运行模型，适合在自己电脑上入门。" } },
-    { name: "LM Studio", url: "https://lmstudio.ai/docs/developer/openai-compat", text: { en: "A desktop app for local models, with a local server for your code.", zh: "带界面的本地模型应用，也能开一个本地服务供代码调用。" } },
+    { name: "LM Studio", brand: "lmstudio", url: "https://lmstudio.ai/docs/developer/openai-compat", text: { en: "A desktop app for local models, with a local server for your code.", zh: "带界面的本地模型应用，也能开一个本地服务供代码调用。" } },
     { name: "vLLM", brand: "vllm", url: "https://docs.vllm.ai/en/latest/", text: { en: "Serves an open-weight model to many users from your own server.", zh: "在自己的服务器上运行开放权重模型，供很多人同时使用。" } },
     { name: "Claude API", brand: "claude", url: "https://platform.claude.com/docs/en/models/overview", text: { en: "Cloud models from small and cheap to very strong, through one API.", zh: "通过同一个 API 使用云端模型，从便宜的小模型到很强的大模型都有。" } },
   ],

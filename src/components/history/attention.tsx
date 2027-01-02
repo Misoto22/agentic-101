@@ -11,9 +11,10 @@ const PAPER = "https://arxiv.org/abs/1706.03762";
 export function Attention({ data }: { data: { words: string[]; start: number; look: Record<number, number[]> } }) {
   const t = useTranslations("history"), en = useLocale() === "en", [at, setAt] = useState(data.start), row = data.look[at] ?? [], box = useRef<HTMLDivElement>(null), words = useRef<(HTMLButtonElement | null)[]>([]), [mid, setMid] = useState<{ x: number; y: number }[]>([]);
   useEffect(() => {
-    const el = box.current; if (!el) return;
-    const read = () => { const b = el.getBoundingClientRect(); setMid(words.current.slice(0, data.words.length).map((w) => { const r = w!.getBoundingClientRect(); return { x: r.x - b.x + r.width / 2, y: r.y - b.y }; })); };
-    const ro = new ResizeObserver(read); ro.observe(el); void document.fonts.ready.then(read); return () => ro.disconnect();
+    const el = box.current; if (!el) return; let here = true;
+    // The fonts can be ready after the reader has left this page.
+    const read = () => { if (!here) return; const b = el.getBoundingClientRect(); setMid(words.current.slice(0, data.words.length).filter((w) => w !== null).map((w) => { const r = w.getBoundingClientRect(); return { x: r.x - b.x + r.width / 2, y: r.y - b.y }; })); };
+    const ro = new ResizeObserver(read); ro.observe(el); void document.fonts.ready.then(read); return () => { here = false; ro.disconnect(); };
   }, [data]);
   return (
     <div className="grid items-center gap-x-14 gap-y-8 lg:grid-cols-[1fr_1.25fr]">
